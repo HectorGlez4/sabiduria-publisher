@@ -1,0 +1,59 @@
+{
+  "id": "2027-01-22-extra41",
+  "slot": "tarde",
+  "pillar": "cita",
+  "core": {
+    "subject": "Camões y el cambio que ya no cambia como solía",
+    "hook": "«Todo el mundo está hecho de cambio.» El último terceto de Camões añade que ni el cambio cambia ya como antes.",
+    "body": [
+      "El soneto empieza así: «Mudam-se os tempos, mudam-se as vontades, / Muda-se o ser, muda-se a confiança; / Todo o mundo é composto de mudança, / Tomando sempre novas qualidades». Cambian los tiempos, las voluntades, el ser y la confianza. El mundo está hecho de cambio y siempre toma cualidades nuevas.",
+      "Camões murió hacia 1580 y sus sonetos se editaron después, junto con otros poemas líricos, en las Rimas de 1595. El texto circula con la ortografía actualizada; la edición de 1843 de sus obras completas escribe «mudão-se» y «he».",
+      "El giro llega en el último terceto: «E afora este mudar-se cada dia, / Outra mudança faz de mor espanto, / Que não se muda já como soía». Aparte de cambiar cada día, hay otra mudanza que asusta más: que ya no se cambia como se solía. Una lectura habitual es que no solo el mundo cambia, sino la manera misma de cambiar."
+    ],
+    "question": "¿Qué cambio en tu vida ya no ocurre como solía ocurrir?",
+    "quote": {
+      "text": "Cambian los tiempos, cambian las voluntades; cambia el ser, cambia la confianza.",
+      "author": "Luís de Camões",
+      "work": "Soneto «Mudam-se os tempos, mudam-se as vontades», Rimas (póstumas); trad. nuestra",
+      "attribution_verified": true
+    }
+  },
+  "card": {
+    "renderer": "quote_card",
+    "variant": "cream"
+  },
+  "sources": [
+    {
+      "claim": "Texto de los 14 versos en la edición de 1843 de las Obras completas de Camões (Lisboa, Baudry, vol. 2, p. 29): «Mudão-se os tempos, mudão-se as vontades, / Muda-se o ser, muda-se a confiança: / Todo o mundo he composto de mudança, / Tomando sempre novas qualidades.»; versos finales «Que não se muda ja como sohia».",
+      "source": "Wikisource en portugués, «Mudão-se os tempos, mudão-se as vontades»",
+      "url": "https://pt.wikisource.org/wiki/Mudam-se_os_tempos,_mudam-se_as_vontades"
+    },
+    {
+      "claim": "Sus sonetos fueron editados póstumamente, con otros poemas líricos, en las Rimas de 1595; fecha de muerte del autor: 10 de junio de 1579 o 1580.",
+      "source": "Wikipedia en portugués, «Luís de Camões»",
+      "url": "https://pt.wikipedia.org/wiki/Lu%C3%ADs_de_Cam%C3%B5es"
+    },
+    {
+      "claim": "Texto del último terceto con ortografía actual («E afora este mudar-se cada dia, / Outra mudança faz de mor espanto, / Que não se muda já como soía») y lectura de que cambia la naturaleza misma de la mudanza.",
+      "source": "Brasil 247, «Mudam-se os tempos, mudam-se as vontades: o soneto de Camões…» (16/02/2026; medio periodístico, interpretación del redactor)",
+      "url": "https://www.brasil247.com/cultura/mudam-se-os-tempos-mudam-se-as-vontades-o-soneto-de-camoes-que-antecipa-a-crise-historica-de-portugal-e-segue-atual/"
+    }
+  ],
+  "do_not_use": [
+    "Año de composición del soneto: ninguna fuente leída lo da. Brasil 247 dice «escrito en la madurez, tras el Oriente», sin fuente: no usarlo.",
+    "Que el soneto concreto figura en la edición de 1595: un listado de sonetos lo consigna «1595 – soneto 092», pero no se pudo cotejar con la edición. En el cuerpo solo se afirma que los sonetos de Camões se editaron en las Rimas de 1595 (Wikipedia en portugués) y en work solo «Rimas (póstumas)».",
+    "Quién editó (Soropita) y costeó (Estêvão Lopes) la edición de 1595: las fuentes leídas no lo establecen y los resultados de búsqueda discrepan. No nombrarlos.",
+    "Año exacto de la muerte: la propia Wikipedia da 1579 o 1580. Se dice «hacia 1580».",
+    "Interpretar el soneto como profecía de la crisis de Portugal en 1580 (lectura de Brasil 247): es interpretación periodística sin sostén filológico. No usarla.",
+    "Frases tipo «Mudam-se os tempos, mudam-se as vontades» atribuidas sin la estrofa siguiente en redes y sitios de citas: la lectura sin el terceto final pierde el giro.",
+    "El PDF de Humanitas (Coimbra) con el estudio de las ediciones no se pudo leer (error de certificado).",
+    "La traducción al español es nuestra: no atribuirla a un traductor publicado.",
+    "Verificación limitada: texto del poema cotejado en dos fuentes (Wikisource 1843 y Brasil 247); detalle de edición solo en Wikipedia. Revisar antes de encolar con una edición crítica."
+  ],
+  "status": "draft",
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": [],
+    "extended": []
+  }
+}

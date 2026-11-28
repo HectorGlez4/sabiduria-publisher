@@ -1,0 +1,56 @@
+{
+  "id": "2027-01-22-noche",
+  "slot": "noche",
+  "pillar": "civilizacion",
+  "core": {
+    "subject": "Ur-Nammu y la ley que cobraba en plata",
+    "hook": "Hacia el 2100 a.C., la ley escrita más antigua que se conserva ya ponía precio en plata a un pie cortado.",
+    "body": [
+      "Ur-Nammu reinó en la ciudad sumeria de Ur hacia el 2100 a.C. Se le atribuye el texto legal más antiguo que ha llegado hasta hoy, unos tres siglos anterior al Código de Hammurabi. Existieron códigos aún más antiguos, como el de Urukagina, pero no se conservan.",
+      "Su primera copia reconocida es una tablilla de época paleobabilónica hallada en Nippur y catalogada como Ni 3191. Samuel Noah Kramer la tradujo en 1952, pero conservaba solo el prólogo y cinco leyes. Con fragmentos de Ur, traducidos en 1965, se reconstruye una parte de las unas 57 leyes del código.",
+      "En la traducción de Martha Roth, un pie cortado se paga con diez siclos de plata, un diente con dos y un ojo con media mina. El asesinato y el robo siguen castigándose con la muerte. Pero el daño corporal se compensa con dinero, no con otro daño igual, que es lo que traerían las leyes posteriores.",
+      "Hoy se discute si fue Ur-Nammu quien mandó escribirlas o su hijo Shulgi."
+    ],
+    "question": "¿Qué daño crees que se repara mejor con una cuenta que con un castigo?"
+  },
+  "card": {
+    "renderer": "text_card",
+    "variant": "cream",
+    "title": "Ur-Nammu",
+    "subtitle": "La ley escrita más antigua que se conserva",
+    "body": "Un pie cortado: diez siclos de plata. Un diente: dos. Hacia el 2100 a.C., Ur cobraba el daño en lugar de devolverlo."
+  },
+  "sources": [
+    {
+      "claim": "Es el código legal más antiguo que se conserva; unos tres siglos anterior al de Hammurabi; existieron códigos previos como el de Urukagina; la primera recensión es Ni 3191, de Nippur, copia paleobabilónica traducida por Kramer en 1952 (publicada en 1954); solo prólogo y cinco leyes; fragmentos de Ur traducidos en 1965; ley 17 ojo media mina, ley 18 pie diez siclos, ley 21 diente dos siclos de plata (traducción de Roth, 1995); asesinato y robo con pena de muerte; compensación monetaria por daño corporal; autoría disputada entre Ur-Nammu y Shulgi (Kramer 1983).",
+      "source": "Wikipedia en inglés, «Code of Ur-Nammu»",
+      "url": "https://en.wikipedia.org/wiki/Code_of_Ur-Nammu"
+    },
+    {
+      "claim": "Ur-Nammu, fundador de la III dinastía de Ur, reinó unos 18 años hacia 2112–2094 a.C.; sucedido por Shulgi.",
+      "source": "Wikipedia en inglés, «Ur-Nammu»",
+      "url": "https://en.wikipedia.org/wiki/Ur-Nammu"
+    },
+    {
+      "claim": "Kramer, en su artículo de Expedition, describe la tablilla como el número 3191 de la colección de Nippur del museo y menciona una carta de F. R. Kraus que lo llevó a ella.",
+      "source": "Penn Museum, Expedition Magazine, «Law and Love, A Hymn, A Prayer, and a Word to the Wise» (solo se vio el extracto del buscador; la página no cargó con texto)",
+      "url": "https://penn.museum/sites/bulletin/3637"
+    }
+  ],
+  "do_not_use": [
+    "«El primer código de leyes de la historia» sin matiz: hubo códigos anteriores (Urukagina), no conservados. Se dice «el más antiguo que se conserva».",
+    "Fecha exacta del reinado: Wikipedia da 2112–2095 en un artículo y c. 2112–2094 en otro. Solo «hacia el 2100 a.C.».",
+    "Número de leyes del código: «unas 57» y «unas 30 reconstruidas» salen de Wikipedia; en el cuerpo se evita la cifra reconstruida. La numeración de las leyes varía entre traducciones; las cifras de siclos son las de Roth (1995) según Wikipedia.",
+    "«Hueso roto» por la ley 19: el texto dice «miembro» (limb) y no se usa.",
+    "Que el código sea «benévolo» o «humanitario»: el adulterio y la violación también llevan pena de muerte, según Wikipedia. No presentarlo como suave.",
+    "Año de excavación de la tablilla de Nippur: no aparece en las fuentes leídas. No fecharlo.",
+    "Que el Museo de Estambul conserva la tablilla de Nippur: dato de Wikipedia, no usado en el cuerpo.",
+    "Verificación limitada: Britannica, el Met, Penn Museum, ORACC y World History dieron 403, 429, error de certificado o página sin texto. El cuerpo se sostiene en Wikipedia (que cita a Roth y Kramer) y en un extracto de Penn. Ninguna fuente académica primaria fue leída: revisar antes de encolar."
+  ],
+  "status": "draft",
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": [],
+    "extended": []
+  }
+}

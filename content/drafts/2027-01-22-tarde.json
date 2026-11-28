@@ -1,0 +1,57 @@
+{
+  "id": "2027-01-22-tarde",
+  "slot": "tarde",
+  "pillar": "cita",
+  "core": {
+    "subject": "Sartre y la frase de Huis clos que él mismo aclaró",
+    "hook": "«El infierno son los otros.» Sartre tuvo que explicar que no quería decir lo que casi todos entienden.",
+    "body": [
+      "La frase es de Huis clos, una obra de teatro estrenada el 27 de mayo de 1944 en el Théâtre du Vieux-Colombier, de París, y publicada por Gallimard en 1945. Sus personajes están encerrados juntos y Garcin llega a la conclusión que se ha vuelto proverbial: «L'enfer, c'est les autres».",
+      "Años después, Sartre salió al paso de cómo se la leía. La página francesa de la obra recoge su aclaración, que atribuye a una entrevista con Moshé Naïm de 1964: si las relaciones con los demás están torcidas, viciadas, entonces el otro solo puede ser el infierno. La frase no dice que tratar con otros sea siempre un tormento.",
+      "Dice algo más incómodo: que el infierno depende de cómo nos relacionamos. Y eso deja a quien la cita como queja con una pregunta pendiente sobre su parte."
+    ],
+    "question": "¿Qué relación tuya está torcida y qué parte de esa torsión es tuya?",
+    "quote": {
+      "text": "El infierno son los otros.",
+      "author": "Jean-Paul Sartre",
+      "work": "Huis clos (estreno 1944; Gallimard, 1945); trad. nuestra",
+      "attribution_verified": true
+    }
+  },
+  "card": {
+    "renderer": "quote_card",
+    "variant": "gold"
+  },
+  "sources": [
+    {
+      "claim": "Huis clos se creó el 27 de mayo de 1944 en el Théâtre du Vieux-Colombier; publicada por Gallimard en 1945; sección «Commentaire de l'auteur» con la aclaración de Sartre («si les rapports avec autrui sont tordus, viciés, alors l'autre ne peut être que l'enfer»), con referencia a una entrevista con Moshé Naïm de 1964.",
+      "source": "Wikipedia en francés, «Huis clos (Sartre)»",
+      "url": "https://fr.wikipedia.org/wiki/Huis_clos_(Sartre)"
+    },
+    {
+      "claim": "La obra se estrenó en mayo de 1944 en el Vieux-Colombier de París y es la fuente de la frase «Hell is other people»; Garcin llega a esa conclusión.",
+      "source": "Wikipedia en inglés, «No Exit»",
+      "url": "https://en.wikipedia.org/wiki/No_Exit"
+    },
+    {
+      "claim": "Forma de la frase («l'enfer, c'est les Autres», en la edición Folio que cita), dicha por Garcin; Sartre aclaró que se había leído como si las relaciones con los demás fueran siempre tóxicas.",
+      "source": "La Culture Générale, ficha sobre Huis clos",
+      "url": "https://www.laculturegenerale.com/?p=20624"
+    }
+  ],
+  "do_not_use": [
+    "Número de escena donde se dice la frase («escena 5», según un resumen de La Culture Générale): la fuente en inglés no lo da y no se pudo cotejar con el texto. No citar escena.",
+    "Que la aclaración procede de «Un théâtre de situations» (1973): solo aparece en un resumen automático, no verificado.",
+    "Que la aclaración está en el disco de Deutsche Grammophon de 1964: Wikipedia en inglés menciona un prólogo grabado de Sartre, pero no dice que contenga esa frase; Wikipedia en francés habla de un preámbulo a la grabación de 1965. No mezclar con la entrevista de 1964 con Naïm.",
+    "Lugar y fecha exactos de la entrevista con Naïm: no aparecen en la página.",
+    "Mayúscula en «Autres» como énfasis filosófico: solo la edición Folio la lleva según una fuente; no interpretarla.",
+    "La traducción al español es nuestra: no atribuirla a un traductor publicado.",
+    "Verificación limitada: la aclaración de Sartre se apoya en una página de Wikipedia que cita la entrevista; no se leyó la entrevista ni el texto de la obra. Revisar antes de encolar si se quiere reforzar con una edición crítica."
+  ],
+  "status": "draft",
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": [],
+    "extended": []
+  }
+}

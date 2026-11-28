@@ -1,0 +1,61 @@
+{
+  "id": "2027-01-22-manana",
+  "slot": "manana",
+  "pillar": "figura",
+  "core": {
+    "subject": "Clara Campoamor y el voto del 1 de octubre de 1931",
+    "hook": "Las españolas obtuvieron el voto por 161 votos contra 121. Quien más lo defendió perdió su escaño en las primeras elecciones en que votaron.",
+    "body": [
+      "El 1 de octubre de 1931, las Cortes de la República votaron el artículo 36 de la Constitución: «Los ciudadanos de uno y de otro sexo, mayores de veintitrés años, tendrán los mismos derechos electorales conforme determinen las leyes». Salió adelante con 161 votos a favor y 121 en contra. Según El Español, hubo además 188 abstenciones.",
+      "Clara Campoamor, diputada por Madrid del Partido Radical y miembro de la comisión que redactó la Constitución, defendía el voto sin aplazarlo. Enfrente tuvo a Victoria Kent, también diputada, que reconocía el derecho pero pedía esperar, porque a su juicio aquel no era el momento. Y entre los radicales hubo quien temió que las mujeres votaran bajo influencia del clero.",
+      "En 1933, en las elecciones en que las mujeres votaron por primera vez, ni Campoamor ni Kent renovaron su escaño. El derecho que una de ellas había defendido más que nadie empezó a ejercerse sin ella en el Congreso."
+    ],
+    "question": "¿Qué derecho que hoy das por hecho se ganó por un margen tan corto?"
+  },
+  "card": {
+    "renderer": "text_card",
+    "variant": "cream",
+    "title": "Clara Campoamor",
+    "subtitle": "El voto femenino en España, 1931",
+    "body": "161 votos a favor, 121 en contra. Ella lo defendió; en 1933, cuando las mujeres votaron por primera vez, ya no tenía escaño."
+  },
+  "sources": [
+    {
+      "claim": "El artículo 34 del proyecto, aprobado finalmente como 36, se debatió el 30 de septiembre y el 1 de octubre de 1931; votación nominal con 161 votos a favor y 121 en contra; texto del artículo («de uno y de otro sexo, mayores de veintitrés años… los mismos derechos electorales conforme determinen las leyes»); Campoamor, del Partido Radical, defensora del voto sin limitaciones; Victoria Kent sostuvo que no era el momento; el diputado radical Guerra del Río advirtió del peligro de que votaran con los curas o la reacción.",
+      "source": "Maldita.es, «Cómo se aprobó el voto femenino: el PSOE no votó en contra en 1931»",
+      "url": "https://maldita.es/malditateexplica/20200220/como-se-aprobo-voto-femenino-el-psoe-no-voto-en-contra-en-1931/"
+    },
+    {
+      "claim": "Votación del 1 de octubre de 1931: 161 votos a favor, 121 en contra y 188 abstenciones; pie de foto sobre mujeres votando en las elecciones de 1933.",
+      "source": "El Español, «Las mujeres en las urnas: cómo se vivió en octubre la aprobación del voto femenino en España»",
+      "url": "https://elespanol.com/historia/20230808/mujeres-urnas-vivio-octubre-aprobacion-voto-femenino-espana/783671957_0.html"
+    },
+    {
+      "claim": "Elegida diputada por Madrid en 1931 por el Partido Radical; miembro de la comisión constitucional de 21 diputados; votación del 1 de octubre de 1931, 161 a 121; Victoria Kent, contraria o partidaria de aplazar; ni Campoamor ni Kent renovaron el escaño en 1933.",
+      "source": "Wikipedia en inglés, «Clara Campoamor»",
+      "url": "https://en.wikipedia.org/wiki/Clara_Campoamor"
+    },
+    {
+      "claim": "Diputada por la circunscripción de Madrid por el Partido Republicano Radical, mandato hasta el 9 de octubre de 1933; Kent reconocía el derecho pero defendía aplazarlo; ni una ni otra renovaron el escaño en 1933.",
+      "source": "Wikipedia en español, «Clara Campoamor»",
+      "url": "https://es.wikipedia.org/wiki/Clara_Campoamor"
+    }
+  ],
+  "do_not_use": [
+    "Que el PSOE votó en contra del voto femenino. Maldita.es lo califica de falso: ningún socialista votó en contra, aunque algunos no votaron.",
+    "La cifra de abstenciones como dato establecido: solo la da El Español; Maldita.es y Wikipedia dan únicamente 161 a 121. En el cuerpo va atribuida.",
+    "Año de publicación de «El voto femenino y yo: mi pecado mortal»: Wikipedia en español dice 1936 y la inglesa 1935. No usarlo.",
+    "Año en que dejó el Partido Radical: la inglesa dice 1934, la española 23 de febrero de 1935. No usarlo.",
+    "Que Victoria Kent «se oponía al voto femenino» a secas: la fuente española matiza que reconocía el derecho pero pedía aplazarlo. En el cuerpo se dice así.",
+    "Que Campoamor fue ministra (lo dice un resumen de Wikipedia en inglés): no confirmado; el cargo que le ofreció Lerroux fue la dirección general de Beneficencia.",
+    "Datos de exilio (Buenos Aires, Lausana desde 1955): solo vistos en resumen automático, no en texto literal. No usarlos.",
+    "La segunda votación del 1 de diciembre de 1931 (131 en contra y 127 a favor de aplazar el voto, propuesta radical de Peñalba) no es la del artículo 36: no mezclarlas.",
+    "Verificación pendiente: no se leyó el Diario de Sesiones del Congreso. Las cifras proceden de prensa verificadora y dos Wikipedia concordantes."
+  ],
+  "status": "draft",
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": [],
+    "extended": []
+  }
+}
