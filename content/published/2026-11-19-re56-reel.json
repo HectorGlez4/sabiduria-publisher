@@ -2,7 +2,7 @@
   "id": "2026-11-19-re56-reel",
   "slot": "noche",
   "pillar": "civilizacion",
-  "status": "ready",
+  "status": "published",
   "core": {
     "subject": "Ugarit y los abecedarios de Ras Shamra",
     "hook": "El orden en que decimos las letras aparece por primera vez en unas tablillas de barro de una ciudad siria desaparecida hace treinta y dos siglos. Los signos de esas tablillas no se parecen a los nuestros.",
@@ -89,6 +89,12 @@
     "facebook_reel"
   ],
   "publish_at": "2026-11-19T15:26:00Z",
-  "results": {},
+  "results": {
+    "facebook_reel": {
+      "post_id": "1730734551908803",
+      "url": "/reel/1730734551908803/",
+      "published_at": "2026-11-28T21:08:34.002940+00:00"
+    }
+  },
   "reemision_de": "2026-09-16-extra86"
 }

@@ -7,8 +7,27 @@
     <link>https://sabiduriadebolsillo.net/</link>
     <description>Historia, filosofía y curiosidades verificadas antes de salir.</description>
     <language>es</language>
-    <lastBuildDate>Sat, 28 Nov 2026 11:43:14 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 28 Nov 2026 21:30:41 +0000</lastBuildDate>
     <atom:link href="https://sabiduria.work-it.fr/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>El orden en que decimos las letras aparece por primera vez en unas tablillas de barro de una ciudad siria desaparecida hace treinta y dos siglos. Los signos de esas tablillas no se parecen a los nuestros.</title>
+      <link>https://sabiduriadebolsillo.net/?de=facebook</link>
+      <guid isPermaLink="false">sdb-2026-11-19-re56-reel</guid>
+      <pubDate>Thu, 19 Nov 2026 15:26:00 +0000</pubDate>
+      <description><![CDATA[El orden en que decimos las letras aparece por primera vez en unas tablillas de barro de una ciudad siria desaparecida hace treinta y dos siglos. Los signos de esas tablillas no se parecen a los nuestros.
+
+En la primavera de 1929, la primera campaña de excavación en Ras Shamra, en la costa siria, sacó a la luz tablillas escritas con un sistema que nadie había visto. En 1930, trabajando por separado en Halle, París y Jerusalén, Hans Bauer, Charles Virolleaud y Édouard Dhorme lo descifraron: un alfabeto cuneiforme de treinta signos, escrito de izquierda a derecha, que anotaba una lengua semítica desconocida. La ciudad se llamaba Ugarit. Sus textos van del siglo XIV a comienzos del XII antes de nuestra era, cuando la ciudad desapareció.
+
+Entre esas tablillas hay una clase particular: los abecedarios, ejercicios de escuela con las letras en su orden. Se conocen más de diez. El Louvre guarda el AO 19992, hallado por Claude Schaeffer en 1938, al que le faltan siete letras. Y ese orden es, con muy pocas diferencias, el fenicio: el mismo que heredaron el hebreo, el griego, el latín y este alfabeto. Conviene una precisión que suele perderse. Los signos cuneiformes de Ugarit no son antepasados de nuestras letras; el Ministerio de Cultura francés lo dice sin rodeos: ese alfabeto no parece haber tenido heredero directo. Lo que sobrevivió no fue la forma de las letras. Fue la fila.
+
+Y hay una tablilla que complica el cuadro. En 1988 apareció en Ras Shamra la RS 88.2215: treinta letras del mismo alfabeto, en otro orden. No empieza por a-b-g-d sino por h-l-ḥ-m. Pierre Bordreuil y Dennis Pardee la publicaron en 1995 en los Comptes rendus de la Académie des Inscriptions et Belles-Lettres. Ese segundo orden, el halaham, está muy documentado en la epigrafía sudarábiga y se perpetúa en el arranque del abecedario etíope. En una misma ciudad convivían dos maneras de ordenar las letras. Las dos siguen vivas. Ninguna es más lógica: una ganó aquí y la otra allá.
+
+¿Cuántas cosas repites en un orden que nadie te explicó?
+
+#SabiduriaDeBolsillo #Ugarit #RasShamra #HistoriaDelAlfabeto]]></description>
+      <enclosure url="https://raw.githubusercontent.com/HectorGlez4/sabiduria-publisher/main/assets/2026-11-19-re56-reel.png" type="image/png" length="0"/>
+      <media:content url="https://raw.githubusercontent.com/HectorGlez4/sabiduria-publisher/main/assets/2026-11-19-re56-reel.png" medium="image" type="image/png"/>
+    </item>
     <item>
       <title>«Juzgando que la felicidad es la libertad, y la libertad, el valor, no rehúyan los peligros de la guerra.»</title>
       <link>https://sabiduriadebolsillo.net/?de=facebook</link>
@@ -489,25 +508,6 @@ En el libro sexto anotó que si consideras bueno o malo algo que no está en tu 
 #SabiduriaDeBolsillo #MarcoAurelio #Estoicismo #Filosofia]]></description>
       <enclosure url="https://raw.githubusercontent.com/HectorGlez4/sabiduria-publisher/main/assets/2026-11-10-re53-reel.png" type="image/png" length="0"/>
       <media:content url="https://raw.githubusercontent.com/HectorGlez4/sabiduria-publisher/main/assets/2026-11-10-re53-reel.png" medium="image" type="image/png"/>
-    </item>
-    <item>
-      <title>Roma no sembró de sal las ruinas de Cartago: ese dato entró en los libros de historia en 1930.</title>
-      <link>https://sabiduriadebolsillo.net/?de=facebook</link>
-      <guid isPermaLink="false">sdb-2026-11-10-re51-reel</guid>
-      <pubDate>Tue, 10 Nov 2026 17:26:00 +0000</pubDate>
-      <description><![CDATA[Roma no sembró de sal las ruinas de Cartago: ese dato entró en los libros de historia en 1930.
-
-En el 146 antes de Cristo, tras tres años de asedio, Escipión Emiliano tomó Cartago: seis días de combate calle por calle y cincuenta mil personas vendidas como esclavas.
-
-El detalle que todo el mundo repite, que sembraron sal para que nada volviera a crecer, no aparece en ninguna fuente antigua. Se coló en la Cambridge Ancient History en 1930 y un artículo de 1986 lo desmontó: venía de la Biblia, del castigo de Siquem.
-
-De la biblioteca de Cartago, Roma se quedó con un solo título: los veintiocho tomos de agricultura de Magón, que el Senado mandó traducir al latín. Del enemigo se destruye todo, menos lo que sirve.
-
-¿Qué le has aprendido a alguien con quien no querías parecerte?
-
-#SabiduriaDeBolsillo]]></description>
-      <enclosure url="https://raw.githubusercontent.com/HectorGlez4/sabiduria-publisher/main/assets/2026-11-10-re51-reel.png" type="image/png" length="0"/>
-      <media:content url="https://raw.githubusercontent.com/HectorGlez4/sabiduria-publisher/main/assets/2026-11-10-re51-reel.png" medium="image" type="image/png"/>
     </item>
   </channel>
 </rss>
