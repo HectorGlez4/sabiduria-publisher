@@ -67,12 +67,15 @@
     "Citar el PDF de la Accademia della Crusca como si se hubiera leído. Se descargó pero no pudo convertirse a texto en esta sesión; lo que se recoge de él procede del resumen indexado, y el mismo contenido está respaldado por la Enciclopedia Dantesca.",
     "Usar el terceto como lema motivacional sin más. La pieza no niega lo que dice el verso; señala que en el poema sirve para persuadir a unos hombres de un viaje del que ninguno regresó."
   ],
-  "status": "ready",
+  "status": "blocked",
   "targets": [
     "facebook",
     "instagram",
     "threads"
   ],
   "publish_at": "2026-11-19T04:26:00Z",
-  "results": {}
+  "results": {},
+  "blocked_reason": [
+    "variante 'gold' repetida: la ultima publicacion real (2026-10-25-extra85) tambien salio gold"
+  ]
 }
