@@ -1,5 +1,5 @@
 {
-  "id": "2026-12-19-extra41",
+  "id": "2026-12-01-extra84",
   "slot": "tarde",
   "pillar": "cita",
   "core": {
@@ -20,12 +20,23 @@
   },
   "card": {
     "renderer": "quote_card",
-    "variant": "gold"
+    "variant": "cream"
   },
   "tags": {
     "primary": "#SabiduriaDeBolsillo",
-    "topic": ["#WalterScott", "#Citas", "#Literatura"],
-    "extended": ["#Marmion", "#Escocia", "#Poesia", "#Shakespeare", "#Mentira", "#Sabiduria"]
+    "topic": [
+      "#WalterScott",
+      "#Citas",
+      "#Literatura"
+    ],
+    "extended": [
+      "#Marmion",
+      "#Escocia",
+      "#Poesia",
+      "#Shakespeare",
+      "#Mentira",
+      "#Sabiduria"
+    ]
   },
   "sources": [
     {
@@ -53,5 +64,12 @@
     "Que una edición de 1807 sea la primera: algún sitio da 1807; el archivo de la Universidad de Edimburgo da el 22 de febrero de 1808.",
     "La traducción es propia, sin la exclamación del original; no es la de ninguna edición española concreta."
   ],
-  "status": "draft"
+  "status": "ready",
+  "publish_at": "2026-12-02T03:26:00Z",
+  "results": {},
+  "targets": [
+    "facebook",
+    "instagram",
+    "threads"
+  ]
 }

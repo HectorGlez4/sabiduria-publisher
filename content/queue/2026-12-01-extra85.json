@@ -1,5 +1,5 @@
 {
-  "id": "2026-12-20-extra41",
+  "id": "2026-12-01-extra85",
   "slot": "tarde",
   "pillar": "cita",
   "core": {
@@ -20,12 +20,23 @@
   },
   "card": {
     "renderer": "quote_card",
-    "variant": "cream"
+    "variant": "gold"
   },
   "tags": {
     "primary": "#SabiduriaDeBolsillo",
-    "topic": ["#RobertFrost", "#Citas", "#Poesia"],
-    "extended": ["#TheRoadNotTaken", "#EdwardThomas", "#PoesiaEstadounidense", "#SigloXX", "#Decisiones", "#Sabiduria"]
+    "topic": [
+      "#RobertFrost",
+      "#Citas",
+      "#Poesia"
+    ],
+    "extended": [
+      "#TheRoadNotTaken",
+      "#EdwardThomas",
+      "#PoesiaEstadounidense",
+      "#SigloXX",
+      "#Decisiones",
+      "#Sabiduria"
+    ]
   },
   "sources": [
     {
@@ -53,5 +64,12 @@
     "La página de la Poetry Foundation sobre el poema dio 403 y no se cita.",
     "Las traducciones son propias, sobre el inglés de 1916."
   ],
-  "status": "draft"
+  "status": "ready",
+  "publish_at": "2026-12-02T04:26:00Z",
+  "results": {},
+  "targets": [
+    "facebook",
+    "instagram",
+    "threads"
+  ]
 }

@@ -1,5 +1,5 @@
 {
-  "id": "2026-12-18-tarde",
+  "id": "2026-12-01-extra83",
   "slot": "tarde",
   "pillar": "cita",
   "core": {
@@ -20,12 +20,23 @@
   },
   "card": {
     "renderer": "quote_card",
-    "variant": "cream"
+    "variant": "gold"
   },
   "tags": {
     "primary": "#SabiduriaDeBolsillo",
-    "topic": ["#Orwell", "#Citas", "#LibertadDeExpresion"],
-    "extended": ["#RebelionEnLaGranja", "#Literatura", "#Censura", "#SigloXX", "#Libertad", "#Sabiduria"]
+    "topic": [
+      "#Orwell",
+      "#Citas",
+      "#LibertadDeExpresion"
+    ],
+    "extended": [
+      "#RebelionEnLaGranja",
+      "#Literatura",
+      "#Censura",
+      "#SigloXX",
+      "#Libertad",
+      "#Sabiduria"
+    ]
   },
   "sources": [
     {
@@ -52,5 +63,12 @@
     "La fecha de redacción del prefacio: la frase del libro dice finales de 1943 para Animal Farm, pero el prefacio sería de 1945 (Crick: probablemente primavera). No confundir las dos fechas.",
     "La traducción es propia, sobre el inglés del ensayo; no es la de ninguna edición española concreta."
   ],
-  "status": "draft"
+  "status": "ready",
+  "publish_at": "2026-12-02T01:26:00Z",
+  "results": {},
+  "targets": [
+    "facebook",
+    "instagram",
+    "threads"
+  ]
 }

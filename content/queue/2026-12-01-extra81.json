@@ -1,5 +1,5 @@
 {
-  "id": "2026-12-16-extra41",
+  "id": "2026-12-01-extra81",
   "slot": "tarde",
   "pillar": "cita",
   "core": {
@@ -20,12 +20,23 @@
   },
   "card": {
     "renderer": "quote_card",
-    "variant": "cream"
+    "variant": "gold"
   },
   "tags": {
     "primary": "#SabiduriaDeBolsillo",
-    "topic": ["#Swift", "#Citas", "#Genio"],
-    "extended": ["#Literatura", "#Irlanda", "#SigloXVIII", "#Satira", "#Aforismos", "#Sabiduria"]
+    "topic": [
+      "#Swift",
+      "#Citas",
+      "#Genio"
+    ],
+    "extended": [
+      "#Literatura",
+      "#Irlanda",
+      "#SigloXVIII",
+      "#Satira",
+      "#Aforismos",
+      "#Sabiduria"
+    ]
   },
   "sources": [
     {
@@ -53,5 +64,12 @@
     "Que Swift pensara en alguien concreto (se ha relacionado la frase con Sir William Temple en un ensayo del Acton Institute): hipótesis sin contrastar. No usarla.",
     "Las fechas de Swift (1667-1745) no se leyeron en las páginas consultadas. El cuerpo no las da."
   ],
-  "status": "draft"
+  "status": "ready",
+  "publish_at": "2026-12-01T15:26:00Z",
+  "results": {},
+  "targets": [
+    "facebook",
+    "instagram",
+    "threads"
+  ]
 }

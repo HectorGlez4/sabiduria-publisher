@@ -1,5 +1,5 @@
 {
-  "id": "2026-12-17-extra41",
+  "id": "2026-12-01-extra82",
   "slot": "tarde",
   "pillar": "cita",
   "core": {
@@ -20,12 +20,23 @@
   },
   "card": {
     "renderer": "quote_card",
-    "variant": "gold"
+    "variant": "cream"
   },
   "tags": {
     "primary": "#SabiduriaDeBolsillo",
-    "topic": ["#Schopenhauer", "#Citas", "#Filosofia"],
-    "extended": ["#Genio", "#Talento", "#SigloXIX", "#Alemania", "#FilosofiaAlemana", "#Sabiduria"]
+    "topic": [
+      "#Schopenhauer",
+      "#Citas",
+      "#Filosofia"
+    ],
+    "extended": [
+      "#Genio",
+      "#Talento",
+      "#SigloXIX",
+      "#Alemania",
+      "#FilosofiaAlemana",
+      "#Sabiduria"
+    ]
   },
   "sources": [
     {
@@ -52,5 +63,12 @@
     "Que su libro de 1818 vendiera casi nada o que se convirtiera en papel viejo: circula, pero la SEP no lo dice. El cuerpo dice solo que tardó décadas en ser reconocido (de 1818 a después de 1853, según la SEP).",
     "Que coincidiera a propósito sus clases con las de Hegel: anécdota conocida, no verificada aquí. No usar."
   ],
-  "status": "draft"
+  "status": "ready",
+  "publish_at": "2026-12-01T20:26:00Z",
+  "results": {},
+  "targets": [
+    "facebook",
+    "instagram",
+    "threads"
+  ]
 }
