@@ -2,7 +2,7 @@
   "id": "2026-11-19-extra86",
   "slot": "tarde",
   "pillar": "cita",
-  "status": "ready",
+  "status": "blocked",
   "core": {
     "subject": "Śāntideva y el Bodhicaryāvatāra VI, 10",
     "hook": "La frase se repite firmada por Buda. Es de un monje indio que vivió más de mil años después, y en su libro no es un consuelo: es el primer paso de un método contra la ira.",
@@ -84,9 +84,12 @@
       "encolada_en": "2026-11-28T21:52:47.240239+00:00"
     },
     "threads": {
-      "error": "HTTP 400 · code=190 subcode=0 · Error validating access token: Session has expired on Monday, 26-Oct-26 13:37:08 PDT. The current time is Saturday, 28-Nov-26 15:40:59 PST."
+      "error": "HTTP 400 · code=190 subcode=0 · Error validating access token: Session has expired on Monday, 26-Oct-26 13:37:08 PDT. The current time is Saturday, 28-Nov-26 18:21:03 PST."
     }
   },
-  "attempts": 2,
-  "last_attempt": "2026-11-28T23:40:59.783656+00:00"
+  "attempts": 3,
+  "last_attempt": "2026-11-29T02:21:03.508390+00:00",
+  "blocked_reason": [
+    "falló 3 veces en la plataforma; último error: threads: HTTP 400 · code=190 subcode=0 · Error validating access token: Session has expired on Monday, 26-Oct-26 13:37:08 PDT. The current time is Saturday, 28-Nov-26 18:21:03 PST."
+  ]
 }
