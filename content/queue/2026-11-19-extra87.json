@@ -62,12 +62,15 @@
     "Que iba dirigida específicamente a Edmund Burke: en la misma conversación Boswell menciona a un personaje eminente (identificado como Burke) y Johnson matiza que no lo llama deshonesto. La frase no se dijo contra él.",
     "Que iba dirigida contra los colonos americanos: es una inferencia de comentaristas, no lo dice Boswell."
   ],
-  "status": "ready",
+  "status": "blocked",
   "publish_at": "2026-11-19T23:26:00Z",
   "results": {},
   "targets": [
     "facebook",
     "instagram",
     "threads"
+  ],
+  "blocked_reason": [
+    "variante 'gold' repetida: la ultima publicacion real (2026-10-25-extra85) tambien salio gold"
   ]
 }
