@@ -1,0 +1,53 @@
+{
+  "id": "2027-01-24-manana",
+  "slot": "manana",
+  "pillar": "arte-ciencia",
+  "status": "draft",
+  "core": {
+    "subject": "Henry Moseley y el número atómico (1913-1915)",
+    "hook": "Henry Moseley ordenó los elementos por número atómico antes de cumplir 27 años, y murió en Gallipoli con 27.",
+    "body": [
+      "Moseley nació en Weymouth el 23 de noviembre de 1887. En 1913 y 1914 publicó en el Philosophical Magazine dos trabajos sobre los espectros de rayos X de los elementos.",
+      "Midió la frecuencia de los rayos X que emitía cada metal y halló una relación regular con un número entero propio de cada elemento. Esa relación se conoce como ley de Moseley y permitió ordenar la tabla periódica por número atómico, no por peso atómico.",
+      "Su método dejó huecos a la vista: casillas vacías que correspondían a elementos aún sin descubrir. Uno de ellos, el prometio, no se encontró hasta 1945.",
+      "Murió el 10 de agosto de 1915, en Gallipoli, de un disparo en la cabeza. Tenía 27 años. Rutherford escribió a Nature sobre el mal uso del talento científico, y según Science History Institute el Ministerio de Guerra británico revisó su política de reclutamiento a raíz de casos como el suyo."
+    ],
+    "question": "¿Qué otras casillas de la tabla seguirían vacías si él hubiera vuelto a su laboratorio?"
+  },
+  "card": {
+    "renderer": "text_card",
+    "variant": "gold",
+    "title": "Henry Moseley",
+    "subtitle": "Los rayos X y la tabla, 1913-1915",
+    "body": "Con rayos X demostró que cada elemento tiene un número propio y ordenó la tabla por él. Murió a los 27 años, con el trabajo apenas publicado."
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": ["#Ciencia", "#TablaPeriodica", "#Moseley"],
+    "extended": ["#Quimica", "#Fisica", "#RayosX", "#HistoriaDeLaCiencia", "#PrimeraGuerraMundial"]
+  },
+  "sources": [
+    {
+      "claim": "Nació el 23 de noviembre de 1887 en Weymouth; murió el 10 de agosto de 1915 en Gallipoli, a los 27 años, de un disparo en la cabeza; publicó en Phil. Mag. 26 (1913) y 27 (1914) «The High-Frequency Spectra of the Elements»; la relación se llama ley de Moseley",
+      "source": "NIST, «Henry Moseley, patriotic scientist who changed the periodic table and then went to war»",
+      "url": "https://nist.gov/blogs/taking-measure/henry-moseley-patriotic-scientist-who-changed-periodic-table-and-then-went-war"
+    },
+    {
+      "claim": "Relacionó la frecuencia de los rayos X con el número atómico y ordenó la tabla por él; el último hueco, el prometio, se halló en 1945; el Ministerio de Guerra revisó su política de reclutamiento tras su muerte (afirmación del artículo de Jacob Roberts)",
+      "source": "Science History Institute, «The dual legacies of Henry Moseley»",
+      "url": "https://sciencehistory.org/distillations/the-dual-legacies-of-henry-moseley"
+    },
+    {
+      "claim": "Ley de Moseley: las frecuencias son proporcionales a los cuadrados de números enteros ligados al número atómico; murió el 10 de agosto de 1915 en Gallipoli (visto en resultado de búsqueda; la página dio 403 al abrirla)",
+      "source": "Encyclopaedia Britannica, «Henry Moseley»",
+      "url": "https://britannica.com/biography/Henry-Moseley"
+    }
+  ],
+  "do_not_use": [
+    "Que Moseley ganó o habría ganado el Nobel: ninguna fuente consultada lo dice; el Nobel no se concede a título póstumo. La única distinción que figura es la Medalla Matteucci (1919).",
+    "Cuántos elementos predijo exactamente: NIST habla de cuatro huecos, la búsqueda de Britannica menciona 43, 61 y 75 y que se le escapó el hafnio (72). Las fuentes no concuerdan, por eso el cuerpo no da cifra.",
+    "Que su muerte «provocó» por sí sola el cambio de política del ejército: lo afirma Science History Institute; NIST solo dice que la lección se aprendió «en cierta medida» en la Segunda Guerra Mundial. Se atribuye a la fuente.",
+    "Una frase de Millikan sobre su pérdida: no se verificó en ninguna página accesible.",
+    "NOTA PARA REVISIÓN: Britannica dio 403 y no se leyó entera; las dos fuentes leídas son NIST y Science History. Falta una tercera fuente leída de verdad (Royal Society o Oxford DNB)."
+  ]
+}

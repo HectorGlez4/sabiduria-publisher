@@ -1,0 +1,59 @@
+{
+  "id": "2027-01-24-tarde",
+  "slot": "tarde",
+  "pillar": "cita",
+  "status": "draft",
+  "core": {
+    "subject": "Elizabeth Barrett Browning y el Soneto 43 (1850)",
+    "hook": "El poema de amor más citado en inglés termina con una promesa que desafía a la muerte: amar mejor después de ella.",
+    "body": [
+      "«How do I love thee?» es el soneto 43 de Sonnets from the Portuguese, de Elizabeth Barrett Browning, publicado en 1850. Los poemas se escribieron hacia 1845 y 1846.",
+      "No es una lista de adjetivos. Mide el amor con cosas concretas: la profundidad, la anchura y la altura que el alma alcanza; la necesidad más callada de cada día, «by sun and candlelight»; y dos comparaciones morales: amar libremente, como quienes luchan por lo justo, y amar con pureza, como quienes rechazan el elogio.",
+      "El verso final es la apuesta: si Dios quiere, amará mejor después de la muerte.",
+      "El texto que sigue es el de la edición de 1856 de sus Poems, tal como lo da Representative Poetry Online, de la Universidad de Toronto."
+    ],
+    "question": "¿Qué parte de lo que amas lo medirías con la luz de una vela?",
+    "quote": {
+      "text": "How do I love thee? Let me count the ways.\nI love thee to the depth and breadth and height\nMy soul can reach, when feeling out of sight\nFor the ends of Being and ideal Grace.\nI love thee to the level of everyday's\nMost quiet need, by sun and candlelight.\nI love thee freely, as men strive for Right;\nI love thee purely, as they turn from Praise.\nI love thee with the passion put to use\nIn my old griefs, and with my childhood's faith.\nI love thee with a love I seemed to lose\nWith my lost saints,--I love thee with the breath,\nSmiles, tears, of all my life!--and, if God choose,\nI shall but love thee better after death.",
+      "author": "Elizabeth Barrett Browning",
+      "work": "Sonnets from the Portuguese, XLIII (1850; texto de la ed. de 1856)",
+      "attribution_verified": true
+    }
+  },
+  "card": {
+    "renderer": "quote_card",
+    "variant": "cream",
+    "title": "Elizabeth Barrett Browning",
+    "subtitle": "Soneto 43, 1850",
+    "body": "Un amor medido a la luz de una vela y prometido más allá de la muerte."
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": ["#BarrettBrowning", "#Poesia", "#Soneto"],
+    "extended": ["#Amor", "#Cita", "#LiteraturaInglesa", "#SigloXIX", "#Victoriana"]
+  },
+  "sources": [
+    {
+      "claim": "Texto completo de los 14 versos del soneto 43; fuente textual: Poems, 4.ª ed., 3 vols., Londres, Chapman and Hall, 1856; el catálogo da 1850 como año de publicación",
+      "source": "Representative Poetry Online (Universidad de Toronto), «Sonnets from the Portuguese 43»",
+      "url": "https://rpo.library.utoronto.ca/poems/sonnets-portuguese-43-how-do-i-love-thee"
+    },
+    {
+      "claim": "El soneto es el 43 de 44, publicado en 1850; composición hacia 1845-46; el dominio público (visto en resultados de búsqueda de Poetry Foundation y de la edición de Texas A&M; las páginas no se abrieron enteras)",
+      "source": "Poetry Foundation, «Sonnets from the Portuguese 43»",
+      "url": "https://www.poetryfoundation.org/poems-and-poets/poems/detail/43742"
+    },
+    {
+      "claim": "Biografía y contexto de la autora y de la secuencia (resultado de búsqueda, no leído entero)",
+      "source": "Texas A&M, Victorian Poetry Open Textbook, «Elizabeth Barrett Browning»",
+      "url": "https://odp.library.tamu.edu/victorianpoetry/chapter/48/"
+    }
+  ],
+  "do_not_use": [
+    "Que el título significa que los sonetos son traducciones del portugués: no se verificó en las fuentes leídas; no explicar el título.",
+    "El apodo que Robert Browning le daba y el origen del título: no verificado en esta ejecución.",
+    "Traducción al español como canónica: no se verificó ninguna; si se cita, debe ser propia y marcada como tal. El campo quote.text va en inglés original.",
+    "Variantes de puntuación y mayúsculas entre ediciones (1850 contra 1856): el texto reproducido es el de 1856 de RPO; no afirmar que es idéntico al de 1850.",
+    "NOTA PARA REVISIÓN: solo la página de RPO se leyó entera (Poetry Foundation dio 403). Antes de publicar, contrastar con la edición de 1850 o con Project Gutenberg. attribution_verified=true se refiere a la autoría, que no está en disputa."
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "id": "2027-01-24-noche",
+  "slot": "noche",
+  "pillar": "filosofia",
+  "status": "draft",
+  "core": {
+    "subject": "Las Casas y Sepúlveda en Valladolid (1550-1551)",
+    "hook": "En 1550 un rey detuvo las conquistas para que dos hombres discutieran si eran justas, y nadie dictó sentencia.",
+    "body": [
+      "En 1550 Carlos V ordenó que la expansión militar en América se detuviera hasta que el asunto fuera examinado. La junta se reunió en Valladolid, en el Colegio de San Gregorio, entre 1550 y 1551.",
+      "Los dos hombres eran Bartolomé de las Casas, fraile dominico que había denunciado los abusos de la conquista, y Juan Ginés de Sepúlveda, cronista de la Corona, que defendía que la guerra contra los indígenas podía ser justa. Una junta de juristas y teólogos los escuchó.",
+      "La junta no emitió una resolución común. Cada bando dijo haber ganado, y según Wikipedia no hay registro claro que respalde ninguna de las dos versiones. Las conquistas se permitieron de nuevo en 1556.",
+      "Lo que sí consta es que Sepúlveda no logró volver a imprimir sus obras en España mientras vivió. Una pregunta quedó formulada en público, ante la Corona, sin respuesta oficial."
+    ],
+    "question": "¿Vale más un debate público sin veredicto que un veredicto sin debate?"
+  },
+  "card": {
+    "renderer": "text_card",
+    "variant": "gold",
+    "title": "Valladolid, 1550",
+    "subtitle": "La junta que no dictó sentencia",
+    "body": "Las Casas y Sepúlveda discutieron ante una junta de juristas y teólogos si la conquista era justa. El rey había detenido las guerras mientras tanto; la junta no emitió veredicto."
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": ["#LasCasas", "#Valladolid", "#Filosofia"],
+    "extended": ["#Historia", "#DerechosHumanos", "#SigloXVI", "#Conquista", "#Etica"]
+  },
+  "sources": [
+    {
+      "claim": "Debate en 1550-1551 en el Colegio de San Gregorio de Valladolid; Carlos V ordenó detener la expansión militar hasta investigar el asunto; no hubo decisión colectiva; ambos bandos dijeron haber ganado; conquistas permitidas de nuevo en mayo de 1556; obras de Sepúlveda no se publicaron de nuevo en España en su vida (citando a Lewis Hanke)",
+      "source": "Wikipedia, «Valladolid debate» (versión del 16 de noviembre de 2026)",
+      "url": "https://en.wikipedia.org/wiki/Valladolid_debate"
+    },
+    {
+      "claim": "Debate de 1550 en la corte de Valladolid entre Sepúlveda, cronista oficial de la Corona, y Las Casas, sacerdote dominico; no hubo veredicto final; los abusos persistieron",
+      "source": "University of Houston, Digital History, «Sepúlveda»",
+      "url": "https://www.digitalhistory.uh.edu/active_learning/explorations/spain/spain_sepulveda.cfm"
+    },
+    {
+      "claim": "La junta no declaró ganador; el debate se abrió el 15 de agosto de 1550 y se reanudó en abril de 1551 (visto en resultados de búsqueda de History Today y EBSCO; páginas no abiertas)",
+      "source": "History Today, «The Valladolid Debate on the Rights of Indigenous People»",
+      "url": "https://www.historytoday.com/archive/months-past/valladolid-debate-rights-indigenous-people"
+    }
+  ],
+  "do_not_use": [
+    "Que el debate trató de si los indios «tenían alma»: es la formulación popular (la repite Digital History), pero la discusión de fondo era la licitud de la guerra de conquista y la condición natural de los indígenas; no usar la fórmula del alma.",
+    "Que Las Casas ganó o que perdió: Digital History dice que la corte «parecía inclinarse» por él, Wikipedia dice que ambos reclamaron la victoria y no hay registro claro; solo se dice que no hubo veredicto.",
+    "Que Sepúlveda fue «censurado» o «prohibido» sin matiz: solo consta que sus obras no se reimprimieron en España en vida (Hanke vía Wikipedia).",
+    "Duración exacta de las sesiones y nombres de los miembros de la junta: no verificados en las páginas leídas.",
+    "NOTA PARA REVISIÓN: History Today y Britannica dieron 403; solo Wikipedia y Digital History se leyeron enteras. Falta una fuente académica leída (p. ej. Hanke, «All Mankind Is One», o la Real Academia de la Historia). Revisar antes de publicar."
+  ]
+}
