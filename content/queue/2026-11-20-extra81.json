@@ -77,10 +77,26 @@
     "Numeración exacta de versos según otras ediciones: se usa 146-149, la de Perseus/Murray; el texto en español es de Segalá, que no numera versos."
   ],
   "publish_at": "2026-11-20T15:26:00Z",
-  "results": {},
+  "results": {
+    "facebook": {
+      "post_id": "100618132774413_1168924522598873",
+      "url": "https://www.facebook.com/874327782058550/posts/1168924522598873",
+      "published_at": "2026-11-29T19:50:49.946281+00:00"
+    },
+    "instagram": {
+      "via": "telefono",
+      "pendiente": true,
+      "encolada_en": "2026-11-29T19:50:49.948378+00:00"
+    },
+    "threads": {
+      "error": "HTTP 400 · code=190 subcode=0 · Error validating access token: Session has expired on Monday, 26-Oct-26 13:37:08 PDT. The current time is Sunday, 29-Nov-26 11:50:50 PST."
+    }
+  },
   "targets": [
     "facebook",
     "instagram",
     "threads"
-  ]
+  ],
+  "attempts": 1,
+  "last_attempt": "2026-11-29T19:50:50.255469+00:00"
 }
