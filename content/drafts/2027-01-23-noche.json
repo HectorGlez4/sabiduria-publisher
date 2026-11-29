@@ -1,0 +1,53 @@
+{
+  "id": "2027-01-23-noche",
+  "slot": "noche",
+  "pillar": "filosofia",
+  "status": "draft",
+  "core": {
+    "subject": "Anaximandro y el único fragmento de su libro",
+    "hook": "De la obra de Anaximandro sobrevive una sola frase, y la conocemos porque un comentarista la copió mil cien años después.",
+    "body": [
+      "Anaximandro de Mileto vivió hacia el 610-546 a.C. Se le considera autor de uno de los primeros textos filosóficos escritos en griego, un libro sobre la naturaleza.",
+      "Del libro no queda nada, salvo una cita que conservó Simplicio en el siglo VI d.C., que a su vez la tomaba de Teofrasto. Se trata de una oración en estilo indirecto sobre cómo las cosas regresan a su origen «según la necesidad» y se hacen justicia unas a otras por su injusticia.",
+      "Esa frase, la más discutida de la filosofía antigua, introduce además el ápeiron, lo ilimitado o indeterminado: un principio que no es agua ni fuego, sino aquello de lo que los opuestos nacen.",
+      "Hasta el significado de ápeiron se discute: los traductores oscilan entre «infinito» e «indefinido». Un solo renglón, con comillas dudosas, sostiene siglos de interpretación."
+    ],
+    "question": "¿Cuánto de lo que damos por pensamiento antiguo es, en realidad, lo que alguien se molestó en copiar?"
+  },
+  "card": {
+    "renderer": "text_card",
+    "variant": "gold",
+    "title": "Anaximandro de Mileto",
+    "subtitle": "Una frase y un comentarista",
+    "body": "Su libro se perdió. Queda una cita que Simplicio copió en el siglo VI d.C. y que los filólogos aún discuten palabra por palabra."
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": ["#Filosofia", "#Presocraticos", "#GreciaAntigua"],
+    "extended": ["#Anaximandro", "#Apeiron", "#Mileto", "#HistoriaDeLaFilosofia", "#Simplicio"]
+  },
+  "sources": [
+    {
+      "claim": "Solo un fragmento del libro ha llegado hasta nosotros, citado por Simplicio (a partir de Teofrasto) en el siglo VI d.C.; los traductores discuten si ápeiron es 'infinito' o 'indefinido'",
+      "source": "Internet Encyclopedia of Philosophy, «Anaximander»",
+      "url": "https://iep.utm.edu/anaximan/"
+    },
+    {
+      "claim": "Texto del fragmento (Simplicio, Física 24.19): «de necesidad; pues se castigan y dan satisfacción unos a otros por su injusticia»; el libro fue tenido por el primer tratado filosófico de Grecia",
+      "source": "Hanover College, Texts in Presocratic Philosophy (trad. Fairbanks, 1898)",
+      "url": "https://history.hanover.edu/texts/presoc/anaximan.htm"
+    },
+    {
+      "claim": "Aristóteles (Física 204b22) permite lecturas espacial, cualitativa o temporal del ápeiron",
+      "source": "Univ. of Washington, S. M. Cohen, notas de Phil 320",
+      "url": "https://staff.washington.edu/smcohen/320/anaximan.htm"
+    }
+  ],
+  "do_not_use": [
+    "Que Simplicio tuviera el libro delante: el IEP dice que cita a Teofrasto; Hanover sostiene que parece no haber tenido acceso. No afirmar ninguna de las dos.",
+    "Que Anaximandro fabricara una esfera celeste o el primer mapa del mundo: el IEP lo recoge como 'se dice', y juzga la esfera fuera de su alcance.",
+    "Cuánto del fragmento es de Anaximandro y cuánto de Simplicio: lo discuten los especialistas; no precisarlo.",
+    "Fechas exactas de nacimiento y muerte: son aproximadas (c. 610 - c. 546 a.C.); usar siempre 'hacia'.",
+    "NOTA PARA REVISIÓN: la traducción del fragmento es mía a partir de la versión inglesa de Fairbanks; si se cita, hay que marcarla como paráfrasis."
+  ]
+}

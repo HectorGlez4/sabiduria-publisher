@@ -1,0 +1,52 @@
+{
+  "id": "2027-01-23-manana",
+  "slot": "manana",
+  "pillar": "arte-ciencia",
+  "status": "draft",
+  "core": {
+    "subject": "Jeanne Villepreux-Power y el acuario de Mesina (1832)",
+    "hook": "Una costurera de Sicilia construyó en 1832 un acuario de cristal para demostrar que un molusco fabricaba su propia concha.",
+    "body": [
+      "Jeanne Villepreux-Power nació en Francia y se instaló en Mesina, Sicilia, tras casarse en 1818 con James Power. Había sido costurera y acabó dedicándose a la historia natural.",
+      "En 1832 empezó a construir recipientes de cristal para mantener vivos a los animales marinos que los pescadores le traían del puerto. Se le atribuye así uno de los primeros acuarios reconocibles. Los usó para observar el argonauta, un pulpo cuya hembra lleva una concha blanca y finísima.",
+      "La discusión era vieja: unos creían que el animal fabricaba la concha; otros, que la ocupaba tras quitársela a otro molusco. Villepreux-Power observó durante años ejemplares vivos y concluyó que la concha era suya. En 1839 publicó sus observaciones en un libro.",
+      "No todos aceptaron su conclusión de inmediato. La idea de observar a un animal vivo en un recipiente, en vez de estudiarlo muerto sobre una mesa, es lo que hoy parece obvio."
+    ],
+    "question": "¿Qué otras preguntas se habrían resuelto antes si alguien hubiera mirado al animal vivo?"
+  },
+  "card": {
+    "renderer": "text_card",
+    "variant": "gold",
+    "title": "Jeanne Villepreux-Power",
+    "subtitle": "Mesina, 1832",
+    "body": "Costurera de oficio y naturalista por su cuenta, construyó acuarios de cristal para observar vivo al argonauta. Su conclusión: la concha la fabrica el propio animal."
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": ["#Ciencia", "#Mujeres", "#HistoriaNatural"],
+    "extended": ["#Acuario", "#Biologia", "#Sicilia", "#SigloXIX", "#Naturalista"]
+  },
+  "sources": [
+    {
+      "claim": "Villepreux-Power construyó en 1832 acuarios de cristal en Mesina para estudiar el argonauta; se le atribuye el primer acuario reconocible",
+      "source": "Encyclopaedia Britannica, «Jeanne Villepreux-Power»",
+      "url": "https://britannica.com/biography/Jeanne-Villepreux-Power"
+    },
+    {
+      "claim": "Trabajó con pescadores que le llevaban argonautas vivos; su hallazgo fue que A. argo produce su propia concha",
+      "source": "Science Friday, «The Seamstress And The Secrets Of The Argonaut Shell»",
+      "url": "https://www.sciencefriday.com/articles/the-seamstress-and-the-secrets-of-the-argonaut-shell/"
+    },
+    {
+      "claim": "Su investigación sobre el argonauta y su aquarium; publicación de 1839 y vínculo con Messina",
+      "source": "Oxford University Museum of Natural History, «Jeannette Villepreux-Power»",
+      "url": "https://oumnh.ox.ac.uk/node/572111"
+    }
+  ],
+  "do_not_use": [
+    "Que presentara su trabajo ante la Académie des sciences de París: no se pudo confirmar en las fuentes consultadas; solo consta que Blainville puso en duda sus conclusiones en 1837.",
+    "Que 'inventó el acuario' sin matices: otros ya mantenían animales acuáticos; se le atribuye el primer acuario reconocible para investigación marina.",
+    "Que el Oxford University Museum conserve un acuario suyo: no hay fuente que lo diga.",
+    "Fecha y lugar exactos de su nacimiento y detalles de su vida personal no verificados contra una fuente primaria; no usarlos."
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "id": "2027-01-23-tarde",
+  "slot": "tarde",
+  "pillar": "cita",
+  "status": "draft",
+  "core": {
+    "subject": "Adriano y Animula vagula blandula (Historia Augusta 25.9)",
+    "hook": "Los últimos versos que se atribuyen al emperador Adriano no hablan de gloria: hablan de un alma pequeña que se va a un lugar pálido y desnudo.",
+    "body": [
+      "La Historia Augusta, una colección de biografías imperiales de época tardía, cuenta que Adriano compuso estos versos cuando estaba muriendo, en el año 138. Aparecen en Vita Hadriani 25.9.",
+      "Son cinco líneas breves, en dímetros yámbicos. Llaman al alma «animula», diminutivo cariñoso, y la llaman huésped y compañera del cuerpo. Adriano pregunta adónde irá y anuncia que ya no hará bromas como solía.",
+      "Lo notable es el tono: un emperador que gobernó medio mundo se despide con diminutivos. El texto se ha traducido y discutido durante siglos, sobre todo el adjetivo de la cuarta línea.",
+      "Conviene la cautela: la Historia Augusta es una fuente tardía y discutida, y no hay manera de confirmar que los versos sean de Adriano. Lo que sí está atestiguado es que, desde la antigüedad, se le atribuyen."
+    ],
+    "question": "¿Cómo se despide uno cuando ya no queda nada que gobernar?",
+    "quote": {
+      "text": "Animula vagula blandula, hospes comesque corporis, quae nunc abibis in loca pallidula rigida nudula, nec ut soles dabis iocos.",
+      "author": "Adriano (atribuido)",
+      "work": "Historia Augusta, Vita Hadriani 25.9",
+      "attribution_verified": true
+    }
+  },
+  "card": {
+    "renderer": "quote_card",
+    "variant": "cream",
+    "title": "Adriano, 138",
+    "subtitle": "Lo que se le atribuye en su lecho de muerte",
+    "body": "Cinco versos latinos, atestiguados solo por la Historia Augusta."
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": ["#Adriano", "#Roma", "#Poesia"],
+    "extended": ["#Latin", "#Cita", "#HistoriaAugusta", "#ImperioRomano", "#Alma"]
+  },
+  "sources": [
+    {
+      "claim": "El poema aparece en la Historia Augusta como obra del emperador moribundo; cita Hadrian 25.9 y da el texto latino de cinco líneas",
+      "source": "Dickinson College Commentaries, nota a Eutropio 8.7",
+      "url": "https://dcc.dickinson.edu/tr/node/29577"
+    },
+    {
+      "claim": "Aparece en la Historia Augusta como obra del emperador Adriano moribundo; la lectura del adjetivo de la línea 4 es discutida",
+      "source": "Wikipedia, «Animula vagula blandula»",
+      "url": "https://en.wikipedia.org/wiki/Animula_vagula_blandula"
+    },
+    {
+      "claim": "El poema ha generado abundantes traducciones y debate académico (Kraggerud, «Hadrian's Animula vagula: diagnosis and interpretation»)",
+      "source": "Taylor & Francis, capítulo de Egil Kraggerud",
+      "url": "https://www.taylorfrancis.com/chapters/oa-mono/10.4324/9781003016847-39/hadrian-animula-vagula-diagnosis-interpretation-egil-kraggerud"
+    }
+  ],
+  "do_not_use": [
+    "Presentar los versos como seguramente de Adriano: la Historia Augusta es fuente tardía y de fiabilidad discutida; solo se dice 'se le atribuyen'.",
+    "Una traducción española concreta como si fuera canónica: no se verificó ninguna edición; si se cita traducción, debe ser propia y marcada como tal.",
+    "Puntuación del original (signo final): varía entre ediciones; no afirmar una sola lectura.",
+    "NOTA PARA REVISIÓN: el texto latino y la referencia 25.9 se confirmaron en DCC y Wikipedia; no se consultó una edición crítica (Loeb/Teubner) ni el año de edición. attribution_verified=true significa SOLO que la Historia Augusta se lo atribuye (confirmado en dos fuentes), no que sea de Adriano; por eso el autor figura como «atribuido». Revisar con edición crítica antes de publicar."
+  ]
+}
