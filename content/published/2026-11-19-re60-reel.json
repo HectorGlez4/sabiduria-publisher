@@ -2,7 +2,7 @@
   "id": "2026-11-19-re60-reel",
   "slot": "manana",
   "pillar": "arte-ciencia",
-  "status": "ready",
+  "status": "published",
   "core": {
     "subject": "John Snow y el mapa del cólera de 1854",
     "hook": "El mapa más famoso de la salud pública no descubrió nada. Se dibujó después, cuando el brote ya bajaba, y el organismo que debía leerlo concluyó al año siguiente que la culpa había sido del aire.",
@@ -91,6 +91,12 @@
     "facebook_reel"
   ],
   "publish_at": "2026-11-20T01:26:00Z",
-  "results": {},
+  "results": {
+    "facebook_reel": {
+      "post_id": "993684993355028",
+      "url": "/reel/993684993355028/",
+      "published_at": "2026-11-29T09:43:25.098973+00:00"
+    }
+  },
   "reemision_de": "2026-09-17-extra87"
 }
