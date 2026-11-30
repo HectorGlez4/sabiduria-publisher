@@ -1,0 +1,53 @@
+{
+  "id": "2027-01-25-manana",
+  "slot": "manana",
+  "pillar": "curiosidad",
+  "status": "draft",
+  "core": {
+    "subject": "Dionisio el Exiguo y la era cristiana (525)",
+    "hook": "El calendario que usa medio mundo nació como un arreglo para calcular la Pascua, y no tiene año cero.",
+    "body": [
+      "En 525, el papa Juan I pidió a Dionisio el Exiguo, monje en Roma, que ampliara las tablas para fijar la fecha de la Pascua. La tabla de Dionisio cubría los años 532 a 626.",
+      "Las tablas anteriores contaban los años desde el reinado de Diocleciano. Dionisio no quiso conservar la memoria de un emperador que había perseguido a los cristianos, y contó desde la Encarnación.",
+      "Su cuenta no tiene año cero: al año 1 a.C. le sigue directamente el año 1 d.C. No había forma de escribir un cero con números romanos. Y Dionisio no usó su era para fechar acontecimientos históricos: eso lo hizo Beda en su Historia eclesiástica, en 731. La costumbre no se generalizó hasta el siglo IX.",
+      "Casi con seguridad Dionisio se equivocó en el año del nacimiento de Cristo: los estudiosos lo sitúan entre el 6 y el 2 a.C."
+    ],
+    "question": "¿Qué otra costumbre nuestra nació como un arreglo para otra cosa?"
+  },
+  "card": {
+    "renderer": "text_card",
+    "variant": "gold",
+    "title": "Dionisio el Exiguo",
+    "subtitle": "El calendario sin año cero, 525",
+    "body": "Un monje de Roma contó los años desde la Encarnación para calcular la Pascua. No usó cero: al 1 a.C. le sigue el 1 d.C."
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": ["#Calendario", "#DionisioElExiguo", "#AnnoDomini"],
+    "extended": ["#Historia", "#EdadMedia", "#Beda", "#Curiosidades", "#Pascua"]
+  },
+  "sources": [
+    {
+      "claim": "En 525 el papa Juan I le pidió ampliar las tablas pascuales; la tabla cubre 532-626; rechazó la era de Diocleciano por ser un tirano perseguidor; no existía cero en números romanos y comenzó la cuenta en el año 1; los estudiosos sitúan el nacimiento entre el 6 y el 2 a.C. (New Catholic Encyclopedia)",
+      "source": "Encyclopedia.com, «Dionysius Exiguus» (entradas de New Catholic Encyclopedia y Science and Its Times)",
+      "url": "https://encyclopedia.com/people/history/historians-european-biographies/dionysius-exiguus"
+    },
+    {
+      "claim": "El sistema se ideó en 525 en Roma para numerar los años de su tabla pascual y sustituyó la era de Diocleciano; no hay año cero (AD 1 sigue a 1 a.C.); Beda usó anno Domini en su Historia eclesiástica, terminada en 731; no se usó extensamente hasta el siglo IX",
+      "source": "Wikipedia, «Anno Domini» (leído en parte; remite a Declercq 2000, Teres 1984, Mosshammer 2009)",
+      "url": "https://en.wikipedia.org/wiki/Anno_Domini"
+    },
+    {
+      "claim": "Dionisio extendió el ciclo de 19 años de san Cirilo; murió antes de 544; fechó la Encarnación el 25 de marzo del 754 de la fundación de Roma",
+      "source": "Catholic Encyclopedia (J. Gerard, 1909), «Dionysius Exiguus»",
+      "url": "https://www.newadvent.org/cathen/05010b.htm"
+    }
+  ],
+  "do_not_use": [
+    "Que Dionisio inventó el año cero o que «se olvidó» de él: no tenía el concepto; la cuenta empieza en 1 por falta de cero en números romanos.",
+    "Que Dionisio fechó con «d.C.» hechos históricos: según la búsqueda y Wikipedia, eso empezó con Beda. Encyclopedia.com dice que usó designaciones «a.d.» y «b.c.»; es dudoso (a.C. es posterior) y no se afirma.",
+    "Fecha exacta de nacimiento y muerte de Dionisio: las dos entradas de Encyclopedia.com discrepan (c. 465-c. 530 frente a 500?-560?) y el texto lo trata como incierto; no se da.",
+    "Quién popularizó el uso: Wikipedia atribuye la expansión carolingia a Alcuin y Carlomagno; la búsqueda atribuye la popularización a Beda. Se escribe solo que Beda lo usó en 731 y que no se generalizó hasta el siglo IX.",
+    "NOTA PARA REVISIÓN: Live Science y Britannica dieron 403 y no se leyeron; Wikipedia solo en parte. Falta contrastar con Declercq (2000) o Mosshammer (2009) antes de publicar. Dionisio no figura con fechas de vida en el cuerpo."
+  ]
+}

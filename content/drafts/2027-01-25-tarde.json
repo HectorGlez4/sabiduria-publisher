@@ -1,0 +1,59 @@
+{
+  "id": "2027-01-25-tarde",
+  "slot": "tarde",
+  "pillar": "cita",
+  "status": "draft",
+  "core": {
+    "subject": "Petrarca en el Ventoux y la página abierta en la cima",
+    "hook": "En la cima del Ventoux, Petrarca abrió un libro y dio con una frase contra quienes van a admirar montañas.",
+    "body": [
+      "Petrarca cuenta que subió al monte Ventoux, en Provenza, el 26 de abril de 1336. La carta está en sus Familiares, IV, 1, dirigida a Dionigi da Borgo San Sepolcro.",
+      "En la cima abrió las Confesiones de Agustín y dio con un pasaje del libro X, 8, 15: los hombres van a admirar las alturas de los montes, las olas del mar, el curso de los ríos, el contorno del océano y el giro de los astros, y se dejan a sí mismos. Según el relato, bajó en silencio.",
+      "El giro: varios estudiosos, entre ellos Pierre Courcelle y Giuseppe Billanovich, sostienen que la carta es en esencia una ficción, escrita unos quince años después de la fecha que da. Para ellos la subida es una alegoría.",
+      "Traducción propia del latín: «Y van los hombres a admirar las alturas de los montes, las enormes olas del mar, los larguísimos cursos de los ríos, el contorno del océano y el giro de los astros, y se dejan a sí mismos»."
+    ],
+    "question": "¿Qué has ido a mirar lejos para no mirarte?",
+    "quote": {
+      "text": "Et eunt homines mirari alta montium et ingentes fluctus maris et latissimos lapsus fluminum et oceani ambitum et gyros siderum, et relinquunt se ipsos.",
+      "author": "Agustín de Hipona",
+      "work": "Confesiones X, 8, 15, leída por Petrarca en el Ventoux (Familiares IV, 1)",
+      "attribution_verified": true
+    }
+  },
+  "card": {
+    "renderer": "quote_card",
+    "variant": "cream",
+    "title": "Agustín de Hipona",
+    "subtitle": "Confesiones X, 8, 15",
+    "body": "La frase que Petrarca dice haber leído en la cima del Ventoux, en 1336."
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": ["#Petrarca", "#Agustin", "#Confesiones"],
+    "extended": ["#Cita", "#Humanismo", "#Montana", "#Literatura", "#Filosofia"]
+  },
+  "sources": [
+    {
+      "claim": "Texto latino de Confesiones X, 8, 15 (con «latissimos lapsus fluminum»); la página lo rotula 10.8.15",
+      "source": "WIST (wist.info), Agustín de Hipona, Confesiones 10.8.15, latín y traducción de Outler",
+      "url": "https://wist.info/augustine-of-hippo/1283/"
+    },
+    {
+      "claim": "El pasaje existe en 10.8.15 con el sentido dado (admirar las alturas de los montes y pasar por alto a sí mismos); traducción de Pusey",
+      "source": "Georgetown University, Confessions, Pusey transl., libro X",
+      "url": "https://faculty.georgetown.edu/jod/augustine/Pusey/book10"
+    },
+    {
+      "claim": "Subida el 26 de abril de 1336; carta Familiares IV, 1, a Dionigi da Borgo San Sepolcro; abrió las Confesiones en la cima; bajó en silencio; Courcelle y Billanovich la tienen por ficción escrita unos quince años después; Asher la lee como relato figurado",
+      "source": "Wikipedia, «Ascent of Mont Ventoux»",
+      "url": "https://en.wikipedia.org/wiki/Ascent_of_Mont_Ventoux"
+    }
+  ],
+  "do_not_use": [
+    "Que Petrarca fue el primero en subir una montaña por placer: la propia página de Wikipedia dice que Lynn Thorndike lo desmintió y que Jean Buridan subió antes de 1334; Petrarca no lo afirma.",
+    "Que subió «para ver el paisaje» sin más: la lectura alegórica es la dominante entre los estudiosos citados.",
+    "Variante del texto latino: una fuente (Manipulus florum) trae «altissimos» en lugar de «latissimos» y una cola distinta; se sigue WIST. Falta contrastar con una edición crítica.",
+    "Los detalles internos de la carta (cuántas veces se detuvo, qué dijo su hermano, su reacción exacta): no se leyó el texto de la carta, solo resúmenes. Harper's dio 402 y el PDF de Ecozon@ no se pudo leer.",
+    "NOTA PARA REVISIÓN: nadie leyó la carta entera ni una edición crítica latina (stoa.org rechazó la conexión). attribution_verified se refiere a la autoría de Agustín del pasaje, no a la veracidad del episodio. Contrastar antes de publicar."
+  ]
+}

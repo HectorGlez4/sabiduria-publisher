@@ -1,0 +1,54 @@
+{
+  "id": "2027-01-25-noche",
+  "slot": "noche",
+  "pillar": "filosofia",
+  "status": "draft",
+  "core": {
+    "subject": "Gorgias y el tratado Sobre lo que no es",
+    "hook": "Un sofista escribió que nada existe, que si algo existiera no podríamos conocerlo y que si pudiéramos no podríamos decirlo.",
+    "body": [
+      "Gorgias nació en Leontinos, en Sicilia, hacia el 483 a.C. En el 427 a.C., ya con unos sesenta años, llegó a Atenas al frente de una embajada que pedía protección frente a Siracusa.",
+      "Su tratado, que se conoce como Sobre lo que no es o Sobre la naturaleza, defendía tres tesis en cadena: nada existe; si algo existiera, no podría conocerse; y si pudiera conocerse, no podría comunicarse. Lo que transmitimos, razona, es lenguaje, no las cosas.",
+      "El texto original se perdió. Nos llega por dos resúmenes: el de Sexto Empírico, en Contra los profesores, y el de un escrito anónimo, De Melisso, Xenophane, Gorgia.",
+      "Los estudiosos no coinciden. Unos lo leen como nihilismo, otros como una refutación de Parménides, y otros como un ejercicio de retórica con el que Gorgias mostraba que podía defender lo que parecía imposible."
+    ],
+    "question": "¿Qué parte de lo que piensas no llegaría entera a otra persona?"
+  },
+  "card": {
+    "renderer": "text_card",
+    "variant": "gold",
+    "title": "Gorgias",
+    "subtitle": "Sobre lo que no es, siglo V a.C.",
+    "body": "Nada existe; si existiera, no se conocería; si se conociera, no se comunicaría. Tres tesis, un tratado perdido y dos resúmenes."
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": ["#Gorgias", "#Sofistas", "#FilosofiaAntigua"],
+    "extended": ["#Grecia", "#Retorica", "#Parmenides", "#SextoEmpirico", "#Filosofia"]
+  },
+  "sources": [
+    {
+      "claim": "Las tres tesis (nada existe; si existiera no podría conocerse; si pudiera conocerse no podría comunicarse); la obra se conserva en dos paráfrasis (Sexto Empírico y el anónimo Melissus, Xenophanes, Gorgias); Gorgias llegó a Atenas en 427 a.C. como embajador; no la califica de parodia, la ve como ejercicio de retórica sofística y recoge lecturas divergentes",
+      "source": "Internet Encyclopedia of Philosophy, «Gorgias» (C. Francis Higgins)",
+      "url": "https://iep.utm.edu/gorgias/"
+    },
+    {
+      "claim": "Nacido hacia 483 a.C. en Leontinos; en 427 a.C., hacia los sesenta años, enviado a Atenas al frente de una embajada contra Siracusa; el tratado Sobre el no ser, perdido, se conoce por Sexto Empírico y pseudo-Aristóteles, con tres argumentos sucesivos",
+      "source": "Wikipedia, «Gorgias» (leída en parte)",
+      "url": "https://en.wikipedia.org/wiki/Gorgias"
+    },
+    {
+      "claim": "Gorgias de Leontinos, c. 485-380 a.C.; la obra citada como DK 82B3, presentada como réplica a Parménides, con debate entre parodia y filosofía en serio (resumen; página leída solo en parte)",
+      "source": "Stanford Encyclopedia of Philosophy, «The Sophists»",
+      "url": "https://plato.stanford.edu/entries/sophists/"
+    }
+  ],
+  "do_not_use": [
+    "Fechas de muerte y edad al morir (IEP habla de 108 años y 375 a.C.; SEP da 380): las fuentes discrepan, el cuerpo solo da el nacimiento aproximado.",
+    "Año de nacimiento: IEP y Wikipedia dan c. 483 a.C., SEP c. 485; el cuerpo dice «hacia el 483».",
+    "Cita textual de Gorgias: no existe edición verificada del texto; las tres tesis son resumen de Sexto y del anónimo, no palabras suyas. Por eso no es pieza de cita.",
+    "Que probaba seriamente que nada existe: IEP y SEP dejan abierto si era parodia, demostración retórica o refutación de Parménides.",
+    "Sexto Empírico como «Adversus Mathematicos VII 65-87»: la numeración sale de búsquedas y de Wikipedia con inconsistencias (a veces «1.65-87»); el cuerpo no da número. Wikipedia lo trae como «Contra los lógicos».",
+    "NOTA PARA REVISIÓN: worldhistory.org dio 403, gpullman.com falló por certificado y SEP solo se leyó en resumen en la parte de Gorgias. Solo IEP se leyó entera. Contrastar con la edición de Diels-Kranz o con Sexto antes de publicar."
+  ]
+}

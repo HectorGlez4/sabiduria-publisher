@@ -1,0 +1,59 @@
+{
+  "id": "2027-01-25-extra41",
+  "slot": "tarde",
+  "pillar": "cita",
+  "status": "draft",
+  "core": {
+    "subject": "Madame de Staël y el pensamiento de Corinne (1807)",
+    "hook": "«Comprenderlo todo vuelve muy indulgente» no dice lo mismo que el famoso «todo perdonarlo», y lo escribió un personaje de novela.",
+    "body": [
+      "La frase está en Corinne ou l'Italie, la novela de Germaine de Staël publicada en 1807. Es el libro XVIII, capítulo V, titulado «Fragmens des pensées de Corinne».",
+      "No la dice un narrador: son notas escritas por la propia Corinne, la protagonista. Responde a quienes temen la superioridad del espíritu y del alma. Sostiene que es una superioridad moral, porque comprenderlo todo vuelve muy indulgente y sentir a fondo inspira una gran bondad.",
+      "Traducción propia: «Comprenderlo todo vuelve muy indulgente, y sentir profundamente inspira una gran bondad».",
+      "Staël escribe indulgencia, no perdón. La fórmula popular, «comprenderlo todo es perdonarlo todo», no es la frase de este capítulo. El texto sigue la edición de 1807, La librairie stéréotipe, según Wikisource."
+    ],
+    "question": "¿Qué entendiste tarde que te habría hecho más indulgente antes?",
+    "quote": {
+      "text": "Tout comprendre rend très-indulgent et sentir profondément inspire une grande bonté.",
+      "author": "Germaine de Staël",
+      "work": "Corinne ou l'Italie, XVIII, 5, «Fragmens des pensées de Corinne» (1807)",
+      "attribution_verified": true
+    }
+  },
+  "card": {
+    "renderer": "quote_card",
+    "variant": "cream",
+    "title": "Germaine de Staël",
+    "subtitle": "Corinne, XVIII, 5, 1807",
+    "body": "Una indulgencia nacida de comprender, escrita por una protagonista en sus notas."
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": ["#MadameDeStael", "#Corinne", "#Cita"],
+    "extended": ["#Literatura", "#Romanticismo", "#LiteraturaFrancesa", "#Mujeres", "#SigloXIX"]
+  },
+  "sources": [
+    {
+      "claim": "Texto de Corinne ou l'Italie, libro XVIII, capítulo V «Fragmens des pensées de Corinne»: «car tout comprendre rend très-indulgent et sentir profondément inspire une grande bonté»; edición de La librairie stéréotipe, 1807, tomo II; texto corregido pero no validado",
+      "source": "Wikisource (fr), Corinne ou l'Italie, Livre XVIII",
+      "url": "https://fr.wikisource.org/wiki/Corinne_ou_l%E2%80%99Italie/Livre_XVIII"
+    },
+    {
+      "claim": "La frase se lista bajo Corinne (1807), libro 18, capítulo 5, como «Tout comprendre rend très-indulgent»",
+      "source": "Wikiquote (en), Germaine de Staël",
+      "url": "https://en.wikiquote.org/wiki/Germaine_de_Sta%C3%ABl"
+    },
+    {
+      "claim": "Staël, autora de Corinne; la cita se le atribuye a esa novela (resultado de búsqueda; la página dio 403 al abrirla)",
+      "source": "Encyclopaedia Britannica, «Germaine de Staël»",
+      "url": "https://www.britannica.com/biography/Germaine-de-Stael"
+    }
+  ],
+  "do_not_use": [
+    "«Tout comprendre, c'est tout pardonner» como si fuera de Staël: ninguna de las páginas leídas lo trae en este capítulo; el cuerpo solo dice que no es la frase del capítulo. No se afirmó de quién es la fórmula popular porque no se verificó.",
+    "Poner «car» al inicio de la cita: la frase original empieza «car tout comprendre…» y continúa una oración anterior; se omite «car» y se pone mayúscula inicial. La frase anterior: «On a tort cependant de craindre la supériorité de l'esprit et de l'ame: elle est très-morale cette supériorité».",
+    "Que son palabras de Staël en primera persona: son pensamientos de Corinne, personaje. No atribuir a Staël como opinión sin matizar; el cuerpo lo dice.",
+    "Ortografía: la edición de 1807 usa «très-indulgent» con guion; se respeta.",
+    "NOTA PARA REVISIÓN: Project Gutenberg dio 503 y Britannica 403; solo se leyó Wikisource, cuyo texto no está validado, y la lista de Wikiquote. Contrastar con la edición de 1807 en Gallica o archive.org antes de publicar."
+  ]
+}
