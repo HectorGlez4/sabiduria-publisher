@@ -2,7 +2,7 @@
   "id": "2026-11-20-re54-story",
   "slot": "noche",
   "pillar": "civilizacion",
-  "status": "ready",
+  "status": "published",
   "core": {
     "subject": "los jardines colgantes y la ciudad equivocada",
     "hook": "Es la única de las siete maravillas que nadie ha localizado. Ningún texto babilonio la menciona, y Heródoto describió Babilonia entera sin nombrarla una sola vez.",
@@ -92,6 +92,19 @@
     "instagram_story"
   ],
   "publish_at": "2026-11-20T23:26:00Z",
-  "results": {},
+  "results": {
+    "facebook_story": {
+      "post_id": "1734426851606193",
+      "photo_id": "1169314145893244",
+      "url": null,
+      "caduca": "24h",
+      "published_at": "2026-11-30T06:05:42.484247+00:00"
+    },
+    "instagram_story": {
+      "via": "telefono",
+      "pendiente": true,
+      "encolada_en": "2026-11-30T06:05:42.485115+00:00"
+    }
+  },
   "reemision_de": "2026-09-17-extra88"
 }

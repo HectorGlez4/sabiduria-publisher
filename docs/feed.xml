@@ -7,8 +7,28 @@
     <link>https://sabiduriadebolsillo.net/</link>
     <description>Historia, filosofía y curiosidades verificadas antes de salir.</description>
     <language>es</language>
-    <lastBuildDate>Mon, 30 Nov 2026 02:27:09 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 06:05:42 +0000</lastBuildDate>
     <atom:link href="https://sabiduria.work-it.fr/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>«No hay que olvidar el ánimo del principiante.»</title>
+      <link>https://sabiduriadebolsillo.net/?de=facebook</link>
+      <guid isPermaLink="false">sdb-2026-11-20-re53-reel</guid>
+      <pubDate>Fri, 20 Nov 2026 22:26:00 +0000</pubDate>
+      <description><![CDATA["No hay que olvidar el ánimo del principiante."
+— Zeami Motokiyo, Kakyō, «Okudan» (1424)
+
+Zeami Motokiyo (c. 1363 - c. 1443) fue actor, dramaturgo y teórico del teatro nō, e hijo de Kan'ami, que dirigía la compañía familiar. El Kakyō, un solo volumen, se fue componiendo hasta 1424 y lo entregó como transmisión secreta a su hijo Motomasa, que murió en 1432. La frase cierra el Okudan, la sección final, considerada el núcleo de su pensamiento sobre el oficio. No era un libro para el público: los tratados de Zeami quedaron dentro de la familia y de un círculo de guerreros de alto rango. Varios reaparecieron en un puesto de libros usados en 1908, y el conjunto completo no se publicó hasta 1940.
+
+Shoshin, la palabra traducida como ánimo del principiante, no significa aquí conservar el entusiasmo del primer día ni mantenerse fiel al propósito inicial. Zeami distingue tres. El primero es el shoshin del acierto y el error: no olvidar el arte torpe de la juventud, porque solo recordando lo inexperto que se era puede medirse con exactitud lo que se hace ahora. El segundo es el shoshin de cada momento: en cada etapa, de la plenitud a la vejez, se aprende un arte propio de esa edad, y recordar cada uno de esos estrenos es lo que ensancha el repertorio. El tercero es el shoshin de la vejez, porque incluso entonces hay algo que se empieza.
+
+Lo que viajó fue otra cosa. En Occidente la palabra se hizo célebre por Mente zen, mente de principiante, el libro de Shunryū Suzuki de 1970, donde nombra la apertura y la ausencia de ideas previas. En el uso corriente japonés se deslizó hacia perseverar en el propósito con que se empezó. Las dos versiones halagan. La de Zeami no: le está diciendo a un profesional que tenga a mano el recuerdo de su propia torpeza, porque es la única regla fiable que tiene para medirse. El principiante no es una llama que se conserva. Es un patrón de medida.
+
+¿Recuerdas todavía lo mal que lo hacías al empezar?
+
+#SabiduriaDeBolsillo #Zeami #TeatroNoh #Japon]]></description>
+      <enclosure url="https://raw.githubusercontent.com/HectorGlez4/sabiduria-publisher/main/assets/2026-11-20-re53-reel.png" type="image/png" length="0"/>
+      <media:content url="https://raw.githubusercontent.com/HectorGlez4/sabiduria-publisher/main/assets/2026-11-20-re53-reel.png" medium="image" type="image/png"/>
+    </item>
     <item>
       <title>Un pueblo convirtió el agua escondida en su única muralla: quien no sabía dónde estaba, moría de sed.</title>
       <link>https://sabiduriadebolsillo.net/?de=facebook</link>
@@ -484,25 +504,6 @@ Medio grado de temperatura media. Bastó para arruinar las cosechas de un contin
 #SabiduriaDeBolsillo]]></description>
       <enclosure url="https://raw.githubusercontent.com/HectorGlez4/sabiduria-publisher/main/assets/2026-11-13-re56-reel.png" type="image/png" length="0"/>
       <media:content url="https://raw.githubusercontent.com/HectorGlez4/sabiduria-publisher/main/assets/2026-11-13-re56-reel.png" medium="image" type="image/png"/>
-    </item>
-    <item>
-      <title>Un manuscrito sin título, sin fecha y sin firma tardó diecinueve años en devolverle el nombre a la mujer que lo escribió.</title>
-      <link>https://sabiduriadebolsillo.net/?de=facebook</link>
-      <guid isPermaLink="false">sdb-2026-11-12-re55-reel</guid>
-      <pubDate>Fri, 13 Nov 2026 04:26:00 +0000</pubDate>
-      <description><![CDATA[Un manuscrito sin título, sin fecha y sin firma tardó diecinueve años en devolverle el nombre a la mujer que lo escribió.
-
-Entre los años 381 y 384, una mujer hispanorromana llamada Egeria recorrió el Mediterráneo oriental: el Sinaí, Egipto, Constantinopla, Mesopotamia, Edesa. Se quedó tres años en Jerusalén. Iba anotándolo todo en una larga carta dirigida a un grupo de mujeres a las que llamaba hermanas.
-
-Esa carta sobrevivió en una sola copia, hecha en el siglo XI en la abadía de Montecassino. Gian Francesco Gamurrini la encontró en 1884 en una biblioteca de Arezzo: sin título, sin fecha, sin nombre de autor, con el principio y el final perdidos. La atribuyó a otra mujer. En 1903 Marius Férotin dio con la clave en un lugar inesperado: una carta del monje gallego Valerio del Bierzo, escrita casi tres siglos más tarde, que elogiaba a una tal Egeria por haber emprendido con corazón intrépido un camino inmenso.
-
-Gracias a esas páginas sabemos cómo se celebraba la Semana Santa en la Jerusalén del siglo IV. El relato estuvo completo todo ese tiempo. Lo que faltaba era el nombre.
-
-¿Cuánto de lo que hoy sabemos llegó hasta nosotros sin firma?
-
-#SabiduriaDeBolsillo]]></description>
-      <enclosure url="https://raw.githubusercontent.com/HectorGlez4/sabiduria-publisher/main/assets/2026-11-12-re55-reel.png" type="image/png" length="0"/>
-      <media:content url="https://raw.githubusercontent.com/HectorGlez4/sabiduria-publisher/main/assets/2026-11-12-re55-reel.png" medium="image" type="image/png"/>
     </item>
   </channel>
 </rss>
