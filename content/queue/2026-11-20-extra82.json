@@ -2,7 +2,7 @@
   "id": "2026-11-20-extra82",
   "slot": "tarde",
   "pillar": "cita",
-  "status": "ready",
+  "status": "blocked",
   "core": {
     "subject": "Flaubert y el lisez pour vivre a Leroyer de Chantepie",
     "hook": "La frase de Flaubert sobre la lectura no es un elogio de los libros. Es una receta para alguien que no estaba bien.",
@@ -82,5 +82,8 @@
     "facebook",
     "instagram",
     "threads"
+  ],
+  "blocked_reason": [
+    "variante 'gold' repetida: la ultima publicacion real (2026-10-25-extra85) tambien salio gold"
   ]
 }
