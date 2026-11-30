@@ -1,5 +1,5 @@
 {
-  "id": "2026-12-27-extra41",
+  "id": "2026-12-02-extra85",
   "slot": "tarde",
   "pillar": "cita",
   "core": {
@@ -20,12 +20,23 @@
   },
   "card": {
     "renderer": "quote_card",
-    "variant": "gold"
+    "variant": "cream"
   },
   "tags": {
     "primary": "#SabiduriaDeBolsillo",
-    "topic": ["#JoseIngenieros", "#Citas", "#LiteraturaArgentina"],
-    "extended": ["#ElHombreMediocre", "#Ideales", "#Ensayo", "#Argentina", "#Pensamiento", "#Sabiduria"]
+    "topic": [
+      "#JoseIngenieros",
+      "#Citas",
+      "#LiteraturaArgentina"
+    ],
+    "extended": [
+      "#ElHombreMediocre",
+      "#Ideales",
+      "#Ensayo",
+      "#Argentina",
+      "#Pensamiento",
+      "#Sabiduria"
+    ]
   },
   "sources": [
     {
@@ -51,5 +62,12 @@
     "Que el libro se publicó en 1914 o primero en Europa en otra fecha: la portada de la edición leída dice 1913.",
     "Datos de la vida de Ingenieros fuera de nacimiento, muerte y profesión: solo se verificaron en un artículo de prensa; no se usan."
   ],
-  "status": "draft"
+  "status": "ready",
+  "publish_at": "2026-12-03T04:26:00Z",
+  "results": {},
+  "targets": [
+    "facebook",
+    "instagram",
+    "threads"
+  ]
 }

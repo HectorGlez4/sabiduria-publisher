@@ -1,5 +1,5 @@
 {
-  "id": "2026-12-22-extra41",
+  "id": "2026-12-02-extra82",
   "slot": "noche",
   "pillar": "cita",
   "core": {
@@ -20,12 +20,23 @@
   },
   "card": {
     "renderer": "quote_card",
-    "variant": "cream"
+    "variant": "gold"
   },
   "tags": {
     "primary": "#SabiduriaDeBolsillo",
-    "topic": ["#Ibsen", "#Citas", "#Teatro"],
-    "extended": ["#UnEnemigoDelPueblo", "#HenrikIbsen", "#LiteraturaNoruega", "#SigloXIX", "#Dramaturgia", "#Sabiduria"]
+    "topic": [
+      "#Ibsen",
+      "#Citas",
+      "#Teatro"
+    ],
+    "extended": [
+      "#UnEnemigoDelPueblo",
+      "#HenrikIbsen",
+      "#LiteraturaNoruega",
+      "#SigloXIX",
+      "#Dramaturgia",
+      "#Sabiduria"
+    ]
   },
   "sources": [
     {
@@ -51,5 +62,12 @@
     "La interpretación de que la frase llega tarde o es irónica: aparece en un documento de Trøndelag Teater que no se leyó; la pieza solo describe la escena.",
     "La traducción al español es propia, a partir del noruego que da SNL y la versión inglesa de Sharp; no corresponde a ninguna edición española concreta."
   ],
-  "status": "draft"
+  "status": "ready",
+  "publish_at": "2026-12-02T20:26:00Z",
+  "results": {},
+  "targets": [
+    "facebook",
+    "instagram",
+    "threads"
+  ]
 }

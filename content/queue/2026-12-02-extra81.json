@@ -1,5 +1,5 @@
 {
-  "id": "2026-12-21-extra41",
+  "id": "2026-12-02-extra81",
   "slot": "noche",
   "pillar": "cita",
   "core": {
@@ -24,8 +24,19 @@
   },
   "tags": {
     "primary": "#SabiduriaDeBolsillo",
-    "topic": ["#Pushkin", "#Citas", "#Poesia"],
-    "extended": ["#LiteraturaRusa", "#SigloXIX", "#Consuelo", "#Mijailovskoye", "#PoesiaRusa", "#Sabiduria"]
+    "topic": [
+      "#Pushkin",
+      "#Citas",
+      "#Poesia"
+    ],
+    "extended": [
+      "#LiteraturaRusa",
+      "#SigloXIX",
+      "#Consuelo",
+      "#Mijailovskoye",
+      "#PoesiaRusa",
+      "#Sabiduria"
+    ]
   },
   "sources": [
     {
@@ -54,5 +65,12 @@
     "La comprobación directa en feb-web.ru falló por la codificación de la página; el texto se tomó de Wikisource, que reproduce la edición académica.",
     "Las traducciones son propias; no corresponden a ninguna edición española concreta."
   ],
-  "status": "draft"
+  "status": "ready",
+  "publish_at": "2026-12-02T15:26:00Z",
+  "results": {},
+  "targets": [
+    "facebook",
+    "instagram",
+    "threads"
+  ]
 }

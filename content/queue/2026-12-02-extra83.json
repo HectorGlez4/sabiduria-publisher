@@ -1,5 +1,5 @@
 {
-  "id": "2026-12-22-tarde",
+  "id": "2026-12-02-extra83",
   "slot": "tarde",
   "pillar": "cita",
   "core": {
@@ -24,8 +24,19 @@
   },
   "tags": {
     "primary": "#SabiduriaDeBolsillo",
-    "topic": ["#Malala", "#Citas", "#Educacion"],
-    "extended": ["#MalalaYousafzai", "#ONU", "#DerechoALaEducacion", "#Pakistan", "#Ninas", "#Sabiduria"]
+    "topic": [
+      "#Malala",
+      "#Citas",
+      "#Educacion"
+    ],
+    "extended": [
+      "#MalalaYousafzai",
+      "#ONU",
+      "#DerechoALaEducacion",
+      "#Pakistan",
+      "#Ninas",
+      "#Sabiduria"
+    ]
   },
   "sources": [
     {
@@ -52,5 +63,12 @@
     "El Premio Nobel de la Paz de 2014 y que fuera la galardonada más joven: cierto según la prensa general, pero nobelprize.org dio 403 y no se leyó. No mencionarlo en esta pieza.",
     "La traducción es propia; no corresponde a ninguna edición española concreta."
   ],
-  "status": "draft"
+  "status": "ready",
+  "publish_at": "2026-12-03T01:26:00Z",
+  "results": {},
+  "targets": [
+    "facebook",
+    "instagram",
+    "threads"
+  ]
 }
