@@ -2,7 +2,7 @@
   "id": "2026-11-20-re55-reel",
   "slot": "manana",
   "pillar": "arte-ciencia",
-  "status": "ready",
+  "status": "published",
   "core": {
     "subject": "Henrietta Leavitt y las cefeidas",
     "hook": "En 1912, la mujer que medía estrellas a treinta centavos la hora dejó escrita la regla con la que hoy se mide el universo.",
@@ -78,6 +78,12 @@
     "facebook_reel"
   ],
   "publish_at": "2026-11-21T02:26:00Z",
-  "results": {},
+  "results": {
+    "facebook_reel": {
+      "post_id": "1162917096238406",
+      "url": "/reel/1162917096238406/",
+      "published_at": "2026-11-30T15:43:23.599767+00:00"
+    }
+  },
   "reemision_de": "2026-09-17-extra89"
 }

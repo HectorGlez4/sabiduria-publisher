@@ -63,12 +63,15 @@
     "Que el pasaje diga que el esfuerzo «se acaba» en la cima: el texto dice que es fácil (aunque siga siendo duro) en la cima; así lo recoge el cuerpo.",
     "La frase circula como «el sudor es el precio de la virtud» sin cita al texto: usar solo con Trabajos y días 289-290."
   ],
-  "status": "ready",
+  "status": "blocked",
   "publish_at": "2026-11-21T03:26:00Z",
   "results": {},
   "targets": [
     "facebook",
     "instagram",
     "threads"
+  ],
+  "blocked_reason": [
+    "variante 'gold' repetida: la ultima publicacion real (2026-10-25-extra85) tambien salio gold"
   ]
 }
