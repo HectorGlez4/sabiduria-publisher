@@ -1,0 +1,49 @@
+{
+  "id": "2027-01-26-manana",
+  "slot": "manana",
+  "pillar": "arte-ciencia",
+  "status": "draft",
+  "core": {
+    "subject": "el helio, visto en el Sol 27 años antes que en la Tierra",
+    "hook": "El helio se vio en el Sol en 1868. En la Tierra no apareció hasta 1895.",
+    "body": [
+      "El 18 de agosto de 1868, durante un eclipse total, el francés Jules Janssen observó el espectro del Sol desde Guntur, en la India. Vio una línea amarilla brillante. Se pensó que era sodio, pero no coincidía con la del sodio ni con la de ningún elemento conocido.",
+      "Ese otoño, en Inglaterra, Norman Lockyer llegó a la misma línea por su cuenta y sostuvo que correspondía a un elemento nuevo. Lo llamó helio, del griego helios, «sol». Según la American Physical Society, su trabajo llegó a la Academia de Ciencias de París el mismo día que el de Janssen.",
+      "Muchos colegas dudaron de que fuera un elemento nuevo. Solo en 1895 el químico William Ramsay trató con ácidos una muestra de cleveíta, un mineral de uranio, y obtuvo un gas cuya línea amarilla coincidía con la del Sol.",
+      "Durante veintisiete años, el helio fue un elemento que se conocía solo por la luz que llegaba de una estrella."
+    ],
+    "question": "¿Qué sigue siendo hoy verdad solo porque alguien se atrevió a creer lo que veía?"
+  },
+  "card": {
+    "renderer": "text_card",
+    "variant": "cream",
+    "title": "El helio, primero en el Sol",
+    "subtitle": "Guntur, 1868 · Londres, 1895",
+    "body": "Una línea amarilla vista en un eclipse no coincidía con ningún elemento conocido. Tardó veintisiete años en encontrarse en la Tierra."
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": ["#Helio", "#Janssen", "#Lockyer"],
+    "extended": ["#Ciencia", "#Astronomia", "#Espectroscopia", "#Historia", "#Quimica"]
+  },
+  "sources": [
+    {
+      "claim": "Janssen observó el espectro del Sol desde Guntur el 18 de agosto de 1868; la línea amarilla se creyó sodio pero no coincidía con ningún elemento conocido; el trabajo de Lockyer llegó a la Academia el mismo día que el de Janssen; Lockyer lo nombró helio, de helios; muchos colegas dudaron; Ramsay trató cleveíta con ácidos y su línea coincidió con la solar",
+      "source": "APS News, «This Month in Physics History: Discovery of helium, 1868» (2014)",
+      "url": "https://www.aps.org/apsnews/2014/08/discovery-of-helium-1868"
+    },
+    {
+      "claim": "Línea de 587,49 nm, supuesta sodio; Lockyer la llamó D3 y propuso el nombre helio; Ramsay aisló helio de la cleveíta el 26 de marzo de 1895 (leído solo en resumen de la página, no en texto literal)",
+      "source": "Wikipedia, «Helium», sección Historia",
+      "url": "https://en.wikipedia.org/wiki/Helium"
+    }
+  ],
+  "do_not_use": [
+    "Que existe una medalla acuñada en honor de Janssen y Lockyer: no apareció en ninguna fuente leída; no usar sin fuente.",
+    "La fecha del 26 de octubre de 1868 como día de la comunicación a la Academia: la APS dice «el mismo día» pero no da esa fecha; otra página da el 20 de octubre como fecha de observación de Lockyer. No se usa fecha de comunicación.",
+    "Que Janssen identificó la línea como D3 o descubrió el helio él solo: el nombre D3 y el nombre «helio» son de Lockyer.",
+    "Que Janssen observó protuberancias sin eclipse desde el día siguiente: ninguna fuente leída lo confirma.",
+    "Palmieri y el Vesubio: APS dice 1882 y Wikipedia 1881; discrepancia sin resolver, no se usa.",
+    "NOTA PARA REVISIÓN: Smithsonian dio 403 y la sección Historia de Wikipedia solo se leyó en resumen; solo hay dos fuentes y una es secundaria. Falta una tercera independiente (Comptes rendus de 1868 o historia de la espectroscopia) antes de publicar."
+  ]
+}

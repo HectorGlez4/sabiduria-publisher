@@ -1,0 +1,57 @@
+{
+  "id": "2027-01-26-tarde",
+  "slot": "tarde",
+  "pillar": "cita",
+  "status": "draft",
+  "core": {
+    "subject": "Audre Lorde y el silencio que no protege (1977)",
+    "hook": "Audre Lorde escribió «tu silencio no te protegerá» tras pasar semanas esperando un diagnóstico.",
+    "body": [
+      "La frase abre la parte personal de «The Transformation of Silence into Language and Action», un discurso que Lorde dio en 1977 ante la Modern Language Association, en Chicago. Se recoge en Sister Outsider (1984).",
+      "Lorde cuenta que le habían encontrado un tumor en el pecho y que pasó semanas pensando que podía ser maligno. Resultó benigno. En esas semanas comprendió algo: iba a morir, tarde o temprano, hubiera hablado o no.",
+      "De ahí la frase completa, que son dos: «Mis silencios no me habían protegido. Tu silencio no te protegerá». Es una conclusión a la que llega después de un miedo concreto, no una consigna. Traducción propia del inglés."
+    ],
+    "question": "¿Qué has callado esperando que el silencio te cuidara?",
+    "quote": {
+      "text": "My silences had not protected me. Your silence will not protect you.",
+      "author": "Audre Lorde",
+      "work": "The Transformation of Silence into Language and Action (1977); Sister Outsider, 1984",
+      "attribution_verified": true
+    }
+  },
+  "card": {
+    "renderer": "quote_card",
+    "variant": "gold",
+    "title": "Audre Lorde",
+    "subtitle": "Sister Outsider, 1984",
+    "body": "Las escribió después de semanas esperando un diagnóstico, no como consigna."
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": ["#AudreLorde", "#SisterOutsider", "#Silencio"],
+    "extended": ["#Cita", "#Literatura", "#Feminismo", "#Ensayo", "#Poesia"]
+  },
+  "sources": [
+    {
+      "claim": "Texto de la frase «My silences had not protected me. Your silence will not protect you.» y su contexto: tumor de mama, posible malignidad, finalmente benigno; «I was going to die, if not sooner then later, whether or not I had ever spoken myself»",
+      "source": "DePaul University, toolkit VIA, «The Transformation of Silence into Language and Action» (texto del ensayo)",
+      "url": "https://blogs.depaul.edu/via/?p=160"
+    },
+    {
+      "claim": "La frase «Your silence will not protect you» es del ensayo «The Transformation of Silence into Language and Action», pronunciado en la Modern Language Association de Chicago en 1977, recogido en Sister Outsider",
+      "source": "The Marginalian, Maria Popova, «Audre Lorde on the Vulnerability of Visibility…» (2016)",
+      "url": "https://www.themarginalian.org/2016/05/20/audre-lorde-silence-visibility/"
+    },
+    {
+      "claim": "El resultado de búsqueda sobre un PDF de curso (CUNY) indica primera publicación en Sinister Wisdom 6 (1978) y The Cancer Journals (1980) y la versión de Sister Outsider de 1984; no se pudo leer el PDF, así que NO se usa en el cuerpo",
+      "source": "CUNY, ficha del ensayo de Lorde (PDF, no leído)",
+      "url": "https://eng170fall2023.commons.gc.cuny.edu/files/2020/05/Lorde_Transformation-of-Silence.pdf"
+    }
+  ],
+  "do_not_use": [
+    "La fecha exacta del 28 de diciembre de 1977 y los datos de Sinister Wisdom 6 / The Cancer Journals: solo aparecen en un resumen de búsqueda de un PDF que no se pudo leer; no figuran en el cuerpo.",
+    "Que la frase sea un lema aislado: en el ensayo es una conclusión personal tras el diagnóstico.",
+    "Rotel (pressbooks) dio 403: no se contrastó la edición de Sister Outsider página a página; el texto se leyó en la página de DePaul y la frase en The Marginalian.",
+    "NOTA PARA REVISIÓN: no se leyó la edición impresa de Sister Outsider (Crossing Press, 1984); la atribución a Lorde y a este ensayo sí está en dos páginas independientes."
+  ]
+}

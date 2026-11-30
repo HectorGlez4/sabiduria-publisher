@@ -1,0 +1,51 @@
+{
+  "id": "2027-01-26-noche",
+  "slot": "noche",
+  "pillar": "filosofia",
+  "status": "draft",
+  "core": {
+    "subject": "Anaxágoras y la piedra de Egospótamos",
+    "hook": "Anaxágoras dijo que el Sol era una piedra incandescente. Una piedra caída del cielo lo hizo famoso.",
+    "body": [
+      "Anaxágoras de Clazomene (hacia 500-428 a.C.) sostuvo que el Sol, que los griegos tenían por un dios, era una piedra al rojo vivo. Vivió en Atenas, amigo y protegido de Pericles.",
+      "Según Plinio (Historia natural II, 149), hacia el año 466 a.C. cayó una piedra del cielo en Egospótamos, en Tracia, mientras un cometa ardía en la noche. Con el tiempo se contó que Anaxágoras la había predicho.",
+      "El giro: la Enciclopedia de Filosofía de Stanford sostiene que no predijo esa caída. Habló de caídas de piedras como fenómeno natural en general, y la de Egospótamos fue fortuita. La fama de profeta vino después del hecho.",
+      "Años más tarde, probablemente hacia 430 a.C., un decreto lo acusó de no creer en los dioses y de dar lecciones de astronomía. Salió de Atenas y acabó en Lámpsaco, donde murió."
+    ],
+    "question": "¿Qué fue primero en tu caso, la idea o la fama de haberla tenido?"
+  },
+  "card": {
+    "renderer": "text_card",
+    "variant": "cream",
+    "title": "Anaxágoras",
+    "subtitle": "El Sol y la piedra de Egospótamos",
+    "body": "Dijo que el Sol era una piedra incandescente. Una piedra caída del cielo, hacia el 466 a.C., le dio fama de profeta que quizá nunca mereció."
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": ["#Anaxagoras", "#FilosofiaGriega", "#Egospotamos"],
+    "extended": ["#Filosofia", "#Grecia", "#Astronomia", "#Presocraticos", "#Historia"]
+  },
+  "sources": [
+    {
+      "claim": "Anaxágoras (500-428 a.C.); el Sol como «red-hot stone»; Plinio NH 2.149 sitúa la caída en 466 a.C. con un cometa; la «predicción» es una fama posterior y la caída fue fortuita; amigo de Pericles; proceso probablemente hacia 430 a.C. bajo el decreto de Diopeites (Plutarco, Pericles 32.2); huida a Lámpsaco; fechas del juicio controvertidas (450, 437, 434)",
+      "source": "Stanford Encyclopedia of Philosophy, «Anaxagoras» (leído solo en parte)",
+      "url": "https://plato.stanford.edu/entries/anaxagoras/"
+    },
+    {
+      "claim": "c. 500 - c. 428 a.C.; Plinio le atribuye haber predicho la caída; Plutarco «se dice que»; muerte en Lámpsaco",
+      "source": "Wikipedia, «Anaxagoras»",
+      "url": "https://en.wikipedia.org/wiki/Anaxagoras"
+    }
+  ],
+  "do_not_use": [
+    "Que Anaxágoras predijo la caída de Egospótamos: la SEP lo niega y el relato es posterior.",
+    "Fecha de la caída 467 a.C.: Wikipedia dice 467, la SEP (siguiendo a Plinio) 466. Se usa «hacia 466».",
+    "Que el Sol era «una masa de metal» al rojo: Wikipedia dice metal, la SEP dice piedra; se usa piedra.",
+    "Fecha del juicio y exilio (Wikipedia: c. 434-433; SEP: probablemente 430, con otras propuestas): se dice «probablemente hacia 430».",
+    "Que murió de inanición en Lámpsaco: solo lo dice Wikipedia.",
+    "Detalle de Plutarco, Lisandro 12, sobre la piedra y el Quersoneso: la página de Perseus dio 502 y no se leyó; no figura en el cuerpo.",
+    "Diógenes Laercio II.10 como fuente de la predicción: no se pudo comprobar.",
+    "NOTA PARA REVISIÓN: solo hay dos fuentes y la SEP se leyó parcialmente. Falta una tercera independiente y leer a Plinio o a Plutarco directamente."
+  ]
+}

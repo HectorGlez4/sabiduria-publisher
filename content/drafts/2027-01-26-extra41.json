@@ -1,0 +1,64 @@
+{
+  "id": "2027-01-26-extra41",
+  "slot": "tarde",
+  "pillar": "cita",
+  "status": "draft",
+  "core": {
+    "subject": "Ryōkan y la luna que el ladrón dejó en la ventana",
+    "hook": "Ryōkan escribió tres versos sobre un ladrón que se llevó todo menos lo único que valía.",
+    "body": [
+      "Ryōkan (1758-1831) fue un monje zen japonés, nacido en Izumozaki, en la provincia de Echigo. Es conocido por sus poemas breves y por vivir con muy poco.",
+      "Su haiku más repetido dice, en rōmaji: «nusubito ni / torinokosareshi / mado no tsuki». En la versión inglesa de Stephen Mitchell: «The thief left it behind: the moon at my window». Traducción propia al español: «El ladrón lo dejó: la luna en mi ventana».",
+      "Hay una anécdota famosa: un ladrón entró en la choza, no encontró nada que llevarse, y Ryōkan le dio su propia ropa. Es una historia tradicional, no un hecho documentado: Wikipedia la presenta sin fuente directa y Tricycle la llama quizá apócrifa.",
+      "Lo que sí consta es el poema. Su fuerza no depende de que el ladrón haya existido."
+    ],
+    "question": "¿Qué te queda que ningún ladrón podría llevarse?",
+    "quote": {
+      "text": "Nusubito ni / torinokosareshi / mado no tsuki",
+      "author": "Ryōkan",
+      "work": "Haiku, trad. de S. Mitchell en The Enlightened Heart (1993)",
+      "attribution_verified": false
+    }
+  },
+  "card": {
+    "renderer": "quote_card",
+    "variant": "gold",
+    "title": "Ryōkan",
+    "subtitle": "Haiku zen",
+    "body": "«El ladrón lo dejó: la luna en mi ventana». Traducción propia."
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": ["#Ryokan", "#Haiku", "#Zen"],
+    "extended": ["#Cita", "#Japon", "#Poesia", "#Luna", "#Filosofia"]
+  },
+  "sources": [
+    {
+      "claim": "Texto japonés 盗人に とり残されし 窓の月, rōmaji nusubito ni torinokosareshi mado no tsuki; versión inglesa adaptada de R. H. Blyth, Zen in English Literature and Oriental Classics (1942), según la página",
+      "source": "Takase, Fine Japanese Calligraphy, ficha del haiku",
+      "url": "https://www.takase.com/shop/haiku/ryokan-the-thief-left-behind-the-moon-in-my-window-nusubito-ni-torinokosareshi-mado-no-tsuki/"
+    },
+    {
+      "claim": "Traducción «The thief left it behind: the moon at my window», de Stephen Mitchell, The Enlightened Heart (Harper Perennial, 1993, p. 162); Ryōkan nació en 1758 en Izumozaki (Echigo) y murió el 18 de febrero de 1831; la anécdota del ladrón es una historia sin fuente directa, posible interpretación del haiku",
+      "source": "Wikipedia, «Ryōkan»",
+      "url": "https://en.wikipedia.org/wiki/Ry%C5%8Dkan"
+    },
+    {
+      "claim": "Traducción de Mitchell del poema; la historia del ladrón se cuenta como tradición («a tale is told»)",
+      "source": "Poetry Chaikhana, «The thief left it behind»",
+      "url": "https://poetry-chaikhana.com/Poets/R/Ryokan/thiefleftit/index.html"
+    },
+    {
+      "claim": "Otra versión inglesa (Ziobro y Slater) y la anécdota calificada de «quizá apócrifa»",
+      "source": "Tricycle, «Ryōkan poems»",
+      "url": "https://tricycle.org/article/ryokan-poems/"
+    }
+  ],
+  "do_not_use": [
+    "Que Ryōkan persiguió desnudo al ladrón o dijo «ojalá pudiera regalarle la luna»: es leyenda sin fuente directa; Wikipedia lleva desde 2013 una etiqueta de «necesita más citas» en esa sección.",
+    "La forma «nusubito» (Takase) frente a «nusutto» (Wikipedia): son lecturas de 盗人; se usa «nusubito».",
+    "Fecha de composición del haiku: no consta en ninguna fuente leída; no se da fecha.",
+    "Que Ryōkan vivió en la ermita de Gogō-an en el monte Kokujō: no se pudo comprobar en Wikipedia; no figura en el cuerpo.",
+    "NOTA PARA REVISIÓN: attribution_verified = false. No se consultó ninguna edición crítica de las obras de Ryōkan; la autoría sale de cuatro páginas divulgativas que concuerdan. Hace falta una edición anotada (por ejemplo la antología de Mitchell, p. 162, o una edición japonesa) antes de publicar."
+  ]
+}
