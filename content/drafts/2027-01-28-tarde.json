@@ -1,0 +1,59 @@
+{
+  "id": "2027-01-28-tarde",
+  "slot": "tarde",
+  "pillar": "cita",
+  "core": {
+    "subject": "Lamartine y la sexta estrofa de Le Lac (1820)",
+    "hook": "El poeta que pidió al tiempo que se detuviera lo hizo en un lago al que la mujer que amaba no pudo ir, y murió poco después.",
+    "body": [
+      "«Le Lac» apareció en 1820 en las Méditations poétiques, un libro publicado sin firma. En esa primera edición es la décima meditación y lleva el título «Le Lac de B***»; ocupa de la página 46 a la 49.",
+      "La mujer del poema fue Julie Charles, esposa del físico Jacques Charles. Lamartine la admiraba. En agosto de 1817 ella no pudo acudir al lago del Bourget, donde esperaban verse. Estaba enferma de tisis y murió poco después.",
+      "La invocación más citada es la sexta de las dieciséis estrofas: el poeta pide al tiempo que suspenda su vuelo, y a las horas propicias, que suspendan su curso. Citada sola, parece un deseo de felicidad. En el poema es un ruego que el tiempo no atiende."
+    ],
+    "question": "¿Qué momento pediríamos detener si supiéramos que no se puede?",
+    "quote": {
+      "text": "Ô temps ! suspends ton vol ; et vous, heures propices !\nSuspendez votre cours :",
+      "author": "Alphonse de Lamartine",
+      "work": "Méditations poétiques, «Le Lac» (1820), estrofa 6",
+      "attribution_verified": true
+    }
+  },
+  "card": {
+    "renderer": "quote_card",
+    "variant": "gold",
+    "title": "Alphonse de Lamartine",
+    "subtitle": "Le Lac, 1820",
+    "body": "Tiempo, suspende tu vuelo; y ustedes, horas propicias, suspendan su curso."
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": ["#Lamartine", "#LeLac", "#Romanticismo"],
+    "extended": ["#PoesiaFrancesa", "#Citas", "#Literatura", "#SigloXIX", "#Poesia"]
+  },
+  "sources": [
+    {
+      "claim": "Texto de «Le Lac» en la edición original de 1820 (Méditation dixième, «Le Lac de B***», Au dépôt de la librairie grecque-latine-allemande, pp. 46-49, sin firma); el primer verso de la sexta estrofa dice «Ô temps ! suspends ton vol ; et vous, heures propices ! / Suspendez votre cours :».",
+      "source": "Wikisource (fr), Méditations poétiques (éd. originale 1820)/Le Lac",
+      "url": "https://fr.wikisource.org/wiki/M%C3%A9ditations_po%C3%A9tiques_(%C3%A9d._originale_1820)/Le_Lac"
+    },
+    {
+      "claim": "El poema tiene 16 estrofas; la sexta empieza por «Ô temps ! suspends ton vol»; Julie Charles, esposa del físico Jacques Charles, no pudo acudir al lago del Bourget en agosto de 1817 y, tísica, murió poco después.",
+      "source": "Wikipedia (fr), Le Lac (poème)",
+      "url": "https://fr.wikipedia.org/wiki/Le_Lac_(po%C3%A8me)"
+    },
+    {
+      "claim": "Primera edición de las Méditations poétiques en marzo de 1820 y «Le Lac» como décimo poema (visto solo en el resumen de una búsqueda, página no abierta).",
+      "source": "Larousse / Universalis, fichas sobre Lamartine y Méditations poétiques",
+      "url": "https://www.universalis.fr/encyclopedie/meditations-poetiques/"
+    }
+  ],
+  "do_not_use": [
+    "La fecha de composición (29 de agosto de 1817 o «otoño de 1817»): solo en el resumen de una búsqueda (Larousse), ninguna página abierta la confirma.",
+    "El mes de la muerte de Julie Charles (diciembre de 1817): solo en un resumen de búsqueda; las páginas leídas dicen «poco después».",
+    "El nombre «Elvire»: no aparece en las páginas leídas.",
+    "Que el hemistiquio «Ô temps, suspends ton vol» lo copiara Lamartine de Antoine-Léonard Thomas (Ode sur le temps, 1762): lo dice una sola página de Wikipedia, sin comprobar el original de Thomas.",
+    "La modernización «mugissais, devait, abîmes» y «les jours de malheur»: Wikipedia moderniza el texto; la cita sigue la ortografía de 1820.",
+    "Que la sexta y la última estrofa sean «las más conocidas»: solo lo dice Wikipedia; no se afirma."
+  ],
+  "status": "draft"
+}

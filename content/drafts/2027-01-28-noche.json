@@ -1,0 +1,54 @@
+{
+  "id": "2027-01-28-noche",
+  "slot": "noche",
+  "pillar": "civilizacion",
+  "core": {
+    "subject": "Faetón y el epitafio de Ovidio (Metamorfosis II)",
+    "hook": "En el mito de Faetón, Ovidio le da al muchacho que quemó el mundo una lápida de dos versos que reconoce el fracaso y la osadía a la vez.",
+    "body": [
+      "En el libro II de las Metamorfosis, Faetón pide a su padre Febo conducir el carro del Sol por un día. Febo había jurado por la Estigia concederle lo que pidiera, y ya no puede retirar su palabra. En la traducción inglesa de Arthur Golding (1567) lo dice así: «Oh that I might retract my graunt».",
+      "Faetón no domina los caballos. El carro se desboca y el muchacho cae.",
+      "En su tumba, según el relato, queda un epitafio de dos versos: «Hic situs est Phaethon, currus auriga paterni: / quem si non tenuit, magnis tamen excidit ausis». Es decir: «Aquí yace Faetón, auriga del carro paterno: si no lo pudo sostener, cayó al menos de una gran osadía».",
+      "Ovidio no absuelve ni condena. Registra el fracaso y reconoce el tamaño de lo intentado. En los versos 327 y 328 de la edición latina de Hugo Magnus (1892), la lápida dice eso y nada más."
+    ],
+    "question": "¿Cuándo vale la pena intentar algo que probablemente nos supere?"
+  },
+  "card": {
+    "renderer": "text_card",
+    "variant": "cream",
+    "title": "Aquí yace Faetón",
+    "subtitle": "Ovidio, Metamorfosis II",
+    "body": "Si no pudo sostener el carro de su padre, cayó al menos de una gran osadía. Dos versos latinos resumen el mito."
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": ["#Faeton", "#Ovidio", "#MitologiaClasica"],
+    "extended": ["#Metamorfosis", "#Roma", "#Mitos", "#Literatura", "#Latin"]
+  },
+  "sources": [
+    {
+      "claim": "Texto latino (Hugo Magnus, Gotha, 1892) de Metamorfosis II; el epitafio «HIC SITUS EST PHAETHON, CURRUS AURIGA PATERNI: QUEM SI NON TENUIT, MAGNIS TAMEN EXCIDIT AUSIS» está en los versos 327-328.",
+      "source": "Perseus Digital Library, Ovid, Metamorphoses, Book 2 (Latin, Magnus 1892)",
+      "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.02.0029%3Abook%3D2%3Acard%3D301"
+    },
+    {
+      "claim": "Traducción inglesa de Arthur Golding (1567): Febo ya ha jurado por la Estigia («I have alreadie sworne by Styx») y desearía poder retirar su promesa («Oh that I might retract my graunt»).",
+      "source": "Perseus Digital Library, Ovid, Metamorphoses, Book 2 (Golding 1567)",
+      "url": "https://www.perseus.tufts.edu/hopper/text?doc=Ov.+Met.+2.1"
+    },
+    {
+      "claim": "Resumen del mito de Faetón y de Metamorfosis II; el epitafio se cita en inglés, atribuido a Edith Hamilton, Mythology (1942).",
+      "source": "Wikipedia (en), Phaethon",
+      "url": "https://en.wikipedia.org/wiki/Phaethon"
+    }
+  ],
+  "do_not_use": [
+    "Quién escribió o grabó el epitafio en el relato (las náyades): no comprobado en esta ejecución; no se afirma.",
+    "El número de verso de la advertencia de Febo («medio tutissimus ibis», 137): comprobado en el latín, pero se omite a propósito para no repetir el tema de la «vía media» ya tratado con Ícaro.",
+    "Que el epitafio sea «dos versos que lo absuelven»: es una lectura, no un dato; el cuerpo lo plantea como lectura de Ovidio.",
+    "El arrepentimiento de Febo con el verbo «piget» (v. 183): solo visto en un resumen, no en texto leído.",
+    "Detalles de las Helíades convertidas en álamos y de Cicno convertido en cisne: se ven en el resumen de Wikipedia pero no se usan.",
+    "La traducción del epitafio de Hamilton (1942): no se copia; la traducción al español es propia."
+  ],
+  "status": "draft"
+}

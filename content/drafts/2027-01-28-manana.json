@@ -1,0 +1,60 @@
+{
+  "id": "2027-01-28-manana",
+  "slot": "manana",
+  "pillar": "cita",
+  "core": {
+    "subject": "Meng Haoran y el poema Chunxiao (Amanecer de primavera)",
+    "hook": "Un poema de veinte caracteres abre la antología escolar china Qianjia shi, y de cuándo lo escribió su autor no se sabe nada.",
+    "body": [
+      "Se llama Chunxiao, «Amanecer de primavera», y son cuatro versos de cinco caracteres: «春眠不覺曉，處處聞啼鳥。夜來風雨聲，花落知多少。» En la antología Qianjia shi, «Mil poemas de las familias», es el primero.",
+      "Lo escribió Meng Haoran, que vivió en Xiangyang entre el 689 o 691 y el 740, según la fuente, y que nunca consiguió un cargo oficial. El poema no trae fecha ni lugar de composición. Ninguna edición consultada los da.",
+      "El texto tampoco es del todo estable. La antología Wenyuan yinghua, que recoge Wikisource, no lee «夜來風雨聲» sino «欲知昨夜風»: en lugar del ruido de la lluvia, el deseo de saber cómo fue el viento de anoche.",
+      "En ambas versiones el poema termina igual: una pregunta sin respuesta sobre cuántas flores cayeron mientras alguien dormía."
+    ],
+    "question": "¿Qué habrá cambiado esta noche mientras dormíamos?",
+    "quote": {
+      "text": "Dormido en primavera, no noto el amanecer;\npor todas partes se oyen los pájaros.\nAnoche hubo ruido de viento y de lluvia:\n¿cuántas flores habrán caído?",
+      "author": "Meng Haoran",
+      "work": "Chunxiao (春曉), dinastía Tang",
+      "attribution_verified": true
+    }
+  },
+  "card": {
+    "renderer": "quote_card",
+    "variant": "cream",
+    "title": "Meng Haoran",
+    "subtitle": "Chunxiao, dinastía Tang",
+    "body": "Dormido en primavera, no noto el amanecer. Anoche hubo viento y lluvia: ¿cuántas flores habrán caído?"
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": ["#MengHaoran", "#PoesiaChina", "#DinastiaTang"],
+    "extended": ["#Poesia", "#Citas", "#Primavera", "#Literatura", "#Clasicos"]
+  },
+  "sources": [
+    {
+      "claim": "Texto de «春曉» de 孟浩然 (春眠不覺曉，處處聞啼鳥。夜來風雨聲，花落知多少。); la página lo sitúa en Wenyuan yinghua (j. 157), Tang yin (j. 6), Mengluán Haoran ji (edición Sibu congkan) y Quan Tangshi (j. 160); notas: Wenyuan yinghua lee «欲知昨夜風» en el tercer verso y anota una variante en el quinto carácter del cuarto.",
+      "source": "Wikisource (zh), 春曉 (孟浩然)",
+      "url": "https://zh.wikisource.org/wiki/春曉_(孟浩然)"
+    },
+    {
+      "claim": "El poema es un quatrain de cinco caracteres, es el primero de la antología Qianjia shi, y su texto es el citado; no da fecha ni lugar de composición.",
+      "source": "Wikipedia (zh), 春晓",
+      "url": "https://zh.wikipedia.org/wiki/春晓"
+    },
+    {
+      "claim": "Meng Haoran: 689/691–740, de Xiangyang; nunca consiguió un cargo oficial.",
+      "source": "Wikipedia (en), Meng Haoran",
+      "url": "https://en.wikipedia.org/wiki/Meng_Haoran"
+    }
+  ],
+  "do_not_use": [
+    "Que 春曉 esté en la antología «Trescientos poemas Tang»: ninguna fuente leída lo confirma; solo consta en el Qianjia shi.",
+    "La fecha o el lugar de composición, o que lo escribiera en su retiro de juventud: una búsqueda lo sugiere, pero ninguna página leída lo documenta.",
+    "El episodio de la corte (Wang Wei lo recomienda a Xuanzong y el verso «不才明主棄» disgusta al emperador): solo visto en una página de Wikipedia, sin fuente primaria comprobada.",
+    "Las fechas de nacimiento y muerte: Wikipedia da 689/691–740 y su infobox se contradice sobre la edad de muerte; se usa el intervalo.",
+    "Que sea «el poema que memorizan todos los niños de China»: no hay fuente leída que lo diga; solo consta que abre el Qianjia shi.",
+    "La atribución de «Lumen Shan» (Lumen) como lugar de retiro: la página solo dice 'Lumen Shan' sin caracteres; no se afirma."
+  ],
+  "status": "draft"
+}
