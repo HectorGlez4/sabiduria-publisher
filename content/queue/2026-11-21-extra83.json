@@ -67,12 +67,15 @@
     "Que Hegel era rector de la Universidad de Berlín al publicarla: lo fue en 1829-1830, no se verificó en esta ejecución. No se usa.",
     "La traducción al español es propia, a partir del alemán y de la versión inglesa de Dyde; no se atribuye a ninguna edición española."
   ],
-  "status": "ready",
+  "status": "blocked",
   "publish_at": "2026-11-22T01:26:00Z",
   "results": {},
   "targets": [
     "facebook",
     "instagram",
     "threads"
+  ],
+  "blocked_reason": [
+    "variante 'gold' repetida: la ultima publicacion real (2026-10-25-extra85) tambien salio gold"
   ]
 }

@@ -7,8 +7,27 @@
     <link>https://sabiduriadebolsillo.net/</link>
     <description>Historia, filosofía y curiosidades verificadas antes de salir.</description>
     <language>es</language>
-    <lastBuildDate>Tue, 01 Dec 2026 10:04:41 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 22:01:55 +0000</lastBuildDate>
     <atom:link href="https://sabiduria.work-it.fr/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>La ciudad más antigua de América levantó seis pirámides y no dejó una sola muralla.</title>
+      <link>https://sabiduriadebolsillo.net/?de=facebook</link>
+      <guid isPermaLink="false">sdb-2026-11-21-re53-reel</guid>
+      <pubDate>Sat, 21 Nov 2026 22:26:00 +0000</pubDate>
+      <description><![CDATA[La ciudad más antigua de América levantó seis pirámides y no dejó una sola muralla.
+
+Caral está a 23 kilómetros del Pacífico, tierra adentro, en el valle de Supe. Los fechados por radiocarbono publicados en Science en 2001 por Ruth Shady, Jonathan Haas y Winifred Creamer sitúan su arquitectura monumental, su asentamiento urbano y su agricultura de riego entre el 2627 y el 1977 antes de Cristo. Es contemporánea de las primeras pirámides de Egipto y de las ciudades de Mesopotamia.
+
+La zona central ocupa 65 hectáreas con arquitectura monumental, residencial y no residencial, y Caral es uno de dieciocho grandes sitios precerámicos del mismo valle. Seis estructuras piramidales, plazas circulares hundidas, un sistema de canales. Todo lo que se espera de un Estado consolidado.
+
+Lo que no ha aparecido son armas, fortificaciones ni restos humanos con marcas de violencia. Es una ausencia, y una ausencia no demuestra nada por sí sola: puede que aún no se haya excavado donde estaban. Pero llevan más de treinta años buscando en dieciocho sitios, y en un lugar donde se construyó tanto durante seis siglos, nadie construyó un muro para defenderse de nadie.
+
+¿Qué crees que hace falta para que un lugar no necesite murallas?
+
+#SabiduriaDeBolsillo]]></description>
+      <enclosure url="https://raw.githubusercontent.com/HectorGlez4/sabiduria-publisher/main/assets/2026-11-21-re53-reel.png" type="image/png" length="0"/>
+      <media:content url="https://raw.githubusercontent.com/HectorGlez4/sabiduria-publisher/main/assets/2026-11-21-re53-reel.png" medium="image" type="image/png"/>
+    </item>
     <item>
       <title>«No espero nada. No temo nada. Soy libre.»</title>
       <link>https://sabiduriadebolsillo.net/?de=facebook</link>
@@ -484,26 +503,6 @@ Ese orden no aparece como escala ni en la Biblia ni en el Talmud: es la ordenaci
 #SabiduriaDeBolsillo #Maimonides #FilosofiaMedieval #Etica]]></description>
       <enclosure url="https://raw.githubusercontent.com/HectorGlez4/sabiduria-publisher/main/assets/2026-11-14-re51-reel.png" type="image/png" length="0"/>
       <media:content url="https://raw.githubusercontent.com/HectorGlez4/sabiduria-publisher/main/assets/2026-11-14-re51-reel.png" medium="image" type="image/png"/>
-    </item>
-    <item>
-      <title>El verso de Safo sobre ser recordada llegó hasta nosotros porque, setecientos años después, un hombre lo citó para quejarse de que le habían quitado su estatua.</title>
-      <link>https://sabiduriadebolsillo.net/?de=facebook</link>
-      <guid isPermaLink="false">sdb-2026-11-13-re60-reel</guid>
-      <pubDate>Sat, 14 Nov 2026 03:26:00 +0000</pubDate>
-      <description><![CDATA["Digo que alguien se acordará de nosotras, incluso en otro tiempo."
-— Safo de Lesbos, Fragmento 147 (Lobel-Page y Voigt)
-
-Safo nació en Lesbos hacia el 630 a.C. Los eruditos de la Biblioteca de Alejandría reunieron su obra en nueve libros, y se calcula que escribió unos diez mil versos. Hoy queda un solo poema completo y unos doscientos fragmentos. Ese poema entero, la oda a Afrodita, sobrevivió porque Dionisio de Halicarnaso lo copió íntegro hacia el año 30 a.C. para explicar cómo se ensamblaba un texto. De Safo, casi todo lo que tenemos está dentro de citas ajenas.
-
-El fragmento 147 son cuatro palabras en dialecto eolio: μνάσεσθαί τινα φαῖμι καὶ ἕτερον ἀμμέων. Están en el párrafo 47 de un discurso pronunciado en Corinto en el siglo II de nuestra era. Quien habla se queja de que los corintios le levantaron una estatua de bronce y después la retiraron, sin juicio y sin cargo alguno; dice que no le importa que la fundan, y cita a Safo, «que lo dice bellísimamente». El discurso se transmitió durante siglos con el número XXXVII del corpus de Dión de Prusa. Desde el siglo XIX los especialistas coinciden en que no es suyo, sino de Favorino de Arlés, sofista de la época de Adriano.
-
-La cadena termina de un modo que Favorino no buscaba. Perdió su estatua y perdió también su firma: mil quinientos años leyéndose su discurso bajo el nombre de otro. Lo único que quedó intacto es la frase prestada que había citado de paso. Safo apostó a que alguien se acordaría, y ganó la apuesta por una vía que no podía prever.
-
-¿Quién decide qué parte de lo que hacemos sobrevive?
-
-#SabiduriaDeBolsillo #Safo #PoesiaGriega #Memoria]]></description>
-      <enclosure url="https://raw.githubusercontent.com/HectorGlez4/sabiduria-publisher/main/assets/2026-11-13-re60-reel.png" type="image/png" length="0"/>
-      <media:content url="https://raw.githubusercontent.com/HectorGlez4/sabiduria-publisher/main/assets/2026-11-13-re60-reel.png" medium="image" type="image/png"/>
     </item>
   </channel>
 </rss>
