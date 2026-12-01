@@ -1,0 +1,60 @@
+{
+  "id": "2027-01-27-manana",
+  "slot": "manana",
+  "pillar": "figura",
+  "core": {
+    "subject": "Marjorie Courtenay-Latimer y el celacanto de 1938",
+    "hook": "Una conservadora de museo reconoció en un montón de pesca el pez que la ciencia daba por extinto desde hacía unos 66 millones de años.",
+    "body": [
+      "El 22 de diciembre de 1938 llegó una llamada al Museo de East London, en Sudáfrica. El arrastrero Nerine acababa de volver a puerto, al mando del capitán Hendrik Goosen, con una pesca accidental que quizá interesara a la conservadora, Marjorie Courtenay-Latimer.",
+      "Entre las capturas había un pez de metro y medio, de escamas azules como una coraza y aletas carnosas que no se parecían a las de ningún otro. Ella no sabía qué era. Lo llevó al museo en un taxi.",
+      "Ni la morgue de la ciudad ni una cámara frigorífica quisieron guardarlo. Courtenay-Latimer escribió a James Smith, un ichtiólogo de la Universidad de Rhodes, pero estaba de vacaciones. Hacia el 27 de diciembre el pez se descomponía y autorizó al taxidermista a vaciarlo para montarlo. Los órganos internos se perdieron.",
+      "Cuando Smith recibió la carta y el dibujo, escribió que aquello se parecía a formas extintas desde hacía muchísimo tiempo. El 16 de febrero de 1939 vio el ejemplar y no tuvo dudas: era un celacanto, un grupo que se creía desaparecido a finales del Cretácico. Lo llamó Latimeria chalumnae, por ella y por el río Chalumna.",
+      "Un segundo ejemplar no apareció hasta 1952, en las islas Comoras. Durante catorce años el único celacanto vivo conocido fue el que ella había salvado con un taxi, una intuición y una carta con un dibujo."
+    ],
+    "question": "¿Cuántas cosas habremos dejado pasar por no saber cómo se llamaban?"
+  },
+  "card": {
+    "renderer": "text_card",
+    "variant": "gold",
+    "title": "El pez que no debía existir",
+    "subtitle": "Marjorie Courtenay-Latimer, East London, 1938",
+    "body": "Un pez de metro y medio en una pesca accidental. Una conservadora sin experiencia en peces, un taxi y una carta con un dibujo. El celacanto llevaba unos 66 millones de años dado por extinto."
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": ["#Celacanto", "#Paleontologia", "#MujeresEnLaCiencia"],
+    "extended": ["#Sudafrica", "#HistoriaNatural", "#Museos", "#Descubrimientos", "#Ciencia"]
+  },
+  "sources": [
+    {
+      "claim": "El 22 de diciembre de 1938 recibió una llamada sobre la captura del arrastrero Nerine, al mando del capitán Hendrik Goosen; la llevó al museo en taxi; la morgue y la cámara frigorífica la rechazaron; el 27 de diciembre se descomponía y el taxidermista la vació para montarla; Smith la vio el 16 de febrero de 1939.",
+      "source": "Wikipedia (en), Marjorie Courtenay-Latimer",
+      "url": "https://en.wikipedia.org/wiki/Marjorie_Courtenay-Latimer"
+    },
+    {
+      "claim": "El 22 de diciembre de 1938 la conservadora del museo de East London vio el pez, de 1,5 m y escamas azules, capturado en una red de arrastre; Smith respondió que por el dibujo se parecía a formas extintas desde hacía muchos años, visitó East London en febrero, lo llamó Latimeria chalumnae por ella y la desembocadura del Chalumna; el segundo ejemplar llegó en 1952 desde las Comoras.",
+      "source": "Natural History Museum (Londres), «Coelacanths: the fish that outdid the Loch Ness monster»",
+      "url": "https://www.nhm.ac.uk/discover/coelacanths-the-fish-that-outdid-the-loch-ness-monster.html"
+    },
+    {
+      "claim": "Descripción del pez (1,5 m, azul metálico con manchas blancas), su relación con los dipnoos en la primera impresión de ella y la identificación de Smith como celacanto a partir de un dibujo.",
+      "source": "Scientific American, blog History of Geology, «December 22, 1938: Old Four Legs»",
+      "url": "https://www.scientificamerican.com/blog/history-of-geology/december-22-1938-old-four-legs/"
+    },
+    {
+      "claim": "Se pensaba que los celacantos se habían extinguido en el Cretácico tardío, hace unos 66 millones de años; la captura de 1938 fue frente al río Chalumna; el segundo ejemplar se descubrió en diciembre de 1952.",
+      "source": "Wikipedia (en), Coelacanth",
+      "url": "https://en.wikipedia.org/wiki/Coelacanth"
+    }
+  ],
+  "do_not_use": [
+    "El telegrama de Smith «Most Important Preserve Skeleton and Gills = Fish Described»: solo lo vi en Wikipedia, sin fuente primaria comprobada.",
+    "La fecha exacta de la carta con el dibujo (23 de diciembre): ninguna página leída la confirma.",
+    "La cifra de millones de años: Wikipedia da 65 o 66 según la página; se usa «unos 66 millones» y se evita una precisión mayor.",
+    "Los detalles de «a quién se debe el nombre»: las páginas difieren sobre si el género o la especie la honra; se dice solo que el nombre es por ella y por el río.",
+    "La profundidad de la captura y su relación con una película de monstruos: no verificadas.",
+    "Que ella fuera «ayudante» o aficionada: era la conservadora del museo, contratada en 1931."
+  ],
+  "status": "draft"
+}

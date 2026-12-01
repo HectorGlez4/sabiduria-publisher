@@ -1,0 +1,58 @@
+{
+  "id": "2027-01-27-tarde",
+  "slot": "tarde",
+  "pillar": "cita",
+  "core": {
+    "subject": "Ronsard y el soneto Quand vous serez bien vieille (1578)",
+    "hook": "El verso de las rosas no es una invitación al placer: es lo que un poeta le dice a una mujer que lo desprecia.",
+    "body": [
+      "Los Sonnets pour Hélène aparecieron en 1578. Los encargó la reina Catherine de Médicis para consolar a su dama de honor, Hélène de Surgères, por la pérdida de su amante en la guerra. Ronsard tenía casi cuarenta y cinco años cuando se conocieron.",
+      "El soneto más célebre imagina a Hélène ya vieja, de noche, junto al fuego, dando vueltas al huso a la luz de una vela. Alguien cantará sus versos y ella dirá: «Ronsard me celebraba».",
+      "En el último terceto la escena futura se vuelve consejo. Ronsard no le habla de fiestas, le habla de lamentar «mi amor y vuestro altivo desdén». Las rosas de la vida son lo que ella no cogió a tiempo."
+    ],
+    "question": "¿Qué dejamos para mañana creyendo que mañana seguirá abierto?",
+    "quote": {
+      "text": "Vivez, si m'en croyez, n'attendez à demain :\nCueillez dés aujourd'huy les roses de la vie.",
+      "author": "Pierre de Ronsard",
+      "work": "Sonnets pour Hélène, libro II (1578)",
+      "attribution_verified": true
+    }
+  },
+  "card": {
+    "renderer": "quote_card",
+    "variant": "cream",
+    "title": "Pierre de Ronsard",
+    "subtitle": "Sonnets pour Hélène, 1578",
+    "body": "Viva, si me cree: no espere a mañana. Coja hoy mismo las rosas de la vida."
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": ["#Ronsard", "#CarpeDiem", "#PoesiaFrancesa"],
+    "extended": ["#Renacimiento", "#Sonetos", "#Citas", "#Literatura", "#SigloXVI"]
+  },
+  "sources": [
+    {
+      "claim": "Texto del soneto «Quand vous serez bien vieille, au soir à la chandelle», con los versos finales «Vivez, si m'en croyez, n'attendez à demain : / Cueillez dés aujourd'huy les roses de la vie», en el Second livre des Sonnets pour Hélène (Wikisource numera XLII); ortografía de la edición Sorg, Bossard, 1921.",
+      "source": "Wikisource (fr), Le second livre des Sonnets pour Hélène / Quand vous serez bien vieille",
+      "url": "https://fr.wikisource.org/wiki/Quand_vous_serez_bien_vieille,_au_soir,_%C3%A0_la_chandelle"
+    },
+    {
+      "claim": "El recueil se publicó en 1578, fue un encargo de Catherine de Médicis para Hélène de Surgères, fille d'honneur, y Ronsard tenía casi 45 años al conocerla; Wikipedia lo cuenta como el soneto 43 del libro II.",
+      "source": "Wikipedia (fr), Sonnets pour Hélène",
+      "url": "https://fr.wikipedia.org/wiki/Sonnets_pour_H%C3%A9l%C3%A8ne"
+    },
+    {
+      "claim": "Índice de la colección y numeración de los sonetos del segundo libro.",
+      "source": "Wikisource (fr), Sonnets pour Hélène",
+      "url": "https://fr.wikisource.org/wiki/Sonnets_pour_H%C3%A9l%C3%A8ne"
+    }
+  ],
+  "do_not_use": [
+    "La numeración del soneto: Wikisource lo numera XLII y Wikipedia lo llama el cuadragésimo tercero del libro II; otra fuente lo da como 2.24. No citar número.",
+    "Que el soneto sea «un carpe diem hedonista»: el terceto final habla de arrepentimiento y desdén, no de placer.",
+    "La ortografía «dès aujourd'hui»: la edición leída dice «dés aujourd'huy»; el texto citado la respeta.",
+    "La fecha de la primera impresión del soneto (febrero de 1578, quinta edición de las Oeuvres) y detalles del prometido muerto de Hélène: solo vistos en el resumen de un buscador o no confirmados; no se usan.",
+    "Atribuir a Ronsard el «carpe diem» como invento: viene de Horacio; no verificado en esta ejecución, por eso no se afirma nada al respecto."
+  ],
+  "status": "draft"
+}

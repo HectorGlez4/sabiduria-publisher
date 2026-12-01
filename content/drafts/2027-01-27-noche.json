@@ -1,0 +1,55 @@
+{
+  "id": "2027-01-27-noche",
+  "slot": "noche",
+  "pillar": "civilizacion",
+  "core": {
+    "subject": "Mohenjo-daro y las calles con desagüe cubierto",
+    "hook": "De Mohenjo-daro conocemos el desagüe de casi cada casa y no sabemos cómo se llamaba la ciudad, ni quién la gobernaba.",
+    "body": [
+      "Mohenjo-daro, en el actual Sindh, tuvo su apogeo entre 2500 y 1900 a.C. Las calles formaban una cuadrícula y los desagües cubiertos bordeaban las principales. Según National Geographic, casi todas las casas tenían un espacio para bañarse y un sistema de drenaje.",
+      "En lo alto de un montículo está el llamado Gran Baño: una alberca de ladrillo cocido de unos 12 metros por 7 y 2,4 de profundidad, impermeabilizada con betún. Hay más de 700 pozos en el yacimiento, según Wikipedia, aproximadamente uno cada tres casas.",
+      "Lo que falta es más llamativo. No hay un palacio evidente ni un templo que lo parezca, ni rastro claro de rey o reina. A una estatua de piedra se la llama «rey sacerdote» aunque no hay prueba de que lo fuera.",
+      "Ni siquiera el nombre es suyo. «Mohenjo-daro» significa «montículo de los muertos» en sindhi. Cómo la llamaban quienes la habitaron sigue sin saberse: una hipótesis propone Kukkuṭārma, pero es solo eso."
+    ],
+    "question": "¿Qué dice de una sociedad que cuida el agua con tanto detalle y no deja un solo retrato de quien mandaba?"
+  },
+  "card": {
+    "renderer": "text_card",
+    "variant": "gold",
+    "title": "Una ciudad con desagües y sin rey",
+    "subtitle": "Mohenjo-daro, valle del Indo, c. 2500 a.C.",
+    "body": "Calles en cuadrícula, desagües cubiertos, más de 700 pozos y una alberca de ladrillo con betún. Pero ningún palacio claro, ningún rey probado y un nombre propio que no conocemos."
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": ["#MohenjoDaro", "#ValleDelIndo", "#Arqueologia"],
+    "extended": ["#Civilizaciones", "#HistoriaAntigua", "#Urbanismo", "#Pakistan", "#Misterios"]
+  },
+  "sources": [
+    {
+      "claim": "Casi todas las casas tenían zona de baño y drenaje; había cuadrícula de calles y un sistema de drenaje elaborado; apogeo de 2500 a 1900 a.C.; el Gran Baño es una alberca estanca de ladrillo cocido; la ciudad carece de palacios, templos o monumentos ostentosos y no hay evidencia de rey o reina; no hay pruebas de que el «Rey sacerdote» lo fuera.",
+      "source": "National Geographic, John Roach, «Rediscovering the lost city of Mohenjo Daro» (9 de octubre de 2009)",
+      "url": "https://www.nationalgeographic.com/history/article/mohenjo-daro"
+    },
+    {
+      "claim": "Gran Baño de ladrillo impermeabilizado con betún, de 12 m x 7 m x 2,4 m; aguas residuales a desagües cubiertos junto a las calles principales; más de 700 pozos, uno por cada tres casas; nombre sindhi «montículo de los muertos» y la hipótesis de Mahadevan (Kukkuṭārma); visita de R. D. Banerji en 1919-1920; uso religioso del baño solo como posibilidad.",
+      "source": "Wikipedia (en), Mohenjo-daro",
+      "url": "https://en.wikipedia.org/wiki/Mohenjo-daro"
+    },
+    {
+      "claim": "Desagües domésticos conectados a un desagüe público con registros a intervalos regulares; más de 700 pozos.",
+      "source": "Wikipedia (en), Sanitation of the Indus Valley civilisation (con aviso de falta de citas)",
+      "url": "https://en.wikipedia.org/wiki/Sanitation_of_the_Indus_Valley_civilisation"
+    }
+  ],
+  "do_not_use": [
+    "Que el Gran Baño fuera de uso ritual: es una hipótesis, no un hecho; las fuentes dicen «puede haber».",
+    "La teoría de la masacre de Wheeler y la «invasión aria» como causa del fin: no verificada en esta ejecución y descartada por el consenso; no se menciona.",
+    "La población: Wikipedia da «al menos 40 000» en la introducción y una estimación «débil» de 40 000 en el cuerpo; no se cita cifra.",
+    "El «Gran Granero» de Wheeler: Kenoyer señaló que no hay evidencia de grano.",
+    "Que sea «la primera ciudad con alcantarillado del mundo»: la frase de Wikipedia sobre el Gran Baño no tiene cita; no se afirma ningún «primero».",
+    "UNESCO (1980) y las excavaciones de los años 1920: las páginas oficiales de UNESCO y harappa.com devolvieron 403; la fecha solo viene de Wikipedia, no se usa.",
+    "Que no hubiera armas: no confirmado en ninguna página leída."
+  ],
+  "status": "draft"
+}
