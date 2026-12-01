@@ -68,7 +68,7 @@
     "Que Garcilaso fue el primero en subir la escala en Le Muy: aparece en materiales docentes y en resúmenes de búsqueda, no en lectura directa. No se usa.",
     "La puntuación exacta del verso 13 varía entre ediciones (con o sin coma tras «ligera»); se sigue la de Wikisource."
   ],
-  "status": "ready",
+  "status": "blocked",
   "publish_at": "2026-11-21T20:26:00Z",
   "results": {
     "facebook": {
@@ -82,7 +82,7 @@
       "encolada_en": "2026-12-01T10:26:51.120600+00:00"
     },
     "threads": {
-      "error": "HTTP 400 · code=190 subcode=0 · Error validating access token: Session has expired on Monday, 26-Oct-26 13:37:08 PDT. The current time is Tuesday, 01-Dec-26 05:40:43 PST."
+      "error": "HTTP 400 · code=190 subcode=0 · Error validating access token: Session has expired on Monday, 26-Oct-26 13:37:08 PDT. The current time is Tuesday, 01-Dec-26 09:40:17 PST."
     }
   },
   "targets": [
@@ -90,6 +90,9 @@
     "instagram",
     "threads"
   ],
-  "attempts": 2,
-  "last_attempt": "2026-12-01T13:40:43.407496+00:00"
+  "attempts": 3,
+  "last_attempt": "2026-12-01T17:40:17.695650+00:00",
+  "blocked_reason": [
+    "falló 3 veces en la plataforma; último error: threads: HTTP 400 · code=190 subcode=0 · Error validating access token: Session has expired on Monday, 26-Oct-26 13:37:08 PDT. The current time is Tuesday, 01-Dec-26 09:40:17 PST."
+  ]
 }
