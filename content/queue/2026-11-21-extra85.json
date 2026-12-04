@@ -63,12 +63,15 @@
     "El año de la edición: Gutenberg da introducción de 1901 y primera publicación de 1859; Wikisource usa la 4.ª edición sin fecha. La pieza fecha la obra en 1859, no la edición consultada.",
     "La tercera fuente (resúmenes de páginas de citas) no cuenta como verificación independiente; solo las dos transcripciones del texto de Mill se abrieron y leyeron. La edición de Oxford (Online Library of Liberty) devolvió 403 o no se localizó."
   ],
-  "status": "ready",
+  "status": "blocked",
   "publish_at": "2026-11-22T04:26:00Z",
   "results": {},
   "targets": [
     "facebook",
     "instagram",
     "threads"
+  ],
+  "blocked_reason": [
+    "variante 'gold' repetida: la ultima publicacion real (2026-10-25-extra85) tambien salio gold"
   ]
 }
