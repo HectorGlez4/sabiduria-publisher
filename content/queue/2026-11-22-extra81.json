@@ -2,7 +2,7 @@
   "id": "2026-11-22-extra81",
   "slot": "tarde",
   "pillar": "cita",
-  "status": "ready",
+  "status": "blocked",
   "core": {
     "subject": "Du Bois y la línea de color de 1903",
     "hook": "Du Bois abrió y cerró un mismo capítulo con la misma frase. La primera vez la terminó de un modo que casi nunca se cita.",
@@ -106,7 +106,7 @@
       "encolada_en": "2026-12-05T01:56:32.388961+00:00"
     },
     "threads": {
-      "error": "HTTP 400 · code=190 subcode=0 · Error validating access token: Session has expired on Monday, 26-Oct-26 13:37:08 PDT. The current time is Saturday, 05-Dec-26 02:56:20 PST."
+      "error": "HTTP 400 · code=190 subcode=0 · Error validating access token: Session has expired on Monday, 26-Oct-26 13:37:08 PDT. The current time is Saturday, 05-Dec-26 11:25:00 PST."
     }
   },
   "targets": [
@@ -114,6 +114,9 @@
     "instagram",
     "threads"
   ],
-  "attempts": 2,
-  "last_attempt": "2026-12-05T10:56:20.609935+00:00"
+  "attempts": 3,
+  "last_attempt": "2026-12-05T19:25:00.963083+00:00",
+  "blocked_reason": [
+    "falló 3 veces en la plataforma; último error: threads: HTTP 400 · code=190 subcode=0 · Error validating access token: Session has expired on Monday, 26-Oct-26 13:37:08 PDT. The current time is Saturday, 05-Dec-26 11:25:00 PST."
+  ]
 }
