@@ -2,7 +2,7 @@
   "id": "2026-11-22-extra82",
   "slot": "tarde",
   "pillar": "cita",
-  "status": "ready",
+  "status": "blocked",
   "core": {
     "subject": "Juliana de Norwich y el todo irá bien de 1373",
     "hook": "La frase de consuelo más repetida de la mística inglesa no la dice su autora. Es la respuesta que recibe, y empieza admitiendo el pecado.",
@@ -90,5 +90,8 @@
     "facebook",
     "instagram",
     "threads"
+  ],
+  "blocked_reason": [
+    "variante 'gold' repetida: la ultima publicacion real (2026-10-25-extra85) tambien salio gold"
   ]
 }

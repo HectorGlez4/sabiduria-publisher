@@ -84,8 +84,21 @@
     "facebook_story",
     "instagram_story"
   ],
-  "status": "ready",
+  "status": "published",
   "publish_at": "2026-11-22T19:26:00Z",
-  "results": {},
+  "results": {
+    "facebook_story": {
+      "post_id": "1627441988592258",
+      "photo_id": "1175516451939680",
+      "url": null,
+      "caduca": "24h",
+      "published_at": "2026-12-06T02:13:00.910768+00:00"
+    },
+    "instagram_story": {
+      "via": "telefono",
+      "pendiente": true,
+      "encolada_en": "2026-12-06T02:13:00.911311+00:00"
+    }
+  },
   "reemision_de": "2026-10-08-extra85"
 }

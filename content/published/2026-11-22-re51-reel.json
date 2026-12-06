@@ -90,8 +90,14 @@
   "targets": [
     "facebook_reel"
   ],
-  "status": "ready",
+  "status": "published",
   "publish_at": "2026-11-22T17:26:00Z",
-  "results": {},
+  "results": {
+    "facebook_reel": {
+      "post_id": "29558360153798843",
+      "url": "/reel/29558360153798843/",
+      "published_at": "2026-12-06T01:50:50.586124+00:00"
+    }
+  },
   "reemision_de": "2026-10-08-extra84"
 }
