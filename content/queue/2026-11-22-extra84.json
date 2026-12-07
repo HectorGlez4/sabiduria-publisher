@@ -2,7 +2,7 @@
   "id": "2026-11-22-extra84",
   "slot": "noche",
   "pillar": "cita",
-  "status": "ready",
+  "status": "blocked",
   "core": {
     "subject": "Toussaint Louverture y el tronco del árbol de la libertad",
     "hook": "Lo subieron preso a un barco francés en 1802. Lo que dijo al llegar a bordo lo dejó escrito uno de los generales que lo combatían.",
@@ -77,5 +77,8 @@
     "facebook",
     "instagram",
     "threads"
+  ],
+  "blocked_reason": [
+    "variante 'gold' repetida: la ultima publicacion real (2026-10-25-extra85) tambien salio gold"
   ]
 }

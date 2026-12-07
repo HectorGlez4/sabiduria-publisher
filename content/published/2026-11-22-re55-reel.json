@@ -99,8 +99,14 @@
   "targets": [
     "facebook_reel"
   ],
-  "status": "ready",
+  "status": "published",
   "publish_at": "2026-11-23T02:26:00Z",
-  "results": {},
+  "results": {
+    "facebook_reel": {
+      "post_id": "1152620761021663",
+      "url": "/reel/1152620761021663/",
+      "published_at": "2026-12-07T11:49:53.544935+00:00"
+    }
+  },
   "reemision_de": "2026-10-07-extra81"
 }
