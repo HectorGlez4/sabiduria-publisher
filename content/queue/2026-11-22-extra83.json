@@ -2,7 +2,7 @@
   "id": "2026-11-22-extra83",
   "slot": "tarde",
   "pillar": "cita",
-  "status": "ready",
+  "status": "blocked",
   "core": {
     "subject": "San Martín y las máximas para Merceditas",
     "hook": "En el exilio belga, el general que cruzó los Andes escribió doce reglas para educar a su hija. La séptima habla de religión.",
@@ -89,7 +89,7 @@
       "encolada_en": "2026-12-06T11:23:15.310074+00:00"
     },
     "threads": {
-      "error": "HTTP 400 · code=190 subcode=0 · Error validating access token: Session has expired on Monday, 26-Oct-26 13:37:08 PDT. The current time is Sunday, 06-Dec-26 11:24:38 PST."
+      "error": "HTTP 400 · code=190 subcode=0 · Error validating access token: Session has expired on Monday, 26-Oct-26 13:37:08 PDT. The current time is Sunday, 06-Dec-26 17:56:51 PST."
     }
   },
   "targets": [
@@ -97,6 +97,9 @@
     "instagram",
     "threads"
   ],
-  "attempts": 2,
-  "last_attempt": "2026-12-06T19:24:38.699989+00:00"
+  "attempts": 3,
+  "last_attempt": "2026-12-07T01:56:51.608589+00:00",
+  "blocked_reason": [
+    "falló 3 veces en la plataforma; último error: threads: HTTP 400 · code=190 subcode=0 · Error validating access token: Session has expired on Monday, 26-Oct-26 13:37:08 PDT. The current time is Sunday, 06-Dec-26 17:56:51 PST."
+  ]
 }
