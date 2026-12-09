@@ -2,7 +2,7 @@
   "id": "2026-11-23-extra81",
   "slot": "tarde",
   "pillar": "cita",
-  "status": "ready",
+  "status": "blocked",
   "core": {
     "subject": "Marx y la undécima nota sobre Feuerbach",
     "hook": "La frase más citada de Marx no se publicó mientras vivió. Era una nota de cuaderno, y la versión que circula tiene una palabra que añadió Engels.",
@@ -103,5 +103,8 @@
     "facebook",
     "instagram",
     "threads"
+  ],
+  "blocked_reason": [
+    "variante 'gold' repetida: la ultima publicacion real (2026-10-25-extra85) tambien salio gold"
   ]
 }
