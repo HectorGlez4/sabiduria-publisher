@@ -2,7 +2,7 @@
   "id": "2026-11-23-re51-reel",
   "slot": "manana",
   "pillar": "figura",
-  "status": "ready",
+  "status": "published",
   "core": {
     "subject": "el diario de guerra de Yi Sun-sin",
     "hook": "Anotó casi todos los días de siete años de guerra. El último asiento es del día 17 del undécimo mes de 1598. Dos días después, una bala lo mató en el estrecho de Noryang.",
@@ -84,6 +84,12 @@
     "facebook_reel"
   ],
   "publish_at": "2026-11-23T17:26:00Z",
-  "results": {},
+  "results": {
+    "facebook_reel": {
+      "post_id": "29425405933791699",
+      "url": "/reel/29425405933791699/",
+      "published_at": "2026-12-10T04:22:06.496463+00:00"
+    }
+  },
   "reemision_de": "2026-09-18-extra91"
 }

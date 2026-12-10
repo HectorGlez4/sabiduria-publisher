@@ -93,10 +93,26 @@
     "El texto de la primera edición de Levavasseur: no se pudo consultar (Gallica devolvió 403 y Gutenberg 503). El cotejo es contra la edición de Michel Lévy de 1854."
   ],
   "publish_at": "2026-11-23T20:26:00Z",
-  "results": {},
+  "results": {
+    "facebook": {
+      "post_id": "100618132774413_1180100514814607",
+      "url": "https://www.facebook.com/874327782058550/posts/1180100514814607",
+      "published_at": "2026-12-10T05:06:21.409555+00:00"
+    },
+    "instagram": {
+      "via": "telefono",
+      "pendiente": true,
+      "encolada_en": "2026-12-10T05:06:21.410141+00:00"
+    },
+    "threads": {
+      "error": "HTTP 400 · code=190 subcode=0 · Error validating access token: Session has expired on Monday, 26-Oct-26 13:37:08 PDT. The current time is Wednesday, 09-Dec-26 21:06:21 PST."
+    }
+  },
   "targets": [
     "facebook",
     "instagram",
     "threads"
-  ]
+  ],
+  "attempts": 1,
+  "last_attempt": "2026-12-10T05:06:21.801523+00:00"
 }
