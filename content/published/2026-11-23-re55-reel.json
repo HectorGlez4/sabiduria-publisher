@@ -2,7 +2,7 @@
   "id": "2026-11-23-re55-reel",
   "slot": "tarde",
   "pillar": "cita",
-  "status": "ready",
+  "status": "published",
   "core": {
     "subject": "Chinua Achebe y el aceite de palma de las palabras",
     "hook": "La novela africana más leída del mundo estuvo meses arrumbada en un rincón de una agencia de mecanografía de Londres. Solo existía una copia, escrita a mano, y el autor ya había pagado por adelantado.",
@@ -84,6 +84,12 @@
     "facebook_reel"
   ],
   "publish_at": "2026-11-24T02:26:00Z",
-  "results": {},
+  "results": {
+    "facebook_reel": {
+      "post_id": "2204672200158707",
+      "url": "/reel/2204672200158707/",
+      "published_at": "2026-12-12T19:57:40.890254+00:00"
+    }
+  },
   "reemision_de": "2026-10-08-extra88"
 }
