@@ -2,7 +2,7 @@
   "id": "2026-11-23-re54-story",
   "slot": "manana",
   "pillar": "figura",
-  "status": "ready",
+  "status": "published",
   "core": {
     "subject": "Semmelweis y el cloruro de cal de 1847",
     "hook": "En 1823 el Hospital General de Viena mejoró la enseñanza: los estudiantes empezarían a aprender haciendo autopsias. La mortalidad de las parturientas pasó de cerca del uno por ciento al siete y medio. Nadie ató los dos hechos durante veinticuatro años.",
@@ -86,6 +86,19 @@
     "instagram_story"
   ],
   "publish_at": "2026-11-23T23:26:00Z",
-  "results": {},
+  "results": {
+    "facebook_story": {
+      "post_id": "1166582476267561",
+      "photo_id": "1182245994600059",
+      "url": null,
+      "caduca": "24h",
+      "published_at": "2026-12-12T04:46:43.773734+00:00"
+    },
+    "instagram_story": {
+      "via": "telefono",
+      "pendiente": true,
+      "encolada_en": "2026-12-12T04:46:43.774316+00:00"
+    }
+  },
   "reemision_de": "2026-09-18-extra92"
 }

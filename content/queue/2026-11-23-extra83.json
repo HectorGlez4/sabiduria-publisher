@@ -2,7 +2,7 @@
   "id": "2026-11-23-extra83",
   "slot": "tarde",
   "pillar": "cita",
-  "status": "ready",
+  "status": "blocked",
   "core": {
     "subject": "Kobayashi Issa y el mundo de rocío (1819)",
     "hook": "Issa sabía que todo pasa. El haiku que escribió al morir su hija termina justo donde esa certeza deja de servirle.",
@@ -97,5 +97,8 @@
     "facebook",
     "instagram",
     "threads"
+  ],
+  "blocked_reason": [
+    "variante 'gold' repetida: la ultima publicacion real (2026-10-25-extra85) tambien salio gold"
   ]
 }
