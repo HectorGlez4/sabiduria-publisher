@@ -2,7 +2,7 @@
   "id": "2026-11-23-extra84",
   "slot": "tarde",
   "pillar": "cita",
-  "status": "ready",
+  "status": "blocked",
   "core": {
     "subject": "Melville y la isla de Queequeg en Moby Dick",
     "hook": "La isla que según Melville no figura en ningún mapa tampoco tiene un nombre fijo dentro de su propio libro.",
@@ -100,7 +100,7 @@
       "encolada_en": "2026-12-12T20:19:46.503100+00:00"
     },
     "threads": {
-      "error": "HTTP 400 · code=190 subcode=0 · Error validating access token: Session has expired on Monday, 26-Oct-26 13:37:08 PDT. The current time is Sunday, 13-Dec-26 00:45:37 PST."
+      "error": "HTTP 400 · code=190 subcode=0 · Error validating access token: Session has expired on Monday, 26-Oct-26 13:37:08 PDT. The current time is Sunday, 13-Dec-26 17:08:53 PST."
     }
   },
   "targets": [
@@ -108,6 +108,9 @@
     "instagram",
     "threads"
   ],
-  "attempts": 2,
-  "last_attempt": "2026-12-13T08:45:37.958066+00:00"
+  "attempts": 3,
+  "last_attempt": "2026-12-14T01:08:53.808138+00:00",
+  "blocked_reason": [
+    "falló 3 veces en la plataforma; último error: threads: HTTP 400 · code=190 subcode=0 · Error validating access token: Session has expired on Monday, 26-Oct-26 13:37:08 PDT. The current time is Sunday, 13-Dec-26 17:08:53 PST."
+  ]
 }
