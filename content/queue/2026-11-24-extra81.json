@@ -2,7 +2,7 @@
   "id": "2026-11-24-extra81",
   "slot": "tarde",
   "pillar": "cita",
-  "status": "ready",
+  "status": "blocked",
   "core": {
     "subject": "Abigail Adams y la carta del 31 de marzo de 1776",
     "hook": "En 1776 una mujer pidió por carta a un legislador que no olvidara a las mujeres. Él le contestó que no podía sino reírse.",
@@ -104,7 +104,7 @@
       "encolada_en": "2026-12-15T12:51:26.011436+00:00"
     },
     "threads": {
-      "error": "HTTP 400 · code=190 subcode=0 · Error validating access token: Session has expired on Monday, 26-Oct-26 13:37:08 PDT. The current time is Tuesday, 15-Dec-26 22:40:53 PST."
+      "error": "HTTP 400 · code=190 subcode=0 · Error validating access token: Session has expired on Monday, 26-Oct-26 13:37:08 PDT. The current time is Wednesday, 16-Dec-26 10:09:02 PST."
     }
   },
   "targets": [
@@ -112,6 +112,9 @@
     "instagram",
     "threads"
   ],
-  "attempts": 2,
-  "last_attempt": "2026-12-16T06:40:53.278609+00:00"
+  "attempts": 3,
+  "last_attempt": "2026-12-16T18:09:02.555439+00:00",
+  "blocked_reason": [
+    "falló 3 veces en la plataforma; último error: threads: HTTP 400 · code=190 subcode=0 · Error validating access token: Session has expired on Monday, 26-Oct-26 13:37:08 PDT. The current time is Wednesday, 16-Dec-26 10:09:02 PST."
+  ]
 }
