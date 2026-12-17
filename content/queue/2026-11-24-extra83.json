@@ -79,10 +79,26 @@
     "Que la letrilla circuló manuscrita durante cuarenta y seis años como dato documentado de este poema concreto: lo verificado es general (su obra no se imprimió en vida). El cuerpo solo cuenta los años entre las dos fechas."
   ],
   "publish_at": "2026-11-25T01:26:00Z",
-  "results": {},
+  "results": {
+    "facebook": {
+      "post_id": "100618132774413_1187675314057127",
+      "url": "https://www.facebook.com/874327782058550/posts/1187675314057127",
+      "published_at": "2026-12-17T07:05:06.016107+00:00"
+    },
+    "instagram": {
+      "via": "telefono",
+      "pendiente": true,
+      "encolada_en": "2026-12-17T07:05:06.016746+00:00"
+    },
+    "threads": {
+      "error": "HTTP 400 · code=190 subcode=0 · Error validating access token: Session has expired on Monday, 26-Oct-26 13:37:08 PDT. The current time is Wednesday, 16-Dec-26 23:05:06 PST."
+    }
+  },
   "targets": [
     "facebook",
     "instagram",
     "threads"
-  ]
+  ],
+  "attempts": 1,
+  "last_attempt": "2026-12-17T07:05:06.192708+00:00"
 }

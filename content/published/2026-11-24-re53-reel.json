@@ -72,7 +72,13 @@
   "targets": [
     "facebook_reel"
   ],
-  "status": "ready",
-  "results": {},
+  "status": "published",
+  "results": {
+    "facebook_reel": {
+      "post_id": "1513310240902988",
+      "url": "/reel/1513310240902988/",
+      "published_at": "2026-12-17T06:20:48.201301+00:00"
+    }
+  },
   "reemision_de": "2026-08-24-noche"
 }
