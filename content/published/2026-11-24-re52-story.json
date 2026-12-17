@@ -83,9 +83,22 @@
     "Que la publicación de 1817 la hizo su nieto William Temple Franklin: lo da un resumen de búsqueda, sin fuente leída directamente. El copy dice solo «décadas después, con su correspondencia».",
     "Página exacta de Sparks (p. 410): procede de Wikipedia; no se consultó el volumen. La tarjeta cita volumen y año, no página."
   ],
-  "status": "ready",
+  "status": "published",
   "publish_at": "2026-11-24T19:26:00Z",
-  "results": {},
+  "results": {
+    "facebook_story": {
+      "post_id": "1527413212585880",
+      "photo_id": "1187421340749191",
+      "url": null,
+      "caduca": "24h",
+      "published_at": "2026-12-17T00:46:58.066857+00:00"
+    },
+    "instagram_story": {
+      "via": "telefono",
+      "pendiente": true,
+      "encolada_en": "2026-12-17T00:46:58.067402+00:00"
+    }
+  },
   "targets": [
     "facebook_story",
     "instagram_story"

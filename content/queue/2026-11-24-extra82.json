@@ -2,7 +2,7 @@
   "id": "2026-11-24-extra82",
   "slot": "tarde",
   "pillar": "cita",
-  "status": "ready",
+  "status": "blocked",
   "core": {
     "subject": "el Inca Garcilaso y el mundo que es uno solo (1609)",
     "hook": "Un mestizo del Cuzco le explicó a Europa, en 1609, que el «Nuevo Mundo» solo era nuevo para ella.",
@@ -90,5 +90,8 @@
     "facebook",
     "instagram",
     "threads"
+  ],
+  "blocked_reason": [
+    "variante 'gold' repetida: la ultima publicacion real (2026-10-25-extra85) tambien salio gold"
   ]
 }
