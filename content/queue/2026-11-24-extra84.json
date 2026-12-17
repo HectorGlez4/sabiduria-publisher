@@ -2,7 +2,7 @@
   "id": "2026-11-24-extra84",
   "slot": "tarde",
   "pillar": "cita",
-  "status": "ready",
+  "status": "blocked",
   "core": {
     "subject": "Bentham y la pregunta de si pueden sufrir (1789)",
     "hook": "En 1789 un jurista inglés cambió la pregunta. No importaba si los animales razonan o hablan. Importaba otra cosa.",
@@ -87,5 +87,8 @@
     "facebook",
     "instagram",
     "threads"
+  ],
+  "blocked_reason": [
+    "variante 'gold' repetida: la ultima publicacion real (2026-10-25-extra85) tambien salio gold"
   ]
 }

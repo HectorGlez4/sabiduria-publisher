@@ -2,7 +2,7 @@
   "id": "2026-11-24-re55-reel",
   "slot": "noche",
   "pillar": "civilizacion",
-  "status": "ready",
+  "status": "published",
   "core": {
     "subject": "los puquios de Nazca y sus ojos en espiral",
     "hook": "En el desierto de Nazca hay una obra de la misma gente que trazó las líneas. No se ve desde el aire, no representa nada y sigue funcionando: de los cuarenta y dos acueductos registrados, veintinueve todavía llevan agua.",
@@ -85,6 +85,12 @@
     "facebook_reel"
   ],
   "publish_at": "2026-11-25T02:26:00Z",
-  "results": {},
+  "results": {
+    "facebook_reel": {
+      "post_id": "1147530401376624",
+      "url": "/reel/1147530401376624/",
+      "published_at": "2026-12-17T22:58:04.145402+00:00"
+    }
+  },
   "reemision_de": "2026-09-18-extra93"
 }
