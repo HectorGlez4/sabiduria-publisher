@@ -2,7 +2,7 @@
   "id": "2026-11-25-extra81",
   "slot": "tarde",
   "pillar": "cita",
-  "status": "ready",
+  "status": "blocked",
   "core": {
     "subject": "Simónides y el epitafio de las Termópilas",
     "hook": "El epitafio más célebre de Grecia tiene dos versos. Heródoto, que lo copió, no dice quién lo escribió.",
@@ -80,5 +80,8 @@
     "facebook",
     "instagram",
     "threads"
+  ],
+  "blocked_reason": [
+    "variante 'gold' repetida: la ultima publicacion real (2026-10-25-extra85) tambien salio gold"
   ]
 }
