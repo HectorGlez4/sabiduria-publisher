@@ -81,10 +81,26 @@
     "natmus.dk (sin contenido sobre la estela), worldhistory.org y greekreporter.com (403), armand-dangour.com y classics.ox.ac.uk (404), allthatsinteresting.com (tiempo agotado): no cuentan como fuentes verificadas."
   ],
   "publish_at": "2026-11-25T20:26:00Z",
-  "results": {},
+  "results": {
+    "facebook": {
+      "post_id": "100618132774413_1189485243876134",
+      "url": "https://www.facebook.com/874327782058550/posts/1189485243876134",
+      "published_at": "2026-12-19T01:29:39.825635+00:00"
+    },
+    "instagram": {
+      "via": "telefono",
+      "pendiente": true,
+      "encolada_en": "2026-12-19T01:29:39.826188+00:00"
+    },
+    "threads": {
+      "error": "HTTP 400 · code=190 subcode=0 · Error validating access token: Session has expired on Monday, 26-Oct-26 13:37:08 PDT. The current time is Friday, 18-Dec-26 17:29:40 PST."
+    }
+  },
   "targets": [
     "facebook",
     "instagram",
     "threads"
-  ]
+  ],
+  "attempts": 1,
+  "last_attempt": "2026-12-19T01:29:40.042422+00:00"
 }

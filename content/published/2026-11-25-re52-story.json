@@ -2,7 +2,7 @@
   "id": "2026-11-25-re52-story",
   "slot": "tarde",
   "pillar": "cita",
-  "status": "ready",
+  "status": "published",
   "core": {
     "subject": "Blaise Pascal y las razones del corazón",
     "hook": "Se cita para disculpar un amor que no conviene. Pascal la escribió en una hoja de apuntes sobre cómo se llega a Dios, en el mismo legajo que la apuesta.",
@@ -80,6 +80,19 @@
     "instagram_story"
   ],
   "publish_at": "2026-11-25T19:26:00Z",
-  "results": {},
+  "results": {
+    "facebook_story": {
+      "post_id": "2599113133895621",
+      "photo_id": "1189472503877408",
+      "url": null,
+      "caduca": "24h",
+      "published_at": "2026-12-19T01:07:31.848913+00:00"
+    },
+    "instagram_story": {
+      "via": "telefono",
+      "pendiente": true,
+      "encolada_en": "2026-12-19T01:07:31.849519+00:00"
+    }
+  },
   "reemision_de": "2026-10-17-extra83"
 }

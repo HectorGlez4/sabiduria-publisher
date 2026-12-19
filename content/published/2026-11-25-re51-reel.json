@@ -2,7 +2,7 @@
   "id": "2026-11-25-re51-reel",
   "slot": "noche",
   "pillar": "civilizacion",
-  "status": "ready",
+  "status": "published",
   "core": {
     "subject": "Cahokia y el montículo de los Monjes",
     "hook": "La mayor ciudad al norte de México antes de 1492 llegó entera hasta nosotros. Todo menos su nombre.",
@@ -77,6 +77,12 @@
     "facebook_reel"
   ],
   "publish_at": "2026-11-25T17:26:00Z",
-  "results": {},
+  "results": {
+    "facebook_reel": {
+      "post_id": "1913096086528574",
+      "url": "/reel/1913096086528574/",
+      "published_at": "2026-12-19T00:45:23.937776+00:00"
+    }
+  },
   "reemision_de": "2026-09-18-extra94"
 }
