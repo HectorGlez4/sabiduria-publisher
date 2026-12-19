@@ -2,7 +2,7 @@
   "id": "2026-11-25-extra82",
   "slot": "tarde",
   "pillar": "cita",
-  "status": "ready",
+  "status": "blocked",
   "core": {
     "subject": "Sícilo y la canción grabada en su estela",
     "hook": "La canción completa más antigua que se conserva tiene cuatro versos. Está grabada en una columna de mármol, con la música encima de cada palabra.",
@@ -93,7 +93,7 @@
       "encolada_en": "2026-12-19T01:29:39.826188+00:00"
     },
     "threads": {
-      "error": "HTTP 400 · code=190 subcode=0 · Error validating access token: Session has expired on Monday, 26-Oct-26 13:37:08 PDT. The current time is Friday, 18-Dec-26 22:30:46 PST."
+      "error": "HTTP 400 · code=190 subcode=0 · Error validating access token: Session has expired on Monday, 26-Oct-26 13:37:08 PDT. The current time is Saturday, 19-Dec-26 05:24:51 PST."
     }
   },
   "targets": [
@@ -101,6 +101,9 @@
     "instagram",
     "threads"
   ],
-  "attempts": 2,
-  "last_attempt": "2026-12-19T06:30:46.431672+00:00"
+  "attempts": 3,
+  "last_attempt": "2026-12-19T13:24:51.988525+00:00",
+  "blocked_reason": [
+    "falló 3 veces en la plataforma; último error: threads: HTTP 400 · code=190 subcode=0 · Error validating access token: Session has expired on Monday, 26-Oct-26 13:37:08 PDT. The current time is Saturday, 19-Dec-26 05:24:51 PST."
+  ]
 }
