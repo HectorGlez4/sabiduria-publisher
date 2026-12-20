@@ -64,10 +64,26 @@
   ],
   "status": "ready",
   "publish_at": "2026-11-26T15:26:00Z",
-  "results": {},
+  "results": {
+    "facebook": {
+      "post_id": "100618132774413_1191320457025946",
+      "url": "https://www.facebook.com/874327782058550/posts/1191320457025946",
+      "published_at": "2026-12-20T18:39:02.107926+00:00"
+    },
+    "instagram": {
+      "via": "telefono",
+      "pendiente": true,
+      "encolada_en": "2026-12-20T18:39:02.108397+00:00"
+    },
+    "threads": {
+      "error": "HTTP 400 · code=190 subcode=0 · Error validating access token: Session has expired on Monday, 26-Oct-26 13:37:08 PDT. The current time is Sunday, 20-Dec-26 10:39:02 PST."
+    }
+  },
   "targets": [
     "facebook",
     "instagram",
     "threads"
-  ]
+  ],
+  "attempts": 1,
+  "last_attempt": "2026-12-20T18:39:02.457561+00:00"
 }
