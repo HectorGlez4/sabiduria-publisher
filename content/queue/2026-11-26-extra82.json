@@ -64,12 +64,15 @@
     "La traducción es propia (ye = «vosotros»/«ustedes»; aquí «sabéis», registro literario). No se atribuye a una edición en español.",
     "Presentar «belleza es verdad» como tesis personal de Keats sin matiz: es justo lo que la discusión de las comillas deja abierto."
   ],
-  "status": "ready",
+  "status": "blocked",
   "publish_at": "2026-11-26T20:26:00Z",
   "results": {},
   "targets": [
     "facebook",
     "instagram",
     "threads"
+  ],
+  "blocked_reason": [
+    "variante 'gold' repetida: la ultima publicacion real (2026-10-25-extra85) tambien salio gold"
   ]
 }
