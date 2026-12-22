@@ -77,7 +77,7 @@
       "encolada_en": "2026-12-21T20:02:03.923662+00:00"
     },
     "threads": {
-      "error": "HTTP 400 · code=190 subcode=0 · Error validating access token: Session has expired on Monday, 26-Oct-26 13:37:08 PDT. The current time is Monday, 21-Dec-26 12:02:04 PST."
+      "error": "HTTP 400 · code=190 subcode=0 · Error validating access token: Session has expired on Monday, 26-Oct-26 13:37:08 PDT. The current time is Monday, 21-Dec-26 17:39:49 PST."
     }
   },
   "targets": [
@@ -85,6 +85,6 @@
     "instagram",
     "threads"
   ],
-  "attempts": 1,
-  "last_attempt": "2026-12-21T20:02:04.207384+00:00"
+  "attempts": 2,
+  "last_attempt": "2026-12-22T01:39:49.051403+00:00"
 }
