@@ -63,7 +63,7 @@
     "Frases sueltas que circulan como «de Austen» sobre el matrimonio o la riqueza sin capítulo: no se han verificado; la cita usa solo la primera frase del capítulo I.",
     "La traducción es propia. Sabemos que las ediciones en español varían («tiene que estar buscando esposa», «necesita una esposa»); no se atribuye a ninguna edición concreta."
   ],
-  "status": "ready",
+  "status": "blocked",
   "publish_at": "2026-11-27T01:26:00Z",
   "results": {
     "facebook": {
@@ -77,7 +77,7 @@
       "encolada_en": "2026-12-21T20:02:03.923662+00:00"
     },
     "threads": {
-      "error": "HTTP 400 · code=190 subcode=0 · Error validating access token: Session has expired on Monday, 26-Oct-26 13:37:08 PDT. The current time is Monday, 21-Dec-26 17:39:49 PST."
+      "error": "HTTP 400 · code=190 subcode=0 · Error validating access token: Session has expired on Monday, 26-Oct-26 13:37:08 PDT. The current time is Tuesday, 22-Dec-26 01:13:52 PST."
     }
   },
   "targets": [
@@ -85,6 +85,9 @@
     "instagram",
     "threads"
   ],
-  "attempts": 2,
-  "last_attempt": "2026-12-22T01:39:49.051403+00:00"
+  "attempts": 3,
+  "last_attempt": "2026-12-22T09:13:52.863417+00:00",
+  "blocked_reason": [
+    "falló 3 veces en la plataforma; último error: threads: HTTP 400 · code=190 subcode=0 · Error validating access token: Session has expired on Monday, 26-Oct-26 13:37:08 PDT. The current time is Tuesday, 22-Dec-26 01:13:52 PST."
+  ]
 }
