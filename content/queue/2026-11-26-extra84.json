@@ -62,12 +62,15 @@
     "Versiones en prosa o «adaptadas» del cuarteto (Hold infinity in the palm of your hand): el texto de Wikipedia es el que se lee en las ediciones modernas; la traducción es propia.",
     "Cifra exacta de versos del poema (133 o 132): las fuentes leídas dan 133 versos sin cotejar; el cuerpo dice «más de cien»."
   ],
-  "status": "ready",
+  "status": "blocked",
   "publish_at": "2026-11-27T03:26:00Z",
   "results": {},
   "targets": [
     "facebook",
     "instagram",
     "threads"
+  ],
+  "blocked_reason": [
+    "variante 'gold' repetida: la ultima publicacion real (2026-10-25-extra85) tambien salio gold"
   ]
 }

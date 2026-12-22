@@ -2,7 +2,7 @@
   "id": "2026-11-26-re55-reel",
   "slot": "tarde",
   "pillar": "cita",
-  "status": "ready",
+  "status": "published",
   "core": {
     "subject": "Simone de Beauvoir: no se nace mujer",
     "hook": "La frase más citada del feminismo del siglo XX no abre el libro del que viene. Abre el segundo tomo, a mitad de obra, y es la primera línea de un razonamiento que casi nunca se cita entero.",
@@ -94,6 +94,12 @@
     "facebook_reel"
   ],
   "publish_at": "2026-11-27T02:26:00Z",
-  "results": {},
+  "results": {
+    "facebook_reel": {
+      "post_id": "1127822210239331",
+      "url": "/reel/1127822210239331/",
+      "published_at": "2026-12-22T17:01:51.119415+00:00"
+    }
+  },
   "reemision_de": "2026-09-09-extra81"
 }
