@@ -69,12 +69,15 @@
     "cualquier afirmación sobre que los niños chinos memorizan el poema (no se encontró fuente)",
     "el verso 3 con 黄 o 黃: la edición Siku imprime 黄 (variante); la grafía no se discute en la pieza"
   ],
-  "status": "ready",
+  "status": "blocked",
   "publish_at": "2026-11-27T15:26:00Z",
   "results": {},
   "targets": [
     "facebook",
     "instagram",
     "threads"
+  ],
+  "blocked_reason": [
+    "variante 'gold' repetida: la ultima publicacion real (2026-10-25-extra85) tambien salio gold"
   ]
 }
