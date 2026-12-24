@@ -1500,6 +1500,81 @@ def seccion_ritmos() -> None:
           f"sin transcripción útil, todo repartido ({r})")
 
 
+def seccion_papeles() -> None:
+    print("\n11. Papeles")
+    from labkit import narrado_papel as npa
+    from labkit import narrado_proyecto as np_
+    from PIL import ImageFont
+
+    cursiva = "lora-cursiva"
+    check(npa.ajustar("Nietzsche", 600, 70, 40, "nombre", 3) == 70, "un nombre corto va al tamaño máximo")
+    for nombre in ("Johann Wolfgang von Goethe", "Domingo Faustino Sarmiento"):
+        for fuente in ("lora", cursiva):
+            px = npa.ajustar(nombre, 600, 70, 40, "nombre", 3, fuente)
+            check(40 <= px < 70 and npa.ancho(nombre, px, fuente) <= 600 < npa.ancho(nombre, px + 1, fuente),
+                  f"«{nombre}» en {fuente}: el mayor tamaño que cabe ({px})")
+
+    # Cada fuente se mide con su peso y su eje: si se midiera la Regular, el texto se saldría del papel
+    texto = "La escribió Friedrich Nietzsche"
+    regular = ImageFont.truetype(str(np_.FUENTES / "Lora-Variable.ttf"), 100).getlength(texto)
+    check(npa.ancho(texto, 100) > regular * 1.03, "lora se mide en negrita (700), no en la Regular")
+    anchos = [npa.ancho(texto, 100, f) for f in ("lora", cursiva, "poppins")]
+    check(len({round(a) for a in anchos}) == 3 and npa.ancho(texto, 100) == anchos[0],
+          f"tres fuentes distintas y `lora` por defecto ({anchos})")
+
+    def falla(que: str, llamada, campo: str, escena: int, n: int) -> None:
+        try:
+            r = llamada()
+            check(False, f"{que}: NoCabe ({r})")
+        except np_.NoCabe as e:
+            check((e.campo, e.escena, e.n_caracteres) == (campo, escena, n) and 0 < e.maximo < n
+                  and f"escena {escena}" in str(e), f"{que}: NoCabe ({e})")
+
+    falla("nombre que no cabe en una línea", lambda: npa.ajustar("W" * 40, 600, 70, 40, "nombre", 4),
+          "nombre", 4, 40)
+
+    def respeta(que: str, texto: str, ancho_max: int, alto_max: int, px_max: int, px_min: int) -> None:
+        px, lineas = npa.parrafo(texto, ancho_max, alto_max, px_max, px_min, 1.17, "cita", 2)
+        check(px_min <= px <= px_max and " ".join(lineas).split() == texto.split(),
+              f"{que}: sin partir ni perder palabras ({px}, {lineas})")
+        check(all(npa.ancho(li, px) <= ancho_max for li in lineas) and len(lineas) * px * 1.17 <= alto_max,
+              f"{que}: respeta {ancho_max}×{alto_max}")
+
+    pregunta = json.loads((ROOT / "content" / "published" / "2026-10-17-extra82.json")
+                          .read_text(encoding="utf-8"))["core"]["question"]
+    respeta("pregunta de extra82", pregunta, 620, 230, 62, 44)
+    cita = ("Quien tiene un porqué para vivir soporta casi cualquier cómo, porque la espera de algo que "
+            "todavía está por hacerse sostiene al que ya no encuentra en el presente razón alguna para "
+            "seguir en pie un día.")[:200]
+    check(len(cita) == 200, "la cita de prueba mide 200 caracteres")
+    respeta("cita de 200 caracteres", cita, 600, 440, 70, 44)
+    check(npa.parrafo("Sé tú", 600, 440, 70, 44, 1.17, "cita", 2) == (70, ["Sé tú"]),
+          "un texto corto va al máximo en una línea")
+    largo = ("palabra " * 50).strip() + "s"
+    falla("texto de 400 caracteres", lambda: npa.parrafo(largo, 600, 440, 70, 44, 1.17, "cita", 2),
+          "cita", 2, 400)
+    falla("una palabra más ancha que la caja",
+          lambda: npa.parrafo("Un " + "M" * 30, 600, 440, 70, 44, 1.17, "pregunta", 7), "pregunta", 7, 33)
+
+    rotulos = ["Esta", "frase", "NO", "es de", "Viktor", "Frankl"]
+
+    def anchura(fila: list[int], textos: list[str], hueco: int = 14, margen: int = 36) -> float:
+        return sum(npa.ancho(textos[i], 78) + 2 * margen for i in fila) + hueco * (len(fila) - 1)
+
+    fs = npa.filas(rotulos, 78)
+    check([i for f in fs for i in f] == list(range(6)) and all(fs), f"filas: en orden y sin perder ninguno ({fs})")
+    check(all(anchura(f, rotulos) <= 610 for f in fs), "filas: ninguna pasa de 610 con sus papeles")
+    check(all(anchura(a + b[:1], rotulos) > 610 for a, b in zip(fs, fs[1:])),
+          "filas: cada una se llena antes de abrir otra")
+    justo = anchura([0, 1], rotulos)
+    check(npa.filas(rotulos[:2], 78, int(justo) + 1) == [[0, 1]]
+          and npa.filas(rotulos[:2], 78, int(justo) - 1) == [[0], [1]],
+          "filas: el hueco y los márgenes cuentan")
+    check(npa.filas(["de", "extraordinariamente", "sí"], 78) == [[0], [1], [2]],
+          "un rótulo más ancho que 610 va solo en su fila")
+    check(npa.filas([], 78) == [], "sin rótulos, sin filas")
+
+
 SECCIONES = [
     seccion_guion,
     seccion_pronuncia,
@@ -1511,6 +1586,7 @@ SECCIONES = [
     seccion_texto,
     seccion_collage,
     seccion_ritmos,
+    seccion_papeles,
 ]
 
 
