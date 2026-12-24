@@ -14,7 +14,7 @@ from difflib import SequenceMatcher
 from itertools import accumulate
 from typing import Callable
 
-from .narrado_guion import anos_en_palabras, clave
+from .narrado_guion import FUNCIONALES, anos_en_palabras, clave
 from .narrado_pronuncia import numero_en_palabras
 
 MINIMO_CASADO = 0.6      # con menos letras casadas, la transcripción no se usa
@@ -85,21 +85,35 @@ def de_escena(escena: dict, palabras: list[dict], tiempo: dict) -> dict:
             k = dichas.find(letras, k + 1)
         return k if k >= 0 else None
 
-    def situar(textos: list[str]) -> list[float]:
+    def primera_dicha(texto: str, desde: int) -> tuple[str, int | None]:
+        """La primera palabra no funcional del texto que la voz dice, y dónde."""
+        for palabra in texto.split():
+            letras = _letras(palabra)
+            if letras and palabra.strip(".,;:!?…¿¡\"'«»“”‘’()").lower() not in FUNCIONALES:
+                k = buscar(letras, desde)
+                if k is None:
+                    k = buscar(letras, 0)
+                if k is not None:
+                    return letras, k
+        return "", None
+
+    def situar(textos: list[str], por_palabra: bool = False) -> list[float]:
         nonlocal transcritos
         letras = [_letras(t) for t in textos]
         total = sum(map(len, letras))
         salida, cursor, previas = [], 0, 0
-        for una in letras:
-            k = buscar(una, cursor)
+        for texto, una in zip(textos, letras):
+            dicha, k = una, buscar(una, cursor)
             if k is None:
                 k = buscar(una, 0)
+            if k is None and por_palabra:       # un campo dicho a medias entra con esa palabra
+                dicha, k = primera_dicha(texto, cursor)
             if k is None:       # no está en la voz: su sitio es proporcional dentro de lo pedido
                 transcritos = False
                 salida.append(round(inicio + (fin - inicio) * previas / total, 3))
             else:
                 salida.append(segundo_de(k))
-                cursor = k + len(una)
+                cursor = k + len(dicha)
             previas += len(una)
         return salida
 
@@ -110,5 +124,5 @@ def de_escena(escena: dict, palabras: list[dict], tiempo: dict) -> dict:
     nombres = [c for c in CAMPOS_CON_INSTANTE if pantalla.get(c)]
     return {"rotulos": list(accumulate(situar(rotulos), max)),
             "palabras": list(accumulate(situar(marcadas), max)),
-            "campos": dict(zip(nombres, situar([pantalla[c] for c in nombres]))),
+            "campos": dict(zip(nombres, situar([pantalla[c] for c in nombres], por_palabra=True))),
             "transcritos": transcritos}

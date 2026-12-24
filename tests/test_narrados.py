@@ -1467,6 +1467,26 @@ def seccion_ritmos() -> None:
     check(not r["transcritos"] and set(c) == {"etiqueta", "nombre", "ano", "nota"}
           and 10 < c["nota"] < 16 and c["nota"] >= c["ano"],
           f"una nota que no se dice se reparte y lo avisa ({r})")
+    real = json.loads((ROOT / "experiments" / "media-lab" / "narrados" / "2026-08-23-tarde" / "guion.json")
+                      .read_text(encoding="utf-8"))["escenas"][3]
+    r = de(real)
+    check(real["voz"].startswith("Frankl la citó") and real["pantalla"]["nombre"] == "Viktor Frankl"
+          and r["transcritos"] and r["campos"] == {"etiqueta": 10.4, "nombre": 10.0, "ano": 11.6},
+          f"campo dicho a medias: entra con su primera palabra dicha que no es funcional ({r})")
+    funcional = copy.deepcopy(real)
+    funcional["pantalla"]["nota"] = "de noche"      # de la voz solo dice «de»
+    r = de(funcional)
+    check(not r["transcritos"] and r["campos"]["nota"] == 15.192,
+          f"una palabra funcional dicha no sitúa el campo: se reparte y lo avisa ({r})")
+    muda = copy.deepcopy(real)
+    muda["pantalla"]["nota"] = "Buchenwald"
+    r = de(muda)
+    check(not r["transcritos"] and r["campos"]["nombre"] == 10.0 and 12.4 < r["campos"]["nota"] < 16,
+          f"un campo sin ninguna palabra dicha se reparte y lo avisa ({r})")
+    a_medias = {"tipo": "texto", "voz": real["voz"], "pantalla": {"texto": "Viktor Frankl"}}
+    r = de(a_medias)
+    check(not r["transcritos"], f"la regla es solo de los campos, no de las palabras ({r})")
+
     r = de(g[1], "nada que ver")
     ts = r["palabras"]
     check(not r["transcritos"] and ts[0] == 10.0 and ts == sorted(ts) and ts[-1] < 16,
