@@ -1168,6 +1168,14 @@ def cmd_narrado(a) -> int:
     from labkit import narrado as nr
     if a.paso in PASOS_NARRADO_MOVIL:
         return _narrado_movil(a)
+    if a.paso == "figura":
+        from labkit import narrado_figuras as nf
+        datos = {"muestra": a.muestra, "tipo": a.tipo, "encuadre": a.encuadre, "persona": a.persona,
+                 "murio": a.murio, "prompt": a.prompt,
+                 "origen": f"Canva, generación de imagen, {datetime.now():%Y-%m-%d}"}
+        entrada = nf.anadir(LAB / "narrados" / "figuras", a.id, Path(a.imagen), datos)
+        emitir({"ok": True, "id": a.id, "figura": entrada})
+        return 0
     if a.paso == "elegir":
         try:
             emitir({"ok": True, **nr.elegir()})
@@ -1590,6 +1598,15 @@ def construir() -> argparse.ArgumentParser:
     p.set_defaults(func=cmd_narrado)
     ps = p.add_subparsers(dest="paso", required=True, metavar="paso")
     ps.add_parser("elegir", help="la primera pieza elegible")
+    q = ps.add_parser("figura", help="recortar una imagen de fondo verde y anotarla como figura, sin aprobar")
+    q.add_argument("--id", required=True, help="id de la figura nueva")
+    q.add_argument("--imagen", required=True, help="imagen original, sobre fondo verde liso")
+    q.add_argument("--muestra", required=True, help="qué muestra")
+    q.add_argument("--tipo", required=True, choices=("retrato", "silueta", "objeto"))
+    q.add_argument("--encuadre", required=True, choices=("medio", "entero"))
+    q.add_argument("--persona", default="", help="de quién es (retratos)")
+    q.add_argument("--murio", type=int, help="año de su muerte (retratos)")
+    q.add_argument("--prompt", default="", help="instrucciones con que se generó")
     q = ps.add_parser("construir", help="construir el mp4 de la pieza")
     q.add_argument("--pieza", help="id de la pieza")
     q.add_argument("--motor", default="kokoro", choices=("kokoro", "say"), help="motor de voz")

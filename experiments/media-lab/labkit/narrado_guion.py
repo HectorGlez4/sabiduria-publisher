@@ -1,13 +1,17 @@
 """
 Guion de un reel narrado: esquema y validador.
 
-Un guion es `{"pieza": id, "diseno": "papel|tinta|siena", "escenas": [...]}`. Cada escena lleva
+Un guion es `{"pieza": id, "diseno": "papel|tinta|siena|collage", "escenas": [...]}`. Cada escena lleva
 `tipo`, `voz` (lo que se dice) y `pantalla` (lo que se ve, según el tipo). Los años van en cifras
 («en 1888»); quien sintetiza la voz los expande. Cualquier otra cifra se escribe con letras.
 
 `validar` devuelve todos los problemas, no el primero; una lista vacía es un guion válido. Ni la voz
 ni la pantalla pueden traer nada que la pieza no contenga: ningún año ni nombre propio nuevo. La voz
 de la cita es `core.quote.text` y la de la pregunta `core.question`, palabra por palabra.
+
+Solo `collage` admite además, en la escena, `figura` (tachado, nombre_ano, texto), `figura_claro` y
+`figura_oscuro` (contraste), `decorado` y `tono`; y en la pantalla, `rotulos` (que juntos dicen la voz) y
+`destacar`. En él, `ano` es opcional en `nombre_ano`.
 
 Qué es un nombre (`clasificar`, la única definición, que usan también la compuerta de pronunciación,
 `para_la_voz` y la ida y vuelta): una palabra con mayúscula que no abre frase. Una palabra con
@@ -24,7 +28,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 TIPOS = ("tachado", "cita", "nombre_ano", "texto", "contraste", "pregunta")
-DISENOS = ("papel", "tinta", "siena")
+DISENOS = ("papel", "tinta", "siena", "collage")
 MIN_ESCENAS, MAX_ESCENAS = 5, 7
 
 CAMPOS = {
@@ -36,6 +40,14 @@ CAMPOS = {
     "pregunta": ("texto",),
 }
 OPCIONALES = {"nombre_ano": ("nota",)}
+
+# Lo que solo existe en collage.
+CON_FIGURA = ("tachado", "nombre_ano", "texto")
+CON_ROTULOS = ("tachado", "nombre_ano", "texto", "contraste")
+ESCENA_COLLAGE = ("figura", "figura_claro", "figura_oscuro", "decorado", "tono")
+PANTALLA_COLLAGE = ("rotulos", "destacar")
+DECORADOS = ("sol", "alambrada")
+TONOS = ("normal", "sobrio")
 
 _COMILLAS = "\"'«»“”‘’„‟`´"
 _PALABRA = re.compile(r"[^\W\d_]+")
@@ -233,10 +245,99 @@ def _problemas_voz(i: int, voz, texto_pieza: str, prohibidos: list, ctx: Context
     return _problemas_texto(f"escena {i}", voz, texto_pieza, prohibidos, ctx)
 
 
-def validar(guion: dict, pieza: dict, es_falsa_atribucion: bool) -> list[str]:
+def tono(escenas: list[dict], i: int) -> str:
+    """El tono de la escena `i` (desde 0). Un `texto` sin figura, decorado ni tono propios continúa el
+    decorado de la anterior y hereda su tono."""
+    while i > 0:
+        e = escenas[i]
+        if not isinstance(e, dict) or e.get("tipo") != "texto" or any(k in e for k in ("figura", "decorado", "tono")):
+            break
+        i -= 1
+    e = escenas[i]
+    return e.get("tono", "normal") if isinstance(e, dict) else "normal"
+
+
+def _lista_de_textos(valor) -> bool:
+    return isinstance(valor, list) and bool(valor) and all(isinstance(v, str) and v.strip() for v in valor)
+
+
+def _problemas_collage(escenas: list, i: int, texto_pieza: str, prohibidos: list, ctx: Contexto) -> list[str]:
+    """Los campos propios de collage de la escena `i` (desde 0), que ya se sabe de un tipo conocido."""
+    e = escenas[i]
+    tipo, pantalla = e["tipo"], e["pantalla"]
+    donde = f"escena {i + 1} ({tipo})"
+    problemas = []
+    admitidos = {"figura": CON_FIGURA, "figura_claro": ("contraste",), "figura_oscuro": ("contraste",),
+                 "decorado": CON_ROTULOS, "tono": TIPOS}
+    for campo, tipos in admitidos.items():
+        if campo not in e:
+            continue
+        if tipo not in tipos:
+            problemas.append(f"{donde}: {campo} no existe en este tipo")
+        elif campo.startswith("figura") and not (isinstance(e[campo], str) and e[campo].strip()):
+            problemas.append(f"{donde}: {campo} debe ser el id de una figura")
+    if "tono" in e and e["tono"] not in TONOS:
+        problemas.append(f"{donde}: tono {e['tono']!r} desconocido (uno de {', '.join(TONOS)})")
+    if "decorado" in e and tipo in CON_ROTULOS:
+        decorado = e["decorado"]
+        if not isinstance(decorado, list):
+            problemas.append(f"{donde}: decorado debe ser una lista")
+        else:
+            for d in decorado:
+                if d not in DECORADOS:
+                    problemas.append(f"{donde}: decorado {d!r} desconocido (uno de {', '.join(DECORADOS)})")
+            # La mitad oscura de un contraste se anima siempre como sobria.
+            if "alambrada" in decorado and tipo != "contraste" and tono(escenas, i) == "normal":
+                problemas.append(f"{donde}: alambrada solo se admite en tono sobrio o en un contraste")
+
+    rotulos = pantalla.get("rotulos")
+    rotulos_rotos = "rotulos" in pantalla and not _lista_de_textos(rotulos)
+    if "rotulos" in pantalla and tipo in CON_ROTULOS:
+        if rotulos_rotos:
+            problemas.append(f"{donde}: pantalla.rotulos debe ser una lista de textos")
+        else:
+            # Se comprueban seguidos, como se leen: un papelito que empieza a media frase no la abre.
+            # Las versales de énfasis («NO») de una palabra corriente no la vuelven un nombre.
+            seguidos = _PALABRA.sub(lambda m: m.group().lower() if m.group().isupper()
+                                    and m.group().lower() in FUNCIONALES | ctx.minusculas else m.group(),
+                                    " ".join(rotulos))
+            malos = _problemas_texto(f"{donde}: pantalla.rotulos", seguidos, texto_pieza, prohibidos, ctx)
+            problemas += malos
+            voz = e.get("voz")
+            # Con un rótulo ya señalado, no se añade que tampoco coincide con la voz.
+            if not malos and isinstance(voz, str) and clave(" ".join(rotulos)) != clave(voz):
+                problemas.append(f"{donde}: pantalla.rotulos no dice la voz palabra por palabra")
+        if tipo == "texto" and i == 0:
+            problemas.append(f"{donde}: pantalla.rotulos no puede abrir el reel: la portada lleva el texto completo")
+
+    # Con los rótulos rotos no hay con qué comparar `destacar`.
+    if "destacar" in pantalla and (tipo == "cita" or (tipo in CON_ROTULOS and not rotulos_rotos)):
+        destacar = pantalla["destacar"]
+        if not _lista_de_textos(destacar):
+            problemas.append(f"{donde}: pantalla.destacar debe ser una lista de textos")
+        else:
+            if tipo == "cita":
+                palabras = {clave(w) for w in str(pantalla.get("texto", "")).split()}
+                fuera = [d for d in destacar if not clave(d) or clave(d) not in palabras]
+                de = "no es una palabra de la cita"
+            else:
+                fuera = [d for d in destacar if not isinstance(rotulos, list) or d not in rotulos]
+                de = "no está en rotulos"
+            problemas += [f"{donde}: pantalla.destacar: «{d}» {de}" for d in fuera]
+    return problemas
+
+
+def _nombra_al_autor(nombre: str, autor: str) -> bool:
+    """El apellido (última palabra) del nombre está en el autor de la cita, sin contar tildes ni mayúsculas."""
+    palabras = _PALABRA.findall(nombre)
+    return bool(palabras) and clave(palabras[-1]) in {clave(w) for w in _PALABRA.findall(autor)}
+
+
+def validar(guion: dict, pieza: dict, es_falsa_atribucion: bool, etiqueta_arrancada: bool = False) -> list[str]:
     if not isinstance(guion, dict):
         return ["el guion debe ser un objeto"]
     problemas: list[str] = []
+    collage = guion.get("diseno") == "collage"
     if guion.get("diseno") not in DISENOS:
         problemas.append(f"diseno {guion.get('diseno')!r} desconocido (uno de {', '.join(DISENOS)})")
     escenas = guion.get("escenas")
@@ -249,6 +350,7 @@ def validar(guion: dict, pieza: dict, es_falsa_atribucion: bool) -> list[str]:
     prohibidos = pieza.get("do_not_use") or []
     core = pieza.get("core") or {}
     quote = (core.get("quote") or {}).get("text", "")
+    autor = str((core.get("quote") or {}).get("author", ""))
     pregunta = core.get("question", "")
     ctx = contexto(guion, pieza)
     tipos = []
@@ -268,14 +370,37 @@ def validar(guion: dict, pieza: dict, es_falsa_atribucion: bool) -> list[str]:
         if not isinstance(pantalla, dict):
             problemas.append(f"escena {i} ({tipo}): falta pantalla")
             continue
-        for campo in CAMPOS[tipo]:
+        requeridos = CAMPOS[tipo]
+        opcionales = OPCIONALES.get(tipo, ())
+        if collage and tipo == "nombre_ano":
+            requeridos = tuple(c for c in requeridos if c != "ano")
+            opcionales += ("ano",)
+            if "ano" in pantalla and not (isinstance(pantalla["ano"], str) and pantalla["ano"].strip()):
+                problemas.append(f"escena {i} ({tipo}): pantalla.ano, si está, debe ser un año en texto")
+        for campo in requeridos:
             if not isinstance(pantalla.get(campo), str) or not pantalla[campo].strip():
                 problemas.append(f"escena {i} ({tipo}): falta pantalla.{campo}")
-        permitidos = CAMPOS[tipo] + OPCIONALES.get(tipo, ())
+        permitidos = requeridos + opcionales
+        if collage:
+            permitidos += (("rotulos",) if tipo in CON_ROTULOS else ()) + \
+                          (("destacar",) if tipo in CON_ROTULOS + ("cita",) else ())
+        else:
+            for campo in [c for c in ESCENA_COLLAGE if c in e] + \
+                         [f"pantalla.{c}" for c in PANTALLA_COLLAGE if c in pantalla]:
+                problemas.append(f"escena {i} ({tipo}): {campo} solo en collage")
         for campo in pantalla:
-            if campo not in permitidos:
+            if campo not in permitidos and (collage or campo not in PANTALLA_COLLAGE):
                 problemas.append(f"escena {i} ({tipo}): pantalla.{campo} no existe en este tipo")
         problemas += _problemas_pantalla(i, tipo, pantalla, texto_pieza, prohibidos, ctx)
+        if collage:
+            problemas += _problemas_collage(escenas, i - 1, texto_pieza, prohibidos, ctx)
+        if collage and tipo == "tachado":
+            if not etiqueta_arrancada:
+                problemas.append(f"escena {i}: tachado en collage exige que la pieza esté en "
+                                 f"narrados/etiqueta_arrancada.json")
+            if isinstance(pantalla.get("nombre"), str) and _nombra_al_autor(pantalla["nombre"], autor):
+                problemas.append(f"escena {i}: el nombre arrancado sale en core.quote.author: "
+                                 f"no se puede tachar al autor de la cita")
         if tipo == "cita" and isinstance(pantalla.get("texto"), str):
             if _normalizar_cita(pantalla["texto"]) != _normalizar_cita(quote):
                 problemas.append(f"escena {i}: el texto de la cita difiere de core.quote.text")

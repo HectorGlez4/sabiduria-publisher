@@ -5,11 +5,15 @@ Pruebas de los reels narrados (experiments/media-lab/labkit/narrado_*.py).
 """
 from __future__ import annotations
 
+import contextlib
 import copy
+import hashlib
+import io
 import json
 import pathlib
 import sys
 import tempfile
+import time
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "experiments" / "media-lab"))
@@ -1161,6 +1165,185 @@ def seccion_texto() -> None:
           "sin escalados ni un segundo cambio de fondo")
 
 
+def _guion_collage() -> dict:
+    g = json.loads((ROOT / "experiments" / "media-lab" / "narrados" / "2026-08-23-tarde" / "guion.json")
+                   .read_text(encoding="utf-8"))
+    g["diseno"] = "collage"
+    e = g["escenas"]
+    e[0]["pantalla"].update(rotulos=["Esta", "frase", "NO", "es de", "Viktor", "Frankl"], destacar=["NO"])
+    e[1]["pantalla"]["destacar"] = ["porqué"]
+    e[2]["figura"] = "nietzsche-escritorio"
+    e[3].update(figura="hombre-maleta", decorado=["sol", "alambrada"], tono="sobrio")
+    e[4]["pantalla"]["rotulos"] = ["Al salir", "de los campos", "de concentración"]
+    e[5]["pantalla"]["rotulos"] = ["Una frase", "pensada en un escritorio", "y comprobada", "en el infierno"]
+    return g
+
+
+def seccion_collage() -> None:
+    print("\n9. Guion collage y figuras")
+    from labkit import narrado_figuras as nf
+    from labkit import narrado_guion as ng
+    from PIL import Image, ImageDraw
+
+    pieza = json.loads((ROOT / "content" / "published" / "2026-08-23-tarde.json").read_text(encoding="utf-8"))
+    papel = ng.cargar(ROOT / "experiments" / "media-lab" / "narrados" / "2026-08-23-tarde" / "guion.json")
+    ok = _guion_collage()
+
+    check(ng.validar(ok, pieza, True, True) == [], f"guion collage válido ({ng.validar(ok, pieza, True, True)})")
+    check(ng.validar(ok, pieza, True, False) != [], "tachado en collage exige estar en etiqueta_arrancada")
+    lista = ROOT / "experiments" / "media-lab" / "narrados" / "etiqueta_arrancada.json"
+    check(lista.exists() and json.loads(lista.read_text(encoding="utf-8")) == ["2026-08-23-tarde"],
+          "la lista de etiqueta arrancada empieza solo con 2026-08-23-tarde")
+
+    def uno(que: str, trozo: str, cambio, base=None) -> None:
+        g = copy.deepcopy(base or ok)
+        cambio(g["escenas"])
+        pr = ng.validar(g, pieza, True, True)
+        check(len(pr) == 1 and trozo in pr[0], f"{que}: un solo problema con «{trozo}» ({pr})")
+
+    uno("rótulos que no dicen la voz", "rotulos", lambda e: e[0]["pantalla"]["rotulos"].remove("frase"))
+    uno("destacar fuera de rótulos", "destacar", lambda e: e[0]["pantalla"].update(destacar=["nunca"]))
+    uno("destacar en cita fuera del texto", "destacar", lambda e: e[1]["pantalla"].update(destacar=["nunca"]))
+    uno("destacar que no es lista", "destacar", lambda e: e[0]["pantalla"].update(destacar="NO"))
+    uno("rótulos que no son lista", "rotulos", lambda e: e[0]["pantalla"].update(rotulos="Esta frase"))
+    uno("figura en papel", "solo en collage", lambda e: e[2].update(figura="nietzsche-escritorio"), papel)
+    for campo, valor in (("figura_claro", "x"), ("figura_oscuro", "x"), ("decorado", ["sol"]), ("tono", "sobrio")):
+        uno(f"{campo} en papel", "solo en collage", lambda e: e[5].update({campo: valor}), papel)
+    for campo, valor in (("rotulos", ["Una frase"]), ("destacar", ["frase"])):
+        uno(f"pantalla.{campo} en papel", "solo en collage",
+            lambda e: e[5]["pantalla"].update({campo: valor}), papel)
+    uno("figura en cita", "figura", lambda e: e[1].update(figura="nietzsche-escritorio"))
+    uno("figura en contraste", "figura", lambda e: e[5].update(figura="nietzsche-escritorio"))
+    uno("figura_claro fuera de contraste", "figura_claro", lambda e: e[2].update(figura_claro="hombre-maleta"))
+    uno("figura que no es un id", "figura", lambda e: e[2].update(figura=""))
+    uno("tono desconocido", "tono", lambda e: e[3].update(tono="alegre"))
+    uno("decorado desconocido", "volcan", lambda e: e[2].update(decorado=["volcan"]))
+    uno("alambrada en tono normal", "alambrada", lambda e: e[2].update(decorado=["alambrada"]))
+    uno("rótulo con un nombre inventado", "no aparece en la pieza",
+        lambda e: e[0]["pantalla"]["rotulos"].__setitem__(5, "Goethe"))
+    uno("nombre inventado en versales", "GOETHE",
+        lambda e: e[0]["pantalla"]["rotulos"].__setitem__(5, "GOETHE"))
+    uno("tachado al autor de la cita", "autor de la cita",
+        lambda e: e[0]["pantalla"].update(nombre="Friedrich Nietzsche"))
+    uno("rótulos en la portada de texto", "portada", lambda e: e.__setitem__(0, {
+        "tipo": "texto", "voz": e[0]["voz"],
+        "pantalla": {"texto": "Esta frase", "rotulos": e[0]["pantalla"]["rotulos"]}}))
+    uno("año que no es texto", "pantalla.ano", lambda e: e[2]["pantalla"].update(ano=1888))
+
+    sin_ano = copy.deepcopy(ok)
+    del sin_ano["escenas"][2]["pantalla"]["ano"]
+    sin_ano_papel = copy.deepcopy(papel)
+    del sin_ano_papel["escenas"][2]["pantalla"]["ano"]
+    check(ng.validar(sin_ano, pieza, True, True) == [], "nombre_ano sin ano vale en collage")
+    check(ng.validar(sin_ano_papel, pieza, True) != [], "y sigue siendo obligatorio en papel")
+    contraste_alambrada = copy.deepcopy(ok)
+    contraste_alambrada["escenas"][5]["decorado"] = ["alambrada"]
+    check(ng.validar(contraste_alambrada, pieza, True, True) == [], "alambrada en contraste sin tono sobrio")
+    check(ng.tono(ok["escenas"], 4) == "sobrio", "texto hereda el tono de la escena anterior")
+    check(ng.tono(ok["escenas"], 3) == "sobrio" and ng.tono(ok["escenas"], 5) == "normal",
+          "cada escena tiene su tono; por defecto, normal")
+    propio = copy.deepcopy(ok["escenas"])
+    propio[4]["decorado"] = ["sol"]
+    check(ng.tono(propio, 4) == "normal", "un texto con decorado propio no hereda")
+
+    # Figuras
+    with tempfile.TemporaryDirectory() as d:
+        carpeta = pathlib.Path(d)
+        (carpeta / "a.webp").write_bytes(b"figura")
+        entrada = {"archivo": "a.webp", "muestra": "x", "tipo": "retrato", "encuadre": "medio", "persona": "X",
+                   "murio": 1900, "origen": "x", "prompt": "x", "sha256": hashlib.sha256(b"figura").hexdigest(),
+                   "aprobada_por": "usuario", "fecha": "2026-12-23"}
+        guion = {"escenas": [{"figura": "fig-a"}, {"figura_claro": "fig-a", "figura_oscuro": "fig-a"}]}
+
+        def con(**cambios):
+            (carpeta / "figuras.json").write_text(json.dumps({"fig-a": {**entrada, **cambios}}), encoding="utf-8")
+            return nf.problemas(guion, carpeta)
+
+        check(nf.usadas(ok) == ["nietzsche-escritorio", "hombre-maleta"], "usadas, en orden")
+        check(nf.usadas(guion) == ["fig-a"], "usadas, sin repetir")
+        check(con() == [], "figura válida")
+        check(con(murio=1925) == [], "retrato de quien murió hace 101 años")
+        check(con(tipo="silueta", murio=None) == [], "una silueta no pide año de muerte")
+        for que, cambios in (("sin aprobar", {"aprobada_por": ""}), ("sha256 distinto", {"sha256": "0" * 64}),
+                             ("archivo que falta", {"archivo": "no.webp"}),
+                             ("retrato muerto hace 100 años", {"murio": 1926}),
+                             ("retrato sin año de muerte", {"murio": None})):
+            pr = con(**cambios)
+            check(len(pr) == 1 and "fig-a" in pr[0], f"{que}: un problema con el id ({pr})")
+        con()
+        pr = nf.problemas({"escenas": [{"figura": "otra"}]}, carpeta)
+        check(len(pr) == 1 and "otra" in pr[0], f"id ausente: un problema con el id ({pr})")
+        check(nf.problemas(papel, carpeta / "no-hay") == [], "sin figuras no hay nada que exigir")
+
+        # Recorte: verde con un círculo rojo, dentro una franja turquesa y otra oscura, y una mota suelta
+        verde = Image.new("RGB", (400, 600), (46, 231, 114))
+        dib = ImageDraw.Draw(verde)
+        dib.ellipse((100, 150, 299, 449), fill=(200, 30, 30))
+        dib.rectangle((150, 250, 249, 269), fill=(150, 215, 200))
+        dib.rectangle((150, 300, 249, 319), fill=(40, 100, 96))
+        dib.rectangle((360, 40, 367, 47), fill=(200, 30, 30))
+        fuente = carpeta / "verde.png"
+        verde.save(fuente)
+        r = nf.recortar(fuente)
+        w, h = r.size
+        check(r.mode == "RGBA" and all(r.getpixel(p)[3] == 0 for p in
+                                       ((0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1))), "esquinas transparentes")
+        check(r.getpixel((w // 2, h // 2))[3] == 255, "centro opaco")
+        check(w <= 205 and h <= 305, f"la mota queda fuera y se recorta al contenido ({r.size})")
+        claro = r.getpixel((100, 110))
+        check(max(claro[:3]) - min(claro[:3]) <= 8, f"el tinte turquesa claro se neutraliza ({claro})")
+        check(r.getpixel((100, 160))[:3] == (40, 100, 96), f"lo oscuro no cambia ({r.getpixel((100, 160))})")
+        grande = Image.new("RGB", (1400, 2000), (46, 231, 114))
+        ImageDraw.Draw(grande).rectangle((300, 100, 1099, 1899), fill=(90, 60, 50))
+        grande.save(carpeta / "grande.png")
+        inicio = time.monotonic()
+        alto = nf.recortar(carpeta / "grande.png").height
+        check(alto == 1600 and time.monotonic() - inicio < 10, f"reduce a 1600 px de alto en menos de 10 s ({alto})")
+        try:
+            Image.new("RGB", (80, 80), (90, 90, 90)).save(carpeta / "gris.png")
+            nf.recortar(carpeta / "gris.png")
+            check(False, "sin fondo verde: ValueError")
+        except ValueError:
+            check(True, "sin fondo verde: ValueError")
+
+        nueva = carpeta / "nueva"
+        datos = {"muestra": "un círculo", "tipo": "objeto", "encuadre": "entero", "persona": "", "murio": None,
+                 "origen": "prueba", "prompt": "", "aprobada_por": "usuario", "aprobado_por": "usuario"}
+        e = nf.anadir(nueva, "circulo", fuente, datos)
+        check(e["aprobada_por"] == "" and nf.cargar(nueva) == {"circulo": e} and "aprobado_por" not in e,
+              "anadir deja aprobada_por vacío aunque datos lo traiga")
+        check(set(e) == set(entrada) and e["sha256"] == hashlib.sha256((nueva / e["archivo"]).read_bytes()).hexdigest(),
+              "entrada completa, con el sha256 del archivo")
+        for malo in ("circulo", "../fuera"):
+            try:
+                nf.anadir(nueva, malo, fuente, datos)
+                check(False, f"anadir rechaza el id {malo}")
+            except ValueError:
+                check(True, f"anadir rechaza el id {malo}")
+
+        import lab
+        original = lab.LAB
+        lab.LAB = carpeta / "lab"
+        try:
+            args = ["narrado", "figura", "--id", "circulo", "--imagen", str(fuente), "--muestra", "un círculo",
+                    "--tipo", "objeto", "--encuadre", "entero"]
+            salidas = []
+            for _ in range(2):
+                a = lab.construir().parse_args(args)
+                buf = io.StringIO()
+                with contextlib.redirect_stdout(buf):
+                    try:
+                        codigo = a.func(a)
+                    except ValueError:
+                        codigo = 2  # `main` convierte ValueError en salida 2
+                salidas.append((codigo, buf.getvalue()))
+        finally:
+            lab.LAB = original
+        check(salidas[0][0] == 0 and json.loads(salidas[0][1])["figura"]["aprobada_por"] == "",
+              "lab.py narrado figura emite la entrada sin aprobar")
+        check(salidas[1][0] == 2, "lab.py narrado figura: salida 2 si el id ya existe")
+
+
 SECCIONES = [
     seccion_guion,
     seccion_pronuncia,
@@ -1170,6 +1353,7 @@ SECCIONES = [
     seccion_candidatas,
     seccion_construir,
     seccion_texto,
+    seccion_collage,
 ]
 
 
