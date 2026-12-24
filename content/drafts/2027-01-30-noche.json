@@ -1,0 +1,59 @@
+{
+  "id": "2027-01-30-noche",
+  "slot": "noche",
+  "pillar": "civilizacion",
+  "core": {
+    "subject": "Sigiriya y los visitantes que rayaron el muro espejo",
+    "hook": "En Sri Lanka hay un muro del siglo V donde los visitantes rayaron sus poemas durante siglos. Hoy son un tesoro de la lengua cingalesa.",
+    "body": [
+      "Sigiriya es una roca con un palacio en la cima. La tradición lo atribuye al rey Kashyapa, que gobernó entre 477 y 495. Junto al camino de subida corría un muro de ladrillo cubierto de yeso blanco, tan pulido que reflejaba a quien pasaba. Lo llaman el muro espejo.",
+      "Tras la muerte del rey, la capital se abandonó. Pero la gente siguió subiendo a mirar las mujeres pintadas en la roca, y escribió en el muro lo que sentía al verlas. La mayor parte de esos textos son de los siglos VIII al X, y muchos son poemas dirigidos a ellas.",
+      "En 1956 el arqueólogo Senarat Paranavitana publicó 685, en dos volúmenes. Más tarde, Benille Priyanka leyó otros 800. Se calcula que hay unos 1800, y que cerca de 300 ya no se pueden leer.",
+      "Un palacio hecho para un solo hombre terminó guardando la voz de cientos de desconocidos. Hoy está prohibido escribir en el muro, para proteger lo que otros escribieron."
+    ],
+    "question": "¿Qué dejaríamos escrito para alguien que pasara dentro de mil años?"
+  },
+  "card": {
+    "renderer": "text_card",
+    "variant": "gold",
+    "title": "El muro espejo",
+    "subtitle": "Sigiriya, Sri Lanka, siglos VIII al X",
+    "body": "Un rey hizo pulir un muro hasta que reflejara. Cuando el palacio quedó abandonado, los visitantes lo llenaron de versos a las mujeres pintadas en la roca. Se han leído cerca de 1500."
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": ["#Sigiriya", "#SriLanka", "#Arqueologia"],
+    "extended": ["#Historia", "#Poesia", "#Civilizaciones", "#Asia", "#Patrimonio"]
+  },
+  "sources": [
+    {
+      "claim": "Paranavitana publicó 685 registros en dos volúmenes de Oxford University Press en 1956; Priyanka leyó 800 inéditos; hay unos 1800 en total y unos 300 ilegibles; la mayoría son de los siglos VIII al X y se dirigen a las figuras femeninas.",
+      "source": "Senake Bandaranayake, reseña en The Sunday Times (Sri Lanka), 5 de septiembre de 2010",
+      "url": "https://sundaytimes.lk/100905/Plus/plus_19.html"
+    },
+    {
+      "claim": "La mayor parte de los grafitos son de los siglos VIII al X, en su mayoría poemas dirigidos a las figuras femeninas; Paranavitana publicó cerca de 700 en los años cincuenta y Priyanka unos 820 más.",
+      "source": "The Sunday Times (Sri Lanka), 10 de febrero de 2008",
+      "url": "https://www.sundaytimes.lk/080210/Plus/plus000021.html"
+    },
+    {
+      "claim": "Sigiri Graffiti, being Sinhalese Verses of the Eighth, Ninth, and Tenth Centuries, de S. Paranavitana, en dos volúmenes (visto el título y la ficha; reseña completa no accesible).",
+      "source": "C. E. Godakumbura, Journal of the Royal Asiatic Society 89, 1957, pp. 133-138",
+      "url": "https://www.cambridge.org/core/journals/journal-of-the-royal-asiatic-society/article/abs/sigiri-graffiti-being-sinhalese-verses-of-the-eighth-ninth-and-tenth-centuries-archaeological-survey-of-ceylon-by-s-paranavitana-vol-i-introduction-and-plates-pp-ccxxi-55-plates-vol-ii-texts-and-translation-with-notes-and-glossary-472-pages-10-10s/3470CFDA91FB95902CD680884AC25734"
+    },
+    {
+      "claim": "Kashyapa reinó de 477 a 495; el muro es de ladrillo con yeso blanco muy pulido, tan reflectante que el rey podía verse en él; la capital se abandonó a su muerte; escribir en el muro está prohibido.",
+      "source": "Wikipedia (en), Sigiriya",
+      "url": "https://en.wikipedia.org/wiki/Sigiriya"
+    }
+  ],
+  "do_not_use": [
+    "El verso de Budal («como todos los demás escribieron poemas, yo no lo hice»): es muy citable, pero solo aparece en Wikipedia como traducción aproximada; ni una búsqueda específica lo encontró en otro sitio.",
+    "Que el muro sea de porcelana: lo dice New World Encyclopedia y contradice a las demás fuentes, que hablan de ladrillo y yeso.",
+    "Que varios versos sean obra de mujeres: la autoría femenina está discutida, porque podrían ser hombres con seudónimo.",
+    "Que Kashyapa construyera Sigiriya como hecho indiscutido: hay teorías que la atribuyen a su padre Dhatusena o a una comunidad budista; se dice «la tradición lo atribuye».",
+    "Que el sitio quedara vacío tras el rey: hubo un monasterio budista hasta el siglo XIII o XIV; lo que se abandonó fue la capital.",
+    "Que los grafitos sean todos del siglo V o VI: hay unos pocos tempranos, pero la mayoría son de los siglos VIII al X."
+  ],
+  "status": "draft"
+}

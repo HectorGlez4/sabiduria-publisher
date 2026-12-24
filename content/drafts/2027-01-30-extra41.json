@@ -1,0 +1,70 @@
+{
+  "id": "2027-01-30-extra41",
+  "slot": "noche",
+  "pillar": "cita",
+  "core": {
+    "subject": "Ono no Komachi y el sueño del Kokinshū 552",
+    "hook": "Hace más de mil cien años, una poeta japonesa escribió en treinta y una sílabas la queja de quien despierta demasiado pronto.",
+    "body": [
+      "El poema es de Ono no Komachi, que vivió en el siglo IX. Lleva el número 552 del Kokinshū, la antología imperial japonesa reunida hacia el año 905, y está en el segundo de los libros dedicados al amor.",
+      "En japonés dice: «Omoitsutsu / nureba ya hito no / mietsuramu / yume to shiriseba / samezaramashi o». Primero duda: ¿lo vio porque se durmió pensando en él? Después lamenta: de haber sabido que era un sueño, no habría despertado.",
+      "El siguiente poema de la serie también es suyo. En él cuenta que, desde que vio en un sueño ligero a quien amaba, empezó a confiar en los sueños.",
+      "De su vida no se sabe casi nada con certeza. La leyenda le inventó amantes, una vejez de mendiga y una calavera en el campo. Lo que quedó de ella son los poemas."
+    ],
+    "question": "¿De qué sueño no habríamos querido despertar?",
+    "quote": {
+      "text": "Me dormí pensando en él: ¿sería por eso que lo vi? De haber sabido que era un sueño, no habría despertado.",
+      "author": "Ono no Komachi",
+      "work": "Kokinshū, libro XII, poema 552 (hacia 905)",
+      "attribution_verified": true
+    }
+  },
+  "card": {
+    "renderer": "quote_card",
+    "variant": "gold",
+    "title": "Ono no Komachi",
+    "subtitle": "Kokinshū, poema 552",
+    "body": "Me dormí pensando en él: ¿sería por eso que lo vi? De haber sabido que era un sueño, no habría despertado."
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": ["#OnoNoKomachi", "#PoesiaJaponesa", "#Waka"],
+    "extended": ["#Citas", "#Japon", "#Poesia", "#Suenos", "#Literatura"]
+  },
+  "sources": [
+    {
+      "claim": "El poema 552 está en el libro XII (Amor 2) del Kokinshū, sin tema declarado y atribuido a Ono no Komachi; los números 553 y 554 también llevan su nombre.",
+      "source": "Wikisource (ja), 古今和歌集/巻十二",
+      "url": "https://ja.wikisource.org/wiki/古今和歌集/巻十二"
+    },
+    {
+      "claim": "Paráfrasis moderna del 552: quizá la persona apareció porque se durmió pensando en ella; de haber sabido que era un sueño, no habría despertado. En el 553, desde que vio en un sueño ligero a quien amaba empezó a confiar en los sueños.",
+      "source": "Yamatouta (asahi-net), página de Ono no Komachi, en japonés",
+      "url": "https://www.asahi-net.or.jp/~sg2h-ymst/yamatouta/sennin/komati.html"
+    },
+    {
+      "claim": "Texto romanizado del poema y traducción de Donald Keene en Anthology of Japanese Literature (1955), p. 78: «Had I known it was a dream, I should never have wakened».",
+      "source": "Wikiquote (en), Ono no Komachi",
+      "url": "https://en.wikiquote.org/wiki/Ono_no_Komachi"
+    },
+    {
+      "claim": "Casi nada de su vida se sabe con certeza; las leyendas incluyen amantes, la vejez de mendiga y la calavera en el campo; estuvo activa hacia mediados del siglo IX.",
+      "source": "Wikipedia (en), Ono no Komachi",
+      "url": "https://en.wikipedia.org/wiki/Ono_no_Komachi"
+    },
+    {
+      "claim": "El Kokinshū se publicó hacia 905 bajo el emperador Daigo, compilado por cuatro poetas encabezados por Ki no Tsurayuki.",
+      "source": "Wikipedia (en), Kokin Wakashū",
+      "url": "https://en.wikipedia.org/wiki/Kokin_Wakash%C5%AB"
+    }
+  ],
+  "do_not_use": [
+    "Las versiones de Michael R. Burch que circulan en webs de poesía: él mismo las llama traducciones libres y añaden ideas que no están en el original.",
+    "Las leyendas de Komachi (el pretendiente de las cien noches, la vejez de mendiga, la calavera) como biografía: son posteriores; solo se mencionan como leyenda.",
+    "Fechas exactas de nacimiento y muerte (825-900): son aproximadas y sin fuente firme; solo se dice «siglo IX».",
+    "Lo que el prefacio de Ki no Tsurayuki dice de su estilo: no se pudo leer el pasaje con fiabilidad.",
+    "Que el japonés diga «él»: la palabra es «hito», persona, sin género; el pronombre es una decisión de esta traducción, que es propia.",
+    "Que los tres poemas 552-554 nombren el sueño: el 554 habla de dormir con la ropa del revés y no contiene la palabra."
+  ],
+  "status": "draft"
+}

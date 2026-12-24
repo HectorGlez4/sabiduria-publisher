@@ -1,0 +1,68 @@
+{
+  "id": "2027-01-30-manana",
+  "slot": "manana",
+  "pillar": "figura",
+  "core": {
+    "subject": "Nellie Bly y la otra viajera de 1889",
+    "hook": "Nellie Bly llevaba más de un mes dando la vuelta al mundo cuando, en una oficina de Hong Kong, le dijeron que iba perdiendo una carrera que no sabía que corría.",
+    "body": [
+      "Salió de Hoboken, hacia el este, el 14 de noviembre de 1889 a las 9:40 de la mañana. Había prometido a su editor completar el viaje en setenta y cinco días, menos que los ochenta de la novela de Julio Verne.",
+      "Ese mismo día, la revista Cosmopolitan envió a otra periodista, Elizabeth Bisland, en sentido contrario. Le avisaron con unas seis horas. Al principio se negó: tenía invitados a cenar y nada que ponerse.",
+      "Bly lo supo en Hong Kong. Un empleado de la naviera le dijo que la otra mujer iba a ganar y que había pasado por allí tres días antes. Ella cuenta en su libro lo que contestó: «No estoy compitiendo con nadie. No competiría».",
+      "Llegó a Jersey City el 25 de enero de 1890, tras 72 días, 6 horas y 11 minutos. Bisland desembarcó en Nueva York el 30 de enero, con 76 días y medio. También ella había bajado de los ochenta. A una la recibieron miles de personas y cañonazos. A la otra casi nadie la recuerda."
+    ],
+    "question": "¿Cuántas segundas llegadas merecían también un nombre?"
+  },
+  "card": {
+    "renderer": "text_card",
+    "variant": "gold",
+    "title": "La otra viajera",
+    "subtitle": "Nellie Bly y Elizabeth Bisland, 1889-1890",
+    "body": "Salieron el mismo día, en sentidos opuestos. Nellie Bly dio la vuelta al mundo en 72 días. Elizabeth Bisland, en 76 y medio. Las dos bajaron de los ochenta de Verne. Solo una pasó a la historia."
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": ["#NellieBly", "#ElizabethBisland", "#Historia"],
+    "extended": ["#Periodismo", "#MujeresEnLaHistoria", "#JulioVerne", "#SigloXIX", "#Viajes"]
+  },
+  "sources": [
+    {
+      "claim": "En la oficina de la naviera en Hong Kong le dicen «the other woman; she is going to win. She left here three days ago»; Bly responde que prometió a su editor dar la vuelta en setenta y cinco días y «I am not racing with anyone. I would not race».",
+      "source": "Nellie Bly, Around the World in Seventy-Two Days (1890), cap. XII, Wikisource",
+      "url": "https://en.wikisource.org/wiki/Around_the_World_in_Seventy-Two_Days/Chapter_XII"
+    },
+    {
+      "claim": "Llegada a Jersey City: estación con miles de personas y cañones en la Battery y Fort Greene.",
+      "source": "Nellie Bly, Around the World in Seventy-Two Days (1890), cap. XVII, Wikisource",
+      "url": "https://en.wikisource.org/wiki/Around_the_World_in_Seventy-Two_Days/Chapter_XVII"
+    },
+    {
+      "claim": "Bisland salió el mismo 14 de noviembre en sentido opuesto, unas seis horas después de recibir el aviso; primero se negó por los invitados a cenar y por no tener qué ponerse; tardó setenta y seis días.",
+      "source": "Matthew Goodman, «Elizabeth Bisland's Race Around the World», The Public Domain Review",
+      "url": "https://publicdomainreview.org/essay/elizabeth-bislands-race-around-the-world"
+    },
+    {
+      "claim": "Bly zarpó de Hoboken en el Augusta Victoria el 14 de noviembre de 1889 a las 9:40; Bisland salió a las seis de la tarde hacia Chicago.",
+      "source": "Senator John Heinz History Center, Nellie Bly: Around the World",
+      "url": "https://www.heinzhistorycenter.org/learn/women-forging-the-way/nellie-bly/"
+    },
+    {
+      "claim": "Bly llegó a Jersey City el 25 de enero de 1890 a las 15:51, tras 72 días, 6 horas y 11 minutos.",
+      "source": "Wikipedia (en), Around the World in Seventy-Two Days",
+      "url": "https://en.wikipedia.org/wiki/Around_the_World_in_Seventy-Two_Days"
+    },
+    {
+      "claim": "Bisland llegó a Manhattan el 30 de enero de 1890, con un total de 76 días y medio.",
+      "source": "Wikipedia (en), Elizabeth Bisland",
+      "url": "https://en.wikipedia.org/wiki/Elizabeth_Bisland"
+    }
+  ],
+  "do_not_use": [
+    "Que Bisland perdiera porque la engañaron sobre el vapor Ems en Southampton: solo lo cuenta Wikipedia, y ella misma dice que no se sabe si hubo engaño deliberado.",
+    "Que Bly supiera desde el principio que competía: según su propio libro se enteró en Hong Kong.",
+    "Que el empleado nombrara a Bisland: el capítulo XII no da el nombre de la otra mujer.",
+    "Que el récord de Bly durara años: Wikipedia dice que George Francis Train lo bajó a 67 días pocos meses después; no se contrastó con otra fuente, por eso no va en el cuerpo.",
+    "El año del libro de Bisland, In Seven Stages: las fuentes dan 1890 y 1891."
+  ],
+  "status": "draft"
+}

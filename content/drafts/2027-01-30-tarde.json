@@ -1,0 +1,64 @@
+{
+  "id": "2027-01-30-tarde",
+  "slot": "tarde",
+  "pillar": "cita",
+  "core": {
+    "subject": "Christina Rossetti y el soneto Remember (1862)",
+    "hook": "Un soneto que empieza pidiendo «recuérdame» termina dando permiso para olvidar.",
+    "body": [
+      "Christina Rossetti escribió «Remember» hacia 1849, antes de cumplir los veinte. Lo publicó en 1862, en su libro Goblin Market and Other Poems.",
+      "Quien habla se dirige a la persona amada y le pide que la recuerde cuando haya muerto. La palabra «remember» aparece cinco veces en catorce versos. En los ocho primeros es un ruego.",
+      "En el noveno el poema gira: «Yet if you should forget me for a while», «Pero si me olvidaras por un tiempo». No hay reproche. Pide que no haya pena.",
+      "Los dos últimos versos dicen: «Better by far you should forget and smile / Than that you should remember and be sad». La última vez que aparece la palabra «recordar», ya no es una petición. Es lo que ella está dispuesta a perder."
+    ],
+    "question": "¿A quién le daríamos permiso para olvidarnos?",
+    "quote": {
+      "text": "Es mucho mejor que olvides y sonrías\na que recuerdes y estés triste.",
+      "author": "Christina Rossetti",
+      "work": "«Remember», en Goblin Market and Other Poems (1862)",
+      "attribution_verified": true
+    }
+  },
+  "card": {
+    "renderer": "quote_card",
+    "variant": "gold",
+    "title": "Christina Rossetti",
+    "subtitle": "Remember, 1862",
+    "body": "Es mucho mejor que olvides y sonrías a que recuerdes y estés triste."
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": ["#ChristinaRossetti", "#Poesia", "#Memoria"],
+    "extended": ["#Citas", "#LiteraturaInglesa", "#Duelo", "#SigloXIX", "#Soneto"]
+  },
+  "sources": [
+    {
+      "claim": "Versos 13-14 en la primera edición: «Better by far you should forget and smile / Than that you should remember and be sad.»",
+      "source": "Wikisource, Goblin Market and Other Poems (1862), «Remember», transcripción de la 1.ª edición",
+      "url": "https://en.wikisource.org/wiki/Goblin_Market_and_Other_Poems_(1862)/Remember"
+    },
+    {
+      "claim": "Texto completo del soneto: el verso 9 es «Yet if you should forget me for a while»; «remember» aparece en los versos 1, 5, 7, 10 y 14; publicado en Goblin Market and other Poems (Cambridge: Macmillan, 1862).",
+      "source": "Representative Poetry Online, Universidad de Toronto",
+      "url": "https://rpo.library.utoronto.ca/content/remember"
+    },
+    {
+      "claim": "Escrito en 1849, cuando la autora era todavía adolescente, y no publicado hasta 1862, en Goblin Market and Other Poems.",
+      "source": "Interesting Literature, A Short Analysis of Christina Rossetti's «Remember»",
+      "url": "https://interestingliterature.com/2016/01/a-short-analysis-of-christina-rossettis-remember/"
+    },
+    {
+      "claim": "Rossetti nació en 1830, murió en 1894 y publicó Goblin Market and Other Poems en 1862.",
+      "source": "The Victorian Web, cronología de Christina Rossetti",
+      "url": "https://victorianweb.org/authors/crossetti/rossettitl.html"
+    }
+  ],
+  "do_not_use": [
+    "La fecha exacta del 25 de julio de 1849: ninguna página consultada la confirma; solo se afirma «hacia 1849».",
+    "Que el poema esté dirigido a James Collinson, con quien estuvo prometida de 1848 a 1850: las fechas coinciden, pero ninguna fuente leída lo prueba.",
+    "Presentar la frase como consejo de autoayuda sobre superar una ruptura: en el poema habla alguien que piensa en su propia muerte.",
+    "Atribuir la versión en español a una edición publicada: es traducción propia, hecha para esta pieza desde el texto de 1862.",
+    "Traducir «que me olvides»: los versos finales no llevan el pronombre; el original dice «forget» y «remember» a secas."
+  ],
+  "status": "draft"
+}
