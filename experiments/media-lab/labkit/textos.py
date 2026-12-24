@@ -40,6 +40,8 @@ TEXTOS: dict[str, dict[str, str]] = {
         "recomenzar": "Recommencer",
         "suprimir": "Supprimer",
         # Reel de vídeo propio (sonda del 22 nov, narrados/sonda-movil-2026-11-22.md)
+        "galeria": "Galerie",  # content-desc de `gallery_preview_button`, en la cámara
+        "destino_reel": "REEL",  # content-desc de `cam_dest_clips`, en la tira de la cámara
         "inicio": "Home",  # content-desc de la pestaña `feed_tab`
         "nuevo_reel": "Nouveau reel",  # título de la galería y de la pantalla de detalles
         "miniatura_video": "Miniature de la vidéo",  # en la descripción de una casilla de vídeo de la galería

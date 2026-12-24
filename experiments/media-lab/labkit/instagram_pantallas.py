@@ -130,8 +130,8 @@ def hoja_abierta(xml: str) -> str | None:
     return None
 
 
-def fecha_miniatura(desc: str) -> datetime | None:
-    """Fecha de «… du 14 septembre 2026 10:39» (hora local de Madrid) en UTC."""
+def fecha_miniatura(desc: str, zona: ZoneInfo = ZONA_LOCAL) -> datetime | None:
+    """Fecha de «… du 14 septembre 2026 10:39» (hora local del teléfono, `zona`) en UTC."""
     m = _FECHA.search(desc)
     if not m:
         return None
@@ -140,7 +140,7 @@ def fecha_miniatura(desc: str) -> datetime | None:
     if numero_mes is None:
         return None
     try:
-        local = datetime(int(anio), numero_mes, int(dia), int(hora), int(minuto), tzinfo=ZONA_LOCAL)
+        local = datetime(int(anio), numero_mes, int(dia), int(hora), int(minuto), tzinfo=zona)
     except ValueError:
         return None
     return local.astimezone(timezone.utc)
@@ -153,9 +153,10 @@ def seleccion_unica(xml: str) -> dict | None:
     return sel[0] if len(sel) == 1 else None
 
 
-def miniatura_coincide(desc: str, subido_en: datetime, tolerancia_min: int = 3) -> bool:
+def miniatura_coincide(desc: str, subido_en: datetime, tolerancia_min: int = 3,
+                       zona: ZoneInfo = ZONA_LOCAL) -> bool:
     """La miniatura lleva la hora de la subida (precisión de minuto, con tolerancia)."""
-    fecha = fecha_miniatura(desc)
+    fecha = fecha_miniatura(desc, zona)
     if fecha is None or subido_en.tzinfo is None:
         return False
     return abs(fecha - subido_en) <= timedelta(minutes=tolerancia_min)

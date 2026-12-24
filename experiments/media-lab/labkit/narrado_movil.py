@@ -22,6 +22,8 @@ import re
 from datetime import datetime, timezone
 from pathlib import Path
 
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+
 from labkit import instagram_pantallas as ip
 from labkit import narrado, narrado_pie, pantalla, pasos, reloj, telefono, textos
 from labkit import sitio_instagram as si
@@ -37,6 +39,9 @@ exigir_cuenta = si.exigir_cuenta
 # resource-id (sin el paquete) de cada control, medidos en la sonda del 22 nov
 ID_INICIO = "feed_tab"
 ID_CREAR = "action_bar_left_button"
+ID_OBTURADOR = "camera_shutter_button"
+ID_GALERIA_CAMARA = "gallery_preview_button"
+ID_DESTINO_REEL = "cam_dest_clips"
 ID_TITULO_GALERIA = "gallery_title_text"
 ID_MINIATURA = "gallery_grid_item_thumbnail"
 ID_ETIQUETA = "gallery_grid_item_label"
@@ -108,7 +113,17 @@ def _etiqueta_de(lista: list[dict], i: int) -> str | None:
     return etiquetas[0] if len(etiquetas) == 1 else None
 
 
-def elegir_miniatura(xml: str, subido_en: str, duracion_ms: int) -> dict:
+def zona_del_telefono() -> ZoneInfo:
+    """La zona horaria del teléfono: la galería pone las horas en ella (24 dic: el teléfono estaba en México, no en
+    Madrid, y ninguna casilla casaba). Si no se lee o no existe, PantallaInesperada: no se supone ninguna."""
+    nombre = telefono.shell("getprop persist.sys.timezone").strip()
+    try:
+        return ZoneInfo(nombre)
+    except (ValueError, OSError, ZoneInfoNotFoundError) as e:
+        raise PantallaInesperada(f"zona horaria del teléfono ilegible: {nombre!r}") from e
+
+
+def elegir_miniatura(xml: str, subido_en: str, duracion_ms: int, zona: ZoneInfo = ip.ZONA_LOCAL) -> dict:
     """La única casilla de la galería que es el vídeo subido: descripción de vídeo con una hora (local
     del teléfono, ver `ip.miniatura_coincide`) a un minuto como mucho de `subido_en`, y su propia etiqueta
     de duración igual a `etiqueta_duracion(duracion_ms)`. Nunca «la primera casilla»: la sonda vio otro
@@ -121,7 +136,7 @@ def elegir_miniatura(xml: str, subido_en: str, duracion_ms: int) -> dict:
     casan = [n for i, n in enumerate(lista)
              if n["package"] == IG and n["resource_id"] == f"{IG}:id/{ID_MINIATURA}"
              and _t("miniatura_video") in n["desc"]
-             and ip.miniatura_coincide(n["desc"], momento, tolerancia_min=TOLERANCIA_MIN)
+             and ip.miniatura_coincide(n["desc"], momento, tolerancia_min=TOLERANCIA_MIN, zona=zona)
              and _etiqueta_de(lista, i) == duracion]
     if len(casan) != 1:
         error = MiniaturaAusente if not casan else PantallaInesperada
@@ -132,6 +147,11 @@ def elegir_miniatura(xml: str, subido_en: str, duracion_ms: int) -> dict:
 
 def _es_galeria(xml: str) -> bool:
     return bool(_por_id(xml, ID_TITULO_GALERIA))
+
+
+def _es_camara(xml: str) -> bool:
+    """La cámara de Instagram, sin galería: el obturador y la tira de destinos."""
+    return not _es_galeria(xml) and bool(_por_id(xml, ID_OBTURADOR)) and bool(_por_id(xml, ID_DESTINO_REEL))
 
 
 def _es_galeria_reel(xml: str) -> bool:
@@ -202,11 +222,14 @@ def abrir(pieza_id: str, ev: Path, raiz: Path | None = None) -> dict:
     «Nouveau reel» → la casilla del vídeo → editor → «Suivant» → detalles."""
     estado = _estado_en(pieza_id, ("subido",), raiz)
     pasos.exigir_listo()
+    zona = zona_del_telefono()
     exigir_cuenta(CUENTA)
     perfil, antes = _publicaciones_del_perfil()
-    portada = _ir_a_la_portada(perfil)
-    _abrir_galeria(portada)
-    casilla, galeria = _miniatura_estable(estado["subido_en"], estado["duracion_ms"])
+    if _por_id(perfil, ID_INICIO):
+        _abrir_galeria(_ir_a_la_portada(perfil))
+    else:
+        _abrir_galeria_por_enlace()
+    casilla, galeria = _miniatura_estable(estado["subido_en"], estado["duracion_ms"], zona)
     pasos.tocar(casilla, galeria)
     editor = pasos.esperar_que(_es_editor, "el editor del reel", app="instagram")
     pasos.tocar(_unico(editor, ID_SIGUIENTE, desc=_t("siguiente")), editor)
@@ -230,18 +253,42 @@ def _ir_a_la_portada(perfil: str) -> str:
     return pasos.esperar_que(_es_portada, f"la portada con «{_t('crear')}»", app="instagram")
 
 
-def _abrir_galeria(portada: str) -> str:
-    """Toca «Créer» en la portada y espera la galería. Si abre en otro destino, se para: este paso no
-    cambia de destino."""
-    pasos.tocar(_unico(portada, ID_CREAR, desc=_t("crear")), portada)
-    galeria = pasos.esperar_que(_es_galeria, "la galería", app="instagram")
+def _abrir_camara_reels() -> None:
+    telefono.shell(f"am start -a android.intent.action.VIEW -d instagram://reels-camera -p {IG}")
+
+
+def _abrir_galeria_por_enlace() -> str:
+    """Desde el 24 dic el perfil abierto por enlace sale sin la barra de abajo, y en la portada el vídeo que se
+    reproduce solo no deja volcar la pantalla. Se abre la cámara de Reels por su enlace, con Instagram recién cerrado
+    (en caliente el enlace no la abre), y de ahí la galería. La cuenta ya se comprobó y cerrar la app no la cambia."""
+    pasos.exigir_listo()
+    telefono.forzar_cierre(IG)
+    _abrir_camara_reels()
+    camara = pasos.esperar_que(_es_camara, "la cámara de Reels", app="instagram")
+    pasos.tocar(_unico(camara, ID_GALERIA_CAMARA, desc=_t("galeria")), camara)
+    return _exigir_galeria_reel(pasos.esperar_que(_es_galeria, "la galería desde la cámara", app="instagram"))
+
+
+def _exigir_galeria_reel(galeria: str) -> str:
     if not _es_galeria_reel(galeria):
         titulo = [n["texto"] for n in _por_id(galeria, ID_TITULO_GALERIA)]
         raise PantallaInesperada(f"la galería abrió en {titulo}, no en «{_t('nuevo_reel')}»: no se cambia de destino")
     return galeria
 
 
-def _miniatura_estable(subido_en: str, duracion_ms: int) -> tuple[dict, str]:
+def _abrir_galeria(portada: str) -> str:
+    """Toca «Créer» en la portada y espera la galería. Si sale la cámara (24 dic: «Créer» abre en STORY), elige
+    «REEL» en la tira de destinos, que lleva a la galería; el obturador no se toca nunca. Si la galería abre en otro
+    destino, se para."""
+    pasos.tocar(_unico(portada, ID_CREAR, desc=_t("crear")), portada)
+    galeria = pasos.esperar_que(lambda x: _es_galeria(x) or _es_camara(x), "la galería", app="instagram")
+    if _es_camara(galeria):
+        pasos.tocar(_unico(galeria, ID_DESTINO_REEL, desc=_t("destino_reel")), galeria)
+        galeria = pasos.esperar_que(_es_galeria, "la galería tras elegir «REEL»", app="instagram")
+    return _exigir_galeria_reel(galeria)
+
+
+def _miniatura_estable(subido_en: str, duracion_ms: int, zona: ZoneInfo) -> tuple[dict, str]:
     """(casilla, volcado) cuando varios volcados frescos seguidos muestran la misma casilla del vídeo en
     el mismo sitio: tocar con un volcado atrasado abriría otro vídeo. Dos que casan paran en el acto."""
     ultimo: list[str] = []
@@ -250,7 +297,7 @@ def _miniatura_estable(subido_en: str, duracion_ms: int) -> tuple[dict, str]:
         if not _es_galeria_reel(xml):
             return None
         try:
-            n = elegir_miniatura(xml, subido_en, duracion_ms)
+            n = elegir_miniatura(xml, subido_en, duracion_ms, zona)
         except MiniaturaAusente as e:
             ultimo[:] = [str(e)]
             return None
@@ -262,7 +309,7 @@ def _miniatura_estable(subido_en: str, duracion_ms: int) -> tuple[dict, str]:
         if ultimo:
             raise MiniaturaAusente(f"{e}; {ultimo[0]}") from e
         raise
-    return elegir_miniatura(xml, subido_en, duracion_ms), xml
+    return elegir_miniatura(xml, subido_en, duracion_ms, zona), xml
 
 
 # ---------------------------------------------------------------- pie: lectura pura de la pantalla de detalles

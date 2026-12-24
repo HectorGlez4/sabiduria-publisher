@@ -420,12 +420,13 @@ def con_cuenta(sim: MovilSimulado, llamadas: list):
 
 def correr_abrir(sim: MovilSimulado, raiz: pathlib.Path, ev: pathlib.Path, llamadas: list):
     from labkit import narrado_movil as nm
-    original = nm.exigir_cuenta
+    original, original_zona = nm.exigir_cuenta, nm.zona_del_telefono
     nm.exigir_cuenta = con_cuenta(sim, llamadas)
+    nm.zona_del_telefono = lambda: nm.ip.ZONA_LOCAL
     try:
         return con_telefono_simulado(sim, lambda: nm.abrir(PIEZA, ev, raiz=raiz))
     finally:
-        nm.exigir_cuenta = original
+        nm.exigir_cuenta, nm.zona_del_telefono = original, original_zona
 
 
 def seccion_miniatura() -> None:
@@ -452,6 +453,20 @@ def seccion_miniatura() -> None:
           "dentro de un minuto de la hora de la casilla, casa")
     check(lanza(PantallaInesperada, nm.elegir_miniatura, galeria, "2026-11-22T13:31:30+00:00", DURACION_MS),
           "a más de un minuto: no casa")
+    from zoneinfo import ZoneInfo
+    mexico = ZoneInfo("America/Mexico_City")
+    check(nm.elegir_miniatura(galeria, "2026-11-22T20:30:40+00:00", DURACION_MS, mexico)["desc"] == m["desc"]
+          and lanza(PantallaInesperada, nm.elegir_miniatura, galeria, SUBIDO_EN, DURACION_MS, mexico),
+          "la hora de la casilla se lee en la zona del teléfono (México)")
+    shell = telefono.shell
+    try:
+        telefono.shell = lambda *a, **k: "America/Mexico_City\n"
+        check(nm.zona_del_telefono() == mexico, "la zona sale del teléfono")
+        for mala in ("", "No/Existe", "../x"):
+            telefono.shell = lambda *a, **k: mala
+            check(lanza(PantallaInesperada, nm.zona_del_telefono), f"zona {mala!r}: se para, no supone ninguna")
+    finally:
+        telefono.shell = shell
     foto = galeria.replace("Miniature de la vidéo du 22 novembre", "Miniature de la photo du 22 novembre")
     check(lanza(PantallaInesperada, nm.elegir_miniatura, foto, SUBIDO_EN, DURACION_MS), "una foto de esa hora no cuenta")
     sin_etiqueta = galeria.replace('text="0:28" resource-id="com.instagram.android:id/gallery_grid_item_label"',
@@ -563,6 +578,54 @@ def seccion_abrir() -> None:
         res, err = correr_abrir(sim, raiz, ev, cuentas)
         check(isinstance(err, PantallaInesperada) and sim.toques == [],
               f"sin recuento de publicaciones legible: se para sin tocar ({err!r})")
+
+    # 24 dic: «Créer» abre la cámara en STORY; se elige «REEL» y nunca se toca el obturador.
+    camara = jerarquia(
+        nodo_xml("[433,1770][647,1984]", desc="Obturateur", extra=con_id("camera_shutter_button", 'clickable="true"')),
+        nodo_xml("[0,2031][191,2205]", desc="Galerie", extra=con_id("gallery_preview_button", 'clickable="true"')),
+        nodo_xml("[199,2073][440,2168]", texto="PUBLIER", desc="PUBLIER", extra=con_id("cam_dest_feed", 'clickable="true"')),
+        nodo_xml("[440,2073][639,2169]", texto="STORY", desc="STORY", extra=con_id("cam_dest_story", 'clickable="true"')),
+        nodo_xml("[639,2073][797,2168]", texto="REEL", desc="REEL", extra=con_id("cam_dest_clips", 'clickable="true"')),
+        alto=2340)
+    toque_reel = centro_de(camara, "cam_dest_clips")
+    with tempfile.TemporaryDirectory() as d:
+        raiz, ev, cuentas = preparado(d), pathlib.Path(d) / "ev", []
+        sim = escenario(camara=camara)
+        sim.transiciones[("inicio", toque_crear)] = "camara"
+        sim.transiciones[("camara", toque_reel)] = "galeria"
+        res, err = correr_abrir(sim, raiz, ev, cuentas)
+        check(err is None and sim.toques == [toque_tab, toque_crear, toque_reel, (540, 876), toque_suivant],
+              f"«Créer» abre la cámara: elige «REEL» y sigue ({err!r}, {sim.toques})")
+        sim = escenario(camara=camara)
+        narrado.guardar_estado_movil(PIEZA, {**narrado.estado_movil(PIEZA, raiz), "paso": "subido"}, raiz)
+        sim.transiciones[("inicio", toque_crear)] = "camara"
+        res, err = correr_abrir(sim, raiz, ev, cuentas)
+        check(isinstance(err, PantallaInesperada) and sim.toques == [toque_tab, toque_crear, toque_reel],
+              f"si «REEL» no lleva a la galería, se para sin insistir ({err!r}, {sim.toques})")
+
+    # 24 dic: el perfil abierto por enlace sale sin la barra de abajo: cámara de Reels por enlace → «Galerie».
+    from labkit import narrado_movil as nm
+    toque_galerie = centro_de(camara, "gallery_preview_button")
+    sin_barra = xml_perfil_movil().replace(FEED_TAB, "").replace(PROFILE_TAB, "")
+    otro_destino = fixture("03-crear.xml").replace('text="Nouveau reel"', 'text="Nouvelle publication"')
+    for galeria, toques in ((fixture("03-crear.xml"), [toque_galerie, (540, 876), toque_suivant]),
+                            (otro_destino, [toque_galerie])):
+        with tempfile.TemporaryDirectory() as d:
+            raiz, ev, cuentas = preparado(d), pathlib.Path(d) / "ev", []
+            sim = MovilSimulado({**escenario().pantallas, "perfil": sin_barra, "camara": camara, "galeria": galeria},
+                                "reels", [("camara", toque_galerie, "galeria"),
+                                          *[(o, c, z) for (o, c), z in escenario().transiciones.items() if o != "perfil"]])
+            orden: list[str] = []
+            sim.forzar_cierre = lambda paquete: orden.append(f"cerrar:{paquete}")
+            original = nm._abrir_camara_reels
+            nm._abrir_camara_reels = lambda: (orden.append("enlace"), sim.ir("camara"))
+            try:
+                res, err = correr_abrir(sim, raiz, ev, cuentas)
+            finally:
+                nm._abrir_camara_reels = original
+            check(cuentas == ["sabiduriabolsillo"] and orden == [f"cerrar:{IG}", "enlace"] and sim.toques == toques,
+                  f"perfil sin barra: cuenta, cerrar, enlace y {len(toques)} toque(s) ({orden}, {sim.toques})")
+            check((err is None) == (len(toques) == 3), f"perfil sin barra: {'llega a detalles' if len(toques) == 3 else 'otro destino, se para'} ({err!r})")
 
     with tempfile.TemporaryDirectory() as d:
         raiz, ev, cuentas = preparado(d), pathlib.Path(d) / "ev", []
