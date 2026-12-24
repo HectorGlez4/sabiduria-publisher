@@ -859,7 +859,8 @@ def seccion_construir() -> None:
 
             return nr.Herramientas(sintetizar=sintetizar, mezclar=mezclar, transcribir=transcribir,
                                    chequeo=lambda proyecto: [], render=render, fotogramas=fotogramas,
-                                   audio_ok=lambda mp4, fin: list(self.problemas_audio))
+                                   audio_ok=lambda mp4, fin: list(self.problemas_audio),
+                                   recortar_audio=lambda mp4, hasta, destino: mp4)
 
     # 1. nombres sin aprobar: se para antes de sintetizar
     with tempfile.TemporaryDirectory() as d:
@@ -2101,6 +2102,291 @@ def seccion_efectos() -> None:
                   f"{que}: con efectos sigue en -16 LUFS ({medido['lufs']:.1f}, pico {medido['pico']:.1f})")
 
 
+def seccion_construir_collage() -> None:
+    print("\n14. construir en collage")
+    import shutil
+    import subprocess
+    from pathlib import Path
+    import labkit.narrado as nr
+    from labkit import narrado_chequeos as nc
+    from labkit import narrado_voz as nv
+    from PIL import Image
+
+    PID = "2026-08-23-tarde"
+    lab = ROOT / "experiments" / "media-lab" / "narrados"
+    guion = _guion_collage()
+    escenas = guion["escenas"]
+    tipos = [e["tipo"] for e in escenas]
+    pieza = json.loads((ROOT / "content" / "published" / f"{PID}.json").read_text(encoding="utf-8"))
+    aprobada = {n: {"dicho": n, "aprobado_por": "ensayo", "fecha": "2026-11-20"}
+                for n in ("Frankl", "Friedrich", "Nietzsche", "Viktor")}
+
+    def raiz_falsa(d: Path, g: dict = guion, lista: tuple = (PID,), sin_aprobar: str = "") -> Path:
+        (d / "content" / "published").mkdir(parents=True)
+        (d / "content" / "published" / f"{PID}.json").write_text(json.dumps(pieza), encoding="utf-8")
+        carpeta = d / "experiments" / "media-lab" / "narrados"
+        (carpeta / PID).mkdir(parents=True)
+        (carpeta / "candidatas.json").write_text(json.dumps([PID]), encoding="utf-8")
+        (carpeta / "etiqueta_arrancada.json").write_text(json.dumps(list(lista)), encoding="utf-8")
+        (carpeta / PID / "guion.json").write_text(json.dumps(g), encoding="utf-8")
+        shutil.copytree(lab / "figuras", carpeta / "figuras")
+        if sin_aprobar:     # solo se le quita la aprobación a una copia
+            manifiesto = json.loads((carpeta / "figuras" / "figuras.json").read_text(encoding="utf-8"))
+            manifiesto[sin_aprobar]["aprobada_por"] = ""
+            (carpeta / "figuras" / "figuras.json").write_text(json.dumps(manifiesto), encoding="utf-8")
+        return d
+
+    class Falsas:
+        def __init__(self, g: dict = guion, mal_oidas: tuple = ()):
+            self.escenas, self.mal_oidas = g["escenas"], mal_oidas
+            self.sintetizadas, self.orden, self.duraciones = [], [], []
+            self.segundos = self.inicios = self.efectos = self.recorte = self.medido = None
+
+        def herramientas(self, **cambios):
+            def sintetizar(frase, salida, motor="kokoro"):
+                self.sintetizadas.append(frase)
+                Path(salida).parent.mkdir(parents=True, exist_ok=True)
+                Path(salida).write_bytes(b"wav")
+                self.duraciones.append(round(3.5 + 0.1 * len(self.sintetizadas), 1))
+                return self.duraciones[-1]
+
+            def mezclar(wavs, inicios, total, salida, efectos=()):
+                self.orden.append("mezclar")
+                self.inicios, self.efectos = inicios, list(efectos)
+                self.efectos_en_disco = all(Path(p).is_file() for p, _, _ in efectos)
+                Path(salida).write_bytes(b"mezcla")
+
+            def transcribir(audio):
+                audio = Path(audio)
+                if audio.parent.name != "voces":
+                    self.orden.append("transcribir")
+                    return {"texto": " ".join(e["voz"] for e in self.escenas), "palabras": []}
+                k = int(audio.stem) - 1
+                self.orden.append(f"frase {k + 1}")
+                texto = "zzz" if k in self.mal_oidas else self.escenas[k]["voz"]
+                return {"texto": texto, "palabras": _oido(texto, 0.3)}
+
+            def render(proyecto):
+                self.orden.append("render")
+                (Path(proyecto) / "renders").mkdir(exist_ok=True)
+                mp4 = Path(proyecto) / "renders" / "a.mp4"
+                mp4.write_bytes(b"render sin comprimir")
+                return mp4
+
+            def comprimir(mp4, destino, total):
+                self.orden.append("comprimir")
+                self.comprimido_de, self.total = Path(mp4).read_bytes(), total
+                Path(destino).write_bytes(b"comprimido")
+                return Path(destino)
+
+            def audio_ok(mp4, fin):
+                self.orden.append("audio")
+                self.medido = (Path(mp4).name, Path(mp4).read_bytes())
+                return []
+
+            def recortar_audio(mp4, hasta, destino):
+                self.orden.append("recortar")
+                self.recorte = (Path(mp4).read_bytes(), hasta)
+                Path(destino).write_bytes(b"recorte")
+                return Path(destino)
+
+            def fotogramas(proyecto, segundos):
+                self.orden.append("fotogramas")
+                self.segundos = segundos
+                hoja = Path(proyecto) / "contact-sheet.jpg"
+                hoja.write_bytes(b"jpg")
+                return hoja
+
+            return nr.Herramientas(**{**dict(sintetizar=sintetizar, mezclar=mezclar, transcribir=transcribir,
+                                             chequeo=lambda proyecto: [], render=render, comprimir=comprimir,
+                                             audio_ok=audio_ok, recortar_audio=recortar_audio,
+                                             fotogramas=fotogramas), **cambios})
+
+    def correr(f: Falsas, g: dict = guion, tabla: dict = aprobada, herramientas=None, **kw):
+        with tempfile.TemporaryDirectory() as d:
+            raiz = raiz_falsa(Path(d), g, **kw)
+            inf = nr.construir(PID, raiz=raiz, tabla=tabla, herramientas=herramientas or f.herramientas())
+            build = raiz / "experiments/media-lab/narrados" / PID / "build"
+            pagina = build / "proyecto" / "index.html"
+            extra = {"pagina": pagina.read_text(encoding="utf-8") if pagina.exists() else "",
+                     "figuras": sorted(p.name for p in (build / "proyecto" / "assets" / "figuras").glob("*")),
+                     "mp4": Path(inf["mp4"]).read_bytes() if inf["mp4"] else b""}
+            return inf, extra
+
+    # la puerta de las figuras
+    f = Falsas()
+    inf, _ = correr(f, sin_aprobar="hombre-maleta")
+    check(inf["ok"] is False and inf["fase"] == "figuras" and f.sintetizadas == [] and f.orden == [],
+          f"figura sin aprobar: fase «figuras» y nada sintetizado ({inf['fase']})")
+    check(any("hombre-maleta" in p for p in inf["problemas"]), f"figura sin aprobar: se nombra ({inf['problemas']})")
+    sin_nombres = {n: {"dicho": n, "aprobado_por": "", "fecha": ""} for n in aprobada}
+    inf, _ = correr(Falsas(), sin_aprobar="hombre-maleta", tabla=sin_nombres)
+    check(inf["fase"] == "figuras", "las figuras se miran antes que los nombres")
+    mala_tabla = {**aprobada, "no": {"dicho": "sí", "aprobado_por": "hec", "fecha": "2026-11-20"}}
+    inf, _ = correr(Falsas(), sin_aprobar="hombre-maleta", tabla=mala_tabla)
+    check(inf["fase"] == "figuras", "las figuras se miran antes que la pronunciación")
+    inf, _ = correr(Falsas(), sin_aprobar="hombre-maleta", lista=())
+    check(inf["fase"] == "guion" and any("etiqueta_arrancada.json" in p for p in inf["problemas"]),
+          "tachado de una pieza fuera de etiqueta_arrancada.json: se para en el guion, antes que las figuras")
+    with tempfile.TemporaryDirectory() as d:
+        raiz = raiz_falsa(Path(d))
+        (raiz / "experiments/media-lab/narrados/figuras/figuras.json").write_text("{roto", encoding="utf-8")
+        f = Falsas()
+        inf = nr.construir(PID, raiz=raiz, tabla=aprobada, herramientas=f.herramientas())
+        check(inf["ok"] is False and inf["fase"] == "figuras" and f.sintetizadas == [],
+              "manifiesto de figuras ilegible: fase «figuras»")
+
+    # corrida limpia
+    f = Falsas()
+    inf, extra = correr(f)
+    check(inf["ok"] is True and inf["fase"] == "completo" and inf["problemas"] == [],
+          f"collage limpio: ok ({inf['fase']} {inf['problemas']})")
+    frases = [f"frase {i}" for i in range(1, 8)]
+    check(f.orden == frases + ["mezclar", "render", "comprimir", "audio", "recortar", "transcribir", "fotogramas"],
+          f"collage: orden de los pasos, una transcripción por frase antes de mezclar ({f.orden})")
+    tiempos = nv.linea_de_tiempo(tipos, f.duraciones, {"tachado": 1.3})
+    check(f.inicios == [t["inicio"] for t in tiempos] and round(tiempos[1]["inicio"] - tiempos[0]["fin"], 3) == 1.3,
+          "collage: 1,3 s de pausa tras el tachado")
+    check(f.total == inf["duracion"] == nv.duracion_total(tiempos), "comprimir recibe la duración del reel")
+    check(bool(f.efectos) and f.efectos_en_disco, "collage: la mezcla lleva los efectos, con sus wavs")
+    check(any(p.stem.startswith("viento-") for p, _, _ in f.efectos), "collage: el viento de 12 s va cortado")
+    check("¿DE QUIÉN?" in extra["pagina"] and extra["figuras"] == ["hombre-maleta.webp", "nietzsche-escritorio.webp"],
+          "collage: el proyecto es la página de papel con sus figuras")
+    check(f.comprimido_de == b"render sin comprimir" and extra["mp4"] == b"comprimido",
+          "collage: el mp4 del build es el comprimido")
+    check(inf["sha256_mp4"] == hashlib.sha256(b"comprimido").hexdigest(), "sha256_mp4 es el del archivo comprimido")
+    check(f.medido == (f"{PID}.mp4", b"comprimido"), "el audio se mide en el comprimido")
+    check(f.recorte == (b"comprimido", round(tiempos[-1]["fin"] + 0.3, 3)),
+          f"collage: la ida y vuelta se recorta del comprimido a fin + 0,3 ({f.recorte[1]})")
+    s = f.segundos
+    check(len(s) == 14 and all(a < b for a, b in zip(s, s[1:])), f"collage: dos capturas por escena, crecientes ({s})")
+    check(all(t["inicio"] < s[2 * i] < t["fin"] for i, t in enumerate(tiempos)),
+          "collage: la primera captura de cada escena es a media frase")
+    check(s[3] == round(tiempos[1]["fin"], 2) and s[-1] == round(tiempos[-1]["escena_hasta"] - 0.5, 2),
+          "collage: la segunda es la escena completa")
+    check(tiempos[0]["fin"] + 0.93 + 0.17 <= s[1] < tiempos[1]["inicio"], "collage: la del tachado ya tiene el sello")
+    check(inf["cita_tiempos"] == "transcritos" and not any("repart" in a for a in inf["avisos"]),
+          f"collage: todo alineado, sin avisos de reparto ({inf['avisos']})")
+
+    # un tachado sobrio pide la misma pausa
+    sobrio = copy.deepcopy(guion)
+    sobrio["escenas"][0]["tono"] = "sobrio"
+    f = Falsas(sobrio)
+    inf, _ = correr(f, sobrio)
+    t = nv.linea_de_tiempo(tipos, f.duraciones, {"tachado": 1.3})
+    check(inf["ok"] is True and f.inicios == [x["inicio"] for x in t], f"tachado sobrio: 1,3 s ({inf['problemas']})")
+
+    # escenas que no se pudieron alinear
+    inf, _ = correr(Falsas(mal_oidas=(2, 5)))
+    avisos = [a for a in inf["avisos"] if "repart" in a]
+    check(inf["ok"] is True and inf["cita_tiempos"] == "repartidos", "una escena sin alinear: «repartidos»")
+    check(len(avisos) == 2 and "escena 3 (nombre_ano)" in avisos[0] and "escena 6 (contraste)" in avisos[1],
+          f"y avisos dice cuáles ({avisos})")
+
+    # fallos de los pasos nuevos
+    def rota(herramienta):
+        def lanza(*a):
+            raise nc.ChequeoFallido(herramienta, "no cupo")
+        return lanza
+
+    f = Falsas()
+    inf, _ = correr(f, herramientas=f.herramientas(comprimir=rota("ffmpeg (comprimir)")))
+    check(inf["ok"] is False and inf["fase"] == "comprimir" and "audio" not in f.orden and inf["mp4"] is None
+          and inf["sha256_mp4"] is None, f"comprimir falla: fase «comprimir», sin mp4 en el informe ({inf['fase']})")
+    f = Falsas()
+    inf, _ = correr(f, herramientas=f.herramientas(recortar_audio=rota("ffmpeg (recortar)")))
+    check(inf["ok"] is False and inf["fase"] == "ida_y_vuelta" and "transcribir" not in f.orden,
+          f"recortar falla: fase «ida_y_vuelta», nada transcrito del mp4 ({inf['fase']})")
+    f = Falsas()
+    inf, _ = correr(f, herramientas=f.herramientas(audio_ok=lambda mp4, fin: ["pico alto"]))
+    check(inf["fase"] == "audio" and "recortar" not in f.orden, "collage: el audio sigue parando antes de la ida y vuelta")
+
+    # papel: ni comprime, ni añade efectos, ni cambia sus capturas
+    papel = copy.deepcopy(_guion_ok())
+    papel["pieza"] = PID
+    f = Falsas(papel)
+    inf, extra = correr(f, papel)
+    t = nv.linea_de_tiempo([e["tipo"] for e in papel["escenas"]], f.duraciones)
+    check(inf["ok"] is True and "comprimir" not in f.orden and extra["mp4"] == b"render sin comprimir",
+          f"papel: no se comprime ({inf['fase']} {inf['problemas']})")
+    check(f.efectos == [] and f.inicios == [x["inicio"] for x in t], "papel: sin efectos ni pausas nuevas")
+    medios = [round(min(x["fin"] + 0.2, x["escena_hasta"] - 0.4), 2) for x in t[:-1]]
+    check(f.segundos == medios + [round(t[-1]["escena_hasta"] - 0.5, 2)], "papel: las capturas de siempre")
+    check(f.recorte == (b"render sin comprimir", round(t[-1]["fin"] + 0.3, 3)),
+          "papel: la ida y vuelta también va recortada")
+
+    # la hoja de contactos paginada (más de nueve capturas) sale entera
+    with tempfile.TemporaryDirectory() as d:
+        proyecto = Path(d)
+        for n, color in ((1, "red"), (2, "blue")):
+            Image.new("RGB", (60, 40 * (3 - n)), color).save(proyecto / f"contact-sheet-{n}.jpg")
+        originales = nc._correr, nc._requiere
+        salida = "".join(f"   {proyecto}/contact-sheet-{n}.jpg (grid view for AI review)\n" for n in (1, 2))
+        nc._correr = lambda *a, **k: subprocess.CompletedProcess([], 0, salida, "")
+        nc._requiere = lambda *a: "npx"
+        try:
+            hoja = nc.fotogramas(proyecto, [float(k) for k in range(14)])
+            with Image.open(hoja) as im:
+                medida, arriba, abajo = im.size, im.getpixel((5, 5)), im.getpixel((5, 110))
+        finally:
+            nc._correr, nc._requiere = originales
+        check(medida == (60, 120) and arriba[0] > 200 and abajo[2] > 200,
+              f"fotogramas junta las páginas de la hoja en orden ({medida})")
+
+    # comprimir y recortar_audio de verdad
+    if not (shutil.which("ffmpeg") and shutil.which("ffprobe")):
+        print("  (omitido: falta ffmpeg)")
+        return
+    with tempfile.TemporaryDirectory() as d:
+        d = Path(d)
+        origen = d / "a.mp4"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i",
+                        "testsrc2=size=540x960:rate=30:duration=2", "-f", "lavfi", "-i",
+                        "sine=frequency=220:sample_rate=48000:duration=2", "-c:v", "libx264", "-qp", "0",
+                        "-pix_fmt", "yuv444p", "-c:a", "aac", "-shortest", str(origen)], check=True)
+
+        def sonda(ruta, *campos):
+            r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", ":".join(campos), "-of", "json",
+                                str(ruta)], capture_output=True, text=True, check=True)
+            return json.loads(r.stdout)
+
+        def audio_md5(ruta):
+            return subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(ruta), "-map", "0:a", "-c", "copy",
+                                   "-f", "md5", "-"], capture_output=True, text=True, check=True).stdout
+
+        chico = nc.comprimir(origen, d / "b.mp4", 2.0, max_mb=1.0)
+        datos = sonda(chico, "format=duration", "stream=codec_name,pix_fmt")
+        video = datos["streams"][0]
+        check(chico == d / "b.mp4" and abs(float(datos["format"]["duration"]) - 2.0) <= 0.1,
+              f"comprimir: misma duración ({datos['format']['duration']})")
+        check(chico.stat().st_size <= 1_000_000 < origen.stat().st_size,
+              f"comprimir: cabe en el límite ({origen.stat().st_size} → {chico.stat().st_size})")
+        check(video["codec_name"] == "h264" and video["pix_fmt"] == "yuv420p", f"comprimir: H.264 yuv420p ({video})")
+        check(audio_md5(chico) == audio_md5(origen), "comprimir: el audio se copia tal cual")
+        crudo = chico.read_bytes()
+        check(0 < crudo.find(b"moov") < crudo.find(b"mdat"), "comprimir: +faststart")
+        gordo = d / "gordo.mp4"     # el audio solo ya pesa unos 80 kB, y se copia tal cual
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(origen), "-f", "lavfi", "-i",
+                        "anoisesrc=sample_rate=48000:duration=2", "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+                        "-c:a", "aac", "-ac", "2", "-b:a", "320k", str(gordo)], check=True)
+        try:
+            nc.comprimir(gordo, d / "c.mp4", 2.0, max_mb=0.06)
+            check(False, "comprimir: si aun así se pasa, ChequeoFallido")
+        except nc.ChequeoFallido as e:
+            check(e.herramienta == "ffmpeg (comprimir)" and not (d / "c.mp4").exists(),
+                  f"comprimir: si aun así se pasa, ChequeoFallido y sin archivo ({e})")
+        corto = nc.recortar_audio(origen, 1.3, d / "r.wav")
+        datos = sonda(corto, "format=duration", "stream=codec_type")
+        check(corto == d / "r.wav" and abs(float(datos["format"]["duration"]) - 1.3) <= 0.1
+              and [s["codec_type"] for s in datos["streams"]] == ["audio"],
+              f"recortar_audio: solo el audio, hasta donde se pide ({datos['format']['duration']})")
+        try:
+            nc.recortar_audio(origen, 2.6, d / "r2.wav")
+            check(False, "recortar_audio: un audio que no llega al corte es un error")
+        except nc.ChequeoFallido as e:
+            check(e.herramienta == "ffmpeg (recortar)", f"recortar_audio: un audio que no llega al corte es un error ({e})")
+
+
 SECCIONES = [
     seccion_guion,
     seccion_pronuncia,
@@ -2115,6 +2401,7 @@ SECCIONES = [
     seccion_papeles,
     seccion_pagina_collage,
     seccion_efectos,
+    seccion_construir_collage,
 ]
 
 

@@ -39,7 +39,7 @@ experiments/media-lab/lab.py narrado revisar --pieza ID --veredicto PASS|FAIL
   registrada) y crea su carpeta.
 - `construir` lee `narrados/ID/guion.json` y deja todo en `narrados/ID/build/` (borra primero el
   `informe.json` anterior y vacía la carpeta entera nada más empezar cada corrida, antes de leer el guion):
-  `ID.mp4`, `hoja.jpg` (una captura por escena) e `informe.json` (`ok`, `fase`, `problemas`, `duracion`,
+  `ID.mp4`, `hoja.jpg` (una captura por escena; dos en collage) e `informe.json` (`ok`, `fase`, `problemas`, `duracion`,
   `cita_tiempos`, `sha256_mp4`, `sha256_guion`, `veredicto`). El primer paso que falla detiene la corrida y
   su causa queda en el informe; sale con código 2. Desde Python, `salida` solo puede ser una carpeta
   `build` dentro de `narrados/ID/` o una carpeta dentro de la temporal del sistema, y nunca una que
@@ -51,11 +51,12 @@ experiments/media-lab/lab.py narrado revisar --pieza ID --veredicto PASS|FAIL
   marca el informe como inservible.
 
 Qué comprueba `construir`, en orden: el guion contra la pieza (años, nombres, cifras, cita, pregunta,
-estructura); la tabla de pronunciación (fase `pronunciacion`); que todos los nombres propios estén
+estructura); en collage, las figuras (fase `figuras`); la tabla de pronunciación (fase `pronunciacion`); que todos los nombres propios estén
 aprobados; la voz de cada frase; que la narración dure 25–40 s (fase `tiempos`, antes de renderizar);
 `hyperframes check` (errores, zona segura, texto bajo el mínimo); el render; el audio del mp4 (25–40 s, sin
 silencios de más de 1,2 s mientras se habla, −17…−15 LUFS, pico ≤ −1,5 dB); y la ida y vuelta: Whisper
-transcribe el mp4 y debe decir exactamente el guion. Solo en la posición de un nombre escrito con
+transcribe el audio del mp4 hasta 0,3 s después de la última frase (en el silencio final se inventa frases) y debe
+decir exactamente el guion. Solo en la posición de un nombre escrito con
 mayúscula se admite otra palabra, y debe parecerse (≥ 0,6) al nombre o a su `dicho` aprobado.
 `cita_tiempos` dice si las palabras de la cita entran con los tiempos de Whisper (`transcritos`) o
 repartidas por igual porque Whisper no dio las mismas palabras (`repartidos`).
@@ -102,6 +103,73 @@ La misma regla decide qué nombres necesitan aprobación, cuáles reescribe la v
 - Cada texto de `pantalla` pasa los mismos controles que la `voz` (años, cifras, nombres, `do_not_use`).
 - `pantalla` lleva solo lo que se ve; `voz` solo lo que se dice. El `pieza` del guion es el id superviviente
   de la cita en `candidatas.json`.
+
+## Diseño collage
+
+`"diseno": "collage"` en el `guion.json` pinta el reel como un collage de papel, con figuras recortadas y efectos de
+sonido. Los pasos son los mismos (`construir`, `revisar`) y los controles también. `papel`, `tinta` y `siena` no
+admiten nada de lo que sigue.
+
+### Campos del guion
+
+| Campo | Dónde | Qué hace |
+|---|---|---|
+| `figura` | escena `tachado`, `nombre_ano`, `texto` | id de una figura aprobada; sin ella, solo papel y texto |
+| `figura_claro`, `figura_oscuro` | escena `contraste` | la figura de cada mitad |
+| `decorado` | escena `tachado`, `nombre_ano`, `texto`, `contraste` | lista: `sol`, `alambrada` (esta, solo en tono sobrio o en un `contraste`, donde va en la mitad oscura) |
+| `tono` | cualquier escena | `normal` (por defecto) o `sobrio`: solo fundidos y movimientos lentos, sin golpes ni sellos |
+| `pantalla.rotulos` | `tachado`, `nombre_ano`, `texto`, `contraste` | los papelitos que salen con la voz; juntos la dicen palabra por palabra. Un `texto` que abre el reel no los admite |
+| `pantalla.destacar` | las mismas y `cita` | qué rótulos (o qué palabras de la cita) van en color |
+| `pantalla.ano` | `nombre_ano` | opcional: hay autores sin fecha verificada |
+
+Un `texto` sin `figura`, `decorado` ni `tono` propios sigue en el decorado (y el tono) de la escena anterior.
+
+### Figuras: cómo se añaden y cómo se aprueban
+
+Viven en `narrados/figuras/`, cada una con su entrada en `figuras.json`. Se generan aparte, sobre fondo verde liso, y
+se añaden **sin aprobar**:
+
+```
+experiments/media-lab/lab.py narrado figura --id ID --imagen RUTA --muestra "qué se ve" --tipo retrato|silueta|objeto --encuadre medio|entero [--persona "Nombre"] [--murio AÑO] [--prompt "instrucciones usadas"]
+```
+
+**Solo el usuario aprueba una figura**, igual que los nombres. Para aprobarla: abre `narrados/figuras/ID.webp`, mírala
+y, si te vale, escribe en su entrada de `figuras.json` tu nombre en `aprobada_por` y la fecha del día en `fecha`.
+Ningún código ni agente rellena `aprobada_por`; un agente solo puede anotarlo si tú le dices en la conversación que
+esa figura queda aprobada. Si luego cambia el archivo, el `sha256` deja de coincidir y hay que añadirla y aprobarla
+de nuevo.
+
+Qué mirar antes de decir que sí: sin letras, banderas ni insignias; sin halo verde; que no parta de una foto real.
+Un `retrato` solo vale para quien murió hace más de 100 años y tiene un aspecto documentado; en los demás casos,
+silueta anónima de espaldas u objeto.
+
+### `etiqueta_arrancada.json`: cuándo es verdad
+
+Un `tachado` en collage enseña `core.quote.text` con un nombre que una mano arranca: afirma que **esa cita, con ese
+texto, no es de esa persona**. Solo es verdad si a esa persona se le atribuye justamente ese texto. Una pieza puede
+entrar en `narrados/etiqueta_arrancada.json` si se cumplen las dos cosas:
+
+- el nombre que se arranca es a quien circula atribuido **el mismo texto** de `core.quote.text`, y
+- ese nombre no es el autor verdadero (`core.quote.author`).
+
+No vale en estos dos casos reales: la cita verificada sí es de la persona y la falsa es otra frase (Darwin,
+`2026-10-04-extra88`), o a la persona se le atribuye solo un trozo (a Nietzsche, «Llega a ser el que eres», no la frase
+entera de Píndaro, `2026-10-17-extra82`). El control automático rechaza al autor de la cita, pero no detecta el segundo
+caso: por eso la lista se escribe a mano, y **añadir una pieza lo decide el usuario** tras mirar la pieza. Las que no
+están abren con `texto` o `cita` y la figura.
+
+### Qué cambia al construir
+
+- Fase `figuras` (tras el guion, antes de la pronunciación y de sintetizar nada): cada figura que pide el guion está
+  en `figuras.json`, aprobada, con su archivo, su `sha256` y un tipo admisible. `problemas` dice qué le falta a cada
+  una. El constructor no genera imágenes ni sale a la red.
+- Hay 1,3 s de pausa tras un `tachado`.
+- Cada frase se transcribe antes de mezclar: con eso entran rótulos, palabras y campos al oírse. Si algo no se oyó tal
+  cual entra repartido por la frase, `cita_tiempos` es `repartidos` y `avisos` dice en qué escena.
+- El render se comprime a 30 MB como mucho (fase `comprimir` si no lo consigue). Ese archivo es el que se mide, se
+  transcribe y lleva el `sha256`.
+- `hoja.jpg` trae dos capturas por escena: a media frase y con la escena completa.
+- El vídeo no lleva el aviso «Voz sintética»; el pie de la publicación sí.
 
 ## Ritmo y ganchos
 

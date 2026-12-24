@@ -5,7 +5,8 @@ Solo cuentan las historias de «quién lo dijo de verdad» (`candidatas.json`), 
 distinta y nunca una ya hecha. `elegibles` es pura; `elegir` crea la carpeta del run y `registrar`
 añade una línea a `registro.jsonl` sin reescribir las anteriores.
 
-`construir` lleva un guion hasta el mp4 y deja `build/informe.json`; `revisar` anota el veredicto visual.
+`construir` lleva un guion hasta el mp4 (con `diseno: "collage"`, el de papel recortado) y deja
+`build/informe.json`; `revisar` anota el veredicto visual.
 `apto_para_publicar` dice si ese build se puede publicar y `build/movil.json` guarda por dónde va su
 publicación desde el móvil (`estado_movil`, `guardar_estado_movil`); construir otra vez lo borra, salvo si
 dice que se compartió («compartido», «verificado», «incierto»): entonces `construir` se niega sin borrar nada.
@@ -27,13 +28,18 @@ from pathlib import Path
 from typing import Callable
 
 from . import narrado_chequeos as nc
+from . import narrado_collage as nco
+from . import narrado_efectos as nef
+from . import narrado_figuras as nf
 from . import narrado_guion as ng
 from . import narrado_proyecto as np_
 from . import narrado_pronuncia as npr
 from . import narrado_ritmo as nr
+from . import narrado_ritmos as nri
 from . import narrado_voz as nv
 
 RAIZ = Path(__file__).resolve().parents[3]
+HUECOS_COLLAGE = {"tachado": 1.3}  # pausa mínima tras la frase: la mano arranca la etiqueta y cae el sello
 
 
 class SinCandidatas(Exception):
@@ -214,6 +220,8 @@ class Herramientas:
     render: Callable = nc.render
     fotogramas: Callable = nc.fotogramas
     audio_ok: Callable = nc.audio_ok
+    comprimir: Callable = nc.comprimir
+    recortar_audio: Callable = nc.recortar_audio
 
 
 class _Parada(Exception):
@@ -253,10 +261,21 @@ def _guion_de(pieza_id: str, base: Path, raiz: Path | None, informe: dict) -> tu
     pieza = json.loads(pieza_json.read_text(encoding="utf-8"))
     if guion.get("pieza") != pieza_id:
         raise _Parada("guion", [f"el guion dice pieza {guion.get('pieza')!r}, no {pieza_id!r}"])
-    problemas = ng.validar(guion, pieza, es_falsa_atribucion(pieza_id, raiz))
+    arrancada = pieza_id in _leer_json(_narrados(raiz) / "etiqueta_arrancada.json", [])
+    problemas = ng.validar(guion, pieza, es_falsa_atribucion(pieza_id, raiz), arrancada)
     if problemas:
         raise _Parada("guion", problemas)
     return guion, pieza
+
+
+def _exigir_figuras(guion: dict, raiz: Path | None) -> None:
+    """Cada figura que pide el guion está en el manifiesto, aprobada y con su archivo intacto."""
+    try:
+        problemas = nf.problemas(guion, _narrados(raiz) / "figuras")
+    except ValueError as e:
+        problemas = [str(e)]
+    if problemas:
+        raise _Parada("figuras", problemas)
 
 
 def _tabla_de(tabla: dict | None, raiz: Path | None) -> dict:
@@ -295,17 +314,42 @@ def _palabras_de_la_cita(guion: dict, wavs: list[Path], tiempos: list[dict], h: 
     return [round(tiempos[i]["inicio"] + p["inicio"], 3) for p in dichas]
 
 
-def _ida_y_vuelta(guion: dict, tabla: dict, ctx: ng.Contexto, mp4: Path, h: Herramientas) -> list[str]:
+def _ritmos(guion: dict, wavs: list[Path], tiempos: list[dict], h: Herramientas) -> list[dict]:
+    """Cuándo entra cada cosa en collage: una transcripción del wav de cada frase."""
+    return [nri.de_escena(e, h.transcribir(w)["palabras"], t) for e, w, t in zip(guion["escenas"], wavs, tiempos)]
+
+
+def _capturas(guion: dict, tiempos: list[dict], collage: bool) -> list[float]:
+    """Los instantes de `hoja.jpg`: cada escena ya completa; en collage, además, a media frase."""
+    # cuando la frase acaba la escena ya mostró todo; sin pasar de donde empieza su fundido de salida
+    medios = [round(min(t["fin"] + 0.2, t["escena_hasta"] - 0.4), 2) for t in tiempos]
+    medios[-1] = round(tiempos[-1]["escena_hasta"] - 0.5, 2)  # la última escena entra firma y aviso tras la frase
+    if not collage:
+        return medios
+    salida = []
+    for i, (e, t) in enumerate(zip(guion["escenas"], tiempos)):
+        completa = t["fin"]  # no hay fundidos de salida, y la hoja siguiente empieza a subir justo después
+        if i == len(tiempos) - 1:
+            completa = medios[-1]
+        elif e["tipo"] == "tachado":  # su gesto llega tras la frase: ya con el sello puesto
+            completa = t["fin"] + nco.SELLO + nco.CAE_SELLO + 0.05
+        salida += [round((t["inicio"] + t["fin"]) / 2, 2), round(completa, 2)]
+    return salida
+
+
+def _ida_y_vuelta(guion: dict, tabla: dict, ctx: ng.Contexto, audio: Path, h: Herramientas) -> list[str]:
     nombres = {n: [d for d in [npr.dicho(tabla, n)] if d]
                for e in guion["escenas"] for n in ng.nombres_propios(e["voz"], ctx)}
-    mensaje = nc.comparar([e["voz"] for e in guion["escenas"]], h.transcribir(mp4)["texto"], nombres)
+    mensaje = nc.comparar([e["voz"] for e in guion["escenas"]], h.transcribir(audio)["texto"], nombres)
     return [mensaje] if mensaje else []
 
 
-def _construir_pasos(pieza_id, guion, tabla, ctx, motor, salida, h, informe) -> None:
+def _construir_pasos(pieza_id, guion, tabla, ctx, motor, salida, h, informe, figuras: Path) -> None:
     """Los pasos tras la compuerta de nombres; el primero que falla lanza `_Parada`."""
+    collage = guion["diseno"] == "collage"
     wavs, duraciones = _sintetizar_frases(guion, tabla, ctx, motor, salida, h)
-    tiempos = nv.linea_de_tiempo([e["tipo"] for e in guion["escenas"]], duraciones)
+    tiempos = nv.linea_de_tiempo([e["tipo"] for e in guion["escenas"]], duraciones,
+                                 HUECOS_COLLAGE if collage else None)
     total = nv.duracion_total(tiempos)
     informe["duracion"] = total
     informe["avisos"] = nr.avisos(guion, tiempos)
@@ -313,29 +357,41 @@ def _construir_pasos(pieza_id, guion, tabla, ctx, motor, salida, h, informe) -> 
         raise _Parada("tiempos", [f"la narración dura {total:.1f} s, fuera de "
                                   f"{nc.DURACION_MIN:g}–{nc.DURACION_MAX:g} s: alarga o acorta el guion"])
     voz = salida / "voz.wav"
-    h.mezclar(wavs, [t["inicio"] for t in tiempos], total, voz)
-    palabras = _palabras_de_la_cita(guion, wavs, tiempos, h)
-    informe["cita_tiempos"] = "repartidos" if palabras is None else "transcritos"
-    proyecto = np_.escribir(salida / "proyecto", guion, tiempos, total, palabras, voz)
+    inicios = [t["inicio"] for t in tiempos]
+    if collage:
+        ritmos = _ritmos(guion, wavs, tiempos, h)
+        repartidas = [f"escena {i} ({e['tipo']}): no todo se oyó tal cual, entra repartido por la frase"
+                      for i, (e, r) in enumerate(zip(guion["escenas"], ritmos), 1) if not r["transcritos"]]
+        informe["avisos"] += repartidas
+        informe["cita_tiempos"] = "repartidos" if repartidas else "transcritos"
+        h.mezclar(wavs, inicios, total, voz, nef.pistas(guion, tiempos, ritmos, salida / "voces"))
+        proyecto = nco.escribir(salida / "proyecto", guion, tiempos, total, ritmos, voz, figuras)
+    else:
+        h.mezclar(wavs, inicios, total, voz)
+        palabras = _palabras_de_la_cita(guion, wavs, tiempos, h)
+        informe["cita_tiempos"] = "repartidos" if palabras is None else "transcritos"
+        proyecto = np_.escribir(salida / "proyecto", guion, tiempos, total, palabras, voz)
     problemas = h.chequeo(proyecto)
     if problemas:
         raise _Parada("chequeo", problemas)
     bruto = h.render(proyecto)
     mp4 = salida / f"{pieza_id}.mp4"
-    shutil.copyfile(bruto, mp4)
+    if collage:  # el render del collage pasa de 30 MB: lo que se mide, se transcribe y se publica es el comprimido
+        h.comprimir(bruto, mp4, total)
+    else:
+        shutil.copyfile(bruto, mp4)
     informe["mp4"] = str(mp4)
     informe["sha256_mp4"] = _sha256(mp4)
     problemas = h.audio_ok(mp4, tiempos[-1]["fin"])
     if problemas:
         raise _Parada("audio", problemas)
-    problemas = _ida_y_vuelta(guion, tabla, ctx, mp4, h)
+    # En el silencio final Whisper inventa frases: se le da el audio hasta poco después de la última
+    audio = h.recortar_audio(mp4, round(tiempos[-1]["fin"] + 0.3, 3), salida / "ida.wav")
+    problemas = _ida_y_vuelta(guion, tabla, ctx, audio, h)
     if problemas:
         raise _Parada("ida_y_vuelta", problemas)
-    # cuando la frase acaba la escena ya mostró todo; sin pasar de donde empieza su fundido de salida
-    medios = [round(min(t["fin"] + 0.2, t["escena_hasta"] - 0.4), 2) for t in tiempos]
-    medios[-1] = round(tiempos[-1]["escena_hasta"] - 0.5, 2)  # la última escena entra firma y aviso tras la frase
     hoja = salida / "hoja.jpg"
-    shutil.copyfile(h.fotogramas(proyecto, medios), hoja)
+    shutil.copyfile(h.fotogramas(proyecto, _capturas(guion, tiempos, collage)), hoja)
     informe["hoja"] = str(hoja)
 
 
@@ -377,11 +433,13 @@ def construir(pieza_id: str, *, motor: str = "kokoro", raiz: Path | None = None,
     `ok: false` en la fase «movil» SIN tocar la carpeta ni escribir el informe: es el rastro local de esa publicación.
 
     Antes de tocar el disco: id de pieza válido y `salida` admitida (`_salida_segura`); si no, ValueError.
-    Orden: borrar el informe anterior → vaciar `salida` → guion válido → tabla de pronunciación sin
-    entradas malas → nombres aprobados (antes de sintetizar nada) → voz por frase → línea de tiempo y
-    duración de 25–40 s → mezcla → palabras de la cita → proyecto → chequeo → render → audio → ida y
-    vuelta de la voz → fotogramas. El primer paso que falla detiene la corrida y deja sus problemas en
-    el informe. Un informe `ok` lleva el sha256 del mp4 y del guion con que se hizo."""
+    Orden: borrar el informe anterior → vaciar `salida` → guion válido → figuras aprobadas → tabla de
+    pronunciación sin entradas malas → nombres aprobados (antes de sintetizar nada) → voz por frase → línea
+    de tiempo y duración de 25–40 s → mezcla → palabras de la cita → proyecto → chequeo → render → audio →
+    ida y vuelta de la voz (el audio hasta 0,3 s después de la última frase) → fotogramas. En collage se
+    transcribe cada frase antes de mezclar (con ella entran textos y efectos) y el render se comprime antes
+    de medirlo. El primer paso que falla detiene la corrida y deja sus problemas en el informe. Un informe
+    `ok` lleva el sha256 del mp4 y del guion con que se hizo."""
     h = herramientas or Herramientas()
     base = raiz or RAIZ
     _exigir_id(pieza_id)
@@ -398,12 +456,15 @@ def construir(pieza_id: str, *, motor: str = "kokoro", raiz: Path | None = None,
         if salida.exists():
             shutil.rmtree(salida)  # nada de una corrida anterior (mp4, hoja) sobrevive a esta
         guion, pieza = _guion_de(pieza_id, base, raiz, informe)
+        informe["fase"] = "figuras"
+        _exigir_figuras(guion, raiz)
         informe["fase"] = "pronunciacion"
         tabla = _tabla_de(tabla, raiz)
         informe["fase"] = "nombres"
         _exigir_nombres(guion, tabla, pieza)
         informe["fase"] = "construccion"
-        _construir_pasos(pieza_id, guion, tabla, ng.contexto(guion, pieza), motor, salida, h, informe)
+        _construir_pasos(pieza_id, guion, tabla, ng.contexto(guion, pieza), motor, salida, h, informe,
+                         _narrados(raiz) / "figuras")
         if _sha256(_ruta_guion(pieza_id, raiz)) != informe["sha256_guion"]:
             raise _Parada("guion", ["guion.json cambió durante la construcción: vuelve a construir"])
         informe.update(ok=True, fase="completo")
@@ -443,8 +504,8 @@ def _fase_de(error: Exception, informe: dict) -> str:
     herramienta = getattr(error, "herramienta", "")
     if "transcribe" in herramienta:
         return "ida_y_vuelta" if informe["mp4"] else "palabras"
-    return {"hyperframes check": "chequeo", "hyperframes render": "render",
-            "hyperframes snapshot": "fotogramas"}.get(herramienta, "audio")
+    return {"hyperframes check": "chequeo", "hyperframes render": "render", "hyperframes snapshot": "fotogramas",
+            "ffmpeg (comprimir)": "comprimir", "ffmpeg (recortar)": "ida_y_vuelta"}.get(herramienta, "audio")
 
 
 def revisar(pieza_id: str, veredicto: str, raiz: Path | None = None) -> dict:

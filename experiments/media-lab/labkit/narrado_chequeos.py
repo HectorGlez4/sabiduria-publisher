@@ -2,7 +2,8 @@
 Chequeos de un reel narrado ya renderizado: composición, audio y viaje de ida y vuelta de la voz.
 
 `chequeo_hyperframes` corre `hyperframes check` sobre el proyecto y devuelve los problemas que
-bloquean; `audio_ok` mide el mp4 con ffmpeg; `transcribir` pasa la voz por Whisper y `comparar` la
+bloquean; `comprimir` deja el render dentro del límite de tamaño; `audio_ok` mide el mp4 con ffmpeg;
+`recortar_audio` le quita el silencio final, `transcribir` pasa la voz por Whisper y `comparar` la
 contrasta con el guion. Un chequeo que corrió y encontró problemas devuelve una lista; que la
 herramienta no corra o no termine lanza `ChequeoFallido`.
 """
@@ -28,6 +29,10 @@ LIMITE_TRANSCRIBE = 600  # s máximos para `hyperframes transcribe`
 LIMITE_RENDER = 600      # s máximos para `hyperframes render`
 LIMITE_FOTOGRAMAS = 300  # s máximos para `hyperframes snapshot`
 LIMITE_HERRAMIENTA = 120  # s máximos para ffmpeg y ffprobe
+LIMITE_COMPRIMIR = 600   # s máximos para recomprimir el render
+VIDEO_MAXRATE = 7_000_000  # b/s de vídeo como mucho al comprimir
+AUDIO_BPS = 200_000      # b/s reservados para el audio, que se copia
+MARGEN_TAMANO = 0.08     # lo que se deja libre al repartir `max_mb` entre la duración
 VERSION = "hyperframes@0.10.67"
 AVISOS_QUE_BLOQUEAN = ("outside_safe_zone", "text_below_floor")
 SECCIONES_CHECK = ("lint", "runtime", "layout", "motion", "contrast", "craft", "audio")
@@ -236,6 +241,43 @@ def medidas(mp4: Path) -> dict:
     return m
 
 
+def comprimir(mp4: Path, destino: Path, total: float, max_mb: float = 30.0) -> Path:
+    """Recomprime el vídeo de `mp4` (de `total` s) en `destino`: H.264 `yuv420p`, `+faststart` y el audio tal
+    cual, sin pasar de `VIDEO_MAXRATE` ni de lo que cabe en `max_mb` (millones de bytes). Si aun así se pasa,
+    ChequeoFallido y no queda archivo."""
+    herramienta = "ffmpeg (comprimir)"
+    maxrate = int(min(VIDEO_MAXRATE, max_mb * 8e6 * (1 - MARGEN_TAMANO) / total - AUDIO_BPS))
+    if maxrate <= 0:
+        raise ChequeoFallido(herramienta, f"en {max_mb:g} MB no caben {total:g} s de vídeo")
+    destino = Path(destino)
+    r = _correr([_requiere("ffmpeg"), "-y", "-loglevel", "error", "-i", str(mp4), "-c:v", "libx264", "-crf", "18",
+                 "-maxrate", str(maxrate), "-bufsize", str(maxrate), "-pix_fmt", "yuv420p", "-c:a", "copy",
+                 "-movflags", "+faststart", str(destino)], herramienta, LIMITE_COMPRIMIR)
+    if r.returncode != 0 or not destino.exists():
+        raise ChequeoFallido(herramienta, f"código {r.returncode}: {r.stderr.strip()[-300:]}")
+    pesa = destino.stat().st_size
+    if pesa > max_mb * 1e6:
+        destino.unlink()
+        raise ChequeoFallido(herramienta, f"el mp4 pesa {pesa / 1e6:.2f} MB, más de {max_mb:g}")
+    return destino
+
+
+def recortar_audio(mp4: Path, hasta: float, destino: Path) -> Path:
+    """El audio de `mp4` desde el principio hasta el segundo `hasta`, en WAV. Si el audio no llega hasta ahí,
+    ChequeoFallido: faltaría voz."""
+    herramienta = "ffmpeg (recortar)"
+    destino = Path(destino)
+    r = _correr([_requiere("ffmpeg"), "-y", "-loglevel", "error", "-i", str(mp4), "-vn", "-t", f"{hasta:.3f}",
+                 "-c:a", "pcm_s16le", str(destino)], herramienta, LIMITE_HERRAMIENTA)
+    if r.returncode != 0 or not destino.exists():
+        raise ChequeoFallido(herramienta, f"código {r.returncode}: {r.stderr.strip()[-300:]}")
+    dura = _duracion(destino)
+    if dura < hasta - 0.05:
+        raise ChequeoFallido(herramienta, f"el audio de {Path(mp4).name} acaba en {dura:.2f} s, antes del "
+                                          f"corte en {hasta:.2f} s: la voz quedaría cortada")
+    return destino
+
+
 def audio_ok(mp4: Path, fin_narracion: float) -> list[str]:
     """Problemas de audio: duración fuera de 25–40 s, silencio de más de 1,2 s que empiece antes de `fin_narracion` (aunque acabe después),
     sonoridad fuera de −17…−15 LUFS o pico por encima de −1,5 dB. Lista vacía si todo está bien."""
@@ -367,7 +409,8 @@ def render(proyecto: Path) -> Path:
 
 
 def fotogramas(proyecto: Path, segundos: list[float]) -> Path:
-    """Captura un fotograma por instante con `hyperframes snapshot --at` y devuelve la hoja de contactos."""
+    """Captura un fotograma por instante con `hyperframes snapshot --at` y devuelve la hoja de contactos. Con
+    más de nueve instantes hyperframes la parte en páginas (`contact-sheet-1.jpg`…): se juntan en una."""
     proyecto = Path(proyecto)
     if not segundos:
         raise ChequeoFallido("hyperframes snapshot", "no se pidió ningún instante")
@@ -378,11 +421,24 @@ def fotogramas(proyecto: Path, segundos: list[float]) -> Path:
     if r.returncode != 0:
         ultima = (r.stderr.strip().splitlines() or salida.strip().splitlines() or ["sin salida"])[-1]
         raise ChequeoFallido("hyperframes snapshot", f"código {r.returncode}: {ultima[:300]}")
-    for linea in salida.splitlines():
-        m = re.search(r"(\S*contact-sheet\.jpg)", linea)
-        if m:
-            ruta = Path(m.group(1))
-            ruta = ruta if ruta.is_absolute() else proyecto / ruta
-            if ruta.exists():
-                return ruta
-    raise ChequeoFallido("hyperframes snapshot", "no informó ninguna contact-sheet.jpg existente")
+    hojas = []
+    for ruta in map(Path, re.findall(r"(\S*contact-sheet(?:-\d+)?\.jpg)", salida)):
+        ruta = ruta if ruta.is_absolute() else proyecto / ruta
+        if ruta.exists() and ruta not in hojas:
+            hojas.append(ruta)
+    if not hojas:
+        raise ChequeoFallido("hyperframes snapshot", "no informó ninguna contact-sheet.jpg existente")
+    return hojas[0] if len(hojas) == 1 else _apilar(hojas, hojas[0].with_name("contact-sheet.jpg"))
+
+
+def _apilar(hojas: list[Path], destino: Path) -> Path:
+    """Las páginas de la hoja de contactos, una debajo de otra."""
+    from PIL import Image
+    paginas = [Image.open(h).convert("RGB") for h in hojas]
+    junta = Image.new("RGB", (max(p.width for p in paginas), sum(p.height for p in paginas)))
+    arriba = 0
+    for p in paginas:
+        junta.paste(p, (0, arriba))
+        arriba += p.height
+    junta.save(destino, quality=88)
+    return destino
