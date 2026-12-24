@@ -77,7 +77,7 @@ nunca de `voz`; los rótulos pasan los mismos controles que cualquier otro texto
 | `nombre_ano` | Fondo de color, disco, figura, etiqueta con el nombre | El año, si lo hay, entra cifra a cifra; si no, solo la etiqueta |
 | `texto` | Continúa el decorado de la escena anterior con otro rótulo | Fundido; si el decorado tiene un gesto propio, ocurre aquí |
 | `contraste` | Una mitad clara y otra oscura, cada una con su figura | La hoja oscura rasgada entra por la derecha |
-| `pregunta` | Vuelve la hoja, con la etiqueta en blanco | Se dibuja la línea vacía; entran firma y «Voz sintética» |
+| `pregunta` | Vuelve la hoja, con la etiqueta en blanco | Se dibuja la línea vacía; entra la firma |
 
 - «¿DE QUIÉN?» es texto fijo de la plantilla, como la firma.
 - **Primer fotograma:** ya lleva texto completo, porque es la portada.
@@ -178,6 +178,9 @@ manifiesto de figuras, instantes de entrada, HTML de cada molde y recorte de la 
 
 - Estilo collage de papel y las cinco escenas de la prueba.
 - Tono sobrio, con Frankl de espaldas, para los campos de concentración.
+- El vídeo collage no lleva el aviso «Voz sintética» (23 de diciembre). El aviso sigue en el pie de la publicación,
+  y la etiqueta de IA de cada red sigue activada.
+- Publicar el reel de Frankl en Instagram, LinkedIn y TikTok cuando esté aprobado, en un plan aparte.
 - La voz dice la cita, después del sello «¿DE QUIÉN?» y antes de Nietzsche.
 
 ## Propuesto por Claude y aprobado con este documento

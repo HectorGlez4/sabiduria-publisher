@@ -18,7 +18,7 @@
 - Texto en x 120–780, y 288–1248, **con la cámara ya aplicada**. Figuras y papel pueden salirse.
 - Duración 25–40 s; −17…−15 LUFS; pico ≤ −1,5 dB; ningún silencio de más de 1,2 s antes del final de la voz.
 - Los HTML de `papel`, `tinta` y `siena` quedan idénticos byte a byte.
-- La pantalla sale solo de `pantalla`, nunca de `voz`. Textos fijos de la plantilla: «¿DE QUIÉN?», «Sabiduría de Bolsillo», «Voz sintética» y la raya «—» de las etiquetas.
+- La pantalla sale solo de `pantalla`, nunca de `voz`. Textos fijos de la plantilla: «¿DE QUIÉN?», «Sabiduría de Bolsillo» y la raya «—» de las etiquetas.
 - `construir` no usa red, numpy ni generación de imágenes. Todo es determinista: sin `Date.now()` ni `Math.random()`.
 - `sobrio`: solo fundidos y desplazamientos lentos; ni sellos, ni golpes, ni rebotes, ni escalas de más de 1,0 al entrar.
 - Solo el usuario aprueba una figura o un nombre. Ningún código ni agente rellena `aprobada_por` o `aprobado_por`.
@@ -207,12 +207,12 @@ Decisiones que fijan el resultado:
 - **Rótulos.** Se muestran por filas de `narrado_papel.filas`; una fila sustituye a la anterior. En `nombre_ano`, el rótulo que es solo palabras del nombre hace aparecer la etiqueta, y el que es el año lanza las cifras; ninguno de los dos se repite como rótulo. Sin rótulos, entran etiqueta, nombre y nota como en `papel`.
 - **Contraste.** Lo que empieza en el rótulo que contiene la primera palabra de `oscuro` va a la derecha. Dos papeles visibles por lado como máximo, en y 980–1200: x 140–440 a la izquierda y x 460–760 a la derecha. La mitad oscura se anima siempre sobria.
 - **`texto` que abre el reel:** `pantalla.texto` completo en papel grande desde el primer fotograma, con la figura; el rotulador marca cada palabra al oírse.
-- **Cierre:** la hoja con la cita, la etiqueta en blanco, la pregunta en papeles por línea en y 920–1150 (la última en amarillo) y una sola tira «Sabiduría de Bolsillo · Voz sintética» a 31 px en y 1160–1220.
+- **Cierre:** la hoja con la cita, la etiqueta en blanco, la pregunta en papeles por línea en y 920–1150 (la última en amarillo) y una sola tira «Sabiduría de Bolsillo» a 31 px, **sin** «Voz sintética» (decisión del usuario; `referencia.html` aún lo trae) en y 1160–1220.
 - **`alambrada`:** quieta en su bloque; se abre al empezar un `texto` que continúa ese bloque. Una figura `entero` da entonces cinco pasos hacia el fondo.
 
 - [ ] **Step 1: Guardar la referencia de los otros diseños.** Antes de tocar nada, calcular el sha256 de `np_.html(guion_ok con cada diseño, tiempos_ok, 28.52, None)` y fijar los tres valores en una prueba.
 - [ ] **Step 2: Pruebas de `bloques`:** el guion de Frankl da 5 bloques, `hoja, retrato, retrato, contraste, cierre`, con escenas `[[0,1],[2],[3,4],[5],[6]]`; `tachado, texto, cita` da un único bloque `hoja` y una sola hoja en el HTML; `texto` con figura abre bloque `texto`.
-- [ ] **Step 3: Pruebas de `html`:** misma entrada, mismo resultado; ningún `http`, `Date.now` ni `Math.random`; en el bloque de la hoja, el primer fotograma trae cita y nombre sin `opacity: 0` inicial; en todo bloque sobrio no hay `back.out`, `sello` ni entradas con escala mayor que 1 (la cámara lenta, hasta 1,05, sí se admite); ningún rótulo repite nombre ni año; un texto con `<` y `&` sale escapado; sin `ano` no hay cifras; figura de 2000×400 y de 400×2000 llevan `object-fit:contain`; «¿DE QUIÉN?» solo aparece si hay `tachado`.
+- [ ] **Step 3: Pruebas de `html`:** misma entrada, mismo resultado; ningún `http`, `Date.now` ni `Math.random`; en el bloque de la hoja, el primer fotograma trae cita y nombre sin `opacity: 0` inicial; «Voz sintética» no aparece en ningún sitio; en todo bloque sobrio no hay `back.out`, `sello` ni entradas con escala mayor que 1 (la cámara lenta, hasta 1,05, sí se admite); ningún rótulo repite nombre ni año; un texto con `<` y `&` sale escapado; sin `ano` no hay cifras; figura de 2000×400 y de 400×2000 llevan `object-fit:contain`; «¿DE QUIÉN?» solo aparece si hay `tachado`.
 - [ ] **Step 4: Ejecutar** y ver el fallo.
 - [ ] **Step 5: Implementar** los cinco moldes, cada uno como un par marcado/animación, como `ESCENAS` en `narrado_proyecto.py`. Los objetos se mueven a 12 poses por segundo con la función `st()` de la referencia; la cámara y todo lo sobrio, seguidos.
 - [ ] **Step 6: `escribir`** copia solo las imágenes que cita la página, las fuentes, GSAP, las figuras usadas y la voz como `voz.wav`.
