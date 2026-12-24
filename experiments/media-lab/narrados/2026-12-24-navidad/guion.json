@@ -1,0 +1,13 @@
+{
+  "pieza": "2026-12-24-navidad",
+  "diseno": "collage",
+  "escenas": [
+    {"tipo": "texto", "voz": "En el relato de Lucas no hay bueyes ni mulas.", "pantalla": {"texto": "En el relato de Lucas no hay bueyes ni mulas."}, "figura": "buey-mula"},
+    {"tipo": "texto", "voz": "Tampoco hay una fecha.", "pantalla": {"texto": "Tampoco hay una fecha.", "rotulos": ["Tampoco hay", "una fecha"], "destacar": ["una fecha"]}},
+    {"tipo": "texto", "voz": "Hay un viaje a Belén, una madre y un recién nacido.", "pantalla": {"texto": "Hay un viaje a Belén, una madre y un recién nacido.", "rotulos": ["Hay un viaje", "a Belén", "una madre", "y un recién nacido"]}, "figura": "maria-jose-camino", "decorado": ["sol"], "tono": "sobrio"},
+    {"tipo": "cita", "voz": "Y acostóle, en un pesebre, porque no había lugar para ellos en el mesón.", "pantalla": {"texto": "Y acostóle en un pesebre, porque no había lugar para ellos en el mesón.", "destacar": ["lugar"]}},
+    {"tipo": "texto", "voz": "La mula y el buey llegaron siglos después, con la tradición.", "pantalla": {"texto": "La mula y el buey llegaron siglos después, con la tradición.", "rotulos": ["La mula", "y el buey", "llegaron siglos después", "con la tradición"], "destacar": ["llegaron siglos después"]}, "figura": "buey-mula"},
+    {"tipo": "texto", "voz": "Según Lucas, la primera cuna de Jesús fue un pesebre.", "pantalla": {"texto": "Según Lucas, la primera cuna de Jesús fue un pesebre.", "rotulos": ["Según Lucas", "la primera cuna", "de Jesús", "fue un pesebre"], "destacar": ["fue un pesebre"]}, "figura": "pesebre", "decorado": ["sol"], "tono": "sobrio"},
+    {"tipo": "pregunta", "voz": "¿A quién le harías hoy un lugar en tu mesa?", "pantalla": {"texto": "¿A quién le harías hoy un lugar en tu mesa?"}}
+  ]
+}

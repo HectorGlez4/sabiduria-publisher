@@ -1,0 +1,55 @@
+{
+  "id": "2026-12-24-navidad",
+  "pillar": "curiosidad",
+  "core": {
+    "subject": "lo que el relato de Lucas cuenta, y no cuenta, del nacimiento de Jesús",
+    "hook": "Ni bueyes, ni mulas, ni una fecha. El relato de Lucas cuenta algo más sencillo: un viaje a Belén, un recién nacido y un pesebre, «porque no había lugar para ellos en el mesón» (Lucas 2:7, Reina-Valera Antigua).\n\nLa mula y el buey llegaron siglos después, con la tradición.",
+    "body": [
+      "En el relato de Lucas no hay bueyes ni mulas.",
+      "Tampoco hay una fecha. Hay un viaje a Belén, una madre y un recién nacido.",
+      "La mula y el buey llegaron siglos después, con la tradición.",
+      "Según Lucas, la primera cuna de Jesús fue un pesebre."
+    ],
+    "question": "¿A quién le harías hoy un lugar en tu mesa?",
+    "quote": {
+      "text": "Y acostóle en un pesebre, porque no había lugar para ellos en el mesón.",
+      "author": "Evangelio de Lucas",
+      "work": "Lucas 2:7, Reina-Valera Antigua",
+      "attribution_verified": true
+    }
+  },
+  "sources": [
+    {
+      "claim": "Lucas 2:1-20: pesebre, sin animales en la escena ni fecha; texto del versículo 7",
+      "source": "https://www.biblegateway.com/passage/?search=Lucas+2&version=RVA"
+    },
+    {
+      "claim": "El buey y el asno aparecen con el pesebre en Isaías 1:3 y pasan al nacimiento en textos posteriores",
+      "source": "https://en.wikipedia.org/wiki/Nativity_scene"
+    }
+  ],
+  "do_not_use": [],
+  "slot": "tarde",
+  "card": {
+    "renderer": "text_card",
+    "variant": "cream"
+  },
+  "status": "published",
+  "results": {
+    "instagram_reel_movil": {
+      "shared_at": "2026-12-24T16:52:49+00:00",
+      "nota": "Compartido desde el móvil; ver narrados/registro.jsonl"
+    }
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": [
+      "#Navidad",
+      "#Nochebuena",
+      "#Jesus",
+      "#Belen"
+    ],
+    "extended": []
+  },
+  "nota": "Pieza solo de reel narrado (Instagram, desde el móvil). Sin publish_at a propósito: así ritmo.py no la reemite fuera de Navidad."
+}

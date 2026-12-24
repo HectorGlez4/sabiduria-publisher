@@ -24,5 +24,44 @@
     "sha256": "2c3979215fd6e0e0f342f3d09267aedd45265bd1ffcb3cbc5c88b17948386357",
     "aprobada_por": "usuario",
     "fecha": "2026-12-23"
+  },
+  "buey-mula": {
+    "archivo": "buey-mula.webp",
+    "muestra": "Un buey y una mula, de pie y juntos",
+    "tipo": "objeto",
+    "encuadre": "entero",
+    "persona": "",
+    "murio": null,
+    "origen": "Canva, generación de imagen, 2026-12-24",
+    "prompt": "Grabado coloreado a mano, sobre fondo verde liso; Un buey y una mula, de pie y juntos",
+    "sha256": "6dafe58e2151172794a34ae2fb132b3aca42022a83ac37bcf2339447a9993fab",
+    "aprobada_por": "usuario",
+    "fecha": "2026-12-24"
+  },
+  "maria-jose-camino": {
+    "archivo": "maria-jose-camino.webp",
+    "muestra": "María y José caminando, de espaldas, sin rostro",
+    "tipo": "silueta",
+    "encuadre": "entero",
+    "persona": "",
+    "murio": null,
+    "origen": "Canva, generación de imagen, 2026-12-24",
+    "prompt": "Grabado coloreado a mano, sobre fondo verde liso; María y José caminando, de espaldas, sin rostro",
+    "sha256": "e6225a5fccf989b7dcbf1a4e6efc998818ff08643ee3c2cb5f88cac202477c7a",
+    "aprobada_por": "usuario",
+    "fecha": "2026-12-24"
+  },
+  "pesebre": {
+    "archivo": "pesebre.webp",
+    "muestra": "Pesebre de madera con paja y un recién nacido envuelto, de espaldas, sin rostro visible",
+    "tipo": "objeto",
+    "encuadre": "entero",
+    "persona": "",
+    "murio": null,
+    "origen": "Canva, generación de imagen, 2026-12-24",
+    "prompt": "Grabado coloreado a mano, sobre fondo verde liso; Pesebre de madera con paja y un recién nacido envuelto, de espaldas, sin rostro visible",
+    "sha256": "0c8cd683dcd4a4cbefefc4e0b09bbf9b54d7d3e2025c2937cc2a937383adf643",
+    "aprobada_por": "usuario",
+    "fecha": "2026-12-24"
   }
 }

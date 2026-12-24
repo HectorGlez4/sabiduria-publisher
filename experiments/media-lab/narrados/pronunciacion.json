@@ -1,4 +1,9 @@
 {
+  "Belén": {
+    "aprobado_por": "Hector Gonzalez",
+    "dicho": "Belén",
+    "fecha": "2026-12-24"
+  },
   "Frankl": {
     "aprobado_por": "Hector Gonzalez",
     "dicho": "Frankl",
@@ -8,6 +13,16 @@
     "aprobado_por": "Hector Gonzalez",
     "dicho": "Frídrij",
     "fecha": "2026-11-21"
+  },
+  "Jesús": {
+    "aprobado_por": "Hector Gonzalez",
+    "dicho": "Jesús",
+    "fecha": "2026-12-24"
+  },
+  "Lucas": {
+    "aprobado_por": "Hector Gonzalez",
+    "dicho": "Lucas",
+    "fecha": "2026-12-24"
   },
   "Nietzsche": {
     "aprobado_por": "Hector Gonzalez",
