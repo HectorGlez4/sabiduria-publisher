@@ -1,17 +1,17 @@
 """
 El pie del reel narrado en Instagram. Puro: recibe la pieza publicada y devuelve el texto.
 
-Gancho, línea en blanco, pregunta, línea en blanco, etiquetas como hashtags, línea en blanco y
-«Voz sintética». Sin URL y como mucho 2200 caracteres (el límite de Instagram).
+Gancho, línea en blanco, pregunta, línea en blanco, etiquetas como hashtags. Sin URL y como
+mucho 2200 caracteres (el límite de Instagram). Desde el 24 dic no lleva «Voz sintética» (decisión del usuario): la voz
+se declara con la mención de IA de cada red, que `narrado_movil` exige encendida antes de compartir.
 """
 from __future__ import annotations
 
 import re
 
 LIMITE = 2200
-MAX_HASHTAGS = 12  # el de Instagram en src/variants.py (LIMITS["instagram"]["max_tags"])
+MAX_HASHTAGS = 5  # 24 dic: en un Reel, Instagram quita la «#» a partir del sexto y deja la palabra suelta
 PRINCIPAL = "#SabiduriaDeBolsillo"
-FIRMA_VOZ = "Voz sintética"
 _URL = re.compile(r"https?://|www\.", re.IGNORECASE)
 
 
@@ -38,7 +38,7 @@ def pie(pieza: dict) -> str:
         raise ValueError(f"la pieza {pieza.get('id')} no tiene gancho: no hay pie")
     if not pregunta:
         raise ValueError(f"la pieza {pieza.get('id')} no tiene pregunta: no hay pie")
-    texto = "\n\n".join([gancho, pregunta, " ".join(hashtags(pieza)), FIRMA_VOZ])
+    texto = "\n\n".join([gancho, pregunta, " ".join(hashtags(pieza))])
     if _URL.search(texto):
         raise ValueError(f"el pie de {pieza.get('id')} lleva una URL: el reel no enlaza a nada")
     if len(texto) > LIMITE:

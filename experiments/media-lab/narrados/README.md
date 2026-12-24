@@ -169,7 +169,7 @@ están abren con `texto` o `cita` y la figura.
 - El render se comprime a 30 MB como mucho (fase `comprimir` si no lo consigue). Ese archivo es el que se mide, se
   transcribe y lleva el `sha256`.
 - `hoja.jpg` trae dos capturas por escena: a media frase y con la escena completa.
-- El vídeo no lleva el aviso «Voz sintética»; el pie de la publicación sí.
+- Ni el vídeo ni el pie llevan «Voz sintética»: la voz se declara con la mención de IA de cada red, siempre encendida.
 
 ## Ritmo y ganchos
 

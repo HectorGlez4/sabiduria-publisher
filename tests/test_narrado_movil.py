@@ -236,15 +236,20 @@ def seccion_pie() -> None:
     pieza_ok = json.loads((ROOT / "content" / "published" / f"{PIEZA}.json").read_text(encoding="utf-8"))
     p = narrado_pie.pie(pieza_ok)
     check(p.splitlines()[0] == pieza_ok["core"]["hook"].splitlines()[0], "abre con el gancho de la pieza")
-    check(p.rstrip().endswith("Voz sintética"), "cierra con «Voz sintética»")
+    check(p == """"Quien tiene un porqué para vivir soporta casi cualquier cómo."
+— Friedrich Nietzsche, El crepúsculo de los ídolos, 1888
+
+¿Cuál es hoy tu porqué?
+
+#SabiduriaDeBolsillo #Nietzsche #Frankl #Filosofia #ViktorFrankl""", "el pie de Frankl es, letra por letra, el que aprobó el usuario")
     check("http" not in p and "#SabiduriaDeBolsillo" in p and len(p) <= 2200, "sin URL, con hashtags, dentro del límite")
     bloques = p.split("\n\n")
     check(bloques[0] == pieza_ok["core"]["hook"] and bloques[1] == pieza_ok["core"]["question"]
-          and bloques[-1] == "Voz sintética", "gancho, pregunta, etiquetas y firma separados por una línea en blanco")
+          and len(bloques) == 3, "gancho, pregunta y etiquetas separados por una línea en blanco")
     etiquetas = bloques[2].split()
     check(etiquetas[0] == "#SabiduriaDeBolsillo" and all(e.startswith("#") for e in etiquetas)
-          and len(etiquetas) <= 12 and len({e.lower() for e in etiquetas}) == len(etiquetas),
-          f"etiquetas: la principal primero, sin repetir, como mucho 12 ({etiquetas})")
+          and len(etiquetas) == 5 and len({e.lower() for e in etiquetas}) == len(etiquetas),
+          f"etiquetas: la principal primero, sin repetir, como mucho 5 ({etiquetas})")
     sin_pregunta = json.loads(json.dumps(pieza_ok))
     sin_pregunta["core"]["question"] = "  "
     check(lanza(ValueError, narrado_pie.pie, sin_pregunta), "sin pregunta: ValueError")
@@ -1283,7 +1288,7 @@ def seccion_publicar() -> None:
     negativa("sha256_de_video lanza", sha=telefono.TelefonoError("adb: sin respuesta"), busca="teléfono")
     negativa("teléfono bloqueado", listo=False, busca="listo")
     negativa("no están los detalles delante", busca="detalles", dialogo=True)
-    negativa("el pie en pantalla es otro (misma primera línea)", pie=pie.replace("Voz sintética", "Voz humana"),
+    negativa("el pie en pantalla es otro (misma primera línea)", pie=pie.replace("#ViktorFrankl", "#Otro"),
              busca="pie")
     negativa("el pie en pantalla es otro (desde el principio)", pie="Otro texto\n\n#x", busca="pie")
     negativa("Threads vuelve a estar encendido", threads=True, busca="Threads")
