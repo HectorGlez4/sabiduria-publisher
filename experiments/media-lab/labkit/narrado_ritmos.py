@@ -32,8 +32,10 @@ def _letras(texto: str) -> str:
     return "".join(letras)
 
 
-def _reloj(dichas: str, palabras: list[dict], inicio: float, fin: float) -> tuple[Callable[[int], float], bool]:
-    """`(segundo_de, transcrito)`: el segundo absoluto en que suena la letra `k` de `dichas`."""
+def _reloj(dichas: str, palabras: list[dict], inicio: float,
+           fin: float) -> tuple[Callable[[int, int], float], bool]:
+    """`(segundo_de, transcrito)`: el segundo absoluto en que empieza el trozo de `n` letras que
+    arranca en la letra `k` de `dichas`."""
     inicio, fin = float(inicio), float(fin)
     oidas, momentos = "", []
     for p in palabras:
@@ -48,9 +50,14 @@ def _reloj(dichas: str, palabras: list[dict], inicio: float, fin: float) -> tupl
         casadas = {}
     indices = sorted(casadas)
 
-    def segundo_de(k: int) -> float:
+    def segundo_de(k: int, n: int) -> float:
         if k in casadas:
             return round(casadas[k], 3)
+        # Primera letra mal oída: vale la palabra oída que tiene las demás, si son la mayoría del trozo
+        # (una letra suelta que case en la palabra siguiente no cuenta).
+        resto = [casadas[i] for i in range(k + 1, k + n) if i in casadas]
+        if 2 * len(resto) > n:
+            return round(resto[0], 3)
         # Entre las letras casadas vecinas; sin ninguna a un lado, el principio o el fin de la frase.
         j = bisect_left(indices, k)
         antes, desde = (indices[j - 1], casadas[indices[j - 1]]) if j else (0, inicio)
@@ -66,7 +73,7 @@ def instantes(trozos: list[str], palabras: list[dict], inicio: float, fin: float
     letras = [_letras(t) for t in trozos]
     segundo_de, transcrito = _reloj("".join(letras), palabras, inicio, fin)
     comienzos = accumulate(map(len, letras), initial=0)
-    return list(accumulate((segundo_de(k) for k, _ in zip(comienzos, letras)), max)), transcrito
+    return list(accumulate((segundo_de(k, len(t)) for k, t in zip(comienzos, letras)), max)), transcrito
 
 
 def de_escena(escena: dict, palabras: list[dict], tiempo: dict) -> dict:
@@ -112,7 +119,7 @@ def de_escena(escena: dict, palabras: list[dict], tiempo: dict) -> dict:
                 transcritos = False
                 salida.append(round(inicio + (fin - inicio) * previas / total, 3))
             else:
-                salida.append(segundo_de(k))
+                salida.append(segundo_de(k, len(dicha)))
                 cursor = k + len(dicha)
             previas += len(una)
         return salida

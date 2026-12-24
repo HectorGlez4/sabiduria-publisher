@@ -1409,7 +1409,14 @@ def seccion_ritmos() -> None:
     check(not ok and ts[0] == 0 and 0 < ts[1] < 1, f"sin parecido: repartidos por longitud ({ts})")
     check(ts == sorted(ts), "nunca retroceden")
     ts, ok = nri.instantes(["en", "Kant", "pensó"], P(("en", 0), ("cant", .5), ("pensó", 1.0)), 0, 2)
-    check(ok and 0 < ts[1] <= .5 and ts[2] == 1.0, f"primera letra sin casar: entre las vecinas ({ts})")
+    check(ok and ts == [0.0, 0.5, 1.0], f"primera letra mal oída: el inicio de su palabra ({ts})")
+    ts, ok = nri.instantes(["pensó", "Hegel"], P(("pensó", 0), ("Egel", 2.0)), 0, 3)
+    check(ok and ts == [0.0, 2.0], f"«Hegel» oído «Egel» no entra antes de oírse ({ts})")
+    ts, ok = nri.instantes(["de", "Hume", "ya"], P(("de", 0), ("eya", 2.0)), 0, 3)
+    check(ok and ts == [0.0, 0.5, 2.0], f"una letra suelta casada en la palabra siguiente no arrastra ({ts})")
+    hegel = {"tipo": "texto", "voz": "pensó Hegel", "pantalla": {"texto": "pensó Hegel"}}
+    r = nri.de_escena(hegel, P(("pensó", 0), ("Egel", 2.0)), {"inicio": 0.0, "fin": 3.0})
+    check(r["palabras"] == [0.0, 2.0] and r["transcritos"], f"y lo mismo por escena ({r})")
     for que, trozo, oido in (("cifras en el texto, letras en la voz", "1888", "mil ochocientos ochenta y ocho"),
                              ("letras en el texto, cifras en la voz", "mil ochocientos ochenta y ocho", "1888,")):
         ts, ok = nri.instantes(["en", trozo], P(("en", 0), *((w, .5 + i * .2) for i, w in enumerate(oido.split()))),
@@ -1467,8 +1474,8 @@ def seccion_ritmos() -> None:
     check(not r["transcritos"] and set(c) == {"etiqueta", "nombre", "ano", "nota"}
           and 10 < c["nota"] < 16 and c["nota"] >= c["ano"],
           f"una nota que no se dice se reparte y lo avisa ({r})")
-    real = json.loads((ROOT / "experiments" / "media-lab" / "narrados" / "2026-08-23-tarde" / "guion.json")
-                      .read_text(encoding="utf-8"))["escenas"][3]
+    real = {"tipo": "nombre_ano", "voz": "Frankl la citó en 1946, como de Nietzsche.",
+            "pantalla": {"etiqueta": "La citó", "nombre": "Viktor Frankl", "ano": "1946"}}
     r = de(real)
     check(real["voz"].startswith("Frankl la citó") and real["pantalla"]["nombre"] == "Viktor Frankl"
           and r["transcritos"] and r["campos"] == {"etiqueta": 10.4, "nombre": 10.0, "ano": 11.6},
