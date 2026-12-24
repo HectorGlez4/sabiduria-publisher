@@ -1,0 +1,75 @@
+{
+  "id": "2027-01-31-extra41",
+  "slot": "tarde",
+  "pillar": "cita",
+  "core": {
+    "subject": "Rostand y el último duelo de Cyrano (1897)",
+    "hook": "Cyrano de Bergerac pelea su último duelo contra el aire, y sabe que no puede ganarlo.",
+    "body": [
+      "Es la última escena de la obra de Edmond Rostand, ambientada en 1655. Un criado ha dejado caer un madero sobre la cabeza de Cyrano. Se está muriendo, pero no quiere hacerlo sentado. Se apoya en un árbol, saca la espada y espera de pie.",
+      "Alguien parece decirle que es inútil. «Ya lo sé», responde. Y dice la frase. Entonces golpea el vacío y va nombrando a sus enemigos: la Mentira, los Compromisos, los Prejuicios, las Cobardías, la Necedad.",
+      "La obra se estrenó en París el 28 de diciembre de 1897. Rostand tenía 29 años y temía un fracaso. Se cuenta que pidió perdón a Coquelin, el actor principal, por haberlo arrastrado a un desastre. Fue un triunfo, con cientos de funciones seguidas.",
+      "El autor que escribió esa frase también temía perder. Estrenó de todos modos."
+    ],
+    "question": "¿Qué seguiríamos defendiendo aunque supiéramos que vamos a perder?",
+    "quote": {
+      "text": "¡Pero uno no pelea con la esperanza de vencer!\n¡No, no, es mucho más hermoso cuando es inútil!",
+      "author": "Edmond Rostand",
+      "work": "Cyrano de Bergerac, acto V, escena VI (1897)",
+      "attribution_verified": true
+    }
+  },
+  "card": {
+    "renderer": "quote_card",
+    "variant": "gold",
+    "title": "Edmond Rostand",
+    "subtitle": "Cyrano de Bergerac, 1897",
+    "body": "¡Pero uno no pelea con la esperanza de vencer! ¡No, no, es mucho más hermoso cuando es inútil!"
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": ["#Cyrano", "#Rostand", "#Teatro"],
+    "extended": ["#Citas", "#LiteraturaFrancesa", "#Dignidad", "#SigloXIX", "#Clasicos"]
+  },
+  "sources": [
+    {
+      "claim": "Acto V, escena VI: «Que dites-vous ?… C'est inutile ?… Je le sais ! / Mais on ne se bat pas dans l'espoir du succès ! / Non ! non, c'est bien plus beau lorsque c'est inutile !» Después golpea el vacío y nombra le Mensonge, les Compromis, les Préjugés, les Lâchetés y la Sottise. Se apoya en el árbol y espera de pie, con la espada en la mano. En la escena III se cuenta el madero que deja caer un lacayo. El acto ocurre en 1655.",
+      "source": "Wikisource (fr), Cyrano de Bergerac, París, Fasquelle, 1926, acto V, pp. 191-215",
+      "url": "https://fr.wikisource.org/wiki/Cyrano_de_Bergerac_(Rostand)/Acte_V"
+    },
+    {
+      "claim": "Los cuatro primeros actos en 1640 y el quinto en 1655; dedicatoria a Coquelin (leídos los preliminares y parte del acto I; el acto V no llegó en la descarga).",
+      "source": "Project Gutenberg 1256, texto francés",
+      "url": "https://www.gutenberg.org/cache/epub/1256/pg1256.txt"
+    },
+    {
+      "claim": "Estreno el 28 de diciembre de 1897 en el Théâtre de la Porte-Saint-Martin; Rostand, temiendo un fracaso, se deshizo en excusas ante Coquelin; unos veinte minutos de aplausos y cerca de 400 funciones.",
+      "source": "Wikipedia (fr), Cyrano de Bergerac (Rostand)",
+      "url": "https://fr.wikipedia.org/wiki/Cyrano_de_Bergerac_(Rostand)"
+    },
+    {
+      "claim": "«Le 28 décembre 1897, Cyrano de Bergerac était créé à Paris, au théâtre de la Porte Saint-Martin.»",
+      "source": "Encyclopædia Universalis, Edmond Rostand",
+      "url": "https://www.universalis.fr/encyclopedie/edmond-rostand/2-mon-panache/"
+    },
+    {
+      "claim": "Disculpa de Rostand a Coquelin la noche del estreno: «Pardon, oh ! pardonnez-moi, mon ami, de vous avoir entraîné dans cette désastreuse aventure.»",
+      "source": "Hérodote.net, Un Cyrano de la Belle Époque",
+      "url": "https://www.herodote.net/Un_Cyrano_de_la_Belle_Epoque-synthese-2468.php?resume=1"
+    },
+    {
+      "claim": "Rostand nació el 1 de abril de 1868; la obra pasó de 300 noches consecutivas.",
+      "source": "Wikipedia (en), Edmond Rostand",
+      "url": "https://en.wikipedia.org/wiki/Edmond_Rostand"
+    }
+  ],
+  "do_not_use": [
+    "Atribuir la frase al Cyrano histórico (1619-1655): es del personaje de Rostand. El escritor real murió en 1655, pero la causa no está clara.",
+    "Dar la disculpa a Coquelin como hecho documentado: es una anécdota, y las fuentes discrepan entre el ensayo general y la noche del estreno. Se escribe «se cuenta».",
+    "Un número exacto de funciones: circulan 300, 400 y 410. Se dice «cientos».",
+    "La fecha del 27 de diciembre de 1897 como estreno: fue el ensayo general, aunque Hérodote y una sección de la Wikipedia inglesa la den como estreno.",
+    "La puntuación «Non ! non ! c'est…»: la edición de Fasquelle leída trae «Non ! non, c'est…».",
+    "Atribuir la versión en español a una edición publicada: es traducción propia; «succès» se vierte por «vencer»."
+  ],
+  "status": "draft"
+}

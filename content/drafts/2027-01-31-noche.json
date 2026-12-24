@@ -1,0 +1,69 @@
+{
+  "id": "2027-01-31-noche",
+  "slot": "noche",
+  "pillar": "civilizacion",
+  "core": {
+    "subject": "Newgrange y el amanecer de diciembre de 1967",
+    "hook": "En Irlanda hay una tumba de unos 5200 años donde el sol entra solo unos días al año, durante 17 minutos.",
+    "body": [
+      "Newgrange se construyó hacia el 3200 a. C., unos cinco siglos antes que la Gran Pirámide. Un pasillo de piedra de 19 metros lleva hasta una cámara a oscuras.",
+      "Los visitantes repetían una vieja historia: el sol del amanecer llegaba hasta el fondo y encendía una piedra con espirales. Nadie sabía decir cuándo. El arqueólogo Michael O'Kelly y su esposa Claire pensaron que la gente la confundía con Stonehenge.",
+      "En 1963, O'Kelly encontró una pequeña abertura sobre la entrada. Al reconstruirla, vio que miraba hacia la salida del sol en el solsticio de invierno. El 21 de diciembre de 1967 esperó dentro, solo y a oscuras. Minutos después del alba, un hilo de luz avanzó por el pasillo e iluminó la cámara. «Me quedé literalmente atónito», recordó.",
+      "La luz dura unos 17 minutos. Cuando se construyó la tumba, llegaba más adentro: desde entonces ha cambiado la inclinación de la Tierra. Hoy se sortea la entrada para verlo. Al de 2026 se apuntaron más de 34 000 personas."
+    ],
+    "question": "¿Qué construiríamos para que alguien lo entendiera dentro de cinco mil años?"
+  },
+  "card": {
+    "renderer": "text_card",
+    "variant": "gold",
+    "title": "Newgrange",
+    "subtitle": "Irlanda, hacia el 3200 a. C.",
+    "body": "Una abertura sobre la entrada deja pasar el sol del solsticio de invierno hasta el fondo de la tumba. Un arqueólogo lo comprobó el 21 de diciembre de 1967, esperando solo en la oscuridad."
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": ["#Newgrange", "#Irlanda", "#Arqueologia"],
+    "extended": ["#Historia", "#Neolitico", "#Solsticio", "#Civilizaciones", "#Patrimonio"]
+  },
+  "sources": [
+    {
+      "claim": "Construido hacia el 3200 a. C.; entre el 18 y el 22 de diciembre la luz entra por la abertura y recorre hasta 19 metros de pasillo; se retira a los 17 minutos.",
+      "source": "Heritage Ireland (Oficina de Obras Públicas), Brú na Bóinne Visitor Centre",
+      "url": "https://heritageireland.ie/places-to-visit/bru-na-boinne-visitor-centre-newgrange-and-knowth/"
+    },
+    {
+      "claim": "El acceso en el solsticio se asigna por sorteo público; 34.263 solicitudes en línea para el sorteo de 2026.",
+      "source": "Heritage Ireland, Newgrange Winter Solstice",
+      "url": "https://heritageireland.ie/visit/newgrange-winter-solstice/"
+    },
+    {
+      "claim": "En 1963 O'Kelly halló la estructura sobre la entrada; al terminar su reconstrucción, en septiembre de 1966, notó que miraba al amanecer del solsticio de invierno; el 21 de diciembre de 1967 la luz llegó cuatro minutos y medio después del alba e iluminó la cámara.",
+      "source": "RTÉ Brainstorm, Terry Clavin (Royal Irish Academy)",
+      "url": "https://www.rte.ie/brainstorm/2025/1219/1549633-newgrange-winter-solstice-light-show-sunrise-discovery-michael-j-okelly"
+    },
+    {
+      "claim": "O'Kelly esperó solo en la oscuridad de la cámara el 21 de diciembre de 1967; los visitantes contaban que el sol naciente iluminaba la piedra de la triple espiral «at some unspecified time»; los O'Kelly lo creyeron una confusión con Stonehenge.",
+      "source": "Newgrange.com, Michael J. O'Kelly (1915-1982)",
+      "url": "https://newgrange.com/michael-j-okelly.htm"
+    },
+    {
+      "claim": "O'Kelly recordó: «I was literally astounded»; el fenómeno dura 17 minutos; el haz es hoy uno o dos metros más corto que en origen por el cambio en la orientación de la Tierra.",
+      "source": "The Irish Times, 19 de diciembre de 2013",
+      "url": "https://www.irishtimes.com/news/science/shedding-light-on-winter-solstice-at-newgrange-1.1629602"
+    },
+    {
+      "claim": "500 años anterior a la Gran Pirámide de Giza; túnel de 19 metros; la inclinación de la Tierra era de 24 grados al construirse y hoy es de unos 23,5.",
+      "source": "The Irish Times, 14 de diciembre de 1999",
+      "url": "https://www.irishtimes.com/news/1-000-years-older-than-stonehenge-1.260873"
+    }
+  ],
+  "do_not_use": [
+    "Que allí se enterrara a un rey nacido de un incesto: el ADN de 2020 indica padres parientes de primer grado, pero llamarlo rey es interpretación, y una crítica posterior la considera excesiva.",
+    "Que la fachada blanca de cuarzo sea la original: es una reconstrucción de O'Kelly, y está discutida.",
+    "Que la tradición local hablara ya del solsticio de invierno: la página dedicada a O'Kelly dice que no precisaba la fecha, y RTÉ habla del solsticio de verano.",
+    "Que O'Kelly fuera acompañado de su equipo en 1967: lo sugiere un texto del Museo Nacional de Irlanda que no se pudo abrir (certificado caducado); la fuente más detallada dice que estaba solo.",
+    "El número de plazas del sorteo: 50 según una fuente y 60 según otra.",
+    "Una fecha de construcción cerrada: las fuentes dan 3200 o 3100 a. C.; se dice «hacia el 3200»."
+  ],
+  "status": "draft"
+}

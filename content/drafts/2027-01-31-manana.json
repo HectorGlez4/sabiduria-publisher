@@ -1,0 +1,64 @@
+{
+  "id": "2027-01-31-manana",
+  "slot": "manana",
+  "pillar": "figura",
+  "core": {
+    "subject": "Edmond Albius y la flor de la vainilla (1841)",
+    "hook": "La vainilla se poliniza a mano con un gesto que encontró un niño esclavizado de doce años.",
+    "body": [
+      "En la isla de Reunión, entonces llamada Bourbon, la vainilla crecía pero casi nunca daba fruto. Fuera de México le faltaba el insecto que la poliniza. El botánico Charles Morren ya había logrado fecundarla a mano, con un método demasiado lento para una plantación.",
+      "En 1841, Edmond tenía doce años y era esclavo en la finca de Ferréol Bellier-Beaumont. Con un palillo levantó la lámina que separa las dos partes de la flor y las unió con el pulgar. El gesto se enseñó en otras plantaciones. En 1898, la isla exportó 200 toneladas de vainilla.",
+      "Edmond quedó libre con la abolición de 1848 y recibió el apellido Albius. Después, el botánico Jean-Michel-Claude Richard afirmó que la técnica era suya. Bellier-Beaumont escribió para desmentirlo.",
+      "Albius murió pobre en Sainte-Suzanne, en 1880. El periódico de la isla recordó que su hallazgo había dado grandes ganancias a la colonia, y llamó a su final «miserable». Su método se sigue usando hoy."
+    ],
+    "question": "¿Cuántas cosas de uso diario tienen un autor que no conocemos?"
+  },
+  "card": {
+    "renderer": "text_card",
+    "variant": "gold",
+    "title": "Edmond Albius",
+    "subtitle": "Isla de Reunión, 1841",
+    "body": "Tenía doce años y era esclavo cuando encontró cómo polinizar la vainilla a mano. En 1898 la isla exportó 200 toneladas. Él había muerto pobre en 1880. Su método se sigue usando."
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": ["#EdmondAlbius", "#Vainilla", "#Historia"],
+    "extended": ["#Reunion", "#Botanica", "#Ciencia", "#SigloXIX", "#Esclavitud"]
+  },
+  "sources": [
+    {
+      "claim": "Nació esclavo en 1829 en Sainte-Suzanne, isla de Bourbon; tenía 12 años en 1841; Morren estudió la polinización en 1836 y su método era laborioso; Edmond quedó libre hacia la abolición de 1848 y recibió el apellido Albius; Richard reclamó la técnica y Bellier-Beaumont lo rebatió por carta; exportaciones de 2 toneladas en 1858, 20 en 1867 y 200 en 1898; el Moniteur del 26 de agosto de 1880: «It was a destitute and miserable end».",
+      "source": "Linnean Society of London, «Edmond Albius: the boy who revolutionised the vanilla industry», 16 de octubre de 2019",
+      "url": "https://linnean.org/news/2019/10/16/edmond-albius"
+    },
+    {
+      "claim": "En México una abeja hacía el trabajo y fuera de allí la planta no daba vainas; Edmond, de 12 años, levantó el rostelo con una pequeña herramienta y frotó el polen; 200 toneladas en 1898; necrológica del Moniteur del 26 de agosto de 1880.",
+      "source": "National Geographic, Robert Krulwich, 16 de junio de 2015",
+      "url": "https://www.nationalgeographic.com/science/article/the-little-boy-who-shouldve-vanished-but-didnt"
+    },
+    {
+      "claim": "Bellier-Beaumont nunca liberó a Edmond, que obtuvo la libertad y un apellido solo en 1848; los cultivadores siguen polinizando a mano con su técnica; el método de Morren no servía para la agricultura.",
+      "source": "Nautilus, Elena Kazamia, 1 de marzo de 2024",
+      "url": "https://nautil.us/the-boy-who-was-king-of-vanilla-522772"
+    },
+    {
+      "claim": "Técnica con un palillo o brizna de hierba para levantar el rostelo y un gesto del pulgar; el método se usa todavía, porque casi toda la vainilla se poliniza a mano; murió en la pobreza en Sainte-Suzanne el 9 de agosto de 1880.",
+      "source": "Wikipedia (en), Edmond Albius",
+      "url": "https://en.wikipedia.org/wiki/Edmond_Albius"
+    },
+    {
+      "claim": "Libre por la abolición de 1848, no por su dueño; Richard pretendió haber enseñado la técnica tres o cuatro años antes; 200 toneladas exportadas en 1898; muerte el 9 de agosto de 1880 en Sainte-Suzanne.",
+      "source": "Wikipedia (fr), Edmond Albius",
+      "url": "https://fr.wikipedia.org/wiki/Edmond_Albius"
+    }
+  ],
+  "do_not_use": [
+    "Que su dueño lo liberara por gratitud antes de 1848: lo dice National Geographic, pero Nautilus y la Wikipedia francesa lo niegan y sitúan la libertad en la abolición.",
+    "Que fuera el primero en polinizar vainilla a mano: Charles Morren lo hizo antes (1836 o 1837 según la fuente). Lo de Edmond es el método práctico, el que se generalizó.",
+    "Que la abeja Melipona sea la única polinizadora: la Linnean Society dice que se creyó por error y nombra a las Eulaema. Se dice solo «el insecto que la poliniza».",
+    "Los detalles de su condena por robo: las fuentes discrepan en la pena (cinco o diez años), en el delito y en quién logró que saliera antes. Se deja fuera.",
+    "Las cifras de exportación de 1848 y 1858: 50 kg frente a unos 10 kg, y 2 toneladas frente a más de 3. Solo la de 1898 coincide en tres fuentes.",
+    "La fecha exacta de nacimiento, 9 de agosto de 1829: solo la da la Wikipedia francesa y coincide sospechosamente con el día de su muerte."
+  ],
+  "status": "draft"
+}

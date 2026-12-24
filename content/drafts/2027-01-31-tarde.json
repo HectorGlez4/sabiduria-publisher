@@ -1,0 +1,64 @@
+{
+  "id": "2027-01-31-tarde",
+  "slot": "tarde",
+  "pillar": "cita",
+  "core": {
+    "subject": "Yeats y los paños del cielo (1899)",
+    "hook": "Uno de los poemas de amor más citados de Yeats tiene ocho versos y no rima: repite.",
+    "body": [
+      "William Butler Yeats lo publicó en 1899, en su libro The Wind Among the Reeds, «El viento entre los juncos».",
+      "Quien habla quisiera tener los paños bordados del cielo, hechos de luz de oro y de plata, para extenderlos a los pies de la persona amada. No los tiene. «But I, being poor, have only my dreams»: «Pero yo, que soy pobre, solo tengo mis sueños». Y eso es lo que pone en el suelo.",
+      "El poema no busca rimas. Termina sus ocho versos con solo cuatro palabras, cada una dos veces: paños, luz, pies, sueños.",
+      "Al principio se titulaba «Aedh desea los paños del cielo». Aedh es un personaje de Yeats. En las notas del libro lo describe como un fuego que arde solo. Más tarde el nombre desapareció del título y quedó un simple «Él»."
+    ],
+    "question": "¿Quién ha puesto sus sueños en nuestras manos sin decirlo?",
+    "quote": {
+      "text": "He extendido mis sueños bajo tus pies;\npisa con suavidad, porque pisas mis sueños.",
+      "author": "W. B. Yeats",
+      "work": "«Aedh Wishes for the Cloths of Heaven», 1899",
+      "attribution_verified": true
+    }
+  },
+  "card": {
+    "renderer": "quote_card",
+    "variant": "gold",
+    "title": "W. B. Yeats",
+    "subtitle": "The Wind Among the Reeds, 1899",
+    "body": "He extendido mis sueños bajo tus pies; pisa con suavidad, porque pisas mis sueños."
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": ["#Yeats", "#Poesia", "#Sueños"],
+    "extended": ["#Citas", "#LiteraturaIrlandesa", "#Irlanda", "#PoemasDeAmor", "#SigloXIX"]
+  },
+  "sources": [
+    {
+      "claim": "Versos 6-8: «But I, being poor, have only my dreams; / I have spread my dreams under your feet; / Tread softly because you tread on my dreams.» Título «Aedh wishes for the Cloths of Heaven», p. 60. En la nota de las pp. 73-74, Yeats dice que usa a Aedh, Hanrahan y Robartes «more as principles of the mind than as actual personages» y que Aedh es «fire burning by itself».",
+      "source": "W. B. Yeats, The Wind Among the Reeds, 4.ª edición, Londres, Elkin Mathews, 1903 (Project Gutenberg 32233)",
+      "url": "https://gutenberg.org/cache/epub/32233/pg32233-images.html"
+    },
+    {
+      "claim": "Mismo texto en los tres versos finales; primera publicación en 1899; esquema ababcdcd; título posterior «He wishes for the Cloths of Heaven»; edición de A. Norman Jeffares, Macmillan, 1968, p. 35.",
+      "source": "Representative Poetry Online, Universidad de Toronto",
+      "url": "https://rpo.library.utoronto.ca/content/he-wishes-cloths-heaven"
+    },
+    {
+      "claim": "Los tres versos finales coinciden palabra por palabra; aparece bajo The Wind among the Reeds.",
+      "source": "CELT, Corpus of Electronic Texts, University College Cork",
+      "url": "https://celt.ucc.ie/published/E900041-001/text002.html"
+    },
+    {
+      "claim": "Publicado en 1899 en The Wind among the Reeds como «Aedh Wishes for the Cloths of Heaven» y retitulado después «He Wishes…»; «there are no rhymes as such, merely the same words repeated at the end of lines».",
+      "source": "Interesting Literature, Oliver Tearle, 2015",
+      "url": "https://interestingliterature.com/2015/11/a-short-analysis-of-yeatss-he-wishes-for-the-cloths-of-heaven/"
+    }
+  ],
+  "do_not_use": [
+    "Que Yeats lo escribiera para Maud Gonne como hecho probado: Interesting Literature lo afirma sin citar fuente y Victorian Web solo lo insinúa. No se menciona.",
+    "Que apareciera en The Wanderings of Oisin (1889): lo dice Victorian Web y contradice a todas las demás fuentes.",
+    "El año en que «Aedh» pasó a «He» en el título: ninguna página leída lo da. La cuarta edición, de 1903, aún decía Aedh.",
+    "Decir que el texto se cotejó en la primera edición de 1899: la edición leída es la cuarta, de 1903; el año 1899 lo acreditan las otras fuentes.",
+    "Atribuir la versión en español a una edición publicada: es traducción propia, hecha para esta pieza."
+  ],
+  "status": "draft"
+}
