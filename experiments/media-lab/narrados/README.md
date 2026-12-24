@@ -8,7 +8,7 @@ encuentra. Desde la raíz del repo:
 ```
 uv venv --python 3.12 experiments/media-lab/.venv-voz
 uv pip install --python experiments/media-lab/.venv-voz/bin/python kokoro-onnx soundfile
-npx --yes hyperframes@0.9.70 telemetry disable
+npx --yes hyperframes@0.10.67 telemetry disable
 ```
 
 Los modelos se descargan solos la primera vez en `~/.cache/hyperframes/tts`.
