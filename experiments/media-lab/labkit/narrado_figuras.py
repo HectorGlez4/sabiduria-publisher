@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 from datetime import date
 from pathlib import Path
 
@@ -67,6 +68,8 @@ def problemas(guion: dict, carpeta: Path) -> list[str]:
             salida.append(f"figura {i}: falta el archivo {e.get('archivo')!r}")
         elif hashlib.sha256(archivo.read_bytes()).hexdigest() != e.get("sha256"):
             salida.append(f"figura {i}: el sha256 del archivo no coincide con el aprobado")
+        if e.get("tipo") not in TIPOS_FIGURA:
+            salida.append(f"figura {i}: tipo {e.get('tipo')!r} desconocido (uno de {', '.join(TIPOS_FIGURA)})")
         if e.get("tipo") == "retrato" and not _retrato_admisible(e):
             salida.append(f"figura {i}: retrato de quien no consta que muriera hace más de {ANOS_RETRATO} años")
     return salida
@@ -156,12 +159,19 @@ def anadir(carpeta: Path, id: str, imagen: Path, datos: dict) -> dict:
         raise ValueError(f"tipo debe ser uno de {', '.join(TIPOS_FIGURA)} y encuadre uno de {', '.join(ENCUADRES)}")
     figura = recortar(imagen)
     carpeta.mkdir(parents=True, exist_ok=True)
-    figura.save(archivo, "WEBP", quality=90, method=6)
-    entrada = {"archivo": archivo.name, "muestra": datos.get("muestra", ""), "tipo": datos["tipo"],
-               "encuadre": datos["encuadre"], "persona": datos.get("persona", ""), "murio": datos.get("murio"),
-               "origen": datos.get("origen", ""), "prompt": datos.get("prompt", ""),
-               "sha256": hashlib.sha256(archivo.read_bytes()).hexdigest(), "aprobada_por": "",
-               "fecha": date.today().isoformat()}
-    manifiesto[id] = entrada
-    (carpeta / MANIFIESTO).write_text(json.dumps(manifiesto, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    temporal = carpeta / f"{MANIFIESTO}.tmp"
+    try:  # si algo falla, ni imagen huérfana (el id parecería ocupado) ni manifiesto a medias
+        figura.save(archivo, "WEBP", quality=90, method=6)
+        entrada = {"archivo": archivo.name, "muestra": datos.get("muestra", ""), "tipo": datos["tipo"],
+                   "encuadre": datos["encuadre"], "persona": datos.get("persona", ""), "murio": datos.get("murio"),
+                   "origen": datos.get("origen", ""), "prompt": datos.get("prompt", ""),
+                   "sha256": hashlib.sha256(archivo.read_bytes()).hexdigest(), "aprobada_por": "",
+                   "fecha": date.today().isoformat()}
+        manifiesto[id] = entrada
+        temporal.write_text(json.dumps(manifiesto, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        os.replace(temporal, carpeta / MANIFIESTO)
+    except BaseException:
+        archivo.unlink(missing_ok=True)
+        temporal.unlink(missing_ok=True)
+        raise
     return entrada

@@ -261,6 +261,33 @@ def _lista_de_textos(valor) -> bool:
     return isinstance(valor, list) and bool(valor) and all(isinstance(v, str) and v.strip() for v in valor)
 
 
+def _palabras_con_signos(texto: str) -> list[list[str]]:
+    """Cada palabra como `[signos delante, palabra en minúsculas, signos detrás]`. Un signo suelto («—») se
+    queda con la palabra vecina."""
+    salida, delante = [], ""
+    for trozo in unicodedata.normalize("NFC", texto).split():
+        antes, palabra, despues = re.fullmatch(r"([\W_]*)(.*?)([\W_]*)", trozo).groups()
+        if palabra:
+            salida.append([delante + antes, palabra.casefold(), despues])
+            delante = ""
+        elif salida:
+            salida[-1][2] += antes + despues
+        else:
+            delante += antes + despues
+    return salida
+
+
+def _dicen_la_voz(rotulos: list[str], voz: str) -> bool:
+    """Las mismas palabras, una a una; cada una con signos que la voz tiene ahí, o sin ellos."""
+    def sobran(puestos: str, de_la_voz: str) -> bool:
+        quedan = iter(de_la_voz)
+        return not all(c in quedan for c in puestos)
+
+    escritas, dichas = _palabras_con_signos(" ".join(rotulos)), _palabras_con_signos(voz)
+    return len(escritas) == len(dichas) and all(
+        e[1] == d[1] and not sobran(e[0], d[0]) and not sobran(e[2], d[2]) for e, d in zip(escritas, dichas))
+
+
 def _problemas_collage(escenas: list, i: int, texto_pieza: str, prohibidos: list, ctx: Contexto) -> list[str]:
     """Los campos propios de collage de la escena `i` (desde 0), que ya se sabe de un tipo conocido."""
     e = escenas[i]
@@ -305,7 +332,7 @@ def _problemas_collage(escenas: list, i: int, texto_pieza: str, prohibidos: list
             problemas += malos
             voz = e.get("voz")
             # Con un rótulo ya señalado, no se añade que tampoco coincide con la voz.
-            if not malos and isinstance(voz, str) and clave(" ".join(rotulos)) != clave(voz):
+            if not malos and isinstance(voz, str) and not _dicen_la_voz(rotulos, voz):
                 problemas.append(f"{donde}: pantalla.rotulos no dice la voz palabra por palabra")
         if tipo == "texto" and i == 0:
             problemas.append(f"{donde}: pantalla.rotulos no puede abrir el reel: la portada lleva el texto completo")
@@ -328,9 +355,10 @@ def _problemas_collage(escenas: list, i: int, texto_pieza: str, prohibidos: list
 
 
 def _nombra_al_autor(nombre: str, autor: str) -> bool:
-    """El apellido (última palabra) del nombre está en el autor de la cita, sin contar tildes ni mayúsculas."""
-    palabras = _PALABRA.findall(nombre)
-    return bool(palabras) and clave(palabras[-1]) in {clave(w) for w in _PALABRA.findall(autor)}
+    """Alguna palabra del nombre, fuera de las funcionales, está en el autor de la cita, sin contar tildes ni
+    mayúsculas."""
+    del_autor = {clave(w) for w in _PALABRA.findall(autor)}
+    return any(clave(w) in del_autor for w in _PALABRA.findall(nombre) if w.lower() not in FUNCIONALES)
 
 
 def validar(guion: dict, pieza: dict, es_falsa_atribucion: bool, etiqueta_arrancada: bool = False) -> list[str]:

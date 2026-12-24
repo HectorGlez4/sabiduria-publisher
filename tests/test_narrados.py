@@ -10,6 +10,7 @@ import copy
 import hashlib
 import io
 import json
+import os
 import pathlib
 import sys
 import tempfile
@@ -1230,6 +1231,25 @@ def seccion_collage() -> None:
         "pantalla": {"texto": "Esta frase", "rotulos": e[0]["pantalla"]["rotulos"]}}))
     uno("año que no es texto", "pantalla.ano", lambda e: e[2]["pantalla"].update(ano=1888))
 
+    uno("un apellido del autor en medio del nombre", "autor de la cita",
+        lambda e: e[0]["pantalla"].update(nombre="Friedrich Nietzsche Viktor"))
+    check(ng._nombra_al_autor("Marco Aurelio Antonino", "Marco Aurelio"),
+          "cualquier palabra del nombre que esté en el autor lo delata")
+    check(not ng._nombra_al_autor("Viktor Frankl", "Friedrich Nietzsche (1844-1900)"),
+          "Viktor Frankl no es el autor")
+    check(not ng._nombra_al_autor("Juan de la Cruz", "Teresa de Jesús"), "las palabras funcionales no delatan")
+    uno("rótulos que parten las palabras", "rotulos",
+        lambda e: e[0]["pantalla"].update(rotulos=["Esta fra", "se", "NO", "es de", "Viktor", "Frankl"]))
+    uno("rótulo con una coma que la voz no tiene", "no dice la voz", lambda e: e[0]["pantalla"].update(
+        rotulos=["Esta", "frase", "NO,", "es de", "Viktor", "Frankl"], destacar=["NO,"]))
+    uno("rótulo con un signo suelto de más", "rotulos",
+        lambda e: e[0]["pantalla"]["rotulos"].insert(3, "—"))
+    uno("rótulo sin la tilde de la voz", "rotulos",
+        lambda e: e[4]["pantalla"].update(rotulos=["Al salir", "de los campos", "de concentracion"]))
+    con_signo = copy.deepcopy(ok)
+    con_signo["escenas"][4]["pantalla"]["rotulos"] = ["AL salir", "de los campos", "de concentración."]
+    check(ng.validar(con_signo, pieza, True, True) == [], "el signo que la voz sí tiene se admite, y otra caja")
+
     sin_ano = copy.deepcopy(ok)
     del sin_ano["escenas"][2]["pantalla"]["ano"]
     sin_ano_papel = copy.deepcopy(papel)
@@ -1270,6 +1290,10 @@ def seccion_collage() -> None:
                              ("retrato sin año de muerte", {"murio": None})):
             pr = con(**cambios)
             check(len(pr) == 1 and "fig-a" in pr[0], f"{que}: un problema con el id ({pr})")
+        for que, cambios in (("tipo mal escrito", {"tipo": "Retrato", "murio": 2000}),
+                             ("sin tipo", {"tipo": None, "murio": 2000})):
+            pr = con(**cambios)
+            check(len(pr) == 1 and "fig-a" in pr[0] and "tipo" in pr[0], f"{que}: un problema con el id ({pr})")
         con()
         pr = nf.problemas({"escenas": [{"figura": "otra"}]}, carpeta)
         check(len(pr) == 1 and "otra" in pr[0], f"id ausente: un problema con el id ({pr})")
@@ -1320,6 +1344,27 @@ def seccion_collage() -> None:
                 check(False, f"anadir rechaza el id {malo}")
             except ValueError:
                 check(True, f"anadir rechaza el id {malo}")
+
+        rota = carpeta / "rota"
+        nf.anadir(rota, "primera", fuente, datos)
+        antes = (rota / "figuras.json").read_bytes()
+        reemplazar = os.replace
+
+        def falla(*_):
+            raise OSError("disco lleno")
+
+        os.replace = falla
+        try:
+            nf.anadir(rota, "segunda", fuente, datos)
+            check(False, "si no se puede escribir el manifiesto, anadir falla")
+        except OSError:
+            check(True, "si no se puede escribir el manifiesto, anadir falla")
+        finally:
+            os.replace = reemplazar
+        check((rota / "figuras.json").read_bytes() == antes, "el manifiesto queda como estaba")
+        check(sorted(p.name for p in rota.iterdir()) == ["figuras.json", "primera.webp"],
+              f"sin imagen huérfana ni temporal ({sorted(p.name for p in rota.iterdir())})")
+        check(nf.anadir(rota, "segunda", fuente, datos)["archivo"] == "segunda.webp", "y el id se puede reintentar")
 
         import lab
         original = lab.LAB
