@@ -10,6 +10,7 @@ Módulo puro: sin red y con el mismo resultado para la misma entrada.
 from __future__ import annotations
 
 from bisect import bisect_left
+from collections import Counter
 from difflib import SequenceMatcher
 from itertools import accumulate
 from typing import Callable
@@ -37,14 +38,16 @@ def _reloj(dichas: str, palabras: list[dict], inicio: float,
     """`(segundo_de, transcrito)`: el segundo absoluto en que empieza el trozo de `n` letras que
     arranca en la letra `k` de `dichas`."""
     inicio, fin = float(inicio), float(fin)
-    oidas, momentos = "", []
-    for p in palabras:
+    oidas, momentos, numeros = "", [], []      # por letra oída: su segundo y el número de su palabra
+    for numero, p in enumerate(palabras):
         letras = _letras(p["palabra"])
         oidas += letras
+        numeros += [numero] * len(letras)
         momentos += [min(max(inicio + p["inicio"], inicio), fin)] * len(letras)
-    casadas = {}
+    casadas, palabra_de = {}, {}
     for a, b, n in SequenceMatcher(None, dichas, oidas, autojunk=False).get_matching_blocks():
         casadas.update((a + i, momentos[b + i]) for i in range(n))
+        palabra_de.update((a + i, numeros[b + i]) for i in range(n))
     transcrito = len(casadas) >= MINIMO_CASADO * len(dichas)
     if not transcrito:
         casadas = {}
@@ -53,11 +56,12 @@ def _reloj(dichas: str, palabras: list[dict], inicio: float,
     def segundo_de(k: int, n: int) -> float:
         if k in casadas:
             return round(casadas[k], 3)
-        # Primera letra mal oída: vale la palabra oída que tiene las demás, si son la mayoría del trozo
-        # (una letra suelta que case en la palabra siguiente no cuenta).
-        resto = [casadas[i] for i in range(k + 1, k + n) if i in casadas]
-        if 2 * len(resto) > n:
-            return round(resto[0], 3)
+        # Primera letra mal oída: vale la palabra oída que, ella sola, tiene más de la mitad de las letras
+        # del trozo (así no cuenta una letra suelta que case en la palabra anterior o en la siguiente).
+        resto = [i for i in range(k + 1, k + n) if i in casadas]
+        for numero, cuantas in Counter(palabra_de[i] for i in resto).most_common(1):
+            if 2 * cuantas > n:
+                return round(next(casadas[i] for i in resto if palabra_de[i] == numero), 3)
         # Entre las letras casadas vecinas; sin ninguna a un lado, el principio o el fin de la frase.
         j = bisect_left(indices, k)
         antes, desde = (indices[j - 1], casadas[indices[j - 1]]) if j else (0, inicio)

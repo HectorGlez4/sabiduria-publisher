@@ -1414,6 +1414,10 @@ def seccion_ritmos() -> None:
     check(ok and ts == [0.0, 2.0], f"«Hegel» oído «Egel» no entra antes de oírse ({ts})")
     ts, ok = nri.instantes(["de", "Hume", "ya"], P(("de", 0), ("eya", 2.0)), 0, 3)
     check(ok and ts == [0.0, 0.5, 2.0], f"una letra suelta casada en la palabra siguiente no arrastra ({ts})")
+    ts, ok = nri.instantes(["de", "Hegel"], P(("dee", 0), ("gel", 2.0)), 0, 3)
+    check(ok and ts == [0.0, 2.0], f"una letra suelta en la palabra anterior no gana a la que casa «Hegel» ({ts})")
+    ts, ok = nri.instantes(["de", "Hegel"], P(("de", 0), ("eg", 2.0), ("el", 2.5)), 0, 3)
+    check(ok and ts == [0.0, 1.0], f"la mayoría no se suma entre palabras oídas: se reparte ({ts})")
     hegel = {"tipo": "texto", "voz": "pensó Hegel", "pantalla": {"texto": "pensó Hegel"}}
     r = nri.de_escena(hegel, P(("pensó", 0), ("Egel", 2.0)), {"inicio": 0.0, "fin": 3.0})
     check(r["palabras"] == [0.0, 2.0] and r["transcritos"], f"y lo mismo por escena ({r})")
@@ -1433,7 +1437,23 @@ def seccion_ritmos() -> None:
     corta = nv.linea_de_tiempo(["tachado", "cita"], [2.0, 3.0], {"tachado": 0.1})
     check(corta == antes, "el hueco es un mínimo: no acorta la pausa de siempre")
 
-    g = _guion_collage()["escenas"]
+    # Copia de lo que `de_escena` lee del guion collage: estos instantes no dependen del guion vivo
+    escena = lambda tipo, voz, **pantalla: {"tipo": tipo, "voz": voz, "pantalla": pantalla}
+    cita = "Quien tiene un porqué para vivir soporta casi cualquier cómo."
+    g = [escena("tachado", "Esta frase no es de Viktor Frankl.", etiqueta="No es de", nombre="Viktor Frankl",
+                rotulos=["Esta", "frase", "NO", "es de", "Viktor", "Frankl"]),
+         escena("cita", cita, texto=cita),
+         escena("nombre_ano", "La escribió Friedrich Nietzsche en 1888, como una intuición.",
+                etiqueta="La escribió", nombre="Friedrich Nietzsche", ano="1888"),
+         escena("nombre_ano", "Frankl la citó en 1946, como de Nietzsche.",
+                etiqueta="La citó", nombre="Viktor Frankl", ano="1946"),
+         escena("texto", "Al salir de los campos de concentración.",
+                texto="al salir de los campos de concentración",
+                rotulos=["Al salir", "de los campos", "de concentración"]),
+         escena("contraste", "Una frase pensada en un escritorio y comprobada en el infierno.",
+                claro="pensada en un escritorio", oscuro="comprobada en el infierno",
+                rotulos=["Una frase", "pensada en un escritorio", "y comprobada", "en el infierno"]),
+         escena("pregunta", "¿Cuál es hoy tu porqué?", texto="¿Cuál es hoy tu porqué?")]
     tiempo = {"inicio": 10.0, "fin": 16.0, "escena_desde": 9.8, "escena_hasta": 16.3}
 
     def de(escena, oido=None):
@@ -1507,6 +1527,22 @@ def seccion_papeles() -> None:
     from PIL import ImageFont
 
     cursiva = "lora-cursiva"
+    # La maquetación de Pillow depende de cómo se compiló (con o sin raqm): se fija la básica
+    original, motores = ImageFont.truetype, []
+
+    def espia(*args, **kwargs):
+        motores.append(kwargs.get("layout_engine"))
+        return original(*args, **kwargs)
+
+    npa._fuente.cache_clear()
+    ImageFont.truetype = espia
+    try:
+        for fuente in ("lora", cursiva, "poppins"):
+            npa.ancho("a", 100, fuente)
+    finally:
+        ImageFont.truetype = original
+        npa._fuente.cache_clear()
+    check(motores == [ImageFont.Layout.BASIC] * 3, f"las tres fuentes fijan la maquetación básica ({motores})")
     check(npa.ajustar("Nietzsche", 600, 70, 40, "nombre", 3) == 70, "un nombre corto va al tamaño máximo")
     for nombre in ("Johann Wolfgang von Goethe", "Domingo Faustino Sarmiento"):
         for fuente in ("lora", cursiva):

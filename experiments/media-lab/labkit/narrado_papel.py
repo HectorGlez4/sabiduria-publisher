@@ -26,7 +26,8 @@ REFERENCIA = 1000
 @lru_cache(maxsize=None)
 def _fuente(nombre: str) -> ImageFont.FreeTypeFont:
     archivo, peso = ARCHIVOS[nombre]
-    fuente = ImageFont.truetype(str(FUENTES / archivo), REFERENCIA)
+    fuente = ImageFont.truetype(str(FUENTES / archivo), REFERENCIA,
+                                layout_engine=ImageFont.Layout.BASIC)     # la misma en cualquier Pillow
     if peso:
         fuente.set_variation_by_axes([peso])
     return fuente
@@ -66,7 +67,8 @@ def _lineas(texto: str, px: int, ancho_max: int) -> list[str]:
 def parrafo(texto: str, ancho_max: int, alto_max: int, px_max: int, px_min: int, interlineado: float,
             campo: str, escena: int) -> tuple[int, list[str]]:
     """El mayor tamaño con el que el texto cabe en la caja, y sus líneas. Cada línea mide de alto
-    `px * interlineado`. Se mide en `lora` a 700, lo más ancho con lo que se pinta un párrafo."""
+    `px * interlineado`. Se mide en `lora` a 700: la cita (600) y la pregunta (700) se pintan en Lora y no
+    salen más anchas. Poppins sí mide más: un párrafo en Poppins no se puede ajustar con esto."""
     def cabe(t: str, px: int) -> bool:
         lineas = _lineas(t, px, ancho_max)
         return len(lineas) * px * interlineado <= alto_max and all(ancho(li, px) <= ancho_max for li in lineas)
