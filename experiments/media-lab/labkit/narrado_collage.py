@@ -378,16 +378,11 @@ def _cifras(c, id_: str, ano: str, t: float, arriba: float, visible: bool) -> tu
     return marcado, js
 
 
-def _retrato(c) -> tuple[str, list[str]]:
-    b = c.b
-    i, e, t, r = c.escenas[0]
-    p, campos = e["pantalla"], r["campos"]
-    ficha = c.figuras[c.bloque["figura"]] if c.bloque["figura"] else None
-    entero = bool(ficha) and ficha["encuadre"] == "entero"
-    temprano = c.llega     # nada entra antes de que la hoja esté puesta
-    sueltas, js, filas = "", [], []
-
-    # Rótulos: el del nombre pone la etiqueta y el del año lanza las cifras; ninguno se repite
+def _reparto_retrato(p: dict, r: dict, temprano: float) -> tuple[list, float, float | None, str | None]:
+    """Los rótulos de un retrato, por tramos, y cuándo se oyen el nombre y el año; `ano` es `None` si no
+    lleva cifras propias. El rótulo del nombre pone la etiqueta y el del año lanza las cifras; ninguno se
+    repite."""
+    campos = r["campos"]
     ano, t_nombre, t_ano = p.get("ano"), campos["nombre"], campos.get("ano")
     del_nombre, del_ano = {clave(w) for w in p["nombre"].split()}, {clave(ano)} if ano else set()
     tramos: list[list[tuple[str, float]]] = [[]]
@@ -404,6 +399,19 @@ def _retrato(c) -> tuple[str, list[str]]:
             tramos[-1].append((rotulo, cuando))
             if ano and any(clave(w) == clave(ano) for w in rotulo.split()):
                 ano = None      # ya se lee dentro de un rótulo
+    return tramos, t_nombre, t_ano, ano
+
+
+def _retrato(c) -> tuple[str, list[str]]:
+    b = c.b
+    i, e, t, r = c.escenas[0]
+    p, campos = e["pantalla"], r["campos"]
+    ficha = c.figuras[c.bloque["figura"]] if c.bloque["figura"] else None
+    entero = bool(ficha) and ficha["encuadre"] == "entero"
+    temprano = c.llega     # nada entra antes de que la hoja esté puesta
+    sueltas, js, filas = "", [], []
+
+    tramos, t_nombre, t_ano, ano = _reparto_retrato(p, r, temprano)
     con_rotulos = bool(p.get("rotulos"))
     for n, tramo in enumerate(tramos):
         if tramo:
@@ -553,21 +561,26 @@ def repartir_pronto(lineas: list[str], desde: float, hasta: float) -> list[float
     return [min(t, desde + .5 * k) for k, t in enumerate(pz.repartir(lineas, desde, hasta))]
 
 
-def _contraste(c) -> tuple[str, list[str]]:
-    b = c.b
-    i, e, t, r = c.escenas[0]
-    p, campos = e["pantalla"], r["campos"]
-    temprano = c.llega
+def _reparto_contraste(p: dict, r: dict, llega: float) -> tuple[list, list, float]:
+    """Lo que dice cada mitad de un contraste, con su instante, y cuándo entra la hoja oscura."""
+    campos = r["campos"]
     if p.get("rotulos"):
-        todos = [(x, max(u, temprano)) for x, u in zip(p["rotulos"], r["rotulos"])]
+        todos = [(x, max(u, llega)) for x, u in zip(p["rotulos"], r["rotulos"])]
         corte = _empieza_oscuro(p["rotulos"], r["rotulos"], p["oscuro"], campos["oscuro"]) if len(todos) > 1 else 1
         claros, oscuros = todos[:corte], todos[corte:]
     else:
-        claros, oscuros = [(p["claro"], max(campos["claro"], temprano))], [(p["oscuro"], campos["oscuro"])]
+        claros, oscuros = [(p["claro"], max(campos["claro"], llega))], [(p["oscuro"], campos["oscuro"])]
     # Con un solo rótulo no hay con qué partir: la mitad oscura dice su campo
     oscuros = oscuros or [(p["oscuro"], campos["oscuro"])]
-    entra = max(oscuros[0][1] - .7, c.llega)
-    oscuros = [(x, max(u, entra + .72)) for x, u in oscuros]
+    entra = max(oscuros[0][1] - .7, llega)
+    return claros, [(x, max(u, entra + .72)) for x, u in oscuros], entra
+
+
+def _contraste(c) -> tuple[str, list[str]]:
+    b = c.b
+    i, e, t, r = c.escenas[0]
+    p = e["pantalla"]
+    claros, oscuros, entra = _reparto_contraste(p, r, c.llega)
     campo_c, campo_o = ("rotulos", "rotulos") if p.get("rotulos") else ("claro", "oscuro")
     fin_oscuro = max(t["fin"], oscuros[-1][1] + .3)
     papeles_c, js_c = _mitad(c, f"b{b}c", claros, oscuros[0][1], CLARO, c.sobrio, campo_c)

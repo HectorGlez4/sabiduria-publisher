@@ -33,6 +33,7 @@ LIMITE_HERRAMIENTA = 120  # s máximos para say, ffmpeg y ffprobe
 MINIMO_AUDIO = 0.3       # una frase más corta que esto es un fallo del motor
 LUFS = -16
 PICO_REAL = -2.5   # margen: el AAC del mp4 sube el pico unas décimas y el tope del reel es -1,5 dB
+RMS_EFECTOS = -20  # dBFS de los sonidos de la plantilla collage (`crear_sonidos.py`)
 
 _RECORTE = ("silenceremove=start_periods=1:start_threshold=-50dB,areverse,"
             "silenceremove=start_periods=1:start_threshold=-50dB,areverse")
@@ -175,11 +176,27 @@ def _medir_mezcla(ffmpeg: str, entradas: list[str], base: str) -> dict:
         raise VozFallida("(mezcla)", f"loudnorm no devolvió medidas: {r.stderr.strip()[-300:]}") from None
 
 
-def mezclar(wavs: list[Path], inicios: list[float], total: float, salida: Path) -> None:
+def _rms_media(ffmpeg: str, entradas: list[str], n: int) -> float:
+    """RMS media, en dBFS, de las `n` voces puestas una tras otra."""
+    etiquetas = "".join(f"[{i}:a]" for i in range(n))
+    r = _correr([ffmpeg, "-hide_banner", "-nostats", *entradas, "-filter_complex",
+                 f"{etiquetas}concat=n={n}:v=0:a=1,volumedetect", "-f", "null", "-"],
+                "ffmpeg (volumen de la voz)", LIMITE_HERRAMIENTA, "(mezcla)")
+    medida = re.search(r"mean_volume: (-?[\d.]+) dB", r.stderr)
+    if r.returncode != 0 or not medida:
+        raise VozFallida("(mezcla)", f"volumedetect no midió las voces: {r.stderr.strip()[-300:]}")
+    return float(medida.group(1))
+
+
+def mezclar(wavs: list[Path], inicios: list[float], total: float, salida: Path,
+            efectos: list[tuple[Path, float, float]] = ()) -> None:
     """Junta las frases en una pista estéreo de `total` s, normalizada a -16 LUFS / -2,5 dB de pico real.
 
     La pista sale en estéreo porque el mp4 lo es: una pista mono duplicada en dos canales mide 3 LU más
-    fuerte. Se normaliza en dos pasadas (medir y aplicar de forma lineal) para clavar el objetivo."""
+    fuerte. Se normaliza en dos pasadas (medir y aplicar de forma lineal) para clavar el objetivo.
+
+    Cada efecto es `(wav, segundo, dB respecto a la voz)`, con el wav a `RMS_EFECTOS`; se suman a las
+    voces antes de normalizar, y lo que pase de `total` se corta."""
     if not wavs or len(wavs) != len(inicios):
         raise ValueError("wavs e inicios deben ser listas no vacías de la misma longitud")
     ffmpeg = _requiere("ffmpeg")
@@ -189,8 +206,13 @@ def mezclar(wavs: list[Path], inicios: list[float], total: float, salida: Path) 
         entradas += ["-i", str(wav)]
         ms = round(inicio * 1000)
         retrasos.append(f"[{i}:a]adelay={ms}:all=1[a{i}]")
-    etiquetas = "".join(f"[a{i}]" for i in range(len(wavs)))
-    base = (";".join(retrasos) + f";{etiquetas}amix=inputs={len(wavs)}:normalize=0,"
+    if efectos:
+        voz = _rms_media(ffmpeg, entradas, len(wavs))
+        for i, (wav, inicio, db) in enumerate(efectos, len(wavs)):
+            entradas += ["-i", str(wav)]
+            retrasos.append(f"[{i}:a]volume={voz + db - RMS_EFECTOS:.2f}dB,adelay={round(inicio * 1000)}:all=1[a{i}]")
+    etiquetas = "".join(f"[a{i}]" for i in range(len(retrasos)))
+    base = (";".join(retrasos) + f";{etiquetas}amix=inputs={len(retrasos)}:normalize=0,"
             f"apad=whole_dur={total},atrim=0:{total},pan=stereo|c0=c0|c1=c0")
     m = _medir_mezcla(ffmpeg, entradas, base)
     filtro = (f"{base},loudnorm=I={LUFS}:TP={PICO_REAL}:measured_I={m['input_i']}:measured_TP={m['input_tp']}:"

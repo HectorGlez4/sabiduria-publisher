@@ -1924,6 +1924,157 @@ def seccion_pagina_collage() -> None:
               and (dest / "hyperframes.json").exists(), "voz y fichas del proyecto")
 
 
+def seccion_efectos() -> None:
+    print("\n13. Efectos")
+    import re
+    import shutil
+    import subprocess
+    import wave
+    from labkit import narrado_chequeos as nc
+    from labkit import narrado_collage as nco
+    from labkit import narrado_efectos as nef
+    from labkit import narrado_ritmos as nri
+    from labkit import narrado_voz as nv
+
+    # Sacar los instantes a funciones no puede cambiar la página
+    sale = hashlib.sha256(_collage(_guion_collage()["escenas"]).encode("utf-8")).hexdigest()
+    check(sale == "d9e6cd9924ab3b7ba553375ab607a762b0b050d37f1ad40f153373b94829ad22",
+          "collage: el HTML es el de antes de los efectos, byte a byte")
+
+    esc = lambda tipo, voz, pantalla, **campos: {"tipo": tipo, "voz": voz, "pantalla": pantalla, **campos}
+
+    def reel(escenas: list[dict], duraciones: list[float] | None = None):
+        tiempos = nv.linea_de_tiempo([e["tipo"] for e in escenas], duraciones or [4.0] * len(escenas),
+                                     {"tachado": 1.3})
+        ritmos = [nri.de_escena(e, _oido(e["voz"], 0.3), t) for e, t in zip(escenas, tiempos)]
+        return {"escenas": escenas}, tiempos, ritmos, nv.duracion_total(tiempos)
+
+    dura = {}
+    for nombre in ("roce", "rasgado", "golpe", "toque", "linea", "viento"):
+        with wave.open(str(nef.SONIDOS / f"{nombre}.wav")) as w:
+            dura[nombre] = w.getnframes() / w.getframerate()
+
+    def reglas(que: str, evs: list, tiempos: list[dict], total: float) -> None:
+        dentro = lambda s, t: any(t < x["fin"] - 1e-6 and t + dura[s] > x["inicio"] + 1e-6 for x in tiempos)
+        # el viento se corta donde acaba su tramo sobrio: solo cuenta su comienzo y el nivel
+        malos = [(s, t, db) for s, t, db in evs
+                 if db > (-18 if s == "viento" or dentro(s, t) else -6)]
+        check(not malos, f"{que}: -18 dB o menos sobre la voz y -6 o menos en los huecos {malos}")
+        tarde = [(s, t) for s, t, _ in evs if t < 0 or t + (0 if s == "viento" else dura[s]) >= total]
+        check(not tarde, f"{que}: ningún evento acaba después del total {tarde}")
+
+    frankl = _guion_collage()["escenas"]
+    g, tiempos, ritmos, total = reel(frankl)
+    evs = nef.eventos(g, tiempos, ritmos)
+    reglas("Frankl", evs, tiempos, total)
+    check(evs == sorted(evs, key=lambda x: x[1]), "los eventos salen en orden")
+    de = lambda s, lista=evs: [t for n, t, _ in lista if n == s]
+    fin = tiempos[0]["fin"]
+    check(de("rasgado") == [round(fin + nco.ARRANQUE, 3)] and de("rasgado")[0] + dura["rasgado"] <= tiempos[1]["inicio"],
+          f"el rasgado cae en la pausa tras el tachado ({de('rasgado')})")
+    check(de("golpe") == [round(fin + nco.SELLO, 3)], f"el golpe cae con el sello ({de('golpe')})")
+    bs = nco.bloques(frankl)
+    subidas = nco._subidas(bs, tiempos)
+    check(len(de("roce")) == len(bs), f"un roce por hoja que sube y otro por la mitad oscura ({de('roce')})")
+    check(all(any(desde <= t < llega for t in de("roce")) for desde, llega in subidas[1:]),
+          "cada roce cae mientras sube su hoja")
+    sobrios = [(subidas[k][0], subidas[k + 1][0] if k + 1 < len(bs) else total)
+               for k, b in enumerate(bs) if b["tono"] == "sobrio"]
+    a, z = sobrios[0]
+    check(not [s for s, t, _ in evs if s in ("golpe", "rasgado", "toque") and a <= t < z],
+          "el bloque sobrio no tiene golpe, rasgado ni toque")
+    check(de("viento") and all(a <= t < z for t in de("viento")), f"el viento solo suena en el bloque sobrio ({de('viento')})")
+    check(len(de("toque")) == 2, f"un toque al nombre y otro al año, solo en el retrato normal ({de('toque')})")
+    check(de("linea") == [tiempos[-1]["fin"]], "la línea del cierre suena al dibujarse")
+
+    g_s, t_s, r_s, total_s = reel([{**e, "tono": "sobrio"} for e in frankl])
+    evs_s = nef.eventos(g_s, t_s, r_s)
+    reglas("todo sobrio", evs_s, t_s, total_s)
+    check(not {s for s, _, _ in evs_s} & {"golpe", "rasgado", "toque"}, "todo sobrio: sin golpe, rasgado ni toque")
+    check(len(de("viento", evs_s)) > 1 and max(b - a for a, b in zip(de("viento", evs_s), de("viento", evs_s)[1:]))
+          < dura["viento"] - 1, "un tramo sobrio más largo que el viento lo repite sin huecos")
+
+    with tempfile.TemporaryDirectory() as d:
+        d = pathlib.Path(d)
+        pistas = nef.pistas(g, tiempos, ritmos, d)
+        check([(p.stem.split("-")[0], t, db) for p, t, db in pistas] == evs, "pistas lleva los mismos eventos")
+        largos = []
+        for p, t, _ in pistas:
+            with wave.open(str(p)) as w:
+                largos.append((p.stem.split("-")[0], t, t + w.getnframes() / w.getframerate()))
+        check(all(fin_ <= total + 1e-3 for _, _, fin_ in largos), "ninguna pista pasa del total")
+        check(all(fin_ <= z + 1e-3 for s, _, fin_ in largos if s == "viento"),
+              "el viento se corta donde acaba el bloque sobrio")
+
+        # Sin efectos, la orden de ffmpeg es la de siempre
+        ordenes = []
+
+        def falso(cmd, *_, **__):
+            ordenes.append(cmd[1:])
+            if "-y" in cmd:
+                pathlib.Path(cmd[-1]).write_bytes(b"x")
+            medidas = '{"input_i":-20,"input_tp":-9,"input_lra":1,"input_thresh":-30,"target_offset":0}'
+            return subprocess.CompletedProcess(cmd, 0, "", medidas)
+
+        orig = nv._correr, nv._requiere
+        nv._correr, nv._requiere = falso, lambda *a, **k: "ffmpeg"
+        try:
+            nv.mezclar([pathlib.Path("a.wav"), pathlib.Path("b.wav")], [0.6, 3.0], 6.0, d / "s.wav")
+        finally:
+            nv._correr, nv._requiere = orig
+        base = ("[0:a]adelay=600:all=1[a0];[1:a]adelay=3000:all=1[a1];[a0][a1]amix=inputs=2:normalize=0,"
+                "apad=whole_dur=6.0,atrim=0:6.0,pan=stereo|c0=c0|c1=c0")
+        ins = ["-i", "a.wav", "-i", "b.wav"]
+        check(ordenes == [
+            ["-hide_banner", "-nostats", *ins, "-filter_complex",
+             f"{base},loudnorm=I=-16:TP=-2.5:print_format=json", "-f", "null", "-"],
+            ["-y", "-loglevel", "error", *ins, "-filter_complex",
+             f"{base},loudnorm=I=-16:TP=-2.5:measured_I=-20.0:measured_TP=-9.0:measured_LRA=1.0:"
+             "measured_thresh=-30.0:offset=0.0:linear=true", "-ar", "48000", str(d / "s.wav")],
+        ], "sin efectos, mezclar da la orden de ffmpeg de hoy")
+
+        if not (shutil.which("ffmpeg") and shutil.which("ffprobe")):
+            print("  (omitido: falta ffmpeg)")
+            return
+
+        def tono(ruta: pathlib.Path, segundos: float) -> pathlib.Path:
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i",
+                            f"sine=frequency=220:duration={segundos}:sample_rate=48000", str(ruta)], check=True)
+            return ruta
+
+        def rms(ruta: pathlib.Path, desde: float, hasta: float) -> float:
+            r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(ruta), "-af",
+                                f"atrim={desde}:{hasta},volumedetect", "-f", "null", "-"],
+                               capture_output=True, text=True, check=True)
+            return float(re.search(r"mean_volume: (-?[\d.]+) dB", r.stderr).group(1))
+
+        flojos = {s: rms(nef.SONIDOS / f"{s}.wav", 0, dura[s]) for s in dura}
+        check(all(abs(v + 20) < .5 for v in flojos.values()), f"los sonidos están a -20 dBFS RMS {flojos}")
+
+        voz = tono(d / "voz.wav", 3)
+        mezcla = d / "m.wav"
+        nv.mezclar([voz], [0.6], 6.0, mezcla, [(nef.SONIDOS / "roce.wav", 4.5, -18),
+                                               (nef.SONIDOS / "viento.wav", 5.9, -18)])
+        baja = rms(mezcla, .6, 3.6) - rms(mezcla, 4.5, 4.5 + dura["roce"])
+        check(17.5 <= baja <= 18.7, f"un efecto a -18 queda 18 dB por debajo de la voz ({baja:.1f} dB)")
+        check(abs(nv._duracion(mezcla) - 6.0) < .05, "un efecto que asoma más allá del total se corta")
+
+        for que, tono_ in (("con arrancada y sello", "normal"), ("sobrio", "sobrio")):
+            escenas = [{**frankl[0], "tono": tono_}, {**frankl[1], "tono": tono_}, {**frankl[6], "tono": tono_}]
+            g3, t3, r3, total3 = reel(escenas, [2.0, 3.0, 1.5])
+            wavs = [tono(d / f"f{k}.wav", x) for k, x in enumerate([2.0, 3.0, 1.5])]
+            inicios = [x["inicio"] for x in t3]
+            largos_de = lambda ruta: [(a, b) for a, b in nc.silencios(ruta) if b - a > 1.2 and a < t3[1]["inicio"]]
+            nv.mezclar(wavs, inicios, total3, mezcla)
+            solos = largos_de(mezcla)
+            nv.mezclar(wavs, inicios, total3, mezcla, nef.pistas(g3, t3, r3, d))
+            check(bool(solos) and not largos_de(mezcla),
+                  f"{que}: la pausa de 1,3 s ya no es silencio de más de 1,2 s ({solos} → {largos_de(mezcla)})")
+            medido = nc.medidas(mezcla)
+            check(-16.5 <= medido["lufs"] <= -15.5 and medido["pico"] <= -1.5,
+                  f"{que}: con efectos sigue en -16 LUFS ({medido['lufs']:.1f}, pico {medido['pico']:.1f})")
+
+
 SECCIONES = [
     seccion_guion,
     seccion_pronuncia,
@@ -1937,6 +2088,7 @@ SECCIONES = [
     seccion_ritmos,
     seccion_papeles,
     seccion_pagina_collage,
+    seccion_efectos,
 ]
 
 
