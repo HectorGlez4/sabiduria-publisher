@@ -132,15 +132,18 @@ def _total(fin_ultima: float) -> float:
     return round(fin_ultima + COLA, 2)
 
 
-def linea_de_tiempo(tipos: list[str], duraciones: list[float]) -> list[dict]:
-    """Coloca frases y escenas. Cada item: inicio/fin de la frase (3 decimales) y escena_desde/hasta (2)."""
+def linea_de_tiempo(tipos: list[str], duraciones: list[float],
+                    huecos: dict[str, float] | None = None) -> list[dict]:
+    """Coloca frases y escenas. Cada item: inicio/fin de la frase (3 decimales) y escena_desde/hasta (2).
+    `huecos` es la pausa mínima, en segundos, tras las frases de cada tipo."""
     if len(tipos) != len(duraciones):
         raise ValueError("tipos y duraciones deben tener la misma longitud")
     frases = []
     cursor = ENTRADA
-    for tipo, dur in zip(tipos, duraciones):
+    for i, (tipo, dur) in enumerate(zip(tipos, duraciones)):
         if frases:
-            cursor += HUECO_ANTES_DE if tipo in TIPOS_CON_PAUSA else HUECO_FRASES
+            hueco = HUECO_ANTES_DE if tipo in TIPOS_CON_PAUSA else HUECO_FRASES
+            cursor += max(hueco, (huecos or {}).get(tipos[i - 1], 0))
         frases.append((cursor, cursor + dur))
         cursor += dur
     items = []

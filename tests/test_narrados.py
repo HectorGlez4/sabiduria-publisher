@@ -1389,6 +1389,90 @@ def seccion_collage() -> None:
         check(salidas[1][0] == 2, "lab.py narrado figura: salida 2 si el id ya existe")
 
 
+def _oido(frase: str, paso: float = 0.4) -> list[dict]:
+    """Transcripción de juguete: una palabra cada `paso` segundos."""
+    return [{"palabra": w, "inicio": round(i * paso, 2)} for i, w in enumerate(frase.split())]
+
+
+def seccion_ritmos() -> None:
+    print("\n10. Ritmos del collage")
+    from labkit import narrado_ritmos as nri
+    from labkit import narrado_voz as nv
+
+    P = lambda *ps: [{"palabra": w, "inicio": t} for w, t in ps]
+    ts, ok = nri.instantes(["Quien", "tiene", "un", "porqué"],
+                           P(("quien", 0), ("tiene", .34), ("un", .69), ("por", .81), ("qué", 1.01)), 3.6, 5.0)
+    check(ok and ts == [3.6, 3.94, 4.29, 4.41], f"«por qué» partido casa con «porqué» ({ts})")
+    ts, ok = nri.instantes(["Viktor", "Frankl"], P(("Víctor", 0), ("Franklin", .4)), 1, 2)
+    check(ok and ts == [1.0, 1.4], f"nombre mal transcrito, mismo sitio ({ts})")
+    ts, ok = nri.instantes(["hola", "mundo"], P(("nada", 0), ("que", .5)), 0, 1)
+    check(not ok and ts[0] == 0 and 0 < ts[1] < 1, f"sin parecido: repartidos por longitud ({ts})")
+    check(ts == sorted(ts), "nunca retroceden")
+    ts, ok = nri.instantes(["en", "Kant", "pensó"], P(("en", 0), ("cant", .5), ("pensó", 1.0)), 0, 2)
+    check(ok and 0 < ts[1] <= .5 and ts[2] == 1.0, f"primera letra sin casar: entre las vecinas ({ts})")
+    for que, trozo, oido in (("cifras en el texto, letras en la voz", "1888", "mil ochocientos ochenta y ocho"),
+                             ("letras en el texto, cifras en la voz", "mil ochocientos ochenta y ocho", "1888,")):
+        ts, ok = nri.instantes(["en", trozo], P(("en", 0), *((w, .5 + i * .2) for i, w in enumerate(oido.split()))),
+                               0, 3)
+        check(ok and ts == [0.0, 0.5], f"año, {que} ({ts})")
+    ts, ok = nri.instantes(["hay", "cosas"], P(("hay", 0), ("100%", .3), ("cosas", .6)), 0, 1)
+    check(ok and ts == [0.0, 0.6], f"una cifra que no es año no rompe nada ({ts})")
+
+    t = nv.linea_de_tiempo(["tachado", "cita"], [2.0, 3.0], {"tachado": 1.3})
+    check(round(t[1]["inicio"] - t[0]["fin"], 3) == 1.3, "pausa de 1,3 s tras tachado")
+    antes = [{"inicio": 0.6, "fin": 2.6, "escena_desde": 0.0, "escena_hasta": 3.1},
+             {"inicio": 3.3, "fin": 6.3, "escena_desde": 3.1, "escena_hasta": 8.6}]
+    check(nv.linea_de_tiempo(["tachado", "cita"], [2.0, 3.0]) == antes, "sin huecos, igual que hoy")
+    corta = nv.linea_de_tiempo(["tachado", "cita"], [2.0, 3.0], {"tachado": 0.1})
+    check(corta == antes, "el hueco es un mínimo: no acorta la pausa de siempre")
+
+    g = _guion_collage()["escenas"]
+    tiempo = {"inicio": 10.0, "fin": 16.0, "escena_desde": 9.8, "escena_hasta": 16.3}
+
+    def de(escena, oido=None):
+        return nri.de_escena(escena, _oido(escena["voz"] if oido is None else oido), tiempo)
+
+    r = de(g[0])
+    check(r["rotulos"] == [10.0, 10.4, 10.8, 11.2, 12.0, 12.4] and r["palabras"] == [] and r["transcritos"],
+          f"tachado: un instante por rótulo ({r})")
+    check(r["campos"] == {"etiqueta": 10.8, "nombre": 12.0}, f"tachado: sus campos, donde se dicen ({r['campos']})")
+
+    r = de(g[1])
+    check(r["rotulos"] == [] and r["campos"] == {} and r["transcritos"]
+          and r["palabras"] == [round(10 + i * .4, 3) for i in range(len(g[1]["pantalla"]["texto"].split()))],
+          f"cita: un instante por palabra ({r})")
+
+    r = de(g[2], "La escribió Friedrich Niche en mil ochocientos ochenta y ocho, como una intuición.")
+    check(r["transcritos"] and r["campos"] == {"etiqueta": 10.0, "nombre": 10.8, "ano": 12.0},
+          f"«1888» entra con su palabra, al final de la frase ({r})")
+
+    r = de(g[5])
+    check(r["campos"] == {"claro": 10.8, "oscuro": 12.8} and r["rotulos"] == [10.0, 10.8, 12.4, 13.2],
+          f"`oscuro` entra con su primera palabra ({r})")
+
+    r = de(g[4])
+    check(r["rotulos"] == [10.0, 10.8, 12.0] and r["palabras"] == [], f"texto con rótulos: sin palabras ({r})")
+    sin_rotulos = {"tipo": "texto", "voz": g[4]["voz"], "pantalla": {"texto": "al salir de los campos"}}
+    r = de(sin_rotulos)
+    check(r["palabras"] == [10.0, 10.4, 10.8, 11.2, 11.6] and r["transcritos"],
+          f"texto sin rótulos: un instante por palabra ({r})")
+
+    r = de(g[6])
+    check(r == {"rotulos": [], "palabras": [], "campos": {}, "transcritos": True}, f"pregunta: nada ({r})")
+
+    nota = copy.deepcopy(g[3])
+    nota["pantalla"]["nota"] = "al salir del campo"
+    r = de(nota)
+    c = r["campos"]
+    check(not r["transcritos"] and set(c) == {"etiqueta", "nombre", "ano", "nota"}
+          and 10 < c["nota"] < 16 and c["nota"] >= c["ano"],
+          f"una nota que no se dice se reparte y lo avisa ({r})")
+    r = de(g[1], "nada que ver")
+    ts = r["palabras"]
+    check(not r["transcritos"] and ts[0] == 10.0 and ts == sorted(ts) and ts[-1] < 16,
+          f"sin transcripción útil, todo repartido ({r})")
+
+
 SECCIONES = [
     seccion_guion,
     seccion_pronuncia,
@@ -1399,6 +1483,7 @@ SECCIONES = [
     seccion_construir,
     seccion_texto,
     seccion_collage,
+    seccion_ritmos,
 ]
 
 
