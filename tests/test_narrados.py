@@ -1768,6 +1768,71 @@ def seccion_pagina_collage() -> None:
     js = animaciones(_collage([portada, suelto, cita, pregunta]))[0]
     check('quita("#b0sueltas"' in js, "un texto que sigue a esa portada quita antes sus papeles: no se pisan")
 
+    # ── repaso: negación, etiquetas del retrato y alturas medidas ──
+    def sitio(pagina: str, id_: str) -> tuple[float, float]:
+        """Arriba y abajo del papel `id_`."""
+        m = re.search(rf'id="{id_}" style="left:[-\d.]+px;top:([\d.]+)px;width:[\d.]+px;height:([\d.]+)px', pagina)
+        return float(m.group(1)), float(m.group(1)) + float(m.group(2))
+
+    def ultimo(pagina: str, prefijo: str) -> str:
+        return f"{prefijo}{len(re.findall(rf'id=.{prefijo}[0-9]+.', pagina)) - 1}"
+
+    callado = copy.deepcopy(tachado)
+    del callado["pantalla"]["rotulos"], callado["pantalla"]["destacar"]
+    callado["pantalla"]["etiqueta"] = "No es de"
+    for suyo in ("normal", "sobrio"):
+        uno = {**callado, "tono": suyo}
+        pagina = _collage([uno, cita, pregunta])
+        check(visible(secciones(pagina)[0], "No es de"), f"tachado {suyo} sin rótulos que abre: «No es de» desde el inicio")
+        pagina = _collage([nietzsche, uno, cita, pregunta])
+        entra = re.search(r'(?:pon|fun)\("#b1etiquetal0", ([\d.]+)', pagina)
+        sale = re.search(r'quita\("#b1etiquetaf", ([\d.]+)', pagina)
+        fin = linea_de_tiempo([e["tipo"] for e in (nietzsche, uno, cita, pregunta)], [4.0] * 4, {"tachado": 1.3})[1]["fin"]
+        check(entra is not None and sale is not None and float(entra.group(1)) < fin < float(sale.group(1)),
+              f"tachado {suyo} sin rótulos en medio: la etiqueta entra con la voz y sale tras la frase")
+    check("etiquetal0" not in secciones(h)[0], "con rótulos, la negación va en ellos y no se repite")
+
+    check("— Friedrich" not in h and h.count("— Viktor Frankl") == 2 and "Friedrich Nietzsche" in secciones(h)[1]
+          and "— Viktor" not in secciones(h)[2] and ">—<" in secciones(h)[4],
+          "la raya solo en la etiqueta de la hoja (entera y rota) y en el hueco del cierre")
+
+    larga = copy.deepcopy(nietzsche)
+    larga["pantalla"].update(etiqueta="La escribió en un cuaderno pequeño de su casa", nota="como una intuición de juventud")
+    pagina = _collage([larga, cita, pregunta])
+    check(sitio(pagina, ultimo(pagina, "b0etiquetal"))[1] <= sitio(pagina, "b0d0")[0], "portada: la etiqueta larga acaba antes del año")
+    check(sitio(pagina, "b0d0")[1] <= sitio(pagina, "b0notal0")[0], "portada: el año acaba antes de la nota")
+    abajo = sitio(pagina, ultimo(pagina, "b0notal"))[1]
+    check(768 + (abajo - 768) * 1.05 <= 1248, f"portada: la nota de dos líneas, en la zona segura con la cámara ({abajo})")
+    del larga["pantalla"]["ano"]
+    pagina = _collage([larga, cita, pregunta])
+    check(sitio(pagina, ultimo(pagina, "b0etiquetal"))[1] <= sitio(pagina, "b0notal0")[0], "portada sin año: etiqueta y nota no se pisan")
+    primero["pantalla"]["etiqueta"] = "La escribió en un cuaderno pequeño de su casa"
+    pagina = _collage([cita, primero, pregunta])
+    check(sitio(pagina, ultimo(pagina, "b1etiquetal"))[1] <= sitio(pagina, "b1d0")[0], "año dicho antes: la etiqueta larga acaba encima")
+
+    for campo, base in (("figura", nietzsche), ("figura_claro", contraste), ("figura_oscuro", contraste)):
+        try:
+            _collage([cita, {**base, campo: "nadie"}, pregunta])
+            check(False, f"{campo} que no está: ValueError")
+        except ValueError as e:
+            check("nadie" in str(e) and "escena 2" in str(e), f"{campo} que no está: ValueError con figura y escena ({e})")
+
+    # ── el tirón de la etiqueta ──
+    from labkit import narrado_papel as npa
+    for nombre in ("Viktor Frankl", "Domingo Faustino Sarmiento"):
+        pagina = _collage([{**callado, "pantalla": {**callado["pantalla"], "nombre": nombre}}, cita, pregunta])
+        tira = float(re.search(r'"#b0tiron", \{x:0, y:0, rotation:0\}, \{x:([\d.]+)', pagina).group(1))
+        px = int(re.search(rf'class="nom" style="[^"]*font-size:(\d+)px[^"]*">— {nombre}', pagina).group(1))
+        borde = 84 + 62 + npa.ancho(f"— {nombre}", px, "lora-cursiva") + tira
+        check(tira > 30 and 450 + (borde - 450) * 1.05 <= 780,
+              f"«{nombre}»: mientras la mano tira, el nombre sigue en la zona segura ({tira}, {borde:.0f})")
+
+    js = animaciones(h)[0]
+    funde = re.search(r'a\("#b0td", \{opacity:1\}, \{opacity:0\}, ([\d.]+), "none", ([\d.]+)\)', js)
+    lanza = re.search(r'\{x:1250.*?"power2.in", ([\d.]+)\)', js)
+    check(funde is not None and float(funde.group(1)) + float(funde.group(2)) <= float(lanza.group(1)) + 0.1667,
+          "la etiqueta arrancada ya no se ve en la segunda pose del lanzamiento, antes de salir de la zona segura")
+
     # ── texto que abre ──
     s = secciones(_collage([con_figura, cita, pregunta]))[0]
     check(all(visible(s, w) for w in ("Se", "repite", "mucho.")) and "nietzsche-escritorio.webp" in s
@@ -1841,6 +1906,15 @@ def seccion_pagina_collage() -> None:
         hay = {str(p.relative_to(dest)) for p in (dest / "assets").rglob("*") if p.is_file()}
         check(citados == hay and "assets/figuras/hombre-maleta.webp" in hay and "assets/gsap.min.js" in hay,
               f"escribir copia justo lo que cita la página ({citados ^ hay})")
+        dice = [esc("texto", "ver assets/foo", {"texto": "ver assets/foo"}), cita, pregunta]
+        t_dice = linea_de_tiempo([e["tipo"] for e in dice], [4.0] * 3)
+        try:
+            nco.escribir(pathlib.Path(d) / "dice", {**guion, "escenas": dice}, t_dice, 20.0,
+                         [nri.de_escena(e, _oido(e["voz"], 0.3), t) for e, t in zip(dice, t_dice)], voz,
+                         lab / "narrados" / "figuras")
+            check(True, "un texto en pantalla con «assets/…» no es un archivo")
+        except FileNotFoundError as e:
+            check(False, f"un texto en pantalla con «assets/…» no es un archivo ({e})")
         check((dest / "assets" / "voz.wav").read_bytes() == b"RIFF" and (dest / "meta.json").exists()
               and (dest / "hyperframes.json").exists(), "voz y fichas del proyecto")
 

@@ -30,6 +30,7 @@ MOLDE_DE = {"tachado": "hoja", "cita": "hoja", "nombre_ano": "retrato", "texto":
 SUBE, SUBE_SOBRIO = 0.5, 0.8     # s que tarda en subir la hoja de un bloque
 ARRANQUE = 0.05                  # la mano tira de la etiqueta, tras el fin de la frase del `tachado`
 SELLO = 0.93                     # cae el sello, tras el fin de esa frase; todo cabe en su pausa de 1,3 s
+RETIRADA = 1.1                   # s que tarda en irse la etiqueta de un `tachado` sobrio
 
 HOJA_ARRIBA, HOJA_ALTO = 250, 690
 ETIQUETA_ARRIBA = 765
@@ -105,6 +106,24 @@ def _filas_de_rotulos(c, k: int, rotulos: list[tuple[str, float]], centro: float
     vivo = "crema" if c.sobrio else "rojo" if e["tipo"] == "tachado" else "amarillo"
     return pz.filas_de_rotulos(f"b{c.b}e{k}{sufijo}", rotulos, px, centro, e["pantalla"].get("destacar") or [],
                                vivo, c.sobrio)
+
+
+def _medir_campo(c, campo: str, alto: int = 200) -> tuple[int, list[str], float]:
+    """Letra, líneas y alto que ocupa en papeles un campo de la primera escena del bloque."""
+    i, e, _, _ = c.escenas[0]
+    px, lineas = pz.parrafo(e["pantalla"][campo], pz.ANCHO_FILA - 2 * pz.MARGEN, alto, 70, 34, 1.6, campo, i + 1)
+    return px, lineas, len(lineas) * px * 1.6
+
+
+def _fila_de_campo(c, campo: str, cuando: float, arriba: float | None = None, centro: float = FILA_RETRATO,
+                   visible: bool = False, alto: int = 200) -> pz.Fila:
+    """Un campo suelto en papeles, desde `arriba` o centrados a la altura `centro`."""
+    px, lineas, mide = _medir_campo(c, campo, alto)
+    fin = max(c.escenas[0][2]["fin"], cuando)
+    marcado, js = pz.papeles_por_linea(f"b{c.b}{campo}", lineas, px, pz.repartir(lineas, cuando, fin),
+                                       centro - mide / 2 if arriba is None else arriba, c.sobrio, visible=visible,
+                                       alto=1.6)
+    return pz.Fila(f"b{c.b}{campo}f", cuando, marcado, js)
 
 
 def _continuacion(c, centro: float) -> list[pz.Fila]:
@@ -231,8 +250,16 @@ def _hoja(c) -> tuple[str, list[str]]:
     b, js = c.b, []
     tachado = next(((i, e, t) for i, e, t, _ in c.escenas if e["tipo"] == "tachado"), None)
     dicha = next(((t, r) for _, e, t, r in c.escenas if e["tipo"] == "cita"), None)
-    filas = _filas_de_texto(c, 0, FILA_HOJA) if tachado and c.escenas[0][1]["pantalla"].get("rotulos") else []
-    fin_filas = tachado[2]["fin"] + SELLO if tachado else None
+    filas, fin_filas = [], None
+    if tachado:
+        # Lo que niega el nombre se lee siempre: en los rótulos o, sin ellos, en `etiqueta`. En sobrio no hay
+        # sello que lo repita y aguanta hasta que la etiqueta amarilla se ha ido
+        fin_filas = tachado[2]["fin"] + (ARRANQUE + RETIRADA if c.sobrio else SELLO)
+        if tachado[1]["pantalla"].get("rotulos"):
+            filas = _filas_de_texto(c, 0, FILA_HOJA)
+        else:
+            entra_en = 0 if c.abre else max(c.escenas[0][3]["campos"]["etiqueta"], c.llega)
+            filas = [_fila_de_campo(c, "etiqueta", entra_en, centro=FILA_HOJA, visible=c.abre)]
     siguen = _continuacion(c, FILA_HOJA)
     marcado_filas, js_filas = pz.poner_filas(filas, fin_filas)
     if siguen:
@@ -274,6 +301,8 @@ def _arrancar(c, papel: str, i: int, e: dict, t: dict, con_cita: bool) -> tuple[
     b, y = c.b, ETIQUETA_ARRIBA
     nombre = f"— {e['pantalla']['nombre']}"
     px = npa.ajustar(nombre, 560, 72, 34, "nombre", i + 1, "lora-cursiva")
+    # Mientras tira, el nombre sigue en la zona segura; al lanzar la etiqueta, se funde antes de salir
+    tiron = _n(min(95, 760 - 146 - npa.ancho(nombre, px, "lora-cursiva")))
     texto = (f'<div class="nom" style="left:62px;top:0;width:640px;font-size:{px}px;line-height:184px">'
              f'{escape(nombre)}</div>')
     entra = "" if c.abre else ";opacity:0"
@@ -282,7 +311,7 @@ def _arrancar(c, papel: str, i: int, e: dict, t: dict, con_cita: bool) -> tuple[
     if c.sobrio:
         etiqueta = _etiqueta("etiqueta", texto, f"b{b}et")
         return papel + hueco + etiqueta, "", [
-            f'f("#b{b}et", {{x:0, opacity:1}}, {{x:40, opacity:0}}, 1.1, "sine.inOut", {_n(tira)});']
+            f'f("#b{b}et", {{x:0, opacity:1}}, {{x:40, opacity:0}}, {RETIRADA}, "sine.inOut", {_n(tira)});']
 
     sello = (f'<div id="b{b}sello" class="sello" style="left:232px;top:{y + 26}px;width:480px;height:130px;opacity:0">'
              '¿DE QUIÉN?</div>')
@@ -303,9 +332,10 @@ def _arrancar(c, papel: str, i: int, e: dict, t: dict, con_cita: bool) -> tuple[
            f'tl.set("#b{b}td", {{rotation:-1.8}}, 0);',
            f'ver(["#b{b}td", "#b{b}ti"], {_n(tira)});',
            f'quita("#b{b}et", {_n(tira)});',
-           f'a("#b{b}tiron", {{x:0, y:0, rotation:0}}, {{x:95, y:-18, rotation:3}}, .34, "power1.inOut", {_n(tira)});',
-           f'a("#b{b}tiron", {{x:95, y:-18, rotation:3}}, {{x:1250, y:380, rotation:30}}, .5, "power2.in", '
+           f'a("#b{b}tiron", {{x:0, y:0, rotation:0}}, {{x:{tiron}, y:-18, rotation:3}}, .34, "power1.inOut", {_n(tira)});',
+           f'a("#b{b}tiron", {{x:{tiron}, y:-18, rotation:3}}, {{x:1250, y:380, rotation:30}}, .5, "power2.in", '
            f'{_n(tira + .34)});',
+           f'a("#b{b}td", {{opacity:1}}, {{opacity:0}}, .16, "none", {_n(tira + .34)});',
            f'quita("#b{b}tiron", {_n(tira + .84)});',
            # la hoja respira mientras la agarran y recibe el tirón
            f'a("#b{b}hoja", {{rotation:-1}}, {{rotation:-.4}}, {_n(max(.5, tira - c.llega - .4))}, "sine.inOut", '
@@ -379,24 +409,21 @@ def _retrato(c) -> tuple[str, list[str]]:
         if tramo:
             filas += _filas_de_rotulos(c, 0, tramo, FILA_RETRATO, f"s{n}")
 
-    def linea(campo: str, cuando: float, arriba: float | None, visible: bool) -> pz.Fila:
-        """Un campo suelto en papeles centrados en la fila, o desde `arriba`."""
-        px, lineas = pz.parrafo(p[campo], pz.ANCHO_FILA - 2 * pz.MARGEN, 200, 70, 34, 1.6, campo, i + 1)
-        arriba = FILA_RETRATO - len(lineas) * px * .8 if arriba is None else arriba
-        marcado, suyo = pz.papeles_por_linea(f"b{b}{campo}", lineas, px, pz.repartir(lineas, cuando, max(t["fin"], cuando)),
-                                             arriba, c.sobrio, visible=visible, alto=1.6)
-        return pz.Fila(f"b{b}{campo}f", cuando, marcado, suyo)
-
     if c.abre:      # portada: etiqueta, nombre, año y nota, a la vez y desde el primer fotograma
         t_ano = campos.get("ano")
+        # De abajo arriba: la nota acaba en la zona segura, y el año y la etiqueta, encima de lo que mida
+        pie, alto = 1055, 160
+        if p.get("nota") and not con_rotulos:
+            pie = min(pie, 1215 - _medir_campo(c, "nota", alto)[2])
+            sueltas += _fila_de_campo(c, "nota", 0, pie, visible=True, alto=alto).marcado
         if ano:
-            sueltas += _cifras(c, f"b{b}d", ano, 0, 850, True)[0]
+            sueltas += _cifras(c, f"b{b}d", ano, 0, pie - 205, True)[0]
         if con_rotulos:     # los rótulos ocupan luego el sitio de la etiqueta
-            filas.append(linea("etiqueta", 0, None, True))
+            filas.append(_fila_de_campo(c, "etiqueta", 0, visible=True, alto=140))
         else:
-            sueltas += linea("etiqueta", 0, 735 if ano else 900, True).marcado
-            if p.get("nota"):
-                sueltas += linea("nota", 0, 1055, True).marcado
+            techo = min(735, pie - 208 - _medir_campo(c, "etiqueta", alto)[2]) if ano else \
+                min(900, pie - 10 - _medir_campo(c, "etiqueta", alto)[2])
+            sueltas += _fila_de_campo(c, "etiqueta", 0, techo, visible=True, alto=alto).marcado
     else:
         if ano:
             marcado, suyo = _cifras(c, f"b{b}d", ano, max(t_ano, temprano), 1000, False)
@@ -404,14 +431,14 @@ def _retrato(c) -> tuple[str, list[str]]:
         if not con_rotulos:
             t_etiqueta = max(campos["etiqueta"], temprano)
             if ano and t_etiqueta >= t_ano:     # el año se dijo antes: la etiqueta entra encima, sin quitarlo
-                una = linea("etiqueta", t_etiqueta, 880, False)
+                una = _fila_de_campo(c, "etiqueta", t_etiqueta, min(880, 995 - _medir_campo(c, "etiqueta")[2]))
                 sueltas, js = una.marcado, una.js
             else:
-                filas.append(linea("etiqueta", t_etiqueta, None, False))
+                filas.append(_fila_de_campo(c, "etiqueta", t_etiqueta))
             if p.get("nota"):
                 # el año, una cifra tras otra, necesita su tiempo antes de que la nota ocupe el sitio
                 t_nota = max(campos["nota"], temprano, t_ano + 1.2 if ano and campos["nota"] > t_ano else 0)
-                filas.append(linea("nota", t_nota, None, False))
+                filas.append(_fila_de_campo(c, "nota", t_nota))
 
     propias = [x.t for x in filas]
     siguen = _continuacion(c, FILA_RETRATO)
@@ -419,7 +446,7 @@ def _retrato(c) -> tuple[str, list[str]]:
     if sueltas and siguen:      # lo que no va en filas deja libre el sitio al texto que sigue
         js.append(f'quita("#b{b}sueltas", {_n(siguen[0].t)});')
 
-    nombre = f"— {p['nombre']}"
+    nombre = p["nombre"]      # sin raya: sobre el retrato se leería como la firma de la cita
     px = npa.ajustar(nombre, 600, 66, 36, "nombre", i + 1, "lora-cursiva")
     ancho = npa.ancho(nombre, px, "lora-cursiva") + 130
     arriba = 300 if ficha else 545
@@ -432,7 +459,7 @@ def _retrato(c) -> tuple[str, list[str]]:
     if not c.abre:
         js.append(pz.entrada(f"b{b}et", t_nombre, giro, ancho, c.sobrio, 1.1))
     golpe = max([t_nombre, *propias]) + (.68 if ano and not c.abre and propias and max(propias) == t_ano else 0)
-    escenario, js_escenario = _escenario(c, ficha, 442 if entero else 400, 1000 if entero else 1565, golpe)
+    escenario, js_escenario = _escenario(c, ficha, 462, 1000 if entero else 1590, golpe)
     marcado = escenario + pz.capa(placa) + (pz.capa(sueltas, f"b{b}sueltas") if sueltas else "") + marcado_filas
     return marcado, js_escenario + js + js_filas + _camara(c, golpe)
 
@@ -642,6 +669,10 @@ def html(guion: dict, tiempos: list[dict], total: float, ritmos: list[dict], fig
     escenas = guion["escenas"]
     if not len(escenas) == len(tiempos) == len(ritmos):
         raise ValueError(f"{len(escenas)} escenas, {len(tiempos)} tiempos y {len(ritmos)} ritmos: deben coincidir")
+    for i, e in enumerate(escenas, 1):
+        for campo in ("figura", "figura_claro", "figura_oscuro"):
+            if e.get(campo) and e[campo] not in figuras:
+                raise ValueError(f"escena {i} ({e['tipo']}): la figura {e[campo]!r} de {campo} no está en el manifiesto")
     bs = bloques(escenas)
     subidas, paletas = _subidas(bs, tiempos), _paletas(bs)
     n_cita = next((i for i, e in enumerate(escenas) if e["tipo"] == "cita"), None)
@@ -695,7 +726,7 @@ def escribir(destino: Path, guion: dict, tiempos: list[dict], total: float, ritm
     """Escribe el proyecto en `destino` (sobrescribe si existe) con solo los archivos que cita la página."""
     destino = Path(destino)
     pagina = html(guion, tiempos, total, ritmos, nf.cargar(carpeta_figuras))
-    for citado in sorted(set(re.findall(r"assets/([\w./-]+)", pagina))):
+    for citado in sorted(set(re.findall(r'(?:src="|url\("?)assets/([\w./-]+)', pagina))):
         ruta = destino / "assets" / citado
         ruta.parent.mkdir(parents=True, exist_ok=True)
         origen = (Path(voz) if citado == "voz.wav" else PLANTILLA / citado if citado == "gsap.min.js"
