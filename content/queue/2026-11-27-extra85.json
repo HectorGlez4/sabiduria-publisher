@@ -65,12 +65,15 @@
     "Atribuir la frase a Heródoto sin más, ni a Ciro: el que habla es Creso, y habla con Ciro delante.",
     "Citar el comentario de Arieti como leído en directo: solo se conoce por resumen, ver nota en la fuente."
   ],
-  "status": "ready",
+  "status": "blocked",
   "publish_at": "2026-11-28T04:26:00Z",
   "results": {},
   "targets": [
     "facebook",
     "instagram",
     "threads"
+  ],
+  "blocked_reason": [
+    "variante 'gold' repetida: la ultima publicacion real (2026-10-25-extra85) tambien salio gold"
   ]
 }
