@@ -1,0 +1,60 @@
+{
+  "id": "2027-01-29-extra41",
+  "slot": "noche",
+  "pillar": "cita",
+  "core": {
+    "subject": "Wilfred Owen y la vieja Mentira (1917)",
+    "hook": "Un soldado poeta tomó un verso de Horacio que se usaba como consigna y lo llamó, en el último verso de su poema, «la vieja Mentira».",
+    "body": [
+      "«Dulce et decorum est» es el poema de Wilfred Owen sobre un ataque con gas en el frente. Lleva por título y remate una línea de las Odas de Horacio: «Dulce et decorum est pro patria mori», «es dulce y honroso morir por la patria» (Odas III.2.13).",
+      "La Biblioteca Bodleiana de Oxford conserva un borrador y una copia en limpio fechados en octubre de 1917; las páginas del borrador llevan la fecha del 8 de octubre. Owen murió en noviembre de 1918. El poema se publicó después de su muerte.",
+      "Los cuatro últimos versos dicen: «My friend, you would not tell with such high zest / To children ardent for some desperate glory, / The old Lie: Dulce et decorum est / Pro patria mori». Es decir: «Amigo mío, no contarías con tanto ardor, a niños ávidos de una gloria desesperada, la vieja Mentira: Dulce et decorum est pro patria mori».",
+      "Owen no discute el latín. Lo cita completo y le pone nombre."
+    ],
+    "question": "¿Qué frases antiguas seguimos repitiendo sin haber visto lo que cuestan?",
+    "quote": {
+      "text": "The old Lie: Dulce et decorum est\nPro patria mori.",
+      "author": "Wilfred Owen",
+      "work": "«Dulce et Decorum Est», versos 27-28 (Poems, 1921)",
+      "attribution_verified": true
+    }
+  },
+  "card": {
+    "renderer": "quote_card",
+    "variant": "cream",
+    "title": "Wilfred Owen",
+    "subtitle": "Dulce et Decorum Est",
+    "body": "La vieja Mentira: «Es dulce y honroso morir por la patria»."
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": ["#WilfredOwen", "#DulceEtDecorumEst", "#PrimeraGuerraMundial"],
+    "extended": ["#Citas", "#Poesia", "#Horacio", "#Guerra", "#LiteraturaInglesa"]
+  },
+  "sources": [
+    {
+      "claim": "Texto del poema; los versos 25-28 son «My friend, you would not tell with such high zest / To children ardent for some desperate glory, / The old Lie: Dulce et decorum est / Pro patria mori.»; edición: Poems by Wilfred Owen, con introducción de Siegfried Sassoon (Londres, Chatto and Windus, 1921), p. 15.",
+      "source": "Representative Poetry Online, Universidad de Toronto, «Dulce et Decorum Est»",
+      "url": "https://rpo.library.utoronto.ca/content/dulce-et-decorum-est"
+    },
+    {
+      "claim": "El catálogo de la Bodleian data un borrador y una copia en limpio en octubre de 1917; las páginas 316-317 del borrador llevan la fecha «Oct. 8. 1917» (visto en el resumen de la búsqueda; página no abierta).",
+      "source": "Bodleian Archives & Manuscripts, ficha del borrador de «Dulce et Decorum Est»",
+      "url": "https://archives.bodleian.ox.ac.uk/repositories/2/archival_objects/42312"
+    },
+    {
+      "claim": "El epígrafe es de Horacio, Odas III.2.13, y el poema se publicó póstumamente (visto en el resumen de la búsqueda; página no abierta).",
+      "source": "Wikipedia (en), Dulce et decorum est",
+      "url": "https://en.wikipedia.org/wiki/Dulce_et_decorum_est"
+    }
+  ],
+  "do_not_use": [
+    "Que el poema se publicara en 1920: el único texto leído (RPO) es de la edición de 1921; una cita de la Open University habla de 1920, p. 15, pero no se comprobó; el cuerpo solo dice «después de su muerte».",
+    "La dedicatoria a Jessie Pope en los borradores y su supresión posterior: no se pudo abrir ninguna página que la confirme; no se afirma.",
+    "La estancia en Craiglockhart y la intervención de Sassoon en el poema: aparecen en resúmenes de búsqueda; no se leyó la página; no se usan.",
+    "La fecha exacta de la muerte de Owen (4 de noviembre de 1918) y su relación con el armisticio: no se comprobó en esta ejecución; solo «noviembre de 1918».",
+    "Que Owen escribiera «Dulce et decorum est» en 1918: no hay fuente que date un manuscrito en 1918; las fechas son de 1917.",
+    "La numeración de versos: RPO imprime los versos 25-28; la cita lleva los versos 27-28 de esa edición."
+  ],
+  "status": "draft"
+}

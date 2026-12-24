@@ -1,0 +1,53 @@
+{
+  "id": "2027-01-29-noche",
+  "slot": "noche",
+  "pillar": "civilizacion",
+  "core": {
+    "subject": "Penélope y la mortaja de Laertes",
+    "hook": "La treta de Penélope se cuenta tres veces en la Odisea, y las tres veces la cuentan voces distintas.",
+    "body": [
+      "En el libro II la cuenta Antínoo, uno de los pretendientes, ante la asamblea de Ítaca. En el libro XIX la cuenta la propia Penélope, a un mendigo que aún no sabe que es su marido. En el libro XXIV la cuenta la sombra de otro pretendiente, Anfimedonte, ya muerta, en el inframundo.",
+      "En el relato de Penélope, el telar es una mortaja para el héroe Laertes, el padre de Ulises. Ella dice que quiere tenerla lista para que ninguna aquea la critique si Laertes muere sin ella.",
+      "Durante tres años, cuenta, tejía de día y, de noche, a la luz de antorchas, lo deshacía. En el cuarto año, con ayuda de sus criadas, los pretendientes la sorprendieron.",
+      "La historia llega al lector contada por quienes la sufrieron, no por quien la inventó. Dos de las tres versiones son de los pretendientes."
+    ],
+    "question": "¿Qué dice de una trampa que quienes cayeron en ella la sigan contando?"
+  },
+  "card": {
+    "renderer": "text_card",
+    "variant": "gold",
+    "title": "Una mortaja que no se terminaba",
+    "subtitle": "Penélope, Odisea II, XIX y XXIV",
+    "body": "De día tejía una mortaja para Laertes; de noche, a la luz de antorchas, la deshacía. Tres voces cuentan la misma treta, y dos son de los pretendientes."
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": ["#Penelope", "#Odisea", "#MitologiaGriega"],
+    "extended": ["#Homero", "#Grecia", "#Mitos", "#LiteraturaClasica", "#Telar"]
+  },
+  "sources": [
+    {
+      "claim": "En la Odisea XIX, Penélope cuenta que tejía una mortaja para Laertes; que durante tres años engañó a los aqueos; que de día tejía y de noche deshacía la tela con antorchas puestas a su lado; que en el cuarto año, con ayuda de sus criadas, la sorprendieron.",
+      "source": "Perseus Digital Library, Homer, Odyssey 19 (traducción de Samuel Butler; la página acredita también a A. T. Murray, 1919)",
+      "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0136%3Abook%3D19"
+    },
+    {
+      "claim": "La historia del tejido aparece en tres lugares de la Odisea: libro II (la cuenta Antínoo ante la asamblea), libro XIX (la cuenta Penélope, con Odiseo sin reconocer como único oyente) y libro XXIV (la sombra de Anfimedonte).",
+      "source": "Ioanna Papadopoulou, «Penelope's great web: the violent interruption», Classical Inquiries, Center for Hellenic Studies (Harvard), 10 de marzo de 2016",
+      "url": "https://classical-inquiries.chs.harvard.edu/penelopes-great-web-the-violent-interruption/"
+    },
+    {
+      "claim": "Los tres relatos se sitúan en Od. 2.93-110, 19.138-156 y 24.128-146 (visto solo en el resumen de la búsqueda; artículo no abierto).",
+      "source": "Wiener Jahrbuch / Universität Heidelberg, artículo sobre los tres relatos del tejido",
+      "url": "https://journals.ub.uni-heidelberg.de/index.php/wja/article/view/26888/20583"
+    }
+  ],
+  "do_not_use": [
+    "Los números de verso exactos de los tres relatos: solo vistos en el resumen de una búsqueda; no se citan.",
+    "Que en la versión de Antínoo (libro II) la tela sea para Laertes: el artículo de Classical Inquiries sostiene que su versión la presenta de otro modo (ligada a Atenea); el cuerpo no afirma para quién es en ese libro.",
+    "Los detalles de la traición de las criadas más allá de «con ayuda de sus criadas» (cuántas, qué castigo): no se comprobaron.",
+    "Quién cuenta cuál detalle en los libros II y XXIV (por ejemplo, la «violencia» de la interrupción): el artículo interpreta; no se reproduce como dato.",
+    "La traducción de Butler dice «shroud» y otras ediciones «winding sheet»: se usa «mortaja» como equivalente; la traducción al español es propia."
+  ],
+  "status": "draft"
+}

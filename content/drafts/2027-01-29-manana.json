@@ -1,0 +1,53 @@
+{
+  "id": "2027-01-29-manana",
+  "slot": "manana",
+  "pillar": "arte-ciencia",
+  "core": {
+    "subject": "Kovalévskaya y el Premio Bordin de 1888",
+    "hook": "En 1888 la Academia de Ciencias de París subió un premio de 3000 a 5000 francos por una memoria presentada bajo un lema, sin firma, que resultó ser de una mujer.",
+    "body": [
+      "El Premio Bordin de 1888 pedía perfeccionar en un punto importante la teoría del movimiento de un sólido alrededor de un punto fijo. Las memorias llegaban sin nombre: llevaban un lema y un sobre cerrado.",
+      "La que el jurado numeró con el 2 llevaba este lema: «Dis ce que tu sais, fais ce que dois, advienne que pourra». «Di lo que sabes, haz lo que debes, y pase lo que pase».",
+      "La comisión concedió el premio por unanimidad a esa memoria. Después se abrió el sobre, y el presidente proclamó el nombre de Sophie Kovalevsky. La sesión pública fue el 24 de diciembre de 1888.",
+      "Según la historia de las matemáticas de la Universidad de St Andrews, el valor del trabajo llevó a la Academia a subir la dotación de tres mil a cinco mil francos."
+    ],
+    "question": "¿Qué se lee de una obra cuando no se sabe de quién es?"
+  },
+  "card": {
+    "renderer": "text_card",
+    "variant": "gold",
+    "title": "Un lema y un sobre cerrado",
+    "subtitle": "Sofía Kovalévskaya, Premio Bordin, 1888",
+    "body": "La memoria llegó sin firma a la Academia de París. El jurado la premió por unanimidad y subió el premio de tres mil a cinco mil francos. Después abrió el sobre."
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": ["#Kovalevskaya", "#Matematicas", "#HistoriaDeLaCiencia"],
+    "extended": ["#MujeresEnLaCiencia", "#SigloXIX", "#Academia", "#Francia", "#Ciencia"]
+  },
+  "sources": [
+    {
+      "claim": "El lema de la memoria premiada era «Dis ce que tu sais, fais ce que dois, advienne que pourra»; la comisión concedió el premio por unanimidad a la memoria nº 2; se abrió el sobre y el presidente proclamó el nombre de Mme Sophie Kovalevsky; la sesión pública fue el 24 de diciembre de 1888.",
+      "source": "Revue des Deux Mondes, 1894, tomo 123, p. 387 (Wikisource fr)",
+      "url": "https://fr.wikisource.org/wiki/Page:Revue_des_Deux_Mondes_-_1894_-_tome_123.djvu/387"
+    },
+    {
+      "claim": "El Premio Bordin es el segundo premio más prestigioso de la Academia francesa; el tema era perfeccionar en un punto importante la teoría del movimiento de un sólido alrededor de un punto inmóvil; ella supo en diciembre de 1888 que lo había ganado; la originalidad y el nivel de su trabajo llevaron a subir el premio de tres a cinco mil francos.",
+      "source": "MacTutor (Universidad de St Andrews), Ellison, French Mathematics, cap. 13",
+      "url": "https://mathshistory.st-andrews.ac.uk/Projects/Ellison/chapter-13/"
+    },
+    {
+      "claim": "La memoria ganadora se titula «On the Rotation of a Solid Body About a Fixed Point» (1888) y el premio se subió de 3000 a 5000 francos (visto solo en el resumen de la búsqueda; página no abierta).",
+      "source": "Agnes Scott College, Biographies of Women Mathematicians, Sofia Kovalevskaya",
+      "url": "https://agnesscott.edu/lriddle/women/kova.htm"
+    }
+  ],
+  "do_not_use": [
+    "Que el jurado subiera el premio «sin saber» que la autora era una mujer: las fuentes dicen que el sobre se abrió después del fallo unánime, pero no fijan si la subida se votó antes o después; no se afirma el orden.",
+    "La fecha de 1886 para el Premio Bordin (aparece en una biografía de Strick en MacTutor): es un error; el premio fue en 1888.",
+    "Que obtuviera la cátedra vitalicia de Estocolmo en 1889 y que por eso ocurriera lo contrario en París: no se comprobó en esta ejecución.",
+    "El texto de las memorias del jurado (Darboux, Tisserand, etc.) y los nombres de quienes votaron: no se leyó en ninguna página abierta.",
+    "El título exacto de la memoria en francés y la fecha de presentación: solo vistos en resumen; no se usan."
+  ],
+  "status": "draft"
+}

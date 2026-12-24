@@ -1,0 +1,59 @@
+{
+  "id": "2027-01-29-tarde",
+  "slot": "tarde",
+  "pillar": "cita",
+  "core": {
+    "subject": "Zola y la verdad en marcha (1897)",
+    "hook": "La frase que se recuerda como grito del caso Dreyfus es la última línea de un artículo de periódico publicado antes de J'accuse.",
+    "body": [
+      "Émile Zola la escribió como cierre del artículo «M. Scheurer-Kestner», publicado en Le Figaro el 25 de noviembre de 1897. Era el primero de una serie de tres sobre el caso Dreyfus; los otros dos salieron el 1 y el 5 de diciembre.",
+      "La frase dice: «La vérité est en marche, et rien ne l'arrêtera». En español: «La verdad está en marcha, y nada la detendrá».",
+      "Cuando Zola reunió sus textos del caso en un libro, en 1901, lo tituló La vérité en marche y puso la frase en la portada, como epígrafe.",
+      "No es una consigna. Es la última frase de un artículo que pide a los hombres honestos que no retrasen la justicia por razones políticas."
+    ],
+    "question": "¿Qué verdad sigue esperando que alguien la escriba en voz alta?",
+    "quote": {
+      "text": "La vérité est en marche, et rien ne l'arrêtera.",
+      "author": "Émile Zola",
+      "work": "«M. Scheurer-Kestner», Le Figaro, 25 de noviembre de 1897; recogido en La vérité en marche (1901)",
+      "attribution_verified": true
+    }
+  },
+  "card": {
+    "renderer": "quote_card",
+    "variant": "cream",
+    "title": "Émile Zola",
+    "subtitle": "Le Figaro, 25 de noviembre de 1897",
+    "body": "La verdad está en marcha, y nada la detendrá."
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": ["#EmileZola", "#CasoDreyfus", "#Verdad"],
+    "extended": ["#Citas", "#Francia", "#SigloXIX", "#Periodismo", "#Literatura"]
+  },
+  "sources": [
+    {
+      "claim": "La frase «La vérité est en marche, et rien ne l'arrêtera.» es la última oración del artículo «M. Scheurer-Kestner», publicado en Le Figaro el 25 de noviembre de 1897; el libro (Bibliothèque-Charpentier, Eugène Fasquelle, 1901, prefacio del 1 de febrero de 1901) la lleva como epígrafe en la portada; «Le Syndicat» salió el 1 de diciembre y «Procès-verbal» el 5 de diciembre de 1897.",
+      "source": "Zola, La vérité en marche: L'affaire Dreyfus (Fasquelle, 1901), Project Gutenberg #56808",
+      "url": "https://www.gutenberg.org/cache/epub/56808/pg56808.txt"
+    },
+    {
+      "claim": "El artículo se publicó el 25 de noviembre de 1897 y es el primero de tres artículos en Le Figaro; Zola escribió a su mujer el 24 de noviembre que lo había escrito de un tirón.",
+      "source": "BnF, classes.bnf.fr, dossier pedagógico sobre Zola (resumen de la búsqueda; documento no abierto)",
+      "url": "https://classes.bnf.fr/pdf/Zola3.pdf"
+    },
+    {
+      "claim": "La frase se cita como cierre del primer artículo de la serie de tres, y el libro de 1901 la usa como título.",
+      "source": "Documento docente de la Universidad de Sétif 2 (resumen de la búsqueda; documento no abierto)",
+      "url": "https://cte.univ-setif2.dz/moodle/mod/resource/view.php?id=82087"
+    }
+  ],
+  "do_not_use": [
+    "Que la frase NO aparezca en J'accuse (L'Aurore, 13 de enero de 1898): un resumen automático de la edición de Gutenberg afirma que Zola la repite en la carta a Félix Faure («Je le répète avec une certitude plus véhémente…»), pero no se leyó el texto; no afirmar ni que está ni que no está.",
+    "Que sea «la frase de J'accuse»: es la versión popular; lo comprobado es el artículo del Figaro del 25 de noviembre de 1897.",
+    "Que la frase aparezca también en «Lettre à la France» o en «Lettre au Sénat» (1900): solo en resúmenes automáticos, no se leyó.",
+    "La variante sin coma de la portada del libro («La vérité est en marche et rien ne l'arrêtera»): se cita con la coma del artículo; la diferencia es de puntuación.",
+    "El sentido exacto de las dos oraciones anteriores del artículo: se parafrasea («no retrasar la justicia por razones políticas»), no se cita."
+  ],
+  "status": "draft"
+}
