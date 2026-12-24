@@ -301,7 +301,7 @@ def _arrancar(c, papel: str, i: int, e: dict, t: dict, con_cita: bool) -> tuple[
     b, y = c.b, ETIQUETA_ARRIBA
     nombre = f"— {e['pantalla']['nombre']}"
     px = npa.ajustar(nombre, 560, 72, 34, "nombre", i + 1, "lora-cursiva")
-    # Mientras tira, el nombre sigue en la zona segura; al lanzar la etiqueta, se funde antes de salir
+    # Mientras tira, el nombre sigue en la zona segura; al lanzarla se borra, y el papel sale entero
     tiron = _n(min(95, 760 - 146 - npa.ancho(nombre, px, "lora-cursiva")))
     texto = (f'<div class="nom" style="left:62px;top:0;width:640px;font-size:{px}px;line-height:184px">'
              f'{escape(nombre)}</div>')
@@ -321,7 +321,7 @@ def _arrancar(c, papel: str, i: int, e: dict, t: dict, con_cita: bool) -> tuple[
         f'0 0/100% 100%"></div></div><div style="inset:0;clip-path:polygon({corte})">{dentro}</div></div>')
     izquierdo = trozo("ti", "0 0,13% 0,10.5% 16%,14.5% 30%,11% 45%,15% 58%,11.5% 74%,14% 100%,0 100%", "", "5% 50%")
     derecho = trozo("td", "13% 0,100% 0,100% 100%,14% 100%,11.5% 74%,15% 58%,11% 45%,14.5% 30%,10.5% 16%",
-                    texto, "95% 50%")
+                    f'<div id="b{b}tn" style="inset:0">{texto}</div>', "95% 50%")
     mano = pz.capa(derecho + _etiqueta("etiqueta", texto, f"b{b}et")
                    + pz.img("mano", f"left:636px;top:{y - 116}px;width:760px;transform:translate(700px,640px) rotate(14deg)",
                             f"b{b}mano", "r"),
@@ -335,7 +335,7 @@ def _arrancar(c, papel: str, i: int, e: dict, t: dict, con_cita: bool) -> tuple[
            f'a("#b{b}tiron", {{x:0, y:0, rotation:0}}, {{x:{tiron}, y:-18, rotation:3}}, .34, "power1.inOut", {_n(tira)});',
            f'a("#b{b}tiron", {{x:{tiron}, y:-18, rotation:3}}, {{x:1250, y:380, rotation:30}}, .5, "power2.in", '
            f'{_n(tira + .34)});',
-           f'a("#b{b}td", {{opacity:1}}, {{opacity:0}}, .16, "none", {_n(tira + .34)});',
+           f'a("#b{b}tn", {{opacity:1}}, {{opacity:0}}, .16, "none", {_n(tira + .34)});',
            f'quita("#b{b}tiron", {_n(tira + .84)});',
            # la hoja respira mientras la agarran y recibe el tirón
            f'a("#b{b}hoja", {{rotation:-1}}, {{rotation:-.4}}, {_n(max(.5, tira - c.llega - .4))}, "sine.inOut", '

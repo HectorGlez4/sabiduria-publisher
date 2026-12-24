@@ -1828,10 +1828,15 @@ def seccion_pagina_collage() -> None:
               f"«{nombre}»: mientras la mano tira, el nombre sigue en la zona segura ({tira}, {borde:.0f})")
 
     js = animaciones(h)[0]
-    funde = re.search(r'a\("#b0td", \{opacity:1\}, \{opacity:0\}, ([\d.]+), "none", ([\d.]+)\)', js)
+    funde = re.search(r'a\("#b0tn", \{opacity:1\}, \{opacity:0\}, ([\d.]+), "none", ([\d.]+)\)', js)
     lanza = re.search(r'\{x:1250.*?"power2.in", ([\d.]+)\)', js)
     check(funde is not None and float(funde.group(1)) + float(funde.group(2)) <= float(lanza.group(1)) + 0.1667,
-          "la etiqueta arrancada ya no se ve en la segunda pose del lanzamiento, antes de salir de la zona segura")
+          "el nombre arrancado ya no se ve en la segunda pose del lanzamiento, antes de salir de la zona segura")
+    check(not re.search(r'"#b0td"[^;]*opacity:0', js) and js.count('quita("#b0tiron"') == 1
+          and float(re.search(r'quita\("#b0tiron", ([\d.]+)', js).group(1)) >= float(lanza.group(1)) + 0.5,
+          "el papel arrancado no se funde: sale entero con la mano")
+    check('id="b0tn"' in h and "b0tn" not in _collage([{**callado, "tono": "sobrio"}, cita, pregunta]),
+          "tachado sobrio: ni mano ni papel arrancado")
 
     # ── texto que abre ──
     s = secciones(_collage([con_figura, cita, pregunta]))[0]
