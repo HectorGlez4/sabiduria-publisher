@@ -72,6 +72,8 @@ TEXTOS: dict[str, dict[str, str]] = {
         "subiendo_publicacion": "Publication sur",  # la misma barra en una foto, por prefijo
         "vista_cuadricula": "Vue Grille",  # content-desc de la pestaña de la cuadrícula del perfil
         "mas_recientes": "Les plus récents",  # el orden de la cuadrícula, en la hoja que abre la pestaña ya elegida
+        "titulo_publicaciones": "Publications",  # la barra de la lista que abre una baldosa (24 dic 2026)
+        "leyenda_plus": "plus",  # content-desc del botón que despliega una leyenda cortada en «… plus»
         "baldosa_reel_par": "Reel par",  # content-desc de una baldosa de Reel en la cuadrícula, por prefijo
         "baldosa_reel_de": "Reel de",  # la misma baldosa en la pestaña Reels, por prefijo
     },

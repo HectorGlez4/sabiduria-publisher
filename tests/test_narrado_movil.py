@@ -1848,6 +1848,8 @@ class VerificarSimulado(TelefonoSimulado):
         self.refrescos = 0
         self.dormido = 0.0
         self.aperturas = 0  # toques en la baldosa que abren el visor
+        self.publicaciones: tuple[str, ...] | None = None  # si no es None, los volcados reales de «Publications»
+        self.vista = 0  # cuál de ellos: 0 recién abierto, 1 bajado con la leyenda cortada, 2 desplegada
         TODOS_VERIFICAR.append(self)
 
     def pantalla(self) -> str:
@@ -1864,6 +1866,8 @@ class VerificarSimulado(TelefonoSimulado):
         if self.donde == "reel":
             if not self.reel_volcable:
                 raise telefono.TelefonoError("uiautomator: could not get idle state (Reel en marcha, simulado)")
+            if self.publicaciones is not None:
+                return self.publicaciones[self.vista]
             return xml_reel_abierto(self.pie_reel)
         if self.donde == "detalles":
             return fixture("05-detalles.xml")
@@ -1884,6 +1888,8 @@ class VerificarSimulado(TelefonoSimulado):
             self.en_cuadricula = False
             self.refrescos += 1
             self.recuento = self._siguiente(self.recuentos)
+        elif self.donde == "reel" and self.publicaciones is not None and y2 < y1 and self.vista == 0:
+            self.vista = 1
 
     def tocar(self, x: int, y: int) -> None:
         super().tocar(x, y)
@@ -1899,7 +1905,10 @@ class VerificarSimulado(TelefonoSimulado):
         elif self.donde == "perfil" and self.baldosa.startswith("Reel") and any(
                 n["desc"] in (self.baldosa, self.baldosa_cuadricula) for n in en):
             self.donde = "reel"
+            self.vista = 0
             self.aperturas += 1
+        elif self.donde == "reel" and self.vista == 1 and any(n["desc"] == "plus" for n in en):
+            self.vista = 2
 
     def tecla(self, codigo: int) -> None:
         super().tecla(codigo)
@@ -1966,6 +1975,38 @@ def correr_verificar(sim: VerificarSimulado, raiz: pathlib.Path, ev: pathlib.Pat
     return res, err, borrados, escrituras
 
 
+PIE_NAVIDAD = ("Ni bueyes, ni mulas, ni una fecha. El relato de Lucas cuenta algo más sencillo: un viaje a Belén, un "
+               "recién nacido y un pesebre, «porque no había lugar para ellos en el mesón» (Lucas 2:7, Reina-Valera "
+               "Antigua).\n\nLa mula y el buey llegaron siglos después, con la tradición.")
+
+
+def seccion_leyenda_en_publications(nm) -> None:
+    """La vista «Publications» del 24 dic 2026 (volcados reales 15, 16 y 17): la leyenda queda bajo el vídeo, lleva la
+    cuenta delante y sale cortada en «… plus»."""
+    vistas = tuple(fixture(f) for f in ("15-reel-publicado-24dic.xml", "16-reel-leyenda-cortada-24dic.xml",
+                                        "17-reel-leyenda-entera-24dic.xml"))
+    otro = "Ni bueyes, ni mulas: este pie es de otra pieza.\n\n#otra"
+    check([nm.leyenda_del_reel(v, PIE_NAVIDAD) for v in vistas] == ["ausente", "cortada", "coincide"],
+          "«Publications» real: ausente al abrir, cortada al bajar, coincide desplegada")
+    check(nm.leyenda_del_reel(vistas[2], otro) == "distinta", "la leyenda desplegada de otro pie es distinta")
+    check(nm.leyenda_del_reel(xml_reel_abierto("otracuenta " + PIE_NAVIDAD), PIE_NAVIDAD) == "distinta",
+          "solo se quita el nombre de la marca: con otra cuenta delante no coincide")
+
+    def leer(pie, publicaciones, pie_reel=""):
+        sim = VerificarSimulado(inicial="reel", pie_reel=pie_reel)
+        sim.publicaciones = publicaciones
+        res, err = con_telefono_simulado(sim, lambda: nm._leer_leyenda_abierta(pie))
+        return res, err, sim
+    res, err, sim = leer(PIE_NAVIDAD, vistas)
+    check(res == "coincide" and err is None and len(sim.deslizamientos) == 1 and len(sim.toques) == 1,
+          f"baja una vez, toca «plus» una vez y coincide ({res}, {err}, {sim.deslizamientos}, {sim.toques})")
+    res, err, sim = leer(otro, vistas)
+    check(res == "distinta" and err is None, f"con otro pie, distinta ({res}, {err})")
+    res, err, sim = leer(PIE_NAVIDAD, None)
+    check(res == "ausente" and err is None and not sim.deslizamientos and not sim.toques,
+          f"en el visor a pantalla completa no se desliza: pasaría a otro Reel ({res}, {err}, {sim.deslizamientos})")
+
+
 def seccion_verificar() -> None:
     print("\n17. narrado_movil.verificar con el teléfono simulado (perfil real, cuadrícula y Reel abierto sintéticos)")
     from labkit import narrado, narrado_movil as nm, sitio_instagram as si
@@ -1987,6 +2028,7 @@ def seccion_verificar() -> None:
     check([nm.leyenda_del_reel(xml_reel_abierto(x), pie) for x in (pie, otro_pie, cortado, "")]
           == ["coincide", "distinta", "cortada", "ausente"],
           "la leyenda del Reel abierto: coincide, distinta, cortada por «… plus», ausente")
+    seccion_leyenda_en_publications(nm)
     ajeno = perfil_ajeno()
     check(nm.cuenta_activa_en_perfil(real) == "sabiduriabolsillo" and si.perfil_propio(real) is True
           and nm.cuenta_activa_en_perfil(ajeno) == "cuenta_ajena" and si.perfil_propio(ajeno) is None

@@ -1211,13 +1211,19 @@ def _es_reel(baldosa: dict) -> bool:
     return baldosa["desc"].startswith((_t("baldosa_reel_par"), _t("baldosa_reel_de")))
 
 
+def _sin_cuenta(texto: str) -> str:
+    """`texto` normalizado y sin el nombre de la marca delante: en «Publications» la leyenda es «<cuenta> <pie>» en un
+    solo nodo (24 dic 2026). Solo la marca: con otra cuenta delante, el texto queda como está. Pura."""
+    return _normal(texto).removeprefix(f"{CUENTA} ")
+
+
 def pie_en_pantalla(xml: str, pie: str) -> bool:
     """Algún nodo de texto de Instagram (no un campo editable) empieza por la primera línea de `pie`, con los
-    espacios normalizados. Es la comprobación del Reel abierto: no se sabe qué nodo lleva el pie en el visor
-    (no se ha volcado nunca), así que no se mira el resource-id. Pura."""
+    espacios normalizados y sin la marca delante (`_sin_cuenta`). Es la comprobación del Reel abierto; el nodo de la
+    leyenda no lleva resource-id. Pura."""
     primera = _normal(_primera_linea(pie))
     return any(n["package"] == IG and n["clase"] not in pantalla.CLASES_CAMPO
-               and _normal(n["texto"]).startswith(primera) for n in telefono.nodos(xml))
+               and _sin_cuenta(n["texto"]).startswith(primera) for n in telefono.nodos(xml))
 
 
 def _es_cuadricula(xml: str) -> bool:
@@ -1252,11 +1258,12 @@ def leyenda_del_reel(xml: str, pie: str) -> str:
     caracteres o más) de la primera línea del pie: no se puede leer entera;
     «distinta»: hay un texto que parece una leyenda (LARGO_LEYENDA caracteres o más, o con «#») y no es esta;
     «ausente»: ninguno de los anteriores (no hay leyenda en el volcado).
-    SUPOSICIÓN: el visor nunca se ha volcado; «parece una leyenda» es una heurística."""
+    «Parece una leyenda» es una heurística. Medido en «Publications» el 24 dic 2026; el visor a pantalla completa
+    nunca se ha volcado."""
     if pie_en_pantalla(xml, pie):
         return "coincide"
     primera = _normal(_primera_linea(pie))
-    textos_ig = [_normal(n["texto"]) for n in telefono.nodos(xml)
+    textos_ig = [_sin_cuenta(n["texto"]) for n in telefono.nodos(xml)
                  if n["package"] == IG and n["clase"] not in pantalla.CLASES_CAMPO and n["texto"].strip()]
     for t in textos_ig:
         recorte = _FIN_CORTADO.sub("", t)
@@ -1265,6 +1272,40 @@ def leyenda_del_reel(xml: str, pie: str) -> str:
     if any(len(t) >= LARGO_LEYENDA or "#" in t for t in textos_ig):
         return "distinta"
     return "ausente"
+
+
+GESTO_LEYENDA = (540, 1500, 540, 900)  # en «Publications»: sube el vídeo lo justo para ver la leyenda debajo
+MAX_PASOS_LEYENDA = 4  # gestos y toques, en total, buscando la leyenda del Reel abierto
+
+
+def _leer_leyenda_abierta(pie: str) -> str:
+    """`leyenda_del_reel` del Reel recién abierto, en volcados estables. En la lista «Publications» la leyenda queda
+    bajo el vídeo y sale cortada: con «ausente» se desliza GESTO_LEYENDA y con «cortada» se toca «plus», hasta
+    MAX_PASOS_LEYENDA en total; se compara siempre la primera línea entera. En cualquier otra vista no se desliza (en
+    el visor a pantalla completa pasaría al Reel siguiente y se leería la leyenda de otro)."""
+    def abierto(x: str):
+        if _es_cuadricula(_vistazo(x)):
+            return None
+        return tuple((n["texto"], n["desc"]) for n in telefono.nodos(x))
+    for paso in range(MAX_PASOS_LEYENDA + 1):
+        xml, _ = pasos.esperar_estable(abierto, descripcion="el Reel abierto quieto")
+        leida = leyenda_del_reel(xml, pie)
+        en_lista = any(n["texto"] == _t("titulo_publicaciones") for n in _por_id(xml, "action_bar_title"))
+        if leida not in ("ausente", "cortada") or not en_lista or paso == MAX_PASOS_LEYENDA:
+            return leida
+        if leida == "ausente":
+            motivo = _motivo_para_no_refrescar(xml, GESTO_LEYENDA)
+            if motivo is not None:
+                raise PantallaInesperada(f"no se baja a la leyenda: {motivo}")
+            pasos.exigir_listo()
+            telefono.deslizar(*GESTO_LEYENDA, DESLIZAR_MS)
+        else:
+            botones = [n for n in telefono.nodos(xml) if n["package"] == IG and n["desc"] == _t("leyenda_plus")]
+            if len(botones) != 1:
+                return leida
+            _tocar_sin_emergente(botones[0], xml, "«plus» de la leyenda")
+        reloj.dormir(2)
+    return leida
 
 
 _CUENTA_DE_VISTAS = re.compile(r"[\s,.;:·…-]*\b\d+(?:[\u202f\u00a0 ]\d{3}|[.,]\d+)*\s*[kKmM]?\s*vues?\b.*$")
@@ -1391,7 +1432,7 @@ def _recuento_refrescado(xml: str) -> tuple[int, str]:
 def _abrir_lo_mas_reciente(pie: str, ev: Path) -> tuple[str, str, str | None]:
     """(resultado, descripción de la baldosa, captura). La pestaña «Vue Grille» (y «Les plus récents» si sale la hoja
     del orden), la baldosa más reciente estable en varios volcados; una foto no se abre («no_reel»). Un Reel se abre
-    con `pasos.tocar`; desde ahí nada se propaga: se lee la leyenda en un volcado estable (`leyenda_del_reel`:
+    con `pasos.tocar`; desde ahí nada se propaga: se lee la leyenda en volcados estables (`_leer_leyenda_abierta`:
     «coincide», «distinta», o «ilegible» si está cortada, no está o el visor no se deja volcar) y, si no coincide, se
     intenta volver con `pasos.atras` (si falla, la ronda siguiente vuelve al perfil). Lo de antes del toque se propaga."""
     pasos.exigir_listo()
@@ -1418,13 +1459,8 @@ def _abrir_lo_mas_reciente(pie: str, ev: Path) -> tuple[str, str, str | None]:
     _tocar_sin_emergente(primera, xml, "la baldosa más reciente")
     reloj.dormir(3)
 
-    def abierto(x: str):
-        if _es_cuadricula(_vistazo(x)):
-            return None
-        return tuple((n["texto"], n["desc"]) for n in telefono.nodos(x))
     try:
-        xml, _ = pasos.esperar_estable(abierto, descripcion="el Reel abierto quieto")
-        leida = leyenda_del_reel(xml, pie)
+        leida = _leer_leyenda_abierta(pie)
     except TiempoAgotado:
         raise
     except (PantallaInesperada, telefono.TelefonoError):
