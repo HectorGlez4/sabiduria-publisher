@@ -1,0 +1,28 @@
+{
+  "nietzsche-escritorio": {
+    "archivo": "nietzsche-escritorio.webp",
+    "muestra": "Nietzsche sentado a su escritorio, escribiendo con pluma",
+    "tipo": "retrato",
+    "encuadre": "medio",
+    "persona": "Friedrich Nietzsche",
+    "murio": 1900,
+    "origen": "Canva, generación de imagen, 2026-12-23",
+    "prompt": "(reconstruido) Retrato a modo de grabado coloreado de Nietzsche, con bigote y sin barba, traje oscuro, escribiendo con pluma en un escritorio de madera, sobre fondo verde liso.",
+    "sha256": "54888f5d6745af470f3a6228ca00a810b475bcc3a5441ba25afdfcd1efb1cccf",
+    "aprobada_por": "usuario",
+    "fecha": "2026-12-23"
+  },
+  "hombre-maleta": {
+    "archivo": "hombre-maleta.webp",
+    "muestra": "Hombre anónimo de espaldas, con abrigo oscuro, sombrero y maleta, caminando",
+    "tipo": "silueta",
+    "encuadre": "entero",
+    "persona": "",
+    "murio": null,
+    "origen": "Canva, generación de imagen, 2026-12-23",
+    "prompt": "(reconstruido) Grabado coloreado de un hombre anónimo visto de espaldas, de cuerpo entero, con abrigo largo oscuro, sombrero y una maleta en la mano, sobre fondo verde liso.",
+    "sha256": "2c3979215fd6e0e0f342f3d09267aedd45265bd1ffcb3cbc5c88b17948386357",
+    "aprobada_por": "usuario",
+    "fecha": "2026-12-23"
+  }
+}

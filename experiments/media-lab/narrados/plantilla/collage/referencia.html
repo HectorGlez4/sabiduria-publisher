@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="es" data-resolution="portrait"><head><meta charset="UTF-8"/>
+<meta name="viewport" content="width=1080, height=1920"/>
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Lora";src:url("assets/Lora-Variable.ttf");font-weight:400 700}
+@font-face{font-family:"Lora";font-style:italic;src:url("assets/Lora-Italic-Variable.ttf");font-weight:400 700}
+@font-face{font-family:"Poppins";src:url("assets/Poppins-Medium.ttf");font-weight:500}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#123c40}
+#root,.clip,#cam,.capa{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#root{overflow:hidden}
+.capa img,.capa div{position:absolute}
+.s{filter:drop-shadow(5px 9px 5px rgba(8,16,18,.45))}
+.r{filter:drop-shadow(5px 0 0 #faf4e6) drop-shadow(-5px 0 0 #faf4e6) drop-shadow(0 5px 0 #faf4e6) drop-shadow(0 -5px 0 #faf4e6) drop-shadow(8px 14px 6px rgba(8,16,18,.5))}
+#cita,.cita2{left:130px;top:80px;width:600px;font:600 70px/1.17 "Lora";color:#2b241a}
+#cita i,.cita2 i{color:#a8341f}
+.nom{left:62px;top:52px;width:600px;white-space:nowrap;font:italic 600 72px/1.3 "Lora";color:#2b241a}
+.grp{left:0;top:1050px;width:920px;height:140px;display:flex;justify-content:center;gap:14px}
+.pal{position:relative!important;height:150px;background-size:100% 100%;font:700 82px/144px "Lora";color:#231d14;text-align:center;white-space:nowrap}
+#sello{left:300px;top:745px;width:480px;height:140px;border:9px solid #b3321f;border-radius:10px;color:#b3321f;font:500 66px/122px "Poppins";text-align:center;letter-spacing:.04em}
+.gr{position:absolute;inset:0;width:1080px;height:1920px;mix-blend-mode:overlay;opacity:.38}
+.vi{position:absolute;inset:0;background:radial-gradient(ellipse at 45% 38%,transparent 45%,rgba(4,16,20,.55) 100%)}
+#e1{left:0;top:0}
+.nom2{left:58px;top:48px;width:800px;white-space:nowrap;font:italic 600 70px/1.3 "Lora";color:#2b241a}
+.dig{position:relative!important;width:176px;height:236px;background-size:100% 100%;font:700 190px/222px "Lora";color:#a8341f;text-align:center;font-variant-numeric:lining-nums}
+.m{background:linear-gradient(rgba(232,184,60,.85),rgba(226,174,48,.85)) 0 62%/0% 74% no-repeat;border-radius:4px;padding:0 5px;margin:0 -5px}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="30.15" data-width="1080" data-height="1920">
+<section id="e0" class="clip" data-start="0" data-duration="8.15" data-track-index="0">
+<div id="cam">
+  <div class="capa" id="c0"><img src="assets/fondo.png" style="left:-40px;top:-40px;width:1160px;height:2000px;object-fit:cover"/></div>
+  <div class="capa" id="c1">
+    <img id="libros" class="r" src="assets/libros.png" style="left:90px;top:1420px;width:480px;transform:rotate(-4deg)"/>
+    <img id="tintero" class="r" src="assets/tintero.png" style="left:600px;top:1310px;width:330px;transform:rotate(3deg)"/>
+  </div>
+  <div class="capa" id="hojag" style="transform-origin:540px 330px">
+    <img class="s" src="assets/hoja.png" style="left:110px;top:270px;width:860px"/>
+    <div style="left:110px;top:270px;width:860px;height:620px"><div id="cita"><span class="m">“Quien</span> <span class="m">tiene</span> <span class="m">un</span> <span class="m"><i>porqué</i></span> <span class="m">para</span> <span class="m">vivir</span> <span class="m">soporta</span> <span class="m">casi</span> <span class="m">cualquier</span> <span class="m"><i>cómo</i>.”</span></div></div>
+    <img src="assets/celo.png" style="left:425px;top:262px;transform:rotate(-3deg)"/>
+    <img id="hueco" src="assets/hueco.png" style="left:215px;top:745px;width:620px;opacity:.75"/>
+    <div id="sello">¿DE QUIÉN?</div>
+    <div id="trozoI" class="r" style="left:190px;top:722px;width:700px;height:210px"><div style="inset:0;clip-path:polygon(0 0,13% 0,10.5% 16%,14.5% 30%,11% 45%,15% 58%,11.5% 74%,14% 100%,0 100%);background:url(assets/etiqueta.png) 0 0/100% 100%"></div></div>
+  </div>
+  <div class="capa" id="manog" style="transform-origin:800px 830px">
+    <div id="trozoD" class="r" style="left:190px;top:722px;width:700px;height:210px;transform-origin:95% 50%"><div id="trozoDi" style="inset:0;clip-path:polygon(13% 0,100% 0,100% 100%,14% 100%,11.5% 74%,15% 58%,11% 45%,14.5% 30%,10.5% 16%);background:url(assets/etiqueta.png) 0 0/100% 100%"><div class="nom">— Viktor Frankl</div></div></div>
+    <div id="entera" class="s" style="left:190px;top:722px;width:700px;height:210px;background:url(assets/etiqueta.png) 0 0/100% 100%;transform-origin:5% 50%"><div class="nom">— Viktor Frankl</div></div>
+    <img id="mano" class="r" src="assets/mano.png" style="left:722px;top:606px;width:760px"/>
+  </div>
+  <div class="capa" id="subs">
+    <div class="grp" id="g1"><div class="pal s" id="p0" style="width:240px;background-image:url(assets/pal0.png)">Esta</div><div class="pal s" id="p1" style="width:300px;background-image:url(assets/pal1.png)">frase</div></div>
+    <div class="grp" id="g2"><div class="pal s" id="p2" style="width:210px;color:#fff6e6;background-image:url(assets/pal2.png)">NO</div><div class="pal s" id="p3" style="width:330px;background-image:url(assets/esde.png)">es de</div></div>
+    <div class="grp" id="g3"><div class="pal s" id="p5" style="width:320px;background-image:url(assets/pal5.png)">Viktor</div><div class="pal s" id="p6" style="width:330px;background-image:url(assets/pal6.png)">Frankl</div></div>
+  </div>
+</div>
+<div class="vi"></div><img class="gr" src="assets/grano.png"/>
+</section>
+<section id="e1" class="clip" data-start="7.55" data-duration="6.3" data-track-index="2">
+<div id="tierra" class="capa">
+<div id="cam2" class="capa" style="transform-origin:460px 1100px">
+  <div class="capa"><img src="assets/fondo2.png" style="left:-40px;top:-90px;width:1160px;height:2160px"/></div>
+  <div class="capa"><img id="rayos" src="assets/rayos.png" style="left:-290px;top:-160px;width:1500px"/>
+  <img id="disco" class="s" src="assets/disco.png" style="left:110px;top:250px;width:700px"/></div>
+  <div class="capa" id="nie" style="transform-origin:480px 1700px"><img class="r" src="assets/nietzsche.png" style="left:50px;top:395px;width:860px"/></div>
+  <div class="capa"><img src="assets/fondo2.png" style="left:-40px;top:1455px;width:1160px;height:2160px;filter:brightness(.5) drop-shadow(0 -8px 8px rgba(20,8,4,.5))"/></div>
+  <div class="capa"><div id="et2" class="s" style="left:70px;top:265px;width:800px;height:190px;background:url(assets/etiqueta2.png) 0 0/100% 100%"><div class="nom2">— Friedrich Nietzsche</div></div></div>
+  <div class="capa">
+    <div class="grp" id="h1" style="top:1085px"><div class="pal s" id="q0" style="width:480px;background-image:url(assets/escribio.png)">La escribió</div></div>
+    <div class="grp" id="h2" style="gap:6px;top:965px"><div class="dig s" id="d0" style="background-image:url(assets/dig0.png)">1</div><div class="dig s" id="d1" style="background-image:url(assets/dig1.png)">8</div><div class="dig s" id="d2" style="background-image:url(assets/dig2.png)">8</div><div class="dig s" id="d3" style="background-image:url(assets/dig3.png)">8</div></div>
+    <div class="grp" id="h3" style="top:1085px"><div class="pal s" id="q1" style="width:375px;font-size:70px;background-image:url(assets/como.png)">como una</div><div class="pal s" id="q2" style="width:385px;font-size:74px;background-image:url(assets/intu.png)">intuición</div></div>
+  </div>
+</div><div class="vi"></div><img class="gr" src="assets/grano.png"/></div>
+</section>
+<section id="e2" class="clip" data-start="12.95" data-duration="8.2" data-track-index="3">
+<div id="noche" class="capa"><div id="cam3" class="capa" style="transform-origin:460px 760px">
+  <div class="capa"><img src="assets/cielo.png" style="left:-40px;top:-90px;width:1160px;height:2160px"/></div>
+  <div class="capa"><div id="halo" style="left:-240px;top:-90px;width:1400px;height:1400px;background:radial-gradient(circle,rgba(255,226,164,.75) 18%,rgba(255,214,140,.28) 42%,transparent 68%)"></div><img id="alba" src="assets/alba.png" style="left:130px;top:280px;width:660px"/></div>
+  <div class="capa"><img src="assets/suelo1.png" style="left:-40px;top:800px;width:1160px;height:2160px"/></div>
+  <div class="capa"><img id="ai" class="s" src="assets/alambre_i.png" style="left:-180px;top:390px;width:640px;transform-origin:0 50%"/><img id="ad" class="s" src="assets/alambre_d.png" style="left:460px;top:390px;width:640px;transform-origin:100% 50%"/></div>
+  <div class="capa"><img src="assets/suelo2.png" style="left:-40px;top:900px;width:1160px;height:2160px"/></div>
+  <div class="capa" id="hombre" style="transform-origin:460px 1010px"><img class="r" src="assets/hombre.png" style="left:310px;top:290px;height:730px"/></div>
+  <div class="capa"><img src="assets/suelo3.png" style="left:-40px;top:1270px;width:1160px;height:2160px"/></div>
+  <div class="capa"><div class="grp" id="k1" style="top:1075px"><div class="pal s" style="width:560px;font-size:74px;background-image:url(assets/t1.png)">Frankl la citó</div></div>
+    <div class="grp" id="k2" style="gap:6px;top:1006px"><div class="dig s" style="color:#2f3745;background-image:url(assets/g0.png)">1</div><div class="dig s" style="color:#2f3745;background-image:url(assets/g1.png)">9</div><div class="dig s" style="color:#2f3745;background-image:url(assets/g2.png)">4</div><div class="dig s" style="color:#2f3745;background-image:url(assets/g3.png)">6</div></div><div class="grp" id="k3" style="top:1075px"><div class="pal s" style="width:630px;font-size:66px;background-image:url(assets/t2.png)">como de Nietzsche</div></div><div class="grp" id="k4" style="top:1075px"><div class="pal s" style="width:650px;font-size:56px;background-image:url(assets/t2.png)">Al salir de los campos</div></div><div class="grp" id="k6" style="top:1075px"><div class="pal s" style="width:620px;font-size:68px;background-image:url(assets/t5.png)">de concentración</div></div>
+  </div>
+</div><div class="vi"></div><img class="gr" src="assets/grano.png"/></div>
+</section>
+<section id="e3" class="clip" data-start="20.45" data-duration="5.7" data-track-index="4">
+<div id="tierra2" class="capa"><div id="cam4" class="capa" style="transform-origin:500px 1000px">
+  <div class="capa"><img src="assets/fondo2.png" style="left:-40px;top:-135px;width:1160px;height:2160px"/></div>
+  <div class="capa" id="izq"><img class="s" src="assets/disco.png" style="left:-40px;top:300px;width:570px"/><img class="r" src="assets/nietzsche.png" style="left:-97px;top:430px;width:640px"/></div>
+  <div class="capa"><img src="assets/fondo2.png" style="left:-40px;top:1190px;width:1160px;height:2160px;filter:brightness(.5) drop-shadow(0 -8px 8px rgba(20,8,4,.5))"/></div>
+  <div class="capa" id="der"><img src="assets/noche_v.png" style="left:450px;top:-100px;width:900px;height:2160px;filter:drop-shadow(-12px 0 10px rgba(10,10,14,.55))"/>
+    <div style="left:450px;top:-100px;width:900px;height:2160px;overflow:hidden;-webkit-mask:url(assets/noche_v.png) 26px 0/900px 2160px no-repeat;mask:url(assets/noche_v.png) 26px 0/900px 2160px no-repeat">
+      <img src="assets/alba.png" style="left:130px;top:560px;width:400px;opacity:.28"/>
+      <img src="assets/alambre_d.png" style="left:30px;top:640px;width:680px"/>
+      <img src="assets/suelo2.png" style="left:-60px;top:1160px;width:1160px;height:2160px"/><img src="assets/suelo3.png" style="left:-60px;top:1290px;width:1160px;height:2160px"/>
+    </div></div>
+  <div class="capa"><div class="pal s" id="m1" style="position:absolute!important;left:250px;top:1050px;width:420px;height:120px;font-size:74px;line-height:114px;background-image:url(assets/m1.png)">Una frase</div><div class="pal s" id="m2" style="position:absolute!important;left:50px;top:980px;width:420px;height:120px;font-size:54px;line-height:114px;background-image:url(assets/m2.png)">pensada en</div><div class="pal s" id="m3" style="position:absolute!important;left:50px;top:1095px;width:420px;height:120px;font-size:54px;line-height:114px;background-image:url(assets/m3.png)">un escritorio</div><div class="pal s" id="m4" style="position:absolute!important;left:520px;top:980px;width:365px;height:120px;font-size:52px;line-height:114px;background-image:url(assets/m4.png)">comprobada</div><div class="pal s" id="m5" style="position:absolute!important;left:520px;top:1095px;width:365px;height:120px;font-size:46px;line-height:114px;background-image:url(assets/m5.png)">en el infierno</div></div>
+</div><div class="vi"></div><img class="gr" src="assets/grano.png"/></div>
+</section>
+<section id="e4" class="clip" data-start="25.45" data-duration="4.7" data-track-index="5">
+<div id="vuelta" class="capa"><div id="cam5" class="capa" style="transform-origin:460px 800px">
+  <div class="capa"><img src="assets/fondo5.png" style="left:-40px;top:-120px;width:1160px;height:2080px"/></div>
+  <div class="capa"><img class="r" src="assets/libros.png" style="left:90px;top:1420px;width:480px;transform:rotate(-4deg)"/><img class="r" src="assets/tintero.png" style="left:600px;top:1310px;width:330px;transform:rotate(3deg)"/></div>
+  <div class="capa" id="hoja2" style="transform-origin:540px 330px">
+    <img class="s" src="assets/hoja.png" style="left:110px;top:270px;width:860px"/>
+    <div style="left:110px;top:270px;width:860px;height:620px"><div class="cita2">“Quien tiene un <i>porqué</i> para vivir soporta casi cualquier <i>cómo</i>.”</div></div>
+    <img src="assets/celo.png" style="left:425px;top:262px;transform:rotate(-3deg)"/><img src="assets/hueco.png" style="left:215px;top:745px;width:620px;opacity:.75"/>
+    <div id="blanca" class="s" style="left:190px;top:722px;width:700px;height:210px;background:url(assets/etiqueta5.png) 0 0/100% 100%"><div class="nom">—</div><div id="linea" style="left:150px;top:134px;width:440px;height:6px;border-radius:3px;background:#2b241a;transform-origin:0 50%"></div></div>
+  </div>
+  <div class="capa"><div class="pal s" id="q8" style="position:absolute!important;left:50px;top:985px;width:400px;height:120px;font-size:56px;line-height:114px;background-image:url(assets/q8.png)">¿Cuál es hoy</div><div class="pal s" id="q9" style="position:absolute!important;left:462px;top:985px;width:400px;height:120px;font-size:60px;line-height:114px;background-image:url(assets/q9.png)">tu porqué?</div>
+    <div class="s" id="firma" style="left:130px;top:1135px;width:660px;height:96px;background:url(assets/fir.png) 0 0/100% 100%;font:500 31px/92px Poppins;letter-spacing:.03em;color:#2b241a;text-align:center;white-space:nowrap">Sabiduría de Bolsillo · Voz sintética</div></div>
+</div><div class="vi"></div><img class="gr" src="assets/grano.png"/></div>
+</section>
+<audio id="a" src="assets/audio.wav" data-start="0" data-duration="30.15" data-track-index="1"></audio>
+</div>
+<script>
+window.__timelines=window.__timelines||{};
+let tl=gsap.timeline({paused:true});
+// 12 poses por segundo: aspecto de stop-motion
+const st=(e,d)=>{const f=gsap.parseEase(e),n=Math.max(1,Math.round(d*12));return p=>p>=1?1:f(Math.floor(p*n+1e-6)/n)};
+const a=(s,f,t,d,e,at)=>tl.fromTo(s,f,{...t,duration:d,ease:st(e,d),immediateRender:false},at);
+// cámara lenta y continua
+tl.fromTo("#cam",{scale:1,x:0,y:0},{scale:1.045,x:0,y:14,duration:2.2,ease:"none"},0);
+tl.to("#cam",{scale:1.1,y:44,duration:.35,ease:"power3.out"},2.2);
+tl.to("#cam",{scale:1.115,duration:1.65,ease:"none"},2.55);
+tl.fromTo("#c1",{y:0},{y:-26,duration:4.2,ease:"none"},0);
+// hoja: respira mientras la agarran y recibe el tirón
+a("#hojag",{rotation:-1.6},{rotation:-.6},1.4,"sine.inOut",0);
+a("#hojag",{rotation:-.6},{rotation:2.6},.25,"power2.out",2.2);
+a("#hojag",{rotation:2.6},{rotation:-1},.6,"back.out(3)",2.45);
+// mano: entra sola, agarra; luego arranca con la etiqueta
+tl.set("#mano",{x:620,y:560,rotation:14},0);
+a("#mano",{x:620,y:560,rotation:14},{x:0,y:0,rotation:0},.6,"power3.out",1.2);
+tl.set(["#trozoD","#trozoI"],{opacity:0},0);tl.set(["#trozoD","#trozoI"],{opacity:1},2.2);tl.set("#entera",{opacity:0},2.2);
+a("#entera",{rotation:-1.2},{rotation:-3},.25,"power1.in",1.95);
+tl.set("#trozoD",{rotation:-3},0);
+a("#manog",{x:0,y:0,rotation:0},{x:95,y:-18,rotation:3},.34,"power1.inOut",2.2);
+a("#manog",{x:95,y:-18,rotation:3},{x:1150,y:380,rotation:30},.5,"power2.in",2.54);
+tl.set("#manog",{opacity:0},3.04);
+// sello
+tl.set("#sello",{opacity:0},0);
+tl.set("#sello",{opacity:1},3.08);
+a("#sello",{scale:1.9,rotation:-13},{scale:1,rotation:-5},.17,"power3.in",3.08);
+// subtítulos
+const w=[0,.40,.78,.86,null,1.30,1.67],rot=[-3,2,-5,2,-2,-2,3];
+w.forEach((t,i)=>{if(t===null)return;if(i){tl.set("#p"+i,{opacity:0},0);tl.set("#p"+i,{opacity:1},t)}
+ a("#p"+i,{scale:i?1.35:1,rotation:rot[i]*2.5},{scale:1,rotation:rot[i]},.17,"power2.out",t)});
+tl.set("#g1",{opacity:0},.77);tl.set("#g2",{opacity:0},1.29);tl.set("#g3",{opacity:0},3.08);
+// cita hablada: un rotulador amarillo sigue la voz; después el sello vuelve a preguntar
+tl.to("#cam",{scale:1.17,y:62,duration:3.6,ease:"sine.inOut"},3.86);
+[.03,.34,.69,.81,1.23,1.48,1.82,2.3,2.55,3.19].forEach((t,k)=>{const e=[.34,.62,.81,1.14,1.48,1.82,2.28,2.55,3.08,3.52][k],d=Math.max(.12,(e-t)*.8);
+ tl.fromTo(document.querySelectorAll("#cita .m")[k],{backgroundSize:"0% 74%"},{backgroundSize:"100% 74%",duration:d,ease:"none",immediateRender:false},3.6+t)});
+a("#sello",{scale:1,rotation:-5},{scale:1.16,rotation:-7},.17,"power2.out",7.2);a("#sello",{scale:1.16,rotation:-7},{scale:1,rotation:-5},.17,"power2.in",7.37);
+// las escenas 2–5 conservan sus tiempos dentro de una línea hija desplazada
+const main=tl;tl=gsap.timeline();
+// ---- escena 2: la hoja terracota sube y tapa
+a("#tierra",{y:2060},{y:0},.5,"power3.inOut",4.0);tl.set("#tierra",{y:2060},0);
+tl.fromTo("#cam2",{scale:1},{scale:1.035,duration:4.2,ease:"none"},4.3);
+tl.to("#cam2",{scale:1.065,duration:.4,ease:"power3.out"},8.5);tl.to("#cam2",{scale:1.07,duration:.8,ease:"none"},8.9);
+tl.set("#nie",{y:1500},0);a("#nie",{y:1500,rotation:5},{y:0,rotation:0},.5,"back.out(1.3)",4.42);
+a("#nie",{rotation:0},{rotation:-1},.5,"sine.inOut",5.9);a("#nie",{rotation:-1},{rotation:.6},.6,"sine.inOut",7.1);a("#nie",{rotation:.6},{rotation:0,y:-14},.25,"power2.out",8.48);
+tl.set("#disco",{scale:0},0);a("#disco",{scale:0},{scale:1},.42,"back.out(1.6)",4.36);
+const pon=(id,t,r0,e=1.4)=>{tl.set(id,{opacity:0},0);tl.set(id,{opacity:1},t);a(id,{scale:e,rotation:r0*2.6},{scale:1,rotation:r0},.17,"power2.out",t)};
+pon("#q0",4.58,-2);pon("#et2",5.38,-2.5,1.5);tl.set("#h1",{opacity:0},6.98);
+[-4,2,-2,4].forEach((r0,k)=>pon("#d"+k,7.04+k*.17,r0,1.7));tl.set("#h2",{opacity:0},8.16);
+pon("#q1",8.17,-3);pon("#q2",8.48,2,1.5);
+tl.set("#rayos",{scale:0,opacity:0},0);tl.set("#rayos",{opacity:1},8.48);a("#rayos",{scale:.3},{scale:1},.42,"back.out(1.4)",8.48);
+a("#rayos",{rotation:-4},{rotation:4},1.2,"none",8.5);
+// ---- escena 3: sobria; sin rebotes ni golpes, solo fundidos y movimiento lento
+tl.set("#noche",{y:2060},0);a("#noche",{y:2060},{y:0},.8,"sine.inOut",9.4);
+tl.fromTo("#cam3",{scale:1.05},{scale:1,duration:4.2,ease:"none"},9.9);tl.to("#cam3",{scale:1.05,duration:3.2,ease:"sine.inOut"},14.1);
+tl.set("#alba",{opacity:.35,y:120},0);tl.fromTo("#alba",{opacity:.35,y:120},{opacity:1,y:0,duration:2.6,ease:"sine.inOut",immediateRender:false},14.0);
+tl.set("#halo",{opacity:0},0);tl.fromTo("#halo",{opacity:0},{opacity:1,duration:2.8,ease:"sine.inOut",immediateRender:false},14.1);
+a("#ai",{scaleX:1,x:0},{scaleX:.42,x:45},1.5,"sine.inOut",14.1);a("#ad",{scaleX:1,x:0},{scaleX:.42,x:70},1.5,"sine.inOut",14.1);
+for(let k=0;k<5;k++){const t0=14.7+k*.5,s0=1-.035*k;a("#hombre",{scale:s0,y:0,rotation:k%2?.5:-.5},{scale:s0-.0175,y:-7,rotation:0},.25,"sine.inOut",t0);a("#hombre",{scale:s0-.0175,y:-7,rotation:0},{scale:s0-.035,y:0,rotation:k%2?-.5:.5},.25,"sine.inOut",t0+.25)}
+[["#k1",10.12,11.08,-1.5],["#k2",11.18,12.34,0],["#k3",12.38,14.0,1],["#k4",14.2,15.3,-1],["#k6",15.33,99,-1]].forEach(([id,t,f,r0])=>{tl.set(id,{opacity:0,rotation:r0},0);tl.fromTo(id,{opacity:0,y:14},{opacity:1,y:0,duration:.18,ease:"power1.out",immediateRender:false},t);if(f<99)tl.set(id,{opacity:0},f)});
+// ---- escena 4: escritorio | infierno
+tl.set("#tierra2",{y:2060},0);a("#tierra2",{y:2060},{y:0},.6,"power2.inOut",16.9);
+tl.fromTo("#cam4",{scale:1},{scale:1.03,duration:5.5,ease:"none"},17);
+tl.set("#izq",{x:215},0);a("#izq",{x:215},{x:0},.6,"power2.inOut",19.55);
+tl.set("#der",{x:760},0);a("#der",{x:760},{x:0},.6,"power2.inOut",19.55);
+const fun=(id,t,r0,f)=>{tl.set(id,{opacity:0,rotation:r0},0);tl.fromTo(id,{opacity:0,y:14},{opacity:1,y:0,duration:.18,ease:"power1.out",immediateRender:false},t);if(f)tl.set(id,{opacity:0},f)};
+fun("#m1",17.5,-2,18.06);fun("#m2",18.1,-2);fun("#m3",18.75,1.5);
+[["#m2"],["#m3"]].forEach(([id])=>{tl.set(id,{x:215},0);a(id,{x:215},{x:0},.6,"power2.inOut",19.55)});
+fun("#m4",20.0,1);fun("#m5",20.35,-1);
+// ---- escena 5: vuelve la hoja; la etiqueta, en blanco
+tl.set("#vuelta",{y:2060},0);a("#vuelta",{y:2060},{y:0},.7,"sine.inOut",21.9);
+tl.fromTo("#cam5",{scale:1.05},{scale:1,duration:4.0,ease:"none"},22.6);
+a("#hoja2",{rotation:-.6},{rotation:-1.6},3,"sine.inOut",22.6);
+pon("#q8",22.72,-2,1.2);pon("#q9",23.33,2,1.3);
+pon("#blanca",24.25,-1.2,1.35);tl.set("#linea",{scaleX:0},0);a("#linea",{scaleX:0},{scaleX:1},.6,"sine.inOut",24.5);
+fun("#firma",24.95,0);
+main.add(tl,3.55);window.__timelines["main"]=main;main.seek(0);
+</script></body></html>
