@@ -57,8 +57,13 @@ def roce(d):  # una hoja que se desliza sobre otra
 
 
 def golpe(d):  # un recorte que cae de plano: el toque, con más cuerpo
-    t = np.arange(int(SR * d)) / SR
-    return toque(d) + np.sin(2 * np.pi * 68 * t) * np.exp(-t * 20) * .8
+    # Se crea de 0,3 s y se corta en `d`, fundiendo los últimos 20 ms: así `rng` avanza lo mismo y los
+    # sonidos siguientes no cambian
+    t = np.arange(int(SR * .3)) / SR
+    y = (toque(.3) + np.sin(2 * np.pi * 68 * t) * np.exp(-t * 20) * .8)[:int(SR * d)]
+    n = int(SR * .02)
+    y[-n:] *= np.linspace(1, 0, n)
+    return y
 
 
 def linea(d):  # trazo de plumilla
@@ -98,7 +103,7 @@ def nivelar(x):
 
 SALIDA.mkdir(exist_ok=True)
 for nombre, x in (("toque", toque(.2)), ("roce", roce(.35)), ("rasgado", rasgar(.75)),
-                  ("golpe", golpe(.3)), ("soplo", soplo(.6)), ("linea", linea(.55)),
+                  ("golpe", golpe(.18)), ("soplo", soplo(.6)), ("linea", linea(.55)),
                   ("viento", viento(12))):
     y, recorte = nivelar(x)
     sf.write(SALIDA / f"{nombre}.wav", y, SR, subtype="PCM_16")

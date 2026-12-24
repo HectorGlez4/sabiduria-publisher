@@ -30,6 +30,7 @@ MOLDE_DE = {"tachado": "hoja", "cita": "hoja", "nombre_ano": "retrato", "texto":
 SUBE, SUBE_SOBRIO = 0.5, 0.8     # s que tarda en subir la hoja de un bloque
 ARRANQUE = 0.05                  # la mano tira de la etiqueta, tras el fin de la frase del `tachado`
 SELLO = 0.93                     # cae el sello, tras el fin de esa frase; todo cabe en su pausa de 1,3 s
+CAE_SELLO = 0.17                 # lo que tarda en caer: toca el papel en SELLO + CAE_SELLO
 RETIRADA = 1.1                   # s que tarda en irse la etiqueta de un `tachado` sobrio
 
 HOJA_ARRIBA, HOJA_ALTO = 250, 690
@@ -343,7 +344,7 @@ def _arrancar(c, papel: str, i: int, e: dict, t: dict, con_cita: bool) -> tuple[
            f'a("#b{b}hoja", {{rotation:-.4}}, {{rotation:2.2}}, .25, "power2.out", {_n(tira)});',
            f'a("#b{b}hoja", {{rotation:2.2}}, {{rotation:-1}}, .6, "back.out(3)", {_n(tira + .25)});',
            f'ver("#b{b}sello", {_n(t["fin"] + SELLO)});',
-           f'a("#b{b}sello", {{scale:1.35, rotation:-13}}, {{scale:1, rotation:-5}}, .17, "power3.in", '
+           f'a("#b{b}sello", {{scale:1.35, rotation:-13}}, {{scale:1, rotation:-5}}, {_n(CAE_SELLO).lstrip("0")}, "power3.in", '
            f'{_n(t["fin"] + SELLO)});']
     if con_cita:        # dicha la cita, el sello vuelve a preguntar
         fin = next(x["fin"] for _, e2, x, _ in c.escenas if e2["tipo"] == "cita")

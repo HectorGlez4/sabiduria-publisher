@@ -3,7 +3,7 @@ Efectos de sonido del diseño collage: qué suena, cuándo y a cuánto de la voz
 
 Cada efecto cae en un gesto que se ve en la página (`narrado_collage`): la hoja que sube, la etiqueta que
 se arranca, el sello, el nombre y el año de un retrato, la mitad oscura de un contraste y la línea del
-cierre. En los bloques sobrios solo hay roces y un viento suave.
+cierre. En los bloques sobrios solo hay roces, un viento suave y, si son el cierre, su línea.
 
 `eventos` es puro; `pistas` los deja listos para `narrado_voz.mezclar`, con el viento recortado a su tramo.
 """
@@ -21,7 +21,7 @@ SONIDOS = PLANTILLA / "collage" / "sonidos"
 # dB respecto a la RMS de la voz: en un hueco entre frases y, si la cola del sonido pisa una frase, encima
 EN_HUECO = {"rasgado": -8, "golpe": -7, "toque": -10, "roce": -12, "linea": -14}
 SOBRE_VOZ = -18
-VIENTO_DB = -22          # suena de fondo, sobre la voz y en los huecos, y su vaivén sube unos 3 dB
+VIENTO_DB = -23          # suena de fondo, en huecos y sobre la voz: su ráfaga (50 ms) sube 4,4 dB sobre la media
 VIENTO_PASO = 10.5       # s entre repeticiones: se pisan los fundidos propios del archivo, de 12 s
 VIENTO_FUNDIDO = 0.6     # s del fundido al cortarlo donde acaba el tramo sobrio
 
@@ -57,7 +57,7 @@ def _gestos(guion: dict, tiempos: list[dict], ritmos: list[dict]):
             tachado = next((j for j in bloque["escenas"] if escenas[j]["tipo"] == "tachado"), None)
             if tachado is not None:
                 yield "rasgado", tiempos[tachado]["fin"] + nco.ARRANQUE
-                yield "golpe", tiempos[tachado]["fin"] + nco.SELLO
+                yield "golpe", tiempos[tachado]["fin"] + nco.SELLO + nco.CAE_SELLO
         elif bloque["molde"] == "retrato" and not sobrio and k:     # en la portada ya está todo puesto
             _, t_nombre, t_ano, ano = nco._reparto_retrato(p, r, llega)
             yield "toque", max(t_nombre, llega)

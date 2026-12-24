@@ -1926,10 +1926,12 @@ def seccion_pagina_collage() -> None:
 
 def seccion_efectos() -> None:
     print("\n13. Efectos")
+    import math
     import re
     import shutil
     import subprocess
     import wave
+    from array import array
     from labkit import narrado_chequeos as nc
     from labkit import narrado_collage as nco
     from labkit import narrado_efectos as nef
@@ -1954,25 +1956,49 @@ def seccion_efectos() -> None:
         with wave.open(str(nef.SONIDOS / f"{nombre}.wav")) as w:
             dura[nombre] = w.getnframes() / w.getframerate()
 
-    def reglas(que: str, evs: list, tiempos: list[dict], total: float) -> None:
+    def reglas(que: str, reel_: tuple) -> None:
+        g, tiempos, ritmos, total = reel_
+        evs = nef.eventos(g, tiempos, ritmos)
         dentro = lambda s, t: any(t < x["fin"] - 1e-6 and t + dura[s] > x["inicio"] + 1e-6 for x in tiempos)
-        # el viento se corta donde acaba su tramo sobrio: solo cuenta su comienzo y el nivel
+        # el viento va sobre la voz aunque empiece en un hueco: se le pide siempre el nivel de encima
         malos = [(s, t, db) for s, t, db in evs
                  if db > (-18 if s == "viento" or dentro(s, t) else -6)]
         check(not malos, f"{que}: -18 dB o menos sobre la voz y -6 o menos en los huecos {malos}")
-        tarde = [(s, t) for s, t, _ in evs if t < 0 or t + (0 if s == "viento" else dura[s]) >= total]
+        tarde = [(s, t) for s, t, _ in evs if t < 0 or (s != "viento" and t + dura[s] >= total)]
+        with tempfile.TemporaryDirectory() as d:        # el viento sale recortado: se mide su pista
+            for p, t, _ in nef.pistas(g, tiempos, ritmos, pathlib.Path(d)):
+                if p.stem.startswith("viento"):
+                    with wave.open(str(p)) as w:
+                        acaba = t + w.getnframes() / w.getframerate()
+                    if t >= total or acaba > total + 1e-3:
+                        tarde.append(("viento", t, acaba))
         check(not tarde, f"{que}: ningún evento acaba después del total {tarde}")
 
     frankl = _guion_collage()["escenas"]
     g, tiempos, ritmos, total = reel(frankl)
     evs = nef.eventos(g, tiempos, ritmos)
-    reglas("Frankl", evs, tiempos, total)
+    reglas("Frankl", (g, tiempos, ritmos, total))
     check(evs == sorted(evs, key=lambda x: x[1]), "los eventos salen en orden")
     de = lambda s, lista=evs: [t for n, t, _ in lista if n == s]
     fin = tiempos[0]["fin"]
     check(de("rasgado") == [round(fin + nco.ARRANQUE, 3)] and de("rasgado")[0] + dura["rasgado"] <= tiempos[1]["inicio"],
           f"el rasgado cae en la pausa tras el tachado ({de('rasgado')})")
-    check(de("golpe") == [round(fin + nco.SELLO, 3)], f"el golpe cae con el sello ({de('golpe')})")
+    check(de("golpe") == [round(fin + nco.SELLO + nco.CAE_SELLO, 3)],
+          f"el golpe suena cuando el sello toca el papel ({de('golpe')})")
+    check([db for s, _, db in evs if s == "golpe"] == [-7] and de("golpe")[0] + dura["golpe"] <= tiempos[1]["inicio"],
+          f"el golpe cabe en la pausa y suena como de hueco ({dura['golpe']:.3f} s)")
+
+    def muestras(sonido: str) -> array:
+        with wave.open(str(nef.SONIDOS / f"{sonido}.wav")) as w:
+            return array("h", w.readframes(w.getnframes()))
+
+    golpe = muestras("golpe")
+    check(abs(dura["golpe"] - .18) < .005 and golpe[0] == golpe[-1] == 0 and max(map(abs, golpe)) < 32767,
+          "el golpe dura 0,18 s, empieza y acaba en cero y no satura")
+    viento = muestras("viento")
+    pico = max(sum(x * x for x in viento[k:k + 2400]) / 2400 for k in range(0, len(viento) - 2399, 2400))
+    sobre_voz = 10 * math.log10(pico) - 20 * math.log10(32768) + 20 + nef.VIENTO_DB
+    check(sobre_voz <= -18, f"ni en su ráfaga más fuerte el viento pasa de -18 dB ({sobre_voz:.1f})")
     bs = nco.bloques(frankl)
     subidas = nco._subidas(bs, tiempos)
     check(len(de("roce")) == len(bs), f"un roce por hoja que sube y otro por la mitad oscura ({de('roce')})")
@@ -1989,7 +2015,7 @@ def seccion_efectos() -> None:
 
     g_s, t_s, r_s, total_s = reel([{**e, "tono": "sobrio"} for e in frankl])
     evs_s = nef.eventos(g_s, t_s, r_s)
-    reglas("todo sobrio", evs_s, t_s, total_s)
+    reglas("todo sobrio", (g_s, t_s, r_s, total_s))
     check(not {s for s, _, _ in evs_s} & {"golpe", "rasgado", "toque"}, "todo sobrio: sin golpe, rasgado ni toque")
     check(len(de("viento", evs_s)) > 1 and max(b - a for a, b in zip(de("viento", evs_s), de("viento", evs_s)[1:]))
           < dura["viento"] - 1, "un tramo sobrio más largo que el viento lo repite sin huecos")
