@@ -879,8 +879,8 @@ def seccion_interruptores() -> None:
         n = next(m for m in telefono.nodos(xml) if m["resource_id"] == f"{IG}:id/{rid}")
         check(n["bounds"] == b and pantalla.es_envio(xml, n, ignorar=nm.PERMITIR_INTERRUPTORES),
               f"con la misma lista blanca, «{rid}» sigue rechazado")
-    check(nm.PERMITIR_INTERRUPTORES == (textos.texto("instagram", "partager_aussi"),) == ("Partager aussi sur...",),
-          "la lista blanca es solo la cabecera «Partager aussi sur...»")
+    check(nm.PERMITIR_INTERRUPTORES == ("Partager aussi sur...", "Votre story"),
+          "la lista blanca es solo la cabecera «Partager aussi sur...» y la fila «Votre story» (24 dic)")
 
     print("\n11. El gesto de la lista")
     for nombre in ("05-detalles.xml", "06-detalles-abajo.xml"):
@@ -912,6 +912,95 @@ def preparado_abierto(d: str) -> pathlib.Path:
 
 def sin_toques_en_la_barra(sim: TelefonoSimulado) -> bool:
     return not any(dentro(t, b) for t in sim.toques for b in BARRA.values())
+
+
+def seccion_franja_sin_barra() -> None:
+    print("\n9b. la franja sin la caja de la barra de acción (24 dic)")
+    from labkit import narrado_movil as nm
+
+    xml = fixture("06-detalles-abajo.xml")
+    sin_caja = xml.replace("action_bar_new_title_container", "otra_cosa")
+    check(xml != sin_caja and nm._es_detalles_reel(xml) and nm._es_detalles_reel(sin_caja), "la pantalla se reconoce igual")
+    lista = nm._por_id(xml, nm.ID_LISTA)[0]["bounds"]
+    check(nm._franja(sin_caja) == (lista[1], nm._franja(xml)[1]) and nm._franja(sin_caja)[0] >= nm._franja(xml)[0],
+          f"la franja empieza en la lista y nunca más arriba que antes ({nm._franja(xml)}, {nm._franja(sin_caja)})")
+    check(nm._franja(sin_caja.replace(f"{IG}:id/{nm.ID_LISTA}", "x")) is None, "sin caja ni lista: None")
+    def con_campo(y1: int, y2: int, rid: str = "caption_input_text_view") -> str:
+        return jerarquia(
+            nodo_xml("[202,137][557,203]", texto="Nouveau reel", extra=con_id("action_bar_title")),
+            nodo_xml("[0,249][1080,1985]", clase="android.widget.ScrollView", extra=con_id("scroll_view")),
+            nodo_xml(f"[45,{y1}][1035,{y2}]", texto="pie", extra=con_id(rid)),
+            nodo_xml("[0,1985][1080,2205]", extra=con_id("share_button_container")),
+            nodo_xml("[45,2025][518,2149]", desc="Enregistrer le brouillon", extra=con_id("save_draft_button")),
+            nodo_xml("[563,2025][1035,2149]", desc="Partager", extra=con_id("share_button")), alto=2340)
+    check(nm._campo_pie_visible(con_campo(249, 650)) is not None, "el campo pegado al borde de la lista cuenta")
+    check(nm._campo_pie_visible(con_campo(248, 650)) is None and nm._campo_pie_visible(con_campo(249, 1985)) is None,
+          "por encima del borde o cortado por la barra de abajo: no")
+    check(not nm._es_detalles_reel(sin_caja.replace('text="Nouveau reel"', 'text="Otra"')), "sin el título no es la pantalla")
+
+
+def seccion_filas_diciembre() -> None:
+    print("\n9c. los interruptores de los detalles del 24 dic")
+    from labkit import narrado_movil as nm, pantalla
+
+    xml = fixture("12-detalles-abajo-24dic.xml")
+    esperado = {"mencion_ia": ((889, 578, 1035, 713), False), "essai": ((0, 1042, 1080, 1184), False),
+                "cruce_threads": ((0, 1261, 1080, 1453), True), "cruce_facebook": ((0, 1453, 1080, 1645), True)}
+    for clave, (bounds, encendido) in esperado.items():
+        n = nm._interruptor_visible(xml, clave)
+        check(n is not None and (n["bounds"], n["checked"]) == (bounds, encendido), f"{clave}: su interruptor y su estado ({n})")
+        check(n is not None and not pantalla.es_envio(xml, n, nm.PERMITIR_INTERRUPTORES), f"{clave}: tocarlo no envía nada")
+    check(nm._filas_fuera(xml) == {}, f"todas las filas a la vista ({nm._filas_fuera(xml)})")
+    faltas = nm._faltas(xml, "pie")
+    check({"ia", "threads", "facebook"} <= set(faltas) and "essai" not in faltas and "audio" not in faltas,
+          f"faltan la mención IA y apagar los dos cruces ({faltas})")
+    check("story" not in faltas, "«Votre story» apagada: bien")
+    fila = 'checkable="true" checked="false"'
+    i = xml.rindex(fila, 0, xml.index('text="Votre story"'))
+    encendida = xml[:i] + 'checkable="true" checked="true"' + xml[i + len(fila):]
+    check("story" in nm._faltas(encendida, "pie"), "«Votre story» encendida: no está listo")
+    for rid in (nm.ID_COMPARTIR, nm.ID_BORRADOR):
+        check(pantalla.es_envio(xml, nm._por_id(xml, rid)[0], nm.PERMITIR_INTERRUPTORES), f"{rid} sigue bloqueado")
+    fila_story = nm.interruptor_de_fila(xml, "Votre story")
+    check(fila_story is not None and fila_story["bounds"] == (0, 1645, 1080, 1787), "la fila de la Story es la suya")
+    ia = fixture("13-detalles-ia-encendida-24dic.xml")
+    n = nm._interruptor_visible(ia, "mencion_ia")
+    check(n is not None and n["checked"] and nm._filas_fuera(ia) == {}, "mención IA encendida: su propio dibujo no la tapa")
+    encima = nodo_xml("[700,560][1070,730]", desc="aviso", paquete=IG)
+    tapada = ia.replace("</hierarchy>", encima + "</hierarchy>")
+    check(nm._interruptor_visible(tapada, "mencion_ia") is None, "algo ajeno encima: no se ve")
+    tercera = xml.replace('text="Audience"', 'text="Ajouter une mention\u00a0IA"')
+    check(tercera != xml and nm._interruptor_visible(tercera, "mencion_ia") is None, "un tercer rótulo igual: no se elige")
+    dos = xml.replace('text="Audience"', 'text="Threads · Public"')
+    check(dos != xml and nm._interruptor_visible(dos, "cruce_threads") is None, "dos filas de Threads: no se elige")
+
+
+def seccion_dialogo_cruce() -> None:
+    print("\n9d. apagar un cruce: la pregunta «solo este reel»")
+    from labkit import narrado_movil as nm
+
+    encendido, dialogo = fixture("13-detalles-ia-encendida-24dic.xml"), fixture("14-dialogo-cruce-threads.xml")
+    i = encendido.rindex('checked="true"', 0, encendido.index("Threads · Public"))
+    apagado = encendido[:i] + 'checked="false"' + encendido[i + len('checked="true"'):]
+    boton, dibujo = (540, 1148), (962, 1357)
+    check(nm._boton_solo_este_reel(dialogo, "cruce_threads")["centro"] == boton, "elige «Ne pas partager ce reel»")
+    check(nm._boton_solo_este_reel(dialogo, "cruce_facebook") is None and nm._boton_solo_este_reel(dialogo, "essai") is None
+          and nm._boton_solo_este_reel(encendido, "cruce_threads") is None, "el diálogo de otra fila, o ninguno: None")
+    sin_boton = dialogo.replace("Ne pas partager ce reel", "Autre chose")
+
+    def movil(pregunta: str) -> MovilSimulado:
+        return MovilSimulado({"encendido": encendido, "dialogo": pregunta, "apagado": apagado}, "encendido",
+                             [("encendido", dibujo, "dialogo"), ("dialogo", boton, "apagado")])
+    sim = movil(dialogo)
+    res, err = con_telefono_simulado(sim, lambda: nm._fijar("cruce_threads", False, "cruce a Threads"))
+    check(err is None and res == "cambiado" and sim.toques == [dibujo, boton],
+          f"toca el dibujo del interruptor y «solo este reel» ({err!r}, {sim.toques})")
+    sim = movil(sin_boton)
+    res, err = con_telefono_simulado(sim, lambda: nm._fijar("cruce_threads", False, "cruce a Threads"))
+    check(isinstance(err, PantallaInesperada) and sim.toques == [dibujo],
+          f"otro diálogo: se para y no toca «tous les reels» ({err!r}, {sim.toques})")
+    n = nm._interruptor_visible(encendido, "mencion_ia")
+    check(nm._punto_del_dibujo(encendido, n, "mencion_ia") == n, "un interruptor suelto se toca en su centro")
 
 
 def seccion_poner_pie() -> None:
@@ -2752,7 +2841,8 @@ def seccion_ola_final() -> None:
 
 
 SECCIONES = [seccion_puras, seccion_subir, seccion_borrar, seccion_pie, seccion_apto_y_estado, seccion_miniatura,
-             seccion_subir_paso, seccion_abrir, seccion_interruptores, seccion_poner_pie, seccion_publicar,
+             seccion_subir_paso, seccion_abrir, seccion_interruptores, seccion_franja_sin_barra, seccion_filas_diciembre, seccion_dialogo_cruce,
+             seccion_poner_pie, seccion_publicar,
              seccion_descartar, seccion_verificar, seccion_cli, seccion_guia, seccion_ola_final]
 
 

@@ -50,6 +50,10 @@ TEXTOS: dict[str, dict[str, str]] = {
         "mencion_ia": "Ajouter une mention\u00a0IA",  # con espacio duro, como sale en el volcado
         "essai": "Essai",  # content-desc del Switch de fila entera (Reel de prueba)
         "partager_aussi": "Partager aussi sur...",  # cabecera de los cruces: empieza por «partager» (envío)
+        "dejar_cruce_threads": "Arrêter de partager sur Threads ?",  # título del diálogo al apagar el cruce
+        "dejar_cruce_facebook": "Arrêter de partager sur Facebook ?",  # por analogía con el de Threads: sin medir
+        "solo_este_reel": "Ne pas partager ce reel",  # nunca «…tous les reels»: es un ajuste de la cuenta
+        "cruce_story": "Votre story",  # fila nueva del 24 dic en la lista de cruces
         "cruce_threads": "Threads · Public",  # subtítulo de la fila del cruce a Threads
         "cruce_facebook": "Facebook · Public",  # subtítulo de la fila del cruce a Facebook
         # tras «Partager» en un Reel (sitio_instagram.publicar; decisión del usuario del 2026-11-03): se contesta

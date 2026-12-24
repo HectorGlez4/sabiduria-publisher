@@ -53,6 +53,7 @@ ID_BARRA_ABAJO = "share_button_container"  # abajo, fija: «Enregistrer le broui
 ID_COMPARTIR = "share_button"
 ID_BORRADOR = "save_draft_button"
 ID_LISTA = "scroll_view"
+DIBUJO_A_LA_DERECHA_PX = 118  # del borde derecho de la fila al centro del dibujo del interruptor (962 de 1080)
 
 # El gesto que mueve la lista de detalles: vertical, a X_GESTO_PX del borde izquierdo de la lista (a la izquierda de
 # los títulos de fila, que empiezan en x=147), a MARGEN_GESTO_PX como poco de las dos barras, DESLIZAR_PX de recorrido
@@ -322,7 +323,9 @@ def _miniatura_estable(subido_en: str, duracion_ms: int, zona: ZoneInfo) -> tupl
 # un separador) en cualquier nodo, sin ocultar ningún otro envío: «Partager» (`share_button`) y el contenedor de
 # «Enregistrer le brouillon» siguen rechazados con la misma lista (prueba 10). Solo se pasa a los toques de los cuatro
 # interruptores.
-PERMITIR_INTERRUPTORES = (textos.texto("instagram", "partager_aussi"),)
+# El 24 dic salió en esa misma lista la fila «Votre story» (envío para la guardia): se exime igual, por etiqueta exacta y
+# solo aquí, y a cambio `_faltas` exige que, si la fila está, su interruptor esté apagado.
+PERMITIR_INTERRUPTORES = (textos.texto("instagram", "partager_aussi"), textos.texto("instagram", "cruce_story"))
 
 # (clave, texto de `textos` que ancla la fila, cómo debe quedar, nombre en los mensajes)
 FILAS = (("ia", "mencion_ia", True, "mención IA"),
@@ -342,16 +345,30 @@ def _anclas(xml: str, titulo: str) -> list[dict]:
             if n["package"] == IG and buscado and buscado in (_normal(n["texto"]), _normal(n["desc"]))]
 
 
-def interruptor_de_fila(xml: str, titulo: str) -> dict | None:
-    """El interruptor de la fila cuyo único nodo con texto (o content-desc) `titulo` (espacios normalizados) la ancla.
-    Si el ancla misma es `checkable` (el Switch «Essai» es la fila entera), es ella. Si no, el nodo `checkable` de
-    Instagram, de cualquier clase, cuyo alto se solapa con el del ancla y que empieza a la derecha de donde acaba el
-    ancla; si hay varios, el de centro vertical más cercano. None si no hay ancla, si hay más de una, si no hay
-    interruptor o si dos empatan. No mira si está en pantalla: eso es `detalles_listos`."""
+def _ancla_de_fila(xml: str, titulo: str) -> dict | None:
+    """El único nodo que ancla la fila `titulo`. Desde el 24 dic la mención IA lo trae dos veces: el rótulo (texto) y el
+    dibujo de su interruptor (solo content-desc), a su derecha y a su altura; entonces es el rótulo. Cualquier otra
+    repetición: None."""
     anclas = _anclas(xml, titulo)
-    if len(anclas) != 1:
+    if len(anclas) == 2:
+        rotulos = [n for n in anclas if n["texto"]]
+        dibujos = [n for n in anclas if not n["texto"]]
+        if len(rotulos) == 1 and len(dibujos) == 1:
+            r, d = rotulos[0]["bounds"], dibujos[0]["bounds"]
+            if d[0] >= r[2] and d[1] < r[3] and r[1] < d[3]:
+                return rotulos[0]
+    return anclas[0] if len(anclas) == 1 else None
+
+
+def interruptor_de_fila(xml: str, titulo: str) -> dict | None:
+    """El interruptor de la fila anclada en `titulo` (`_ancla_de_fila`, espacios normalizados). Si el ancla misma es `checkable` (el Switch «Essai» es la fila entera), es ella. Si no, el nodo `checkable` de
+    Instagram, de cualquier clase, cuyo alto se solapa con el del ancla y que empieza a la derecha de donde acaba el
+    ancla; si hay varios, el de centro vertical más cercano; si no hay ninguno a la derecha, el único `checkable` que
+    contiene entera el ancla (24 dic: en los cruces el Switch es la fila entera). None si no hay ancla, si hay más de una, si no hay
+    interruptor o si dos empatan. No mira si está en pantalla: eso es `detalles_listos`."""
+    a = _ancla_de_fila(xml, titulo)
+    if a is None:
         return None
-    a = anclas[0]
     if a["checkable"]:
         return a
     ax1, ay1, ax2, ay2 = a["bounds"]
@@ -360,17 +377,23 @@ def interruptor_de_fila(xml: str, titulo: str) -> dict | None:
                          for i, n in enumerate(telefono.nodos(xml))
                          if n["package"] == IG and n["checkable"] and n["bounds"][0] >= ax2
                          and n["bounds"][1] < ay2 and ay1 < n["bounds"][3]), key=lambda t: (t[0], t[1]))
-    if not candidatos or (len(candidatos) > 1 and candidatos[0][0] == candidatos[1][0]):
+    if not candidatos:
+        filas = [n for n in telefono.nodos(xml) if n["package"] == IG and n["checkable"]
+                 and n["bounds"][0] <= ax1 and n["bounds"][1] <= ay1 and ax2 <= n["bounds"][2] and ay2 <= n["bounds"][3]]
+        return filas[0] if len(filas) == 1 else None
+    if (len(candidatos) > 1 and candidatos[0][0] == candidatos[1][0]):
         return None
     return candidatos[0][2]
 
 
 def _franja(xml: str) -> tuple[int, int] | None:
-    """(y donde acaba la barra de acción, y donde empieza la barra de abajo), o None si falta alguna."""
-    arriba, abajo = _por_id(xml, ID_BARRA_ACCION), _por_id(xml, ID_BARRA_ABAJO)
-    if len(arriba) != 1 or len(abajo) != 1:
+    """(y donde acaba la barra de acción, y donde empieza la barra de abajo), o None si falta alguna.
+    Desde el 24 dic el volcado comprimido no trae la caja de la barra de acción: entonces vale el borde de arriba de la
+    lista, que empieza justo debajo de esa barra (y con el título, que `_es_detalles_reel` exige aparte)."""
+    arriba, lista, abajo = _por_id(xml, ID_BARRA_ACCION), _por_id(xml, ID_LISTA), _por_id(xml, ID_BARRA_ABAJO)
+    if len(abajo) != 1 or len(arriba) > 1 or (not arriba and len(lista) != 1):
         return None
-    return arriba[0]["bounds"][3], abajo[0]["bounds"][1]
+    return (arriba[0]["bounds"][3] if arriba else lista[0]["bounds"][1]), abajo[0]["bounds"][1]
 
 
 def _en_pantalla(n: dict, franja: tuple[int, int] | None) -> bool:
@@ -388,22 +411,39 @@ def _es_detalles_reel(xml: str) -> bool:
             and len(_por_id(xml, ID_COMPARTIR)) == 1 and len(_por_id(xml, ID_BORRADOR)) == 1)
 
 
+def _solo_lo_tapa_su_dibujo(xml: str, n: dict) -> bool:
+    """`telefono.tapado` mira bounds, no parentesco: el círculo de la mención IA encendida sobresale de su interruptor
+    (24 dic) y contaría como algo encima. True si todo lo posterior que contiene el centro de `n` es descendiente suyo y
+    no pulsable: el toque sigue siendo de `n`."""
+    lista = telefono.nodos(xml)
+    if lista.count(n) != 1:
+        return False
+    i, (cx, cy) = lista.index(n), n["centro"]
+    fin = next((k for k in range(i + 1, len(lista)) if lista[k]["profundidad"] <= n["profundidad"]), len(lista))
+    encima = [k for k in range(i + 1, len(lista)) if lista[k]["bounds"][0] <= cx < lista[k]["bounds"][2]
+              and lista[k]["bounds"][1] <= cy < lista[k]["bounds"][3]]
+    return all(k < fin and not lista[k]["clickable"] for k in encima)
+
+
 def _interruptor_visible(xml: str, texto_clave: str) -> dict | None:
     """El interruptor de la fila anclada en `_t(texto_clave)` si la fila se ve entera: ancla e interruptor entre las
     barras y nada dibujado encima del interruptor (`telefono.tapado`). Si no, None."""
     if not _es_detalles_reel(xml):
         return None
     franja = _franja(xml)
-    anclas = _anclas(xml, _t(texto_clave))
+    ancla = _ancla_de_fila(xml, _t(texto_clave))
     n = interruptor_de_fila(xml, _t(texto_clave))
-    if n is None or len(anclas) != 1 or not _en_pantalla(anclas[0], franja) or not _en_pantalla(n, franja):
+    if n is None or ancla is None or not _en_pantalla(ancla, franja) or not _en_pantalla(n, franja):
         return None
-    return None if telefono.tapado(xml, n) else n
+    return None if telefono.tapado(xml, n) and not _solo_lo_tapa_su_dibujo(xml, n) else n
 
 
 def _campo_pie_visible(xml: str) -> dict | None:
-    campos = _por_id(xml, ID_PIE)
-    if not _es_detalles_reel(xml) or len(campos) != 1 or not _en_pantalla(campos[0], _franja(xml)):
+    """El campo del pie entre las barras y sin nada encima. Es lo primero de la lista: sin la caja de la barra de acción
+    empieza justo en el borde de arriba de la franja, así que ahí (solo ahí) se acepta que lo toque. El texto lo compara
+    entero `_faltas`."""
+    campos, franja = _por_id(xml, ID_PIE), _franja(xml)
+    if not _es_detalles_reel(xml) or len(campos) != 1 or not _en_pantalla(campos[0], (franja[0] - 1, franja[1])):
         return None
     return None if telefono.tapado(xml, campos[0]) else campos[0]
 
@@ -429,6 +469,10 @@ def _faltas(xml: str, pie: str) -> dict[str, str]:
         elif n["checked"] != quiero:
             ahora, debe = ("encendido", "apagado") if n["checked"] else ("apagado", "encendido")
             faltas[clave] = f"{nombre}: {ahora}, tiene que estar {debe}"
+    if _anclas(xml, _t("cruce_story")):
+        story = interruptor_de_fila(xml, _t("cruce_story"))
+        if story is None or story["checked"]:
+            faltas["story"] = "Votre story: " + ("no se lee su interruptor" if story is None else "encendido, tiene que estar apagado")
     primera = _primera_linea(pie)
     campo = _campo_pie_visible(xml)
     if campo is None:
@@ -499,8 +543,8 @@ def _filas_fuera(xml: str) -> dict[str, str]:
     fuera = {}
     for _, texto_clave, _, nombre in FILAS:
         if _interruptor_visible(xml, texto_clave) is None:
-            anclas = _anclas(xml, _t(texto_clave))
-            encima = len(anclas) == 1 and franja is not None and anclas[0]["bounds"][1] <= franja[0]
+            ancla = _ancla_de_fila(xml, _t(texto_clave))
+            encima = ancla is not None and franja is not None and ancla["bounds"][1] <= franja[0]
             fuera[nombre] = "encima" if encima else "debajo"
     if not _audio_visible(xml):
         anclas = _anclas(xml, _t("audio_original"))
@@ -529,6 +573,26 @@ def _filas_a_la_vista() -> str:
     raise PantallaInesperada(f"tras {MAX_DESLIZAMIENTOS} deslizamientos siguen sin verse enteras: {fuera}")
 
 
+def _punto_del_dibujo(xml: str, n: dict, texto_clave: str) -> dict:
+    """`n` con el centro en el dibujo del interruptor si `n` es la fila entera de un cruce (24 dic: tocar el centro de la
+    fila no hace nada); si no, `n` tal cual. La guardia de `pasos.tocar` mira ese mismo punto."""
+    ancla = _ancla_de_fila(xml, _t(texto_clave))
+    x1, y1, x2, y2 = n["bounds"]
+    if ancla is None or ancla == n or not (x1 <= ancla["bounds"][0] and ancla["bounds"][2] <= x2 - 2 * DIBUJO_A_LA_DERECHA_PX + 1):
+        return n
+    return {**n, "centro": (x2 - DIBUJO_A_LA_DERECHA_PX, (y1 + y2) // 2)}
+
+
+def _boton_solo_este_reel(xml: str, texto_clave: str) -> dict | None:
+    """El botón «Ne pas partager ce reel» del diálogo que pregunta por ESTE cruce, si está; None si no hay diálogo.
+    «Arrêter de partager tous les reels» es un ajuste de la cuenta y no se toca nunca."""
+    titulo = textos.TEXTOS["instagram"].get(f"dejar_{texto_clave}")
+    if titulo is None or len(_anclas(xml, titulo)) != 1:
+        return None
+    botones = [n for n in _anclas(xml, _t("solo_este_reel")) if n["clickable"]]
+    return botones[0] if len(botones) == 1 else None
+
+
 def _fijar(texto_clave: str, quiero: bool, nombre: str) -> str:
     """Deja el interruptor de la fila como `quiero`: lo toca solo si está al revés y espera un volcado fresco que lo
     muestre cambiado. Si no cambia, o sale otra pantalla, PantallaInesperada. «ya estaba» o «cambiado»."""
@@ -543,7 +607,18 @@ def _fijar(texto_clave: str, quiero: bool, nombre: str) -> str:
     if any(x1 <= cx < x2 and y1 <= cy < y2 for x1, y1, x2, y2 in barra):
         raise PantallaInesperada(f"{nombre}: el interruptor cae sobre la barra de compartir: no se toca")
     pasos.exigir_listo()
-    pasos.tocar(n, xml, permitir=PERMITIR_INTERRUPTORES)
+    pasos.tocar(_punto_del_dibujo(xml, n, texto_clave), xml, permitir=PERMITIR_INTERRUPTORES)
+
+    def pregunta_o_cambio(x: str) -> bool:
+        m = _interruptor_visible(x, texto_clave)
+        return _boton_solo_este_reel(x, texto_clave) is not None or (m is not None and m["checked"] == quiero)
+    if not quiero:
+        x = pasos.esperar_que(pregunta_o_cambio, f"{nombre} apagado, o la pregunta de si solo este reel", app="instagram")
+        boton = _boton_solo_este_reel(x, texto_clave)
+        if boton is not None:
+            pasos.exigir_listo()
+            pasos.tocar(boton, x)
+            reloj.dormir(1.5)
 
     def cambiado(x: str) -> bool:
         _firma(x)
