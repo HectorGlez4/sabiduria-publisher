@@ -52,8 +52,8 @@ experiments/media-lab/lab.py narrado revisar --pieza ID --veredicto PASS|FAIL
 
 Qué comprueba `construir`, en orden: el guion contra la pieza (años, nombres, cifras, cita, pregunta,
 estructura); en collage, las figuras (fase `figuras`); la tabla de pronunciación (fase `pronunciacion`); que todos los nombres propios estén
-aprobados; la voz de cada frase; que la narración dure 25–40 s (fase `tiempos`, antes de renderizar);
-`hyperframes check` (errores, zona segura, texto bajo el mínimo); el render; el audio del mp4 (25–40 s, sin
+aprobados; la voz de cada frase; que la narración dure 25–60 s (fase `tiempos`, antes de renderizar);
+`hyperframes check` (errores, zona segura, texto bajo el mínimo); el render; el audio del mp4 (25–60 s, sin
 silencios de más de 1,2 s mientras se habla, −17…−15 LUFS, pico ≤ −1,5 dB); y la ida y vuelta: Whisper
 transcribe el audio del mp4 hasta 0,3 s después de la última frase (en el silencio final se inventa frases) y debe
 decir exactamente el guion. Solo en la posición de un nombre escrito con
@@ -92,7 +92,7 @@ La misma regla decide qué nombres necesitan aprobación, cuáles reescribe la v
 - Los años van en cifras («en 1888») y deben estar en la pieza; quien sintetiza los lee en palabras.
   Cualquier otro número se escribe con letras: «cuarenta veces», «veintiún años», «el noventa y nueve por
   ciento»; nada de «40», «1.500», «99 %» ni «12º».
-- Entre 5 y 7 escenas, una frase por escena. Debe haber una `cita` y una `pregunta` como última escena;
+- Entre 5 y 14 escenas, una frase por escena. Debe haber una `cita` y una `pregunta` como última escena;
   `tachado` solo en falsas atribuciones. La primera escena es la portada del Reel: todo su texto está en
   pantalla desde el primer fotograma, y por eso no puede ser un `contraste`.
   `texto` es una escena de texto llano (`pantalla.texto`, una frase corta): sirve para partir una frase larga en dos.
@@ -138,6 +138,9 @@ y, si te vale, escribe en su entrada de `figuras.json` tu nombre en `aprobada_po
 Ningún código ni agente rellena `aprobada_por`; un agente solo puede anotarlo si tú le dices en la conversación que
 esa figura queda aprobada. Si luego cambia el archivo, el `sha256` deja de coincidir y hay que añadirla y aprobarla
 de nuevo.
+
+`alza` (opcional, en la entrada de `figuras.json`): píxeles que la figura se pinta más arriba, para que el papel rasgado
+no tape algo que importa, como un dedo que señala. No cambia el archivo ni su `sha256`.
 
 Qué mirar antes de decir que sí: sin letras, banderas ni insignias; sin halo verde; que no parta de una foto real.
 Un `retrato` solo vale para quien murió hace más de 100 años y tiene un aspecto documentado; en los demás casos,

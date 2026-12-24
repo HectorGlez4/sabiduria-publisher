@@ -76,7 +76,8 @@ def _paletas(bs: list[dict]) -> list[str]:
 # ── piezas comunes de los moldes ────────────────────────────────────────────────────────────
 
 def _figura(c, id_: str, ficha: dict, izq: float, arriba: float, ancho: float, pies: float) -> str:
-    """La figura entera dentro de su caja, apoyada en `pies`."""
+    """La figura entera dentro de su caja, apoyada en `pies` o, si su ficha trae `alza`, esos píxeles más arriba."""
+    pies -= ficha.get("alza", 0)
     marcado = (f'<img class="r" src="assets/figuras/{escape(ficha["archivo"], quote=True)}" '
                f'style="{pz.caja(izq, arriba, ancho, pies - arriba)};object-fit:contain;object-position:50% 100%"/>')
     return pz.capa(marcado, id_, f"transform-origin:{_n(izq + ancho / 2)}px {_n(pies)}px")

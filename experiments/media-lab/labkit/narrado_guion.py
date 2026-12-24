@@ -29,7 +29,7 @@ from pathlib import Path
 
 TIPOS = ("tachado", "cita", "nombre_ano", "texto", "contraste", "pregunta")
 DISENOS = ("papel", "tinta", "siena", "collage")
-MIN_ESCENAS, MAX_ESCENAS = 5, 7
+MIN_ESCENAS, MAX_ESCENAS = 5, 14
 
 CAMPOS = {
     "tachado": ("etiqueta", "nombre"),

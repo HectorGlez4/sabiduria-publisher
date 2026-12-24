@@ -1,0 +1,218 @@
+{
+  "pieza": "2026-12-24-marco-aurelio",
+  "diseno": "collage",
+  "escenas": [
+    {
+      "tipo": "texto",
+      "voz": "Un emperador quiso sacar a alguien de la cama.",
+      "pantalla": {
+        "texto": "Un emperador quiso sacar a alguien de la cama."
+      },
+      "figura": "dormilon"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Y la bronca sigue escrita, casi dos mil años después.",
+      "pantalla": {
+        "texto": "Y la bronca sigue escrita, casi dos mil años después.",
+        "rotulos": [
+          "Y la bronca",
+          "sigue escrita",
+          "casi dos mil",
+          "años después"
+        ],
+        "destacar": [
+          "sigue escrita"
+        ]
+      },
+      "figura": "cuaderno-lampara"
+    },
+    {
+      "tipo": "nombre_ano",
+      "voz": "Era Marco Aurelio. Gobernaba Roma entre una guerra y una peste.",
+      "pantalla": {
+        "etiqueta": "Gobernaba Roma",
+        "nombre": "Marco Aurelio",
+        "rotulos": [
+          "Era Marco Aurelio.",
+          "Gobernaba Roma",
+          "entre una guerra",
+          "y una peste"
+        ],
+        "destacar": [
+          "entre una guerra",
+          "y una peste"
+        ]
+      },
+      "figura": "marco-aurelio"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Aun así, sacó tiempo para discutir con un perezoso.",
+      "pantalla": {
+        "texto": "Aun así, sacó tiempo para discutir con un perezoso.",
+        "rotulos": [
+          "Aun así",
+          "sacó tiempo",
+          "para discutir",
+          "con un perezoso"
+        ],
+        "destacar": [
+          "con un perezoso"
+        ]
+      },
+      "figura": "dormilon"
+    },
+    {
+      "tipo": "texto",
+      "voz": "El perezoso tenía una excusa: bajo las mantas se está mejor.",
+      "pantalla": {
+        "texto": "El perezoso tenía una excusa: bajo las mantas se está mejor.",
+        "rotulos": [
+          "El perezoso",
+          "tenía una excusa",
+          "bajo las mantas",
+          "se está mejor"
+        ],
+        "destacar": [
+          "se está mejor"
+        ]
+      },
+      "figura": "dormilon-mano"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Y el emperador contestó: ¿acaso naciste para estar calentito?",
+      "pantalla": {
+        "texto": "Y el emperador contestó: ¿acaso naciste para estar calentito?",
+        "rotulos": [
+          "Y el emperador contestó",
+          "¿acaso naciste",
+          "para estar calentito?"
+        ],
+        "destacar": [
+          "para estar calentito?"
+        ]
+      },
+      "figura": "marco-senala"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Mira las hormigas. Mira las abejas. Cada una hace su trabajo.",
+      "pantalla": {
+        "texto": "Mira las hormigas. Mira las abejas. Cada una hace su trabajo.",
+        "rotulos": [
+          "Mira las hormigas.",
+          "Mira las abejas.",
+          "Cada una",
+          "hace su trabajo"
+        ],
+        "destacar": [
+          "hace su trabajo"
+        ]
+      },
+      "figura": "hormigas-abejas"
+    },
+    {
+      "tipo": "texto",
+      "voz": "¿Quién se atrevía a discutirle a un emperador?",
+      "pantalla": {
+        "texto": "¿Quién se atrevía a discutirle a un emperador?",
+        "rotulos": [
+          "¿Quién se atrevía",
+          "a discutirle",
+          "a un emperador?"
+        ],
+        "destacar": [
+          "¿Quién se atrevía"
+        ]
+      },
+      "figura": "dormilon"
+    },
+    {
+      "tipo": "texto",
+      "voz": "No era un soldado. Tampoco era un criado.",
+      "pantalla": {
+        "texto": "No era un soldado. Tampoco era un criado.",
+        "rotulos": [
+          "No era un soldado.",
+          "Tampoco era",
+          "un criado"
+        ]
+      },
+      "figura": "soldado-criado"
+    },
+    {
+      "tipo": "texto",
+      "voz": "La pista está en el cuaderno: seguramente no lo escribió para que lo leyera nadie.",
+      "pantalla": {
+        "texto": "La pista está en el cuaderno: seguramente no lo escribió para que lo leyera nadie.",
+        "rotulos": [
+          "La pista está",
+          "en el cuaderno",
+          "seguramente no lo escribió",
+          "para que lo leyera nadie"
+        ],
+        "destacar": [
+          "en el cuaderno"
+        ]
+      },
+      "figura": "cuaderno-lampara"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Hablaba consigo mismo. El perezoso era él.",
+      "pantalla": {
+        "texto": "Hablaba consigo mismo. El perezoso era él.",
+        "rotulos": [
+          "Hablaba",
+          "consigo mismo.",
+          "El perezoso",
+          "era él"
+        ],
+        "destacar": [
+          "era él"
+        ]
+      },
+      "figura": "marco-cama",
+      "decorado": [
+        "sol"
+      ]
+    },
+    {
+      "tipo": "texto",
+      "voz": "Hasta el hombre más poderoso de Roma necesitaba convencerse.",
+      "pantalla": {
+        "texto": "Hasta el hombre más poderoso de Roma necesitaba convencerse.",
+        "rotulos": [
+          "Hasta el hombre",
+          "más poderoso de Roma",
+          "necesitaba",
+          "convencerse"
+        ],
+        "destacar": [
+          "convencerse"
+        ]
+      }
+    },
+    {
+      "tipo": "cita",
+      "voz": "Por la mañana, cuando te cueste levantarte, ten esto presente: me levanto para hacer el trabajo de un ser humano.",
+      "pantalla": {
+        "texto": "Por la mañana, cuando te cueste levantarte, ten esto presente: me levanto para hacer el trabajo de un ser humano.",
+        "destacar": [
+          "levanto",
+          "trabajo",
+          "humano"
+        ]
+      }
+    },
+    {
+      "tipo": "pregunta",
+      "voz": "¿Y tú, qué te dices para salir de la cama?",
+      "pantalla": {
+        "texto": "¿Y tú, qué te dices para salir de la cama?"
+      }
+    }
+  ]
+}

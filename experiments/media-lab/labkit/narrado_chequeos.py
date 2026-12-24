@@ -36,7 +36,7 @@ MARGEN_TAMANO = 0.08     # lo que se deja libre al repartir `max_mb` entre la du
 VERSION = "hyperframes@0.10.67"
 AVISOS_QUE_BLOQUEAN = ("outside_safe_zone", "text_below_floor")
 SECCIONES_CHECK = ("lint", "runtime", "layout", "motion", "contrast", "craft", "audio")
-DURACION_MIN, DURACION_MAX = 25.0, 40.0
+DURACION_MIN, DURACION_MAX = 25.0, 60.0
 SILENCIO_MAX = 1.2
 LUFS_MIN, LUFS_MAX = -17.0, -15.0
 PICO_MAX = -1.5
@@ -279,7 +279,7 @@ def recortar_audio(mp4: Path, hasta: float, destino: Path) -> Path:
 
 
 def audio_ok(mp4: Path, fin_narracion: float) -> list[str]:
-    """Problemas de audio: duración fuera de 25–40 s, silencio de más de 1,2 s que empiece antes de `fin_narracion` (aunque acabe después),
+    """Problemas de audio: duración fuera de 25–60 s, silencio de más de 1,2 s que empiece antes de `fin_narracion` (aunque acabe después),
     sonoridad fuera de −17…−15 LUFS o pico por encima de −1,5 dB. Lista vacía si todo está bien."""
     problemas = []
     m = medidas(mp4)

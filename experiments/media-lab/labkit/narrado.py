@@ -435,7 +435,7 @@ def construir(pieza_id: str, *, motor: str = "kokoro", raiz: Path | None = None,
     Antes de tocar el disco: id de pieza válido y `salida` admitida (`_salida_segura`); si no, ValueError.
     Orden: borrar el informe anterior → vaciar `salida` → guion válido → figuras aprobadas → tabla de
     pronunciación sin entradas malas → nombres aprobados (antes de sintetizar nada) → voz por frase → línea
-    de tiempo y duración de 25–40 s → mezcla → palabras de la cita → proyecto → chequeo → render → audio →
+    de tiempo y duración de 25–60 s → mezcla → palabras de la cita → proyecto → chequeo → render → audio →
     ida y vuelta de la voz (el audio hasta 0,3 s después de la última frase) → fotogramas. En collage se
     transcribe cada frase antes de mezclar (con ella entran textos y efectos) y el render se comprime antes
     de medirlo. El primer paso que falla detiene la corrida y deja sus problemas en el informe. Un informe

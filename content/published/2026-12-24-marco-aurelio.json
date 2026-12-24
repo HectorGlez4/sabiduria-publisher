@@ -1,0 +1,80 @@
+{
+  "id": "2026-12-24-marco-aurelio",
+  "pillar": "curiosidad",
+  "core": {
+    "subject": "la bronca de Marco Aurelio a un perezoso que era él mismo",
+    "hook": "Un emperador de Roma discutió con alguien que no quería salir de la cama. La bronca sigue escrita, casi dos mil años después.\n\nLa sorpresa es quién era el perezoso.",
+    "body": [
+      "Un emperador quiso sacar a alguien de la cama, y la bronca sigue escrita, casi dos mil años después.",
+      "Marco Aurelio gobernaba Roma entre una guerra y una peste. Aun así, sacó tiempo para discutir con un perezoso.",
+      "El perezoso tenía una excusa: bajo las mantas se está mejor. El emperador le contestó si acaso había nacido para eso, y le dijo: mira las hormigas, mira las abejas.",
+      "No era un soldado ni un criado. El emperador hablaba consigo mismo, en un cuaderno que seguramente no escribió para que lo leyera nadie.",
+      "Hasta el hombre más poderoso de Roma necesitaba convencerse."
+    ],
+    "question": "¿Y tú, qué te dices para salir de la cama?",
+    "quote": {
+      "text": "Por la mañana, cuando te cueste levantarte, ten esto presente: me levanto para hacer el trabajo de un ser humano.",
+      "author": "Marco Aurelio",
+      "work": "Meditaciones, V, 1 (trad. propia de la inglesa de G. Long)",
+      "attribution_verified": true
+    }
+  },
+  "sources": [
+    {
+      "claim": "La cita, la excusa de las mantas, la respuesta sobre el placer y las hormigas y abejas (libro V, párrafo 1)",
+      "source": "Meditations, trad. George Long, Standard Ebooks",
+      "url": "https://standardebooks.org/ebooks/marcus-aurelius/meditations/george-long/text/book-5"
+    },
+    {
+      "claim": "Es improbable que quisiera publicarlo; por eso el guion dice «seguramente»",
+      "source": "https://en.wikipedia.org/wiki/Meditations"
+    },
+    {
+      "claim": "Reinado 161-180, guerras marcomanas y peste antonina",
+      "source": "https://en.wikipedia.org/wiki/Marcus_Aurelius"
+    }
+  ],
+  "do_not_use": [],
+  "slot": "tarde",
+  "card": {
+    "renderer": "text_card",
+    "variant": "cream"
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": [
+      "#MarcoAurelio",
+      "#Estoicismo",
+      "#Meditaciones",
+      "#Filosofia"
+    ],
+    "extended": []
+  },
+  "status": "published",
+  "results": {
+    "instagram_reel_movil": {
+      "shared_at": "2026-12-24T20:13:51+00:00",
+      "nota": "Compartido desde el móvil; visto en la cuenta con «Contenu IA»; `verificar` quedó incierto porque no pudo leer el contador. Ver narrados/registro.jsonl"
+    },
+    "facebook_reel_movil": {
+      "shared_at": "2026-12-24T20:19:19+00:00",
+      "url": "https://www.facebook.com/reel/1180206058073616",
+      "nota": "Compartido desde el menú del Reel en Instagram; visto en la Página con «Contenido de IA»"
+    },
+    "threads_web": {
+      "shared_at": "2026-12-24T20:20:18+00:00",
+      "url": "https://www.threads.com/@sabiduriabolsillo/post/DhWC2erAJae",
+      "nota": "Publicado desde Chrome con una copia de 9 MB; hora aproximada; visto en el perfil con «AI content»"
+    },
+    "tiktok_movil": {
+      "shared_at": "2026-12-24T20:21:29+00:00",
+      "nota": "Publicado desde el móvil en @sabiduriabolsillo; visto en el perfil con la etiqueta de contenido generado por IA"
+    },
+    "linkedin_web": {
+      "shared_at": "2026-12-24T20:23:30+00:00",
+      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7541961769557102592",
+      "nota": "Publicado desde Chrome como la Página, con una copia de 9 MB; hora aproximada; «Post successful.»; sin subtítulos automáticos ni etiqueta de IA (el editor no la ofrece)"
+    }
+  },
+  "nota": "Pieza solo de reel narrado (publicada a mano). Sin publish_at a propósito, como la de Navidad: así ritmo.py no la reemite."
+}

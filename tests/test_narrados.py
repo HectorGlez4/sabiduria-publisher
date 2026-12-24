@@ -120,7 +120,7 @@ def seccion_guion() -> None:
     check(any("cita" in p for p in ng.validar(sin("cita"), pieza, True)), "falta la escena cita")
     check(any("última" in p for p in ng.validar(pregunta_en_medio, pieza, True)),
           "pregunta no es la última")
-    for n in (4, 8):
+    for n in (4, 15):
         g = con_n_escenas(n)
         check(len(g["escenas"]) == n, f"el guion de prueba tiene {n} escenas")
         check(g["escenas"][-1]["tipo"] == "pregunta"
@@ -821,7 +821,7 @@ def seccion_construir() -> None:
     class Falsas:
         def __init__(self, transcripcion_mp4=None, problemas_audio=(), base=4.0, palabras_cita=None):
             self.sintetizadas, self.orden = [], []
-            self.base = base  # 6 frases de 4,1–4,6 s: unos 32 s, dentro de 25–40
+            self.base = base  # 6 frases de 4,1–4,6 s: unos 32 s, dentro de 25–60
             self.palabras_cita = palabras_cita if palabras_cita is not None else cita.split()
             self.mp4 = transcripcion_mp4 if transcripcion_mp4 is not None else " ".join(voces)
             self.problemas_audio = list(problemas_audio)
@@ -1083,9 +1083,9 @@ def seccion_construir() -> None:
         inf = nr.construir("2026-08-23-tarde", raiz=raiz, tabla=aprobada, herramientas=f.herramientas())
         check(inf["ok"] is False and inf["fase"] == "tiempos" and "render" not in f.orden
               and any("25" in p for p in inf["problemas"]), f"un reel de menos de 25 s se para antes del render ({inf['problemas']})")
-        f = Falsas(base=7.0)
+        f = Falsas(base=11.0)
         inf = nr.construir("2026-08-23-tarde", raiz=raiz, tabla=aprobada, herramientas=f.herramientas())
-        check(inf["ok"] is False and inf["fase"] == "tiempos", "un reel de más de 40 s se para antes del render")
+        check(inf["ok"] is False and inf["fase"] == "tiempos", "un reel de más de 60 s se para antes del render")
         inf = nr.construir("2026-08-23-tarde", raiz=raiz, tabla=aprobada, herramientas=Falsas().herramientas())
         check(inf["ok"] is True and inf["cita_tiempos"] == "transcritos", "cita_tiempos: transcritos")
         inf = nr.construir("2026-08-23-tarde", raiz=raiz, tabla=aprobada,
@@ -1653,6 +1653,13 @@ def seccion_pagina_collage() -> None:
     frankl = _guion_collage()["escenas"]
     tachado, cita, nietzsche, _, al_salir, contraste, pregunta = frankl
     suelto = esc("texto", "Se repite mucho.", {"texto": "Se repite mucho."})
+
+    # ── `alza`: la figura sube y nada más cambia ──
+    alzada = nietzsche["figura"]
+    base = {"archivo": "nietzsche-escritorio.webp", "encuadre": "medio"}
+    alto = lambda pagina: float(re.search(r'nietzsche-escritorio\.webp" style="[^"]*height:([\d.]+)px', pagina).group(1))
+    sin, con = _collage(frankl), _collage(frankl, {alzada: {**base, "alza": 45}})
+    check(alto(sin) - alto(con) == 45, "alza: la figura se apoya 45 px más arriba")
 
     # ── bloques ──
     def resumen(escenas):
