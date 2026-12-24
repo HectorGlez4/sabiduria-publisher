@@ -1,20 +1,34 @@
 {
   "pieza": "2026-08-23-tarde",
-  "diseno": "papel",
+  "diseno": "collage",
   "escenas": [
     {
       "tipo": "tachado",
       "voz": "Esta frase no es de Viktor Frankl.",
       "pantalla": {
         "etiqueta": "No es de",
-        "nombre": "Viktor Frankl"
+        "nombre": "Viktor Frankl",
+        "rotulos": [
+          "Esta",
+          "frase",
+          "NO",
+          "es de",
+          "Viktor",
+          "Frankl"
+        ],
+        "destacar": [
+          "NO"
+        ]
       }
     },
     {
       "tipo": "cita",
       "voz": "Quien tiene un porqué para vivir soporta casi cualquier cómo.",
       "pantalla": {
-        "texto": "Quien tiene un porqué para vivir soporta casi cualquier cómo."
+        "texto": "Quien tiene un porqué para vivir soporta casi cualquier cómo.",
+        "destacar": [
+          "porqué"
+        ]
       }
     },
     {
@@ -24,7 +38,8 @@
         "etiqueta": "La escribió",
         "nombre": "Friedrich Nietzsche",
         "ano": "1888"
-      }
+      },
+      "figura": "nietzsche-escritorio"
     },
     {
       "tipo": "nombre_ano",
@@ -33,13 +48,24 @@
         "etiqueta": "La citó",
         "nombre": "Viktor Frankl",
         "ano": "1946"
-      }
+      },
+      "figura": "hombre-maleta",
+      "decorado": [
+        "sol",
+        "alambrada"
+      ],
+      "tono": "sobrio"
     },
     {
       "tipo": "texto",
       "voz": "Al salir de los campos de concentración.",
       "pantalla": {
-        "texto": "al salir de los campos de concentración"
+        "texto": "al salir de los campos de concentración",
+        "rotulos": [
+          "Al salir",
+          "de los campos",
+          "de concentración"
+        ]
       }
     },
     {
@@ -47,8 +73,18 @@
       "voz": "Una frase pensada en un escritorio y comprobada en el infierno.",
       "pantalla": {
         "claro": "pensada en un escritorio",
-        "oscuro": "comprobada en el infierno"
-      }
+        "oscuro": "comprobada en el infierno",
+        "rotulos": [
+          "Una frase",
+          "pensada en un escritorio",
+          "y comprobada",
+          "en el infierno"
+        ]
+      },
+      "figura_claro": "nietzsche-escritorio",
+      "decorado": [
+        "alambrada"
+      ]
     },
     {
       "tipo": "pregunta",

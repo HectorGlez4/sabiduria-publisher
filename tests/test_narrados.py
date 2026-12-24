@@ -17,6 +17,7 @@ import tempfile
 import time
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+GUION_PAPEL = ROOT / "tests" / "datos" / "guion-papel-frankl.json"  # copia: el guion vivo cambia de diseño
 sys.path.insert(0, str(ROOT / "experiments" / "media-lab"))
 
 FALLOS: list[str] = []
@@ -217,7 +218,7 @@ def seccion_guion() -> None:
     check(ng.validar(con_voz("Hoy, también, una frase."), pieza, True) == [], "las palabras funcionales abren frase")
     check(80 <= len(ng.FUNCIONALES) <= 120 and all(w == w.lower() for w in ng.FUNCIONALES),
           f"lista cerrada de palabras funcionales ({len(ng.FUNCIONALES)})")
-    muestra = ng.cargar(ROOT / "experiments" / "media-lab" / "narrados" / "2026-08-23-tarde" / "guion.json")
+    muestra = ng.cargar(GUION_PAPEL)
     pieza_tarde = json.loads((ROOT / "content" / "published" / "2026-08-23-tarde.json").read_text(encoding="utf-8"))
     check(ng.validar(muestra, pieza_tarde, True) == [], "el guion de muestra comiteado es válido")
 
@@ -299,7 +300,7 @@ def seccion_pronuncia() -> None:
     goethe["escenas"][4]["voz"] = "Goethe la habría firmado en 1888. Einstein también."
     faltan = npr.pendientes(goethe, {})
     check("Goethe" in faltan and "Einstein" in faltan, f"hallazgo 3: pendientes ve los nombres que abren frase ({faltan})")
-    muestra = ng.cargar(ROOT / "experiments" / "media-lab" / "narrados" / "2026-08-23-tarde" / "guion.json")
+    muestra = ng.cargar(GUION_PAPEL)
     check(npr.pendientes(muestra, {}) == ["Frankl", "Friedrich", "Nietzsche", "Viktor"],
           "el guion de muestra con la tabla vacía: los cuatro nombres")
 
@@ -1147,7 +1148,7 @@ def seccion_texto() -> None:
     from labkit.narrado_voz import duracion_total, linea_de_tiempo
 
     pieza = json.loads((ROOT / "content" / "published" / "2026-08-23-tarde.json").read_text(encoding="utf-8"))
-    guion = ng.cargar(ROOT / "experiments" / "media-lab" / "narrados" / "2026-08-23-tarde" / "guion.json")
+    guion = ng.cargar(GUION_PAPEL)
     tipos = [e["tipo"] for e in guion["escenas"]]
     check(tipos.count("texto") == 1 and len(tipos) == 7, "el guion de ejemplo parte la frase larga con una escena de texto")
     check(ng.validar(guion, pieza, True) == [], "y sigue siendo válido contra la pieza")
@@ -1168,7 +1169,7 @@ def seccion_texto() -> None:
 
 
 def _guion_collage() -> dict:
-    g = json.loads((ROOT / "experiments" / "media-lab" / "narrados" / "2026-08-23-tarde" / "guion.json")
+    g = json.loads((GUION_PAPEL)
                    .read_text(encoding="utf-8"))
     g["diseno"] = "collage"
     e = g["escenas"]
@@ -1188,7 +1189,7 @@ def seccion_collage() -> None:
     from PIL import Image, ImageDraw
 
     pieza = json.loads((ROOT / "content" / "published" / "2026-08-23-tarde.json").read_text(encoding="utf-8"))
-    papel = ng.cargar(ROOT / "experiments" / "media-lab" / "narrados" / "2026-08-23-tarde" / "guion.json")
+    papel = ng.cargar(GUION_PAPEL)
     ok = _guion_collage()
 
     check(ng.validar(ok, pieza, True, True) == [], f"guion collage válido ({ng.validar(ok, pieza, True, True)})")
