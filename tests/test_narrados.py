@@ -1611,6 +1611,240 @@ def seccion_papeles() -> None:
     check(npa.filas([], 78) == [], "sin rótulos, sin filas")
 
 
+def _collage(escenas: list[dict], figuras: dict | None = None, oidos: list | None = None,
+             duraciones: list[float] | None = None) -> str:
+    """El HTML collage de unas escenas, con tiempos y transcripciones de juguete."""
+    from labkit import narrado_collage as nco
+    from labkit import narrado_ritmos as nri
+    from labkit import narrado_voz as nv
+    tiempos = nv.linea_de_tiempo([e["tipo"] for e in escenas], duraciones or [4.0] * len(escenas),
+                                 {"tachado": 1.3})
+    ritmos = [nri.de_escena(e, _oido(e["voz"], 0.3) if oidos is None else oidos[i], t)
+              for i, (e, t) in enumerate(zip(escenas, tiempos))]
+    ficha = lambda encuadre, archivo: {"archivo": archivo, "encuadre": encuadre}
+    todas = {"nietzsche-escritorio": ficha("medio", "nietzsche-escritorio.webp"),
+             "hombre-maleta": ficha("entero", "hombre-maleta.webp"), **(figuras or {})}
+    return nco.html({"pieza": "p", "diseno": "collage", "escenas": escenas}, tiempos,
+                    nv.duracion_total(tiempos), ritmos, todas)
+
+
+def seccion_pagina_collage() -> None:
+    print("\n12. Página collage")
+    import re
+    from labkit import narrado_collage as nco
+    from labkit import narrado_proyecto as np_
+    from labkit import narrado_ritmos as nri
+    from labkit.narrado_voz import linea_de_tiempo
+
+    # Los otros diseños no cambian ni un byte
+    fijos = {"papel": "9fd961ed57885979c20ee7136b81761db70179af5cf88948a37e3839afbcd7d5",
+             "tinta": "13ea30b7dabc4cadbb49da85d8248b858ca6cee4cb979cd648e9a372dec48c9f",
+             "siena": "50c669ee3707a88a1eddaf381105d44bd754e3550f23ecabf69ae7384bc3660b"}
+    g = _guion_ok()
+    tiempos_ok = linea_de_tiempo([e["tipo"] for e in g["escenas"]], [3.0, 4.0, 5.0, 6.0, 4.0, 2.0])
+    for diseno, sha in fijos.items():
+        g["diseno"] = diseno
+        sale = hashlib.sha256(np_.html(g, tiempos_ok, 28.52, None).encode("utf-8")).hexdigest()
+        check(sale == sha, f"{diseno}: el HTML es el de siempre, byte a byte")
+
+    esc = lambda tipo, voz, pantalla, **campos: {"tipo": tipo, "voz": voz, "pantalla": pantalla, **campos}
+    frankl = _guion_collage()["escenas"]
+    tachado, cita, nietzsche, _, al_salir, contraste, pregunta = frankl
+    suelto = esc("texto", "Se repite mucho.", {"texto": "Se repite mucho."})
+
+    # ── bloques ──
+    def resumen(escenas):
+        return [(b["molde"], b["escenas"]) for b in nco.bloques(escenas)]
+
+    bs = nco.bloques(frankl)
+    check(resumen(frankl) == [("hoja", [0, 1]), ("retrato", [2]), ("retrato", [3, 4]), ("contraste", [5]),
+                              ("cierre", [6])], f"Frankl: cinco bloques ({resumen(frankl)})")
+    check([b["tono"] for b in bs] == ["normal", "normal", "sobrio", "normal", "normal"]
+          and bs[2]["figura"] == "hombre-maleta" and bs[2]["decorado"] == ["sol", "alambrada"]
+          and bs[0]["figura"] is None and bs[0]["decorado"] == [], "tono, figura y decorado de cada bloque")
+    check(resumen([tachado, suelto, cita, pregunta]) == [("hoja", [0, 1, 2]), ("cierre", [3])],
+          "tachado, texto, cita: una sola hoja")
+    check(resumen([tachado, nietzsche, cita, pregunta]) ==
+          [("hoja", [0]), ("retrato", [1]), ("hoja", [2]), ("cierre", [3])], "un nombre en medio: la cita abre hoja")
+    con_figura = {**suelto, "figura": "nietzsche-escritorio"}
+    check(resumen([con_figura, cita, pregunta]) == [("texto", [0]), ("hoja", [1]), ("cierre", [2])],
+          "texto que abre el reel, con figura")
+    check(resumen([cita, con_figura, pregunta]) == [("hoja", [0]), ("texto", [1]), ("cierre", [2])],
+          "texto con figura abre bloque")
+    check(resumen([cita, {**suelto, "tono": "sobrio"}, pregunta]) == [("hoja", [0]), ("texto", [1]), ("cierre", [2])],
+          "texto con otro tono abre bloque")
+    check(resumen([cita, cita, pregunta])[:2] == [("hoja", [0]), ("hoja", [1])], "solo la cita tras tachado se une")
+
+    # ── página ──
+    h = _collage(frankl)
+    check(h == _collage(copy.deepcopy(frankl)), "misma entrada, mismo resultado")
+    check(not any(x in h for x in ("http", "Date.now", "Math.random")), "sin red y determinista")
+    check("sintética" not in h and h.count("Sabiduría de Bolsillo") == 1, "una sola firma y sin «Voz sintética»")
+    check(h.count("<section") == 5 and 'window.__timelines["main"]' in h
+          and 'data-composition-id="main"' in h and 'src="assets/voz.wav"' in h, "cinco secciones, línea y voz")
+    unida = _collage([tachado, suelto, cita, pregunta])
+    check(unida.count("<section") == 2 and unida.split("<section")[1].count("hoja.webp") == 1,
+          "tachado, texto, cita: una sola hoja en el HTML")
+
+    def secciones(pagina: str) -> list[str]:
+        return pagina.split("<section")[1:]
+
+    def animaciones(pagina: str) -> list[str]:
+        return pagina.split("// bloque ")[1:]
+
+    def visible(seccion: str, texto: str) -> bool:
+        """El texto está, y en alguna copia ni su elemento ni los que lo envuelven nacen invisibles."""
+        import html.parser
+        hallado = []
+
+        class P(html.parser.HTMLParser):
+            pila: list = []
+
+            def handle_starttag(self, tag, attrs):
+                if tag not in ("img", "br"):
+                    self.pila = self.pila + ["opacity:0" in (dict(attrs).get("style") or "")]
+
+            def handle_endtag(self, tag):
+                self.pila = self.pila[:-1]
+
+            def handle_data(self, data):
+                if texto in data:
+                    hallado.append(not any(self.pila))
+        P().feed("<section" + seccion)
+        return any(hallado)
+
+    s0 = secciones(h)[0]
+    check(all(visible(s0, w) for w in ("Quien", "porqué", "cómo")) and visible(s0, "Viktor Frankl"),
+          "portada de la hoja: cita y nombre en el primer fotograma")
+    check(not visible(s0, "frase") and not visible(s0, "¿DE QUIÉN?"), "los rótulos y el sello esperan a la voz")
+    check("¿DE QUIÉN?" in h and "¿DE QUIÉN?" not in _collage([cita, nietzsche, pregunta]),
+          "«¿DE QUIÉN?» solo con tachado")
+
+    # ── sobrio ──
+    def golpes(js: str) -> list[str]:
+        malos = [x for x in ("back.out", "sello", "pon(", " a(", "\na(") if x in js]
+        for linea in js.splitlines():
+            if "#cam" not in linea and any(float(n) > 1 for n in re.findall(r"scale:([\d.]+)", linea)):
+                malos.append(linea.strip())
+        return malos
+
+    sobrias = [{**copy.deepcopy(e), "tono": "sobrio"} for e in
+               (tachado, cita, nietzsche, contraste, con_figura, pregunta)]
+    for bloque, js in zip(nco.bloques(sobrias), animaciones(_collage(sobrias))):
+        check(not golpes(js), f"{bloque['molde']} sobrio: sin rebotes, golpes ni saltos {golpes(js)}")
+    check(not golpes(animaciones(h)[2]), f"Frankl sobrio: {golpes(animaciones(h)[2])}")
+    check("sello" not in secciones(_collage(sobrias))[0], "tachado sobrio: sin sello")
+    oscura = animaciones(h)[3].split("// mitad oscura")[1]
+    check(not golpes(oscura), f"la mitad oscura de un contraste normal es sobria ({golpes(oscura)})")
+    check(golpes(animaciones(h)[0]) != [], "y el control ve los golpes de un bloque normal")
+
+    # ── nombre_ano ──
+    papeles = lambda pagina: [re.sub(r"<[^>]+>", "", p) for p in re.findall(r'<div class="pal[^>]*>(.*?)</div>', pagina)]
+    con_rotulos = copy.deepcopy(nietzsche)
+    con_rotulos["pantalla"]["rotulos"] = ["La escribió", "Friedrich", "Nietzsche", "en 1888,", "como una", "intuición"]
+    pagina = secciones(_collage([cita, con_rotulos, pregunta]))[1]
+    check(papeles(pagina) == ["La escribió", "como una", "intuición"] and pagina.count('class="dig') == 4
+          and pagina.count("Nietzsche") == 1, f"ningún rótulo repite nombre ni año ({papeles(pagina)})")
+    sin_ano = copy.deepcopy(nietzsche)
+    del sin_ano["pantalla"]["ano"]
+    check('class="dig' not in _collage([cita, sin_ano, pregunta]), "sin `ano` no hay cifras")
+    abre = copy.deepcopy(nietzsche)
+    abre["pantalla"]["nota"] = "como una intuición"
+    for rotulos in (None, con_rotulos["pantalla"]["rotulos"]):
+        if rotulos:
+            abre["pantalla"]["rotulos"] = rotulos
+            del abre["pantalla"]["nota"]
+        s = secciones(_collage([abre, cita, pregunta]))[0]
+        ve = [t for t in ("La escribió", "Friedrich Nietzsche", "1", "8", "como una") if visible(s, t)]
+        check(ve[:4] == ["La escribió", "Friedrich Nietzsche", "1", "8"] and (rotulos or "como una" in ve),
+              f"nombre_ano que abre el reel {'con' if rotulos else 'sin'} rótulos: todo en el primer fotograma ({ve})")
+    primero = copy.deepcopy(nietzsche)
+    primero["voz"] = "En 1888 la escribió Friedrich Nietzsche."
+    js = animaciones(_collage([cita, primero, pregunta]))[1]
+    check("quita(" not in js, "el año dicho antes que la etiqueta no se borra")
+
+    portada = copy.deepcopy(nietzsche)
+    portada["pantalla"]["nota"] = "como una intuición"
+    js = animaciones(_collage([portada, suelto, cita, pregunta]))[0]
+    check('quita("#b0sueltas"' in js, "un texto que sigue a esa portada quita antes sus papeles: no se pisan")
+
+    # ── texto que abre ──
+    s = secciones(_collage([con_figura, cita, pregunta]))[0]
+    check(all(visible(s, w) for w in ("Se", "repite", "mucho.")) and "nietzsche-escritorio.webp" in s
+          and s.count('class="m"') == 3, "texto que abre: completo desde el primer fotograma, con figura y rotulador")
+
+    # ── contraste ──
+    s = secciones(h)[3]
+    claro, oscuro = s.split('id="b3o"')
+    check("pensada en" in claro and "comprobada" not in claro and "comprobada" in oscuro and "infierno" in oscuro,
+          "contraste: lo que empieza en `oscuro` va a la derecha")
+    enga = copy.deepcopy(contraste)
+    enga["pantalla"].update(oscuro="en el infierno")
+    s = secciones(_collage([cita, enga, pregunta]))[1]
+    check("comprobada" in s.split('id="b1o"')[0] and "infierno" in s.split('id="b1o"')[1],
+          "una primera palabra repetida («en») no parte la frase antes de tiempo")
+    sin = copy.deepcopy(contraste)
+    del sin["pantalla"]["rotulos"]
+    s = secciones(_collage([cita, sin, pregunta]))[1]
+    check("escritorio" in s.split('id="b1o"')[0] and "infierno" in s.split('id="b1o"')[1], "contraste sin rótulos")
+
+    # ── cierre ──
+    s = secciones(h)[4]
+    check(papeles(s)[-1] == "Sabiduría de Bolsillo" and " ".join(papeles(s)[:-1]) == pregunta["pantalla"]["texto"]
+          and "amarillo" in s.split("porqué?")[0].rsplit("<div", 1)[1], f"cierre: la pregunta por líneas ({papeles(s)})")
+
+    # ── escapado, figuras y medidas ──
+    raro = esc("texto", "a < b & c", {"texto": "a <b> & c"})
+    pagina = _collage([raro, cita, pregunta])
+    check("&lt;b&gt;" in pagina and "&amp;" in pagina and "<b>" not in pagina, "los textos salen escapados")
+    for ancho, alto in ((2000, 400), (400, 2000)):
+        for encuadre in ("medio", "entero"):
+            pagina = _collage([{**nietzsche, "figura": "f"}, cita, pregunta],
+                              {"f": {"archivo": f"f{ancho}.webp", "encuadre": encuadre}})
+            img = re.search(rf'<img[^>]*assets/figuras/f{ancho}\.webp[^>]*>', pagina).group()
+            w = int(re.search(r"width:(\d+)px", img).group(1))
+            check("object-fit:contain" in img and w <= 860, f"figura {ancho}×{alto} {encuadre}: entera en su caja")
+    largo = copy.deepcopy(nietzsche)
+    largo["pantalla"]["nombre"] = "Domingo Faustino Sarmiento"
+    check("Domingo Faustino Sarmiento" in _collage([cita, largo, pregunta]), "un nombre largo cabe en su etiqueta")
+    for campo, escena in (("nombre", {**largo, "pantalla": {**largo["pantalla"], "nombre": "W" * 40}}),
+                          ("rotulos", {**con_rotulos, "pantalla": {**con_rotulos["pantalla"], "rotulos": ["m" * 60]}})):
+        try:
+            _collage([cita, escena, pregunta])
+            check(False, f"{campo} que no cabe: NoCabe")
+        except np_.NoCabe as e:
+            check(e.campo == campo and e.escena == 2, f"{campo} que no cabe: NoCabe con su escena ({e})")
+
+    # ── paso entre bloques ──
+    tiempos = linea_de_tiempo([e["tipo"] for e in frankl], [4.0] * 7, {"tachado": 1.3})
+    rangos = [(float(a), float(a) + float(d)) for a, d in
+              re.findall(r'<section[^>]*data-start="([\d.]+)" data-duration="([\d.]+)"', h)]
+    primeras = [b["escenas"][0] for b in bs]
+    check(rangos[0][0] == 0 and all(a < tiempos[i]["inicio"] for (a, _), i in zip(rangos, primeras)),
+          "cada bloque empieza a subir antes de su frase")
+    llegadas = [fin for _, fin in rangos[:-1]]
+    check(all(fin <= tiempos[i]["inicio"] + 0.001 for fin, i in zip(llegadas, primeras[1:]))
+          and all(abs((fin - a) - (0.8 if b["tono"] == "sobrio" else 0.5)) < 0.002
+                  for fin, (a, _), b in zip(llegadas, rangos[1:], bs[1:])),
+          f"y el anterior dura hasta quedar tapado, antes de que empiece la frase nueva ({rangos})")
+
+    # ── escribir ──
+    lab = ROOT / "experiments" / "media-lab"
+    guion = _guion_collage()
+    ritmos = [nri.de_escena(e, _oido(e["voz"], 0.3), t) for e, t in zip(frankl, tiempos)]
+    with tempfile.TemporaryDirectory() as d:
+        voz = pathlib.Path(d) / "v.wav"
+        voz.write_bytes(b"RIFF")
+        dest = nco.escribir(pathlib.Path(d) / "proy", guion, tiempos, 40.0, ritmos, voz, lab / "narrados" / "figuras")
+        pagina = (dest / "index.html").read_text(encoding="utf-8")
+        citados = set(re.findall(r"assets/[\w./-]+", pagina))
+        hay = {str(p.relative_to(dest)) for p in (dest / "assets").rglob("*") if p.is_file()}
+        check(citados == hay and "assets/figuras/hombre-maleta.webp" in hay and "assets/gsap.min.js" in hay,
+              f"escribir copia justo lo que cita la página ({citados ^ hay})")
+        check((dest / "assets" / "voz.wav").read_bytes() == b"RIFF" and (dest / "meta.json").exists()
+              and (dest / "hyperframes.json").exists(), "voz y fichas del proyecto")
+
+
 SECCIONES = [
     seccion_guion,
     seccion_pronuncia,
@@ -1623,6 +1857,7 @@ SECCIONES = [
     seccion_collage,
     seccion_ritmos,
     seccion_papeles,
+    seccion_pagina_collage,
 ]
 
 
