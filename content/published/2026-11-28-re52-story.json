@@ -2,7 +2,7 @@
   "id": "2026-11-28-re52-story",
   "slot": "tarde",
   "pillar": "cita",
-  "status": "ready",
+  "status": "published",
   "core": {
     "subject": "Frederick Douglass y la exigencia al poder",
     "hook": "La frase más citada de Frederick Douglass se corta siempre por la mitad, y la mitad que se cae es la que mide algo.",
@@ -79,6 +79,19 @@
     "instagram_story"
   ],
   "publish_at": "2026-11-28T19:26:00Z",
-  "results": {},
+  "results": {
+    "facebook_story": {
+      "post_id": "2154464958520340",
+      "photo_id": "1195748519916473",
+      "url": null,
+      "caduca": "24h",
+      "published_at": "2026-12-25T03:05:32.638888+00:00"
+    },
+    "instagram_story": {
+      "via": "telefono",
+      "pendiente": true,
+      "encolada_en": "2026-12-25T03:05:32.639449+00:00"
+    }
+  },
   "reemision_de": "2026-09-10-extra86"
 }
