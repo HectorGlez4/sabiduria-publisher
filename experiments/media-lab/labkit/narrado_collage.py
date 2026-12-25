@@ -481,7 +481,7 @@ def _texto(c) -> tuple[str, list[str]]:
     ficha = c.figuras[c.bloque["figura"]] if c.bloque["figura"] else None
     entero = bool(ficha) and ficha["encuadre"] == "entero"
     if p.get("rotulos"):
-        marcado, js = pz.poner_filas(_filas_de_texto(c, 0, FILA_RETRATO) + _continuacion(c, FILA_RETRATO))
+        marcado, js = pz.poner_filas(_filas_de_texto(c, 0, FILA_RETRATO) + _continuacion(c, FILA_RETRATO), c.tapa)
         escenario, js_escenario = _escenario(c, ficha, 290 if entero else 360, 1000 if entero else 1565,
                                              max(r["rotulos"][-1], c.llega + .3))
         return escenario + marcado, js_escenario + js + _camara(c, r["rotulos"][-1])
@@ -696,9 +696,11 @@ def html(guion: dict, tiempos: list[dict], total: float, ritmos: list[dict], fig
     for b, bloque in enumerate(bs):
         desde, llega = subidas[b]
         hasta = subidas[b + 1][1] if b + 1 < len(bs) else total
+        # A mitad de su subida, la hoja siguiente ya tapa del todo los rótulos de abajo: ahí se retiran
+        tapa = sum(subidas[b + 1]) / 2 if b + 1 < len(bs) else None
         c = SimpleNamespace(
             b=b, bloque=bloque, escenas=[(i, escenas[i], tiempos[i], ritmos[i]) for i in bloque["escenas"]],
-            sobrio=bloque["tono"] == "sobrio", paleta=paletas[b], abre=b == 0, desde=desde, llega=llega, hasta=hasta,
+            sobrio=bloque["tono"] == "sobrio", paleta=paletas[b], abre=b == 0, desde=desde, llega=llega, hasta=hasta, tapa=tapa,
             figuras=figuras, cita=cita["texto"], cita_destacar=cita.get("destacar") or [], cita_escena=(n_cita or 0) + 1,
             hay_tachado=any(e["tipo"] == "tachado" for e in escenas))
         marcado, js = MOLDES[bloque["molde"]](c)

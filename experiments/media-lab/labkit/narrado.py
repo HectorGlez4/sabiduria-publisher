@@ -337,10 +337,17 @@ def _capturas(guion: dict, tiempos: list[dict], collage: bool) -> list[float]:
     return salida
 
 
-def _ida_y_vuelta(guion: dict, tabla: dict, ctx: ng.Contexto, audio: Path, h: Herramientas) -> list[str]:
+def _ida_y_vuelta(guion: dict, tabla: dict, ctx: ng.Contexto, audio: Path, h: Herramientas,
+                  ultima: Callable[[], Path]) -> list[str]:
+    """Lo que se oye en el vídeo, contra el guion entero. Whisper se come a veces la última frase, corta y tras
+    una pausa: si no cuadra, se añade lo que se oye en el tramo de esa frase (`ultima`) y se exige otra vez todo."""
     nombres = {n: [d for d in [npr.dicho(tabla, n)] if d]
                for e in guion["escenas"] for n in ng.nombres_propios(e["voz"], ctx)}
-    mensaje = nc.comparar([e["voz"] for e in guion["escenas"]], h.transcribir(audio)["texto"], nombres)
+    voces = [e["voz"] for e in guion["escenas"]]
+    oido = h.transcribir(audio)["texto"]
+    mensaje = nc.comparar(voces, oido, nombres)
+    if mensaje and nc.comparar(voces, f"{oido} {h.transcribir(ultima())['texto']}", nombres) is None:
+        return []
     return [mensaje] if mensaje else []
 
 
@@ -386,8 +393,11 @@ def _construir_pasos(pieza_id, guion, tabla, ctx, motor, salida, h, informe, fig
     if problemas:
         raise _Parada("audio", problemas)
     # En el silencio final Whisper inventa frases: se le da el audio hasta poco después de la última
-    audio = h.recortar_audio(mp4, round(tiempos[-1]["fin"] + 0.3, 3), salida / "ida.wav")
-    problemas = _ida_y_vuelta(guion, tabla, ctx, audio, h)
+    hasta = round(tiempos[-1]["fin"] + 0.3, 3)
+    pausa = round((tiempos[-2]["fin"] + tiempos[-1]["inicio"]) / 2, 3)
+    audio = h.recortar_audio(mp4, hasta, salida / "ida.wav")
+    problemas = _ida_y_vuelta(guion, tabla, ctx, audio, h,
+                              lambda: h.recortar_audio(mp4, hasta, salida / "cola.wav", desde=pausa))
     if problemas:
         raise _Parada("ida_y_vuelta", problemas)
     hoja = salida / "hoja.jpg"

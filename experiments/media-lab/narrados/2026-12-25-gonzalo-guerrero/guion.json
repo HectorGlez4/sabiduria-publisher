@@ -1,0 +1,205 @@
+{
+  "pieza": "2026-12-25-gonzalo-guerrero",
+  "diseno": "collage",
+  "escenas": [
+    {
+      "tipo": "texto",
+      "voz": "Cortés mandó rescatar a dos españoles. Uno dijo que no.",
+      "pantalla": {
+        "texto": "Cortés mandó rescatar a dos españoles. Uno dijo que no."
+      },
+      "figura": "naufragos-espaldas"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Se llamaba Gonzalo Guerrero. ¿Por qué no quiso volver?",
+      "pantalla": {
+        "texto": "Se llamaba Gonzalo Guerrero. ¿Por qué no quiso volver?",
+        "rotulos": [
+          "Se llamaba",
+          "Gonzalo Guerrero.",
+          "¿Por qué",
+          "no quiso volver?"
+        ],
+        "destacar": [
+          "Gonzalo Guerrero."
+        ]
+      },
+      "figura": "guerrero-espaldas"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Había, naufragado en Yucatán, y los mayas lo hicieron esclavo.",
+      "pantalla": {
+        "texto": "Había naufragado en Yucatán, y los mayas lo hicieron esclavo.",
+        "rotulos": [
+          "Había naufragado",
+          "en Yucatán,",
+          "y los mayas",
+          "lo hicieron esclavo"
+        ],
+        "destacar": [
+          "lo hicieron esclavo"
+        ]
+      },
+      "figura": "barca-rota"
+    },
+    {
+      "tipo": "texto",
+      "voz": "En 1519, su compañero Aguilar fue a buscarlo. Él respondió:",
+      "pantalla": {
+        "texto": "En 1519, su compañero Aguilar fue a buscarlo. Él respondió:",
+        "rotulos": [
+          "En 1519,",
+          "su compañero Aguilar",
+          "fue a buscarlo.",
+          "Él respondió:"
+        ],
+        "destacar": [
+          "En 1519,"
+        ]
+      },
+      "figura": "aguilar-carta"
+    },
+    {
+      "tipo": "cita",
+      "voz": "Yo soy casado, tengo tres hijos, y tienen, me por cacique y capitán cuando hay guerras.",
+      "pantalla": {
+        "texto": "Yo soy casado, tengo tres hijos, y tiénenme por cacique y capitán cuando hay guerras.",
+        "destacar": [
+          "casado",
+          "hijos",
+          "capitán"
+        ]
+      }
+    },
+    {
+      "tipo": "texto",
+      "voz": "Tenía la cara labrada y las orejas horadadas. ¿Qué dirían al verlo?",
+      "pantalla": {
+        "texto": "Tenía la cara labrada y las orejas horadadas. ¿Qué dirían al verlo?",
+        "rotulos": [
+          "Tenía la cara labrada",
+          "y las orejas horadadas.",
+          "¿Qué dirían",
+          "al verlo?"
+        ],
+        "destacar": [
+          "¿Qué dirían"
+        ]
+      },
+      "figura": "guerrero-espaldas"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Solo pidió unas cuentas verdes para sus hijos. Les diría que venían de su tierra.",
+      "pantalla": {
+        "texto": "Solo pidió unas cuentas verdes para sus hijos. Les diría que venían de su tierra.",
+        "rotulos": [
+          "Solo pidió",
+          "unas cuentas verdes",
+          "para sus hijos.",
+          "Les diría que venían",
+          "de su tierra"
+        ],
+        "destacar": [
+          "unas cuentas verdes"
+        ]
+      },
+      "figura": "mano-cuentas"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Aguilar se fue sin él.",
+      "pantalla": {
+        "texto": "Aguilar se fue sin él.",
+        "rotulos": [
+          "Aguilar se fue",
+          "sin él"
+        ],
+        "destacar": [
+          "sin él"
+        ]
+      },
+      "figura": "familia-maya"
+    },
+    {
+      "tipo": "texto",
+      "voz": "En 1536, una carta cuenta un combate en Honduras. Entre los indios murió un español.",
+      "pantalla": {
+        "texto": "En 1536, una carta cuenta un combate en Honduras. Entre los indios murió un español.",
+        "rotulos": [
+          "En 1536,",
+          "una carta cuenta",
+          "un combate en Honduras.",
+          "Entre los indios",
+          "murió un español"
+        ],
+        "destacar": [
+          "murió un español"
+        ]
+      },
+      "figura": "carta-arcabuz"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Llegó con cincuenta canoas, a luchar contra los españoles.",
+      "pantalla": {
+        "texto": "Llegó con cincuenta canoas, a luchar contra los españoles.",
+        "rotulos": [
+          "Llegó con",
+          "cincuenta canoas,",
+          "a luchar",
+          "contra los españoles"
+        ],
+        "destacar": [
+          "cincuenta canoas,"
+        ]
+      },
+      "figura": "canoas-mayas"
+    },
+    {
+      "tipo": "texto",
+      "voz": "La carta lo llama Gonzalo Aroca. Los historiadores creen que era Guerrero.",
+      "pantalla": {
+        "texto": "La carta lo llama Gonzalo Aroca. Los historiadores creen que era Guerrero.",
+        "rotulos": [
+          "La carta lo llama",
+          "Gonzalo Aroca.",
+          "Los historiadores creen",
+          "que era Guerrero"
+        ],
+        "destacar": [
+          "que era Guerrero"
+        ]
+      },
+      "figura": "carta-arcabuz"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Su respuesta la escribió otro, décadas después. Quizá no la dijo así. Pero nunca volvió.",
+      "pantalla": {
+        "texto": "Su respuesta la escribió otro, décadas después. Quizá no la dijo así. Pero nunca volvió.",
+        "rotulos": [
+          "Su respuesta",
+          "la escribió otro,",
+          "décadas después.",
+          "Quizá no la dijo así.",
+          "Pero nunca volvió"
+        ],
+        "destacar": [
+          "Pero nunca volvió"
+        ]
+      },
+      "figura": "guerrero-espaldas",
+      "tono": "sobrio"
+    },
+    {
+      "tipo": "pregunta",
+      "voz": "¿Tú habrías vuelto?",
+      "pantalla": {
+        "texto": "¿Tú habrías vuelto?"
+      }
+    }
+  ]
+}

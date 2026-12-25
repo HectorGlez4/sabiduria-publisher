@@ -1,4 +1,14 @@
 {
+  "Aguilar": {
+    "aprobado_por": "Hector Gonzalez",
+    "dicho": "Aguilar",
+    "fecha": "2026-12-25"
+  },
+  "Aroca": {
+    "aprobado_por": "Hector Gonzalez",
+    "dicho": "Aroca",
+    "fecha": "2026-12-25"
+  },
   "Aurelio": {
     "aprobado_por": "Hector Gonzalez",
     "dicho": "Aurelio",
@@ -8,6 +18,11 @@
     "aprobado_por": "Hector Gonzalez",
     "dicho": "Belén",
     "fecha": "2026-12-24"
+  },
+  "Cortés": {
+    "aprobado_por": "Hector Gonzalez",
+    "dicho": "Cortés",
+    "fecha": "2026-12-25"
   },
   "Filipinas": {
     "aprobado_por": "Hector Gonzalez",
@@ -23,6 +38,21 @@
     "aprobado_por": "Hector Gonzalez",
     "dicho": "Frídrij",
     "fecha": "2026-11-21"
+  },
+  "Gonzalo": {
+    "aprobado_por": "Hector Gonzalez",
+    "dicho": "Gonzalo",
+    "fecha": "2026-12-25"
+  },
+  "Guerrero": {
+    "aprobado_por": "Hector Gonzalez",
+    "dicho": "Guerrero",
+    "fecha": "2026-12-25"
+  },
+  "Honduras": {
+    "aprobado_por": "Hector Gonzalez",
+    "dicho": "Honduras",
+    "fecha": "2026-12-25"
   },
   "Jesús": {
     "aprobado_por": "Hector Gonzalez",
@@ -53,5 +83,10 @@
     "aprobado_por": "Hector Gonzalez",
     "dicho": "Víktor",
     "fecha": "2026-11-21"
+  },
+  "Yucatán": {
+    "aprobado_por": "Hector Gonzalez",
+    "dicho": "Yucatán",
+    "fecha": "2026-12-25"
   }
 }

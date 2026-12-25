@@ -580,6 +580,13 @@ def seccion_chequeos() -> None:
     check(nc.comparar(belicosa, "son la gente mas velicosa que hay") is None, "b y v suenan igual")
     m = nc.comparar(belicosa, "son la gente mas bellicosa que hay") or ""
     check("dijo «…gente mas bellicosa que hay…»" in m, "otra letra sigue fallando, y el mensaje señala la palabra")
+    labrada = ["Las orejas horadadas de un cacique de noche."]
+    check(nc.comparar(labrada, "las orejas oradadas de un casique de noche") is None,
+          "la h muda y la c de «cacique» suenan igual que sin h y con s")
+    check(nc.comparar(labrada, "las orejas oradadas de un casique de noce") is not None, "la h de «ch» sí cuenta")
+    check(nc.comparar(labrada, "las orejas horadadas de un casisue de noche") is not None, "la c ante u no es una s")
+    m = nc.comparar(labrada, "las orejas oradadas de un cacique de coche") or ""
+    check("«…cacique de noche…»" in m, "con una h muda antes, el mensaje sigue señalando la palabra correcta")
 
     nombre = ["La escribió Friedrich Nietzsche en 1888."]
     dicho = "la escribio friedrich niche en mil ochocientos ochenta y ocho"
@@ -865,7 +872,7 @@ def seccion_construir() -> None:
             return nr.Herramientas(sintetizar=sintetizar, mezclar=mezclar, transcribir=transcribir,
                                    chequeo=lambda proyecto: [], render=render, fotogramas=fotogramas,
                                    audio_ok=lambda mp4, fin: list(self.problemas_audio),
-                                   recortar_audio=lambda mp4, hasta, destino: mp4)
+                                   recortar_audio=lambda mp4, hasta, destino, desde=0: mp4)
 
     # 1. nombres sin aprobar: se para antes de sintetizar
     with tempfile.TemporaryDirectory() as d:
@@ -1781,6 +1788,16 @@ def seccion_pagina_collage() -> None:
     js = animaciones(_collage([portada, suelto, cita, pregunta]))[0]
     check('quita("#b0sueltas"' in js, "un texto que sigue a esa portada quita antes sus papeles: no se pisan")
 
+    # ── el rótulo que sale se retira cuando la hoja siguiente ya lo tapa, a mitad de su subida ──
+    seguido = copy.deepcopy(suelto)
+    seguido["pantalla"]["rotulos"] = seguido["pantalla"].get("rotulos") or [seguido["pantalla"]["texto"]]
+    partes = animaciones(_collage([seguido, cita, pregunta]))
+    sube = re.search(r'"#b1", \{y:\d+\}, \{y:0\}, ([\d.]+), "[^"]+", ([\d.]+)', partes[1])
+    fuera = [float(t) for t in re.findall(r'quita\("#b0e0f\d+", ([\d.]+)\)', partes[0])]
+    mitad = float(sube[2]) + float(sube[1]) / 2 if sube else -1
+    check(bool(fuera) and abs(fuera[-1] - mitad) < .002,
+          f"el último rótulo se quita a mitad de la subida siguiente ({fuera}, {mitad})")
+
     # ── repaso: negación, etiquetas del retrato y alturas medidas ──
     def sitio(pagina: str, id_: str) -> tuple[float, float]:
         """Arriba y abajo del papel `id_`."""
@@ -2151,6 +2168,7 @@ def seccion_construir_collage() -> None:
     class Falsas:
         def __init__(self, g: dict = guion, mal_oidas: tuple = ()):
             self.escenas, self.mal_oidas = g["escenas"], mal_oidas
+            self.oidos: dict = {}
             self.sintetizadas, self.orden, self.duraciones = [], [], []
             self.segundos = self.inicios = self.efectos = self.recorte = self.medido = None
 
@@ -2172,7 +2190,7 @@ def seccion_construir_collage() -> None:
                 audio = Path(audio)
                 if audio.parent.name != "voces":
                     self.orden.append("transcribir")
-                    return {"texto": " ".join(e["voz"] for e in self.escenas), "palabras": []}
+                    return {"texto": self.oidos.get(audio.name, " ".join(e["voz"] for e in self.escenas)), "palabras": []}
                 k = int(audio.stem) - 1
                 self.orden.append(f"frase {k + 1}")
                 texto = "zzz" if k in self.mal_oidas else self.escenas[k]["voz"]
@@ -2196,9 +2214,10 @@ def seccion_construir_collage() -> None:
                 self.medido = (Path(mp4).name, Path(mp4).read_bytes())
                 return []
 
-            def recortar_audio(mp4, hasta, destino):
+            def recortar_audio(mp4, hasta, destino, desde=0):
                 self.orden.append("recortar")
                 self.recorte = (Path(mp4).read_bytes(), hasta)
+                self.desde = desde
                 Path(destino).write_bytes(b"recorte")
                 return Path(destino)
 
@@ -2306,6 +2325,20 @@ def seccion_construir_collage() -> None:
     check(inf["ok"] is False and inf["fase"] == "comprimir" and "audio" not in f.orden and inf["mp4"] is None
           and inf["sha256_mp4"] is None, f"comprimir falla: fase «comprimir», sin mp4 en el informe ({inf['fase']})")
     f = Falsas()
+    # Whisper se come a veces la última frase, corta y tras una pausa: se vuelve a oír solo ese tramo
+    voces = [e["voz"] for e in guion["escenas"]]
+    f2 = Falsas()
+    f2.oidos = {"ida.wav": " ".join(voces[:-1]), "cola.wav": voces[-1]}
+    inf, _ = correr(f2)
+    check(inf["ok"] is True and 0 < f2.desde < f2.recorte[1], f"la última frase, oída aparte, vale ({inf['problemas']})")
+    f2 = Falsas()
+    f2.oidos = {"ida.wav": " ".join(voces[:-1]), "cola.wav": "otra cosa"}
+    inf, _ = correr(f2)
+    check(inf["fase"] == "ida_y_vuelta", "si tampoco se oye aparte, falla")
+    f2 = Falsas()
+    f2.oidos = {"ida.wav": " ".join(voces[1:-1]), "cola.wav": voces[-1]}
+    inf, _ = correr(f2)
+    check(inf["fase"] == "ida_y_vuelta", "la cola no perdona una frase perdida antes")
     inf, _ = correr(f, herramientas=f.herramientas(recortar_audio=rota("ffmpeg (recortar)")))
     check(inf["ok"] is False and inf["fase"] == "ida_y_vuelta" and "transcribir" not in f.orden,
           f"recortar falla: fase «ida_y_vuelta», nada transcrito del mp4 ({inf['fase']})")
@@ -2392,6 +2425,9 @@ def seccion_construir_collage() -> None:
         check(corto == d / "r.wav" and abs(float(datos["format"]["duration"]) - 1.3) <= 0.1
               and [s["codec_type"] for s in datos["streams"]] == ["audio"],
               f"recortar_audio: solo el audio, hasta donde se pide ({datos['format']['duration']})")
+        cola = nc.recortar_audio(origen, 1.3, d / "r3.wav", desde=0.5)
+        dura = float(sonda(cola, "format=duration")["format"]["duration"])
+        check(abs(dura - 0.8) <= 0.1, f"recortar_audio: desde donde se pide ({dura})")
         try:
             nc.recortar_audio(origen, 2.6, d / "r2.wav")
             check(False, "recortar_audio: un audio que no llega al corte es un error")

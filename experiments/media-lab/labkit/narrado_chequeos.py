@@ -103,8 +103,9 @@ def _tokens(texto: str) -> list[str]:
 
 
 def _suena(palabra: str) -> str:
-    """La b y la v suenan igual en español: el reconocedor escribe «velicosa» por «belicosa»."""
-    return palabra.replace("v", "b")
+    """Letras que suenan igual y el reconocedor confunde: b y v («velicosa»), la h muda, no la de «ch»
+    («oradadas»), y, con seseo, la c ante e o i como s («casique»)."""
+    return re.sub(r"c(?=[ei])", "s", re.sub(r"(?<!c)h", "", palabra.replace("v", "b")))
 
 
 def _contexto(palabras: list[str], desde: int, hasta: int, margen: int = 2) -> str:
@@ -129,7 +130,7 @@ def comparar(guion_voz: list[str], transcrito: str, nombres: list[str] | dict | 
 
     Se normalizan los dos lados: cifras a palabras (`numero_en_palabras`), minúsculas, sin tildes y sin
     nada que no sea letra, de modo que la división de palabras («por qué»/«porqué»), la puntuación y las
-    cifras no cuentan; tampoco b por v, que suenan igual. Todo lo demás debe coincidir exacto.
+    cifras no cuentan; tampoco las letras que suenan igual (`_suena`). Todo lo demás debe coincidir exacto.
 
     `nombres` son nombres propios del guion que un reconocedor puede escribir distinto («Nietzsche»
     como «Niche», «Frankl» como «Franco»): una lista, o `{escrito: [formas aceptadas, p. ej. el dicho]}`.
@@ -165,7 +166,7 @@ def comparar(guion_voz: list[str], transcrito: str, nombres: list[str] | dict | 
             i += 1
             pos_guion += 1
             continue
-        objetivo = _suena("".join(palabras))
+        objetivo = "".join(_suena(p) for p in palabras)
         acumulado, j, inicios = "", i, []
         while len(acumulado) < len(objetivo) and j < len(dicho):
             inicios.append(len(acumulado))
@@ -177,10 +178,10 @@ def comparar(guion_voz: list[str], transcrito: str, nombres: list[str] | dict | 
                 k += 1
             offset = 0
             for n, p in enumerate(palabras):  # palabra del guion donde empieza la divergencia
-                if k < offset + len(p):
+                if k < offset + len(_suena(p)):
                     idx = n
                     break
-                offset += len(p)
+                offset += len(_suena(p))
             else:
                 idx = len(palabras) - 1
             tok = max((t for t, ini in enumerate(inicios) if ini <= k), default=0)
@@ -267,18 +268,18 @@ def comprimir(mp4: Path, destino: Path, total: float, max_mb: float = 30.0) -> P
     return destino
 
 
-def recortar_audio(mp4: Path, hasta: float, destino: Path) -> Path:
-    """El audio de `mp4` desde el principio hasta el segundo `hasta`, en WAV. Si el audio no llega hasta ahí,
+def recortar_audio(mp4: Path, hasta: float, destino: Path, desde: float = 0) -> Path:
+    """El audio de `mp4` entre los segundos `desde` y `hasta`, en WAV. Si el audio no llega hasta ahí,
     ChequeoFallido: faltaría voz."""
     herramienta = "ffmpeg (recortar)"
     destino = Path(destino)
-    r = _correr([_requiere("ffmpeg"), "-y", "-loglevel", "error", "-i", str(mp4), "-vn", "-t", f"{hasta:.3f}",
+    r = _correr([_requiere("ffmpeg"), "-y", "-loglevel", "error", "-i", str(mp4), "-vn", "-ss", f"{desde:.3f}", "-to", f"{hasta:.3f}",
                  "-c:a", "pcm_s16le", str(destino)], herramienta, LIMITE_HERRAMIENTA)
     if r.returncode != 0 or not destino.exists():
         raise ChequeoFallido(herramienta, f"código {r.returncode}: {r.stderr.strip()[-300:]}")
     dura = _duracion(destino)
-    if dura < hasta - 0.05:
-        raise ChequeoFallido(herramienta, f"el audio de {Path(mp4).name} acaba en {dura:.2f} s, antes del "
+    if desde + dura < hasta - 0.05:
+        raise ChequeoFallido(herramienta, f"el audio de {Path(mp4).name} acaba en {desde + dura:.2f} s, antes del "
                                           f"corte en {hasta:.2f} s: la voz quedaría cortada")
     return destino
 

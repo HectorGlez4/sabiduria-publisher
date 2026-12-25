@@ -1,0 +1,88 @@
+{
+  "id": "2026-12-25-gonzalo-guerrero",
+  "pillar": "curiosidad",
+  "core": {
+    "subject": "Gonzalo Guerrero, el náufrago español que no quiso ser rescatado",
+    "hook": "Cortés mandó rescatar a dos españoles. Uno dijo que no.\n\nGonzalo Guerrero había naufragado en Yucatán y tenía mujer y tres hijos mayas. Solo pidió unas cuentas verdes para ellos.\n\nEn 1536, una carta contó que un español había muerto en Honduras, luchando junto a los indios. Los historiadores creen que era él.\n\n«Yo soy casado, tengo tres hijos, y tiénenme por cacique y capitán cuando hay guerras.» Según Bernal Díaz del Castillo.",
+    "body": [
+      "Hernán Cortés mandó rescatar a dos españoles, y uno dijo que no. Se llamaba Gonzalo Guerrero. ¿Por qué no quiso volver? Había naufragado en Yucatán, y los mayas lo hicieron esclavo. En 1519, su compañero Aguilar fue a buscarlo. Él respondió:",
+      "Tenía la cara labrada y las orejas horadadas. ¿Qué dirían al verlo? Solo pidió unas cuentas verdes para sus hijos: les diría que venían de su tierra. Aguilar se fue sin él.",
+      "En 1536, una carta cuenta un combate en Honduras. Entre los indios murió un español, que llegó con cincuenta canoas, a luchar contra los españoles. La carta lo llama Gonzalo Aroca. Los historiadores creen que era Guerrero.",
+      "Su respuesta la escribió otro, décadas después. Quizá no la dijo así. Pero nunca volvió."
+    ],
+    "question": "¿Tú habrías vuelto?",
+    "quote": {
+      "text": "Yo soy casado, tengo tres hijos, y tiénenme por cacique y capitán cuando hay guerras.",
+      "author": "Gonzalo Guerrero",
+      "work": "Según Bernal Díaz del Castillo, Historia verdadera, cap. XXVII",
+      "attribution_verified": true
+    }
+  },
+  "sources": [
+    {
+      "claim": "La respuesta de Guerrero, la cara labrada, las orejas horadadas, las cuentas verdes y la carta de Cortés a los dos náufragos (ortografía modernizada; se omite «Hermano Aguilar» al principio)",
+      "source": "Bernal Díaz del Castillo, Verdadera historia, cap. XXVII, Project Gutenberg",
+      "url": "https://www.gutenberg.org/ebooks/64945"
+    },
+    {
+      "claim": "Los caciques se repartieron a los náufragos como esclavos (relato de Aguilar)",
+      "source": "Bernal Díaz del Castillo, cap. XXIX, Project Gutenberg",
+      "url": "https://www.gutenberg.org/ebooks/64945"
+    },
+    {
+      "claim": "Carta de Cereceda, 1536: murió de un arcabuzazo «un cristiano español» llamado Gonzalo Aroca, llegado con cincuenta canoas. Leída en transcripción de AGI Guatemala 39, R. 2, N. 6; no en el original",
+      "source": "Wikipedia, Gonzalo Guerrero (nota con la transcripción de R. N. Sheptak)",
+      "url": "https://es.wikipedia.org/wiki/Gonzalo_Guerrero"
+    },
+    {
+      "claim": "Chamberlain y otros historiadores identifican a Gonzalo Aroca con Guerrero",
+      "source": "Wikipedia en inglés, Gonzalo Guerrero",
+      "url": "https://en.wikipedia.org/wiki/Gonzalo_Guerrero"
+    }
+  ],
+  "do_not_use": [
+    "El nombre de Zazil Há como dato: Bernal Díaz no lo da",
+    "La escena del caimán: sin fuente"
+  ],
+  "slot": "tarde",
+  "card": {
+    "renderer": "text_card",
+    "variant": "cream"
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": [
+      "#Historia",
+      "#Mayas",
+      "#Yucatán"
+    ],
+    "extended": []
+  },
+  "status": "published",
+  "results": {
+    "instagram_reel_movil": {
+      "shared_at": "2026-12-25T21:53:51+00:00",
+      "nota": "Compartido desde el móvil; `verificar` lo dio por verificado (4192 → 4193); con «Contenu IA». Ver narrados/registro.jsonl"
+    },
+    "threads_web": {
+      "shared_at": "2026-12-25T21:58:35+00:00",
+      "url": "https://www.threads.com/@sabiduriabolsillo/post/DhYy5rMAIIf",
+      "nota": "Publicado desde Chrome con una copia de 9 MB; hora aproximada; visto en el perfil con «AI content»"
+    },
+    "facebook_reel_movil": {
+      "shared_at": "2026-12-25T21:59:08+00:00",
+      "url": "https://www.facebook.com/reel/4563819040546444",
+      "nota": "Compartido desde el menú del Reel en Instagram; visto en la Página con «Contenido de IA»"
+    },
+    "tiktok_movil": {
+      "shared_at": "2026-12-25T22:01:33+00:00",
+      "nota": "Publicado desde el móvil en @sabiduriabolsillo; visto en el perfil con el aviso de contenido generado por IA"
+    },
+    "linkedin_web": {
+      "shared_at": "2026-12-25T22:02:10+00:00",
+      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7542349008392871937",
+      "nota": "Publicado desde Chrome como la Página, con una copia de 9 MB; hora aproximada; visto en la Página; sin subtítulos automáticos; el texto acaba con «Voz e imágenes creadas con IA.»"
+    }
+  },
+  "nota": "Pieza solo de reel narrado (publicada a mano). Sin publish_at a propósito, como la de Navidad: así ritmo.py no la reemite. El pie publicado, aprobado por el usuario, no llevaba la pregunta."
+}
