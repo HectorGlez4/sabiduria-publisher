@@ -270,6 +270,8 @@ La forma `git commit -m "…" -- <registro>` comitea solo esa ruta: si `git stat
 
 - Otra cuenta activa en Instagram: se detiene (salida 4, `CuentaAjena`); no cambia de cuenta.
 - Teléfono bloqueado: se detiene; nunca lo despierta ni lo desbloquea.
+- Tras compartir, Instagram deja el Reel en bucle y la pantalla no se puede leer: `verificar` abre entonces el perfil
+  por su enlace, sin cerrar la app (medido el 25 dic 2026).
 - El plazo de verificación es de 3 minutos: si en ese tiempo no hay +1 publicación y el pie correcto, `verificar`
   devuelve «incierto» (salida 3) y conserva el vídeo. Pasados 6 minutos en total (límite duro, también a mitad de una
   lectura) acaba «incierto» con «tiempo máximo de verificación agotado».

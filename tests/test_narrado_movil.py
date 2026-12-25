@@ -1849,6 +1849,8 @@ class VerificarSimulado(TelefonoSimulado):
         self.dormido = 0.0
         self.aperturas = 0  # toques en la baldosa que abren el visor
         self.publicaciones: tuple[str, ...] | None = None  # si no es None, los volcados reales de «Publications»
+        self.enlaces = 0  # veces que se abrió el perfil por su enlace
+        self.foco = f"{IG}/.activity.MainTabActivity"
         self.vista = 0  # cuál de ellos: 0 recién abierto, 1 bajado con la leyenda cortada, 2 desplegada
         TODOS_VERIFICAR.append(self)
 
@@ -1869,6 +1871,10 @@ class VerificarSimulado(TelefonoSimulado):
             if self.publicaciones is not None:
                 return self.publicaciones[self.vista]
             return xml_reel_abierto(self.pie_reel)
+        if self.donde == "bucle":  # lo que queda tras compartir: el Reel propio en marcha, a pantalla completa
+            raise telefono.TelefonoError("uiautomator dump: sin respuesta en 5 s (Reel en bucle, simulado)")
+        if self.donde == "ajena_vista":  # el enlace, con otra cuenta activa: el perfil de la marca visto desde fuera
+            return perfil_con(self.recuento, self.baldosa).replace("Modifier le profil", "Suivi(e)")
         if self.donde == "detalles":
             return fixture("05-detalles.xml")
         if self.donde == "editor":
@@ -1915,6 +1921,13 @@ class VerificarSimulado(TelefonoSimulado):
         if codigo == 4 and self.donde in self.ATRAS:
             self.donde = self.ATRAS[self.donde]
 
+    def focos(self, timeout: int = 15) -> list[str]:
+        return [self.foco]
+
+    def abrir_por_enlace(self) -> None:
+        self.enlaces += 1
+        self.donde = "ajena_vista" if self.ajena else "perfil"
+
     def dormir(self, segundos: float) -> None:
         self.dormido += segundos
         self.reloj += segundos
@@ -1956,6 +1969,7 @@ def correr_verificar(sim: VerificarSimulado, raiz: pathlib.Path, ev: pathlib.Pat
     from labkit import narrado, narrado_movil as nm, reloj
     escrituras: list[tuple] = []
     original_guardar, original_cuenta = narrado.guardar_estado_movil, nm.exigir_cuenta
+    original_enlace = nm._abrir_perfil_por_enlace
 
     def guardar(pieza_id, estado, raiz_=None):
         escrituras.append((estado.get("paso"), leer_registro(raiz)))
@@ -1968,10 +1982,12 @@ def correr_verificar(sim: VerificarSimulado, raiz: pathlib.Path, ev: pathlib.Pat
     def exigir_cuenta_prohibida(cuenta):
         raise AssertionError("verificar llamó a exigir_cuenta, que puede cerrar Instagram")
     narrado.guardar_estado_movil, nm.exigir_cuenta = guardar, exigir_cuenta_prohibida
+    nm._abrir_perfil_por_enlace = sim.abrir_por_enlace
     try:
         res, err, borrados = correr_con_video(sim, accion, borrar=borrar)
     finally:
         narrado.guardar_estado_movil, nm.exigir_cuenta = original_guardar, original_cuenta
+        nm._abrir_perfil_por_enlace = original_enlace
     return res, err, borrados, escrituras
 
 
@@ -2151,8 +2167,8 @@ def seccion_verificar() -> None:
 
     with tempfile.TemporaryDirectory() as d:
         raiz, sim, res, err, borrados, escrituras = correr(d, pie_reel=pie, reel_volcable=False)
-        check(err is None and res.get("estado") == "incierto" and sim.aperturas == 1
-              and any("no se pudo leer la leyenda del último Reel (1 vez)" in p for p in res.get("problemas", [])),
+        check(err is None and res.get("estado") == "incierto" and sim.aperturas == 2 and sim.enlaces >= 1
+              and any("no se pudo leer la leyenda del último Reel (2 veces)" in p for p in res.get("problemas", [])),
               f"el visor no se deja volcar (Reel en marcha): «incierto», ilegible ({sim.aperturas}, "
               f"{res.get('problemas')})")
         bien_registrado(raiz, escrituras, "incierto", "visor sin volcado")
@@ -2227,6 +2243,30 @@ def seccion_verificar() -> None:
                   and narrado.estado_movil(PIEZA, raiz).get("paso") == "verificado"
                   and ultima(raiz)["estado"] == "verificado",
                   f"borrar_video {que}: el resultado queda registrado y el problema se informa ({res.get('problemas')})")
+
+    with tempfile.TemporaryDirectory() as d:  # 24 y 25 dic: tras compartir, el Reel en bucle no deja volcar
+        raiz, sim, res, err, borrados, escrituras = correr(d, pie_reel=pie, inicial="bucle")
+        check(err is None and res.get("estado") == "verificado" and sim.enlaces == 1,
+              f"Reel en bucle tras compartir: va al perfil por el enlace, una vez, y verifica ({res}, {sim.enlaces})")
+        check(sim.orden == [], f"y no cierra Instagram: la subida puede seguir ({sim.orden})")
+
+    with tempfile.TemporaryDirectory() as d:
+        raiz, sim, res, err, borrados, escrituras = correr(d, pie_reel=pie)
+        check(res.get("estado") == "verificado" and sim.enlaces == 0, "si la pantalla se lee, no usa el enlace")
+
+    with tempfile.TemporaryDirectory() as d:
+        raiz, sim, res, err, borrados, escrituras = correr(d, pie_reel=pie, inicial="bucle", ajena=True)
+        check(type(err).__name__ == "CuentaAjena" and sim.toques == [] and len(leer_registro(raiz)) == 1,
+              f"por el enlace, con otra cuenta activa: CuentaAjena, sin toques ni registro ({err!r}, {sim.toques})")
+
+    for foco in (f"{IG}/com.instagram.creation.activity.MediaCaptureActivity", "com.otra.app/.Main"):
+        with tempfile.TemporaryDirectory() as d:
+            raiz, ev = preparado_compartido(d), pathlib.Path(d) / "ev"
+            sim = VerificarSimulado(pie_reel=pie, inicial="bucle")
+            sim.foco = foco
+            res, err, borrados, escrituras = correr_verificar(sim, raiz, ev)
+            check(err is None and res.get("estado") == "incierto" and sim.enlaces == 0 and borrados == [],
+                  f"sin poder leer y con el foco en {foco.split('.')[-1]}: no abre el enlace, «incierto» ({res}, {err!r})")
 
     print("\n17b. verificar: confirmación, vídeo conservado, recuperación, emergentes, clave de baldosa, limpiar")
     with tempfile.TemporaryDirectory() as d:

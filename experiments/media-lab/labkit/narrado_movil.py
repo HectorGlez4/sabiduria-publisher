@@ -19,6 +19,7 @@ import hashlib
 import json
 import math
 import re
+import shlex
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -27,6 +28,7 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 from labkit import instagram_pantallas as ip
 from labkit import narrado, narrado_pie, pantalla, pasos, reloj, telefono, textos
 from labkit import sitio_instagram as si
+from labkit.instagram_feed import ACTIVIDAD_CREACION
 from labkit.pantalla import PantallaInesperada
 
 IG = textos.PAQUETES["instagram"]
@@ -1373,15 +1375,43 @@ def _vistazo(xml: str) -> str:
     return xml
 
 
+def _abrir_perfil_por_enlace() -> None:
+    enlace = shlex.quote(f"instagram://user?username={CUENTA}")
+    telefono.shell(f"am start -a android.intent.action.VIEW -d {enlace} -p {IG}")
+
+
+def _perfil_desde_pantalla_ilegible(sin_volcado: pasos.SinVolcado) -> str:
+    """Tras compartir queda el Reel propio en bucle a pantalla completa, y uiautomator nunca lo vuelca (25 dic 2026:
+    3 de 3). El enlace del perfil lo quita de delante sin cerrar Instagram (mismo proceso, medido ese día), así que la
+    subida sigue; es lo que hace `sitio_instagram.verificar`. Solo con Instagram delante y fuera del flujo de creación:
+    si no, sale el `sin_volcado` original. Con otra cuenta activa, `si.CuentaAjena`."""
+    focos = telefono.focos()
+    if not focos or not all(f.startswith(f"{IG}/") for f in focos) or any(ACTIVIDAD_CREACION in f for f in focos):
+        raise pasos.SinVolcado(f"{sin_volcado}; no se abre el perfil por su enlace con el foco en {focos}") from sin_volcado
+    pasos.exigir_listo()
+    _abrir_perfil_por_enlace()
+    reloj.dormir(2)
+    xml = pasos.esperar_que(lambda x: si.perfil_propio(_vistazo(x), CUENTA) is not None or subiendo(x)
+                            or cuenta_activa_en_perfil(x) is not None, f"el perfil de {CUENTA} por su enlace")
+    if si.perfil_propio(xml, CUENTA) is False:
+        raise si.CuentaAjena(f"Instagram enseña el perfil de {CUENTA} desde otra cuenta: no se ha hecho nada más (ni se "
+                             "cambia de cuenta ni se cierra la app); que lo mire una persona")
+    return xml
+
+
 def _ir_al_perfil(ev: Path) -> str:
     """Volcado fresco del perfil de la marca, llegando SOLO con toques de navegación: nunca `exigir_cuenta` (su
     recuperación cierra Instagram, y la subida de lo que se verifica corre en segundo plano dentro de la app), nunca
-    lanzar ni reiniciar la app, nunca cambiar de cuenta. Si la barra «Partage sur…» está delante, devuelve ese volcado
+    cerrar ni reiniciar la app, nunca cambiar de cuenta. Si la pantalla no se deja leer, el enlace del perfil
+    (`_perfil_desde_pantalla_ilegible`). Si la barra «Partage sur…» está delante, devuelve ese volcado
     (ahí no se lee nada). Si la hoja del orden está abierta, «Les plus récents». Si hay barra de abajo, la pestaña
     `profile_tab` (`pasos.tocar`); si no, `pasos.atras` (solo con Instagram delante) hasta MAX_ATRAS_VERIFICAR veces.
     El perfil propio de OTRA cuenta: `si.CuentaAjena`, sin tocar nada más."""
     pasos.exigir_listo()
-    xml = _vistazo(pasos.volcado_fresco())
+    try:
+        xml = _vistazo(pasos.volcado_fresco())
+    except pasos.SinVolcado as e:
+        xml = _perfil_desde_pantalla_ilegible(e)
     atras_usados = 0
     for _ in range(2 * MAX_ATRAS_VERIFICAR + 4):
         if subiendo(xml):
@@ -1631,7 +1661,7 @@ def verificar(pieza_id: str, ev: Path, raiz: Path | None = None) -> dict:
     con `publicaciones_antes` y `nombre_remoto`, y el pie se recalcula, todo antes de tocar el teléfono. Luego:
     a. `pasos.exigir_listo()` (no listo: la excepción sale tal cual, sin registro y con el estado «compartido»). Al
        perfil de la marca se llega en cada ronda con `_ir_al_perfil`: solo toques de navegación (pestaña del perfil,
-       «atrás»), NUNCA `exigir_cuenta`, que puede cerrar Instagram y cortar la subida en segundo plano. Otra cuenta
+       «atrás») o, si la pantalla no se deja leer, el enlace del perfil, NUNCA `exigir_cuenta`, que puede cerrar Instagram y cortar la subida en segundo plano. Otra cuenta
        en el perfil propio, en cualquier ronda: `si.CuentaAjena` tal cual, sin registro, estado «compartido»;
     b. hasta PLAZO_VERIFICAR_S desde el principio, cada ESPERA_ENTRE_LECTURAS_S: con la barra «Partage sur…» se espera;
        si no, se refresca el perfil y se lee el recuento;
