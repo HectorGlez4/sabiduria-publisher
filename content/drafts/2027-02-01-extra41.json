@@ -1,0 +1,64 @@
+{
+  "id": "2027-02-01-extra41",
+  "slot": "tarde",
+  "pillar": "cita",
+  "core": {
+    "subject": "Li Qingzhao y la barca del Wuling chun",
+    "hook": "Hace nueve siglos, una poeta china calculó el peso de su tristeza en una barca.",
+    "body": [
+      "Li Qingzhao nació en 1084. Con su marido, Zhao Mingcheng, reunió una gran colección de libros y antigüedades. En 1127 la invasión de los yurchen la obligó a huir al sur. Dos años después murió Zhao. La colección se perdió casi entera por el camino.",
+      "Este poema es de sus años en el sur. Está escrito para una melodía ya existente, «Wuling chun», «Primavera en Wuling». El viento ha cesado y las flores han caído. Es tarde y ella no tiene ganas de peinarse. Las cosas siguen ahí, dice; las personas, no.",
+      "Entonces oye que en Shuangxi, los Arroyos Gemelos, la primavera aún es hermosa. Piensa en salir a remar. Y se detiene en una duda: las barcas de allí son pequeñas, finas como un saltamontes.",
+      "El poema termina en esa duda. No cuenta si fue."
+    ],
+    "question": "¿Qué paseo hemos dejado para después por no saber dónde poner la pena?",
+    "quote": {
+      "text": "Solo temo que la barca saltamontes de Shuangxi\nno pueda cargar con tanta tristeza.",
+      "author": "Li Qingzhao",
+      "work": "«Wuling chun» (Primavera en Wuling), siglo XII",
+      "attribution_verified": true
+    }
+  },
+  "card": {
+    "renderer": "quote_card",
+    "variant": "gold",
+    "title": "Li Qingzhao",
+    "subtitle": "Wuling chun, siglo XII",
+    "body": "Solo temo que la barca saltamontes de Shuangxi no pueda cargar con tanta tristeza."
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": ["#LiQingzhao", "#Poesia", "#China"],
+    "extended": ["#PoesiaChina", "#Citas", "#DinastiaSong", "#MujeresEscritoras", "#Duelo"]
+  },
+  "sources": [
+    {
+      "claim": "Texto íntegro, con el cierre 只恐雙溪舴艋舟，載不動、許多愁, según Tang Guizhang, Quan Song ci (Zhonghua, 1965); ci compuesto en la madurez, ya en el sur tras la invasión; traducción inglesa: «I only worry that the grasshopper boat on the Twin Creek / will not be able to carry / so much sorrow».",
+      "source": "Global Medieval Sourcebook, Universidad de Stanford, traducción de Qian Jia",
+      "url": "https://sourcebook.stanford.edu/text/li_qingzhao_wind_stops_dust_fragrant/"
+    },
+    {
+      "claim": "Mismo poema con las variantes 又恐 y 聞道; versión inglesa del cierre: la barca «grasshopper», demasiado ligera para «a load of so much sorrow».",
+      "source": "Andrew W. F. Wong, Chinese Poems in English, 2019",
+      "url": "https://chinesepoemsinenglish.blogspot.com/2019/05/li-qingzhao-wuling-chun-spring-in.html"
+    },
+    {
+      "claim": "Recoge los versos 只恐雙溪舴艋舟，載不動、許多愁 entre los famosos de la autora; nacida en 1084; huida al sur en 1127; muerte de Zhao Mingcheng en 1129.",
+      "source": "Wikipedia en chino, 李清照",
+      "url": "https://zh.wikipedia.org/wiki/李清照"
+    },
+    {
+      "claim": "Nacida en 1084; Zhao murió en agosto de 1129; la colección quedó en Qingzhou, arruinada en 1127, y ella perdió casi todo el resto en el camino.",
+      "source": "Wikipedia en inglés, Li Qingzhao",
+      "url": "https://en.wikipedia.org/wiki/Li_Qingzhao"
+    }
+  ],
+  "do_not_use": [
+    "Que el poema se escribiera en 1135 en Jinhua: es la datación habitual, pero ninguna página abierta la confirma. Solo se dice que es de sus años en el sur.",
+    "Su segundo matrimonio de 1132 como hecho cerrado: varios eruditos de la época Qing dudaron de la carta que lo sostiene.",
+    "El año de su muerte: circulan 1151, 1155 y 1156. Se deja fuera.",
+    "Atribuir la versión en español a una edición publicada: es traducción propia, cotejada con el chino y con dos versiones inglesas.",
+    "Citar la edición de Ronald Egan (De Gruyter, 2019) como leída: no se pudo abrir."
+  ],
+  "status": "draft"
+}

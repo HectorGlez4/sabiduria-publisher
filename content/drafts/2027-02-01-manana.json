@@ -1,0 +1,63 @@
+{
+  "id": "2027-02-01-manana",
+  "slot": "manana",
+  "pillar": "figura",
+  "core": {
+    "subject": "Wilson Bentley y la fotografía de la nieve (1885)",
+    "hook": "Un granjero de Vermont dedicó más de cuarenta inviernos a retratar cristales de nieve, uno por uno.",
+    "body": [
+      "Wilson Bentley nació en 1865 en Jericho, Vermont. A los quince años su madre le regaló un microscopio. El 15 de enero de 1885, semanas antes de cumplir veinte, logró fotografiar un cristal de nieve con una cámara de fuelle acoplada al microscopio.",
+      "Trabajaba en el frío y contra el tiempo, antes de que el cristal se perdiera. Siguió haciéndolo el resto de su vida y reunió más de 5000 imágenes.",
+      "Se le recuerda por la idea de que no hay dos copos iguales. El artículo que firmó en 1898 con el profesor George Perkins era más prudente. Decía que no es difícil hallar dos cristales con un contorno casi idéntico, pero que es casi imposible encontrar dos que coincidan en sus figuras interiores.",
+      "El físico Kenneth Libbrecht, de Caltech, distingue algo parecido: los cristales más simples pueden verse iguales; los complejos, casi nunca. Bentley publicó su libro, Snow Crystals, en noviembre de 1931. Murió el 23 de diciembre de ese mismo año."
+    ],
+    "question": "¿Qué cosa pequeña merecería que alguien la mirara durante toda una vida?"
+  },
+  "card": {
+    "renderer": "text_card",
+    "variant": "gold",
+    "title": "Wilson Bentley",
+    "subtitle": "Jericho, Vermont, 1885",
+    "body": "Era granjero. El 15 de enero de 1885 fotografió un cristal de nieve a través de un microscopio. Reunió más de 5000 imágenes. Su libro salió en noviembre de 1931, un mes antes de su muerte."
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": ["#WilsonBentley", "#Nieve", "#Fotografia"],
+    "extended": ["#Historia", "#Ciencia", "#Invierno", "#Microscopio", "#Vermont"]
+  },
+  "sources": [
+    {
+      "claim": "Artículo compilado por Perkins a partir de las notas y fotografías de Bentley: no es difícil hallar dos cristales casi iguales en su contorno, pero «it is almost impossible to find two which correspond exactly in their interior figures».",
+      "source": "W. A. Bentley y G. H. Perkins, «A Study of Snow Crystals», Appletons' Popular Science Monthly, vol. 53, mayo de 1898, p. 75 (Wikisource)",
+      "url": "https://en.wikisource.org/wiki/Popular_Science_Monthly/Volume_53/May_1898/A_Study_of_Snow_Crystals"
+    },
+    {
+      "claim": "Nació en Jericho el 9 de febrero de 1865; el 15 de enero de 1885 fotografió un solo cristal de nieve; más de 5000 cristales fotografiados; Snow Crystals se publicó en noviembre de 1931; murió el 23 de diciembre de 1931 en la granja familiar.",
+      "source": "Jericho Historical Society",
+      "url": "https://jerichohistoricalsociety.org/snowflake-bentley.html"
+    },
+    {
+      "claim": "Primera fotografía el 15 de enero de 1885; cámara de fuelle acoplada a un microscopio compuesto; más de 5000 imágenes en 46 años; era granjero en Jericho; murió de neumonía a los 66 años.",
+      "source": "New York Academy of Sciences, Fred Moreno, 1 de junio de 2005",
+      "url": "https://www.nyas.org/ideas-insights/blog/wilson-bentley-the-man-who-studied-snowflakes/"
+    },
+    {
+      "claim": "Su madre le regaló un microscopio por su decimoquinto cumpleaños; tenía 19 años al hacer la primera foto, el 15 de enero de 1885.",
+      "source": "Farmers' Almanac, «Snowflake Bentley: The Vermont Farmer Who Photographed Snow»",
+      "url": "https://www.farmersalmanac.com/snowflake-bentley"
+    },
+    {
+      "claim": "Los prismas hexagonales simples suelen parecerse; es «extremely unlikely that two complex snowflakes will look exactly alike», por la enorme cantidad de formas posibles de crecimiento.",
+      "source": "Kenneth G. Libbrecht, Caltech, «No Two Alike?»",
+      "url": "https://www.its.caltech.edu/~atomic/snowcrystals/alike/alike.htm"
+    }
+  ],
+  "do_not_use": [
+    "Que el artículo de 1898 diga literalmente «no two snowflakes are alike»: Linda Hall Library lo afirma, pero el texto original no trae esa frase; habla solo de las figuras interiores.",
+    "El número de imágenes de Snow Crystals: 2453, 2500 o unas 2700 según la fuente. Se deja fuera.",
+    "La cifra de 5300 placas: solo la da Linda Hall. Las demás dicen «más de 5000».",
+    "Que muriera por caminar seis millas en una ventisca, como hecho probado: Wikipedia lo pone como posibilidad. Las fuentes coinciden en la neumonía.",
+    "Ventas y precios de sus placas: ninguna página leída los da."
+  ],
+  "status": "draft"
+}

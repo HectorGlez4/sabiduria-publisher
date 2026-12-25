@@ -1,0 +1,63 @@
+{
+  "id": "2027-02-01-noche",
+  "slot": "noche",
+  "pillar": "civilizacion",
+  "core": {
+    "subject": "Amaterasu y la cueva celestial del Kojiki",
+    "hook": "En el mito japonés, el sol se escondió en una cueva y lo hizo salir una carcajada.",
+    "body": [
+      "Lo cuenta el Kojiki, la crónica que Ō no Yasumaro presentó a la corte de Japón en el año 712. Amaterasu, diosa del sol, se asustó de la violencia de su hermano Susanoo. Entró en una cueva de roca y cerró la puerta. El cielo y la tierra quedaron a oscuras.",
+      "Los dioses se reunieron. Hicieron cantar a los gallos, forjaron un espejo y lo colgaron de un árbol con sartas de joyas. Entonces la diosa Uzume volcó una tina, se subió encima y bailó, golpeándola con los pies y medio desnuda. Ochocientas miríadas de dioses rieron a la vez, y el cielo tembló.",
+      "Amaterasu entreabrió la puerta. No entendía que hubiera risas en plena oscuridad. Uzume le respondió que celebraban porque había llegado una deidad más ilustre que ella. Le acercaron el espejo, y lo que vio la hizo asomarse un poco más.",
+      "Un dios escondido junto a la puerta la tomó de la mano y la sacó. Otro tendió una cuerda de paja a su espalda para que no volviera a entrar. Y volvió la luz."
+    ],
+    "question": "¿Quién nos ha sacado alguna vez de la oscuridad haciéndonos reír?"
+  },
+  "card": {
+    "renderer": "text_card",
+    "variant": "gold",
+    "title": "Amaterasu en la cueva",
+    "subtitle": "Kojiki, Japón, año 712",
+    "body": "La diosa del sol se encerró y el mundo quedó a oscuras. Una diosa bailó sobre una tina volcada y todos los dioses rieron. Amaterasu se asomó a ver por qué. Así volvió la luz."
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": ["#Amaterasu", "#Mitologia", "#Japon"],
+    "extended": ["#Kojiki", "#MitologiaJaponesa", "#Uzume", "#Historia", "#Sintoismo"]
+  },
+  "sources": [
+    {
+      "claim": "Relato completo: Amaterasu, aterrada, cierra la puerta de la morada de roca; noche eterna; aves de largo canto; espejo y joyas colgados del árbol; danza de Uzume; «the eight hundred myriad Deities laughed together»; «We rejoice and are glad because there is a Deity more illustrious than Thine Augustness»; el espejo, la mano que la saca y la cuerda de paja.",
+      "source": "Kojiki, sección XVI, traducción de Basil Hall Chamberlain, 1882 (Wikisource)",
+      "url": "https://en.wikisource.org/wiki/Kojiki_(Chamberlain,_1882)/Section_16"
+    },
+    {
+      "claim": "Prefacio de Yasumaro fechado el día 28 de la primera luna del quinto año de Wadō, que el traductor convierte en el 10 de marzo de 712; encargo de la emperatriz Genmei.",
+      "source": "Kojiki, prefacio, traducción de Basil Hall Chamberlain, 1882 (Wikisource)",
+      "url": "https://en.wikisource.org/wiki/Kojiki_(Chamberlain,_1882)/Preface"
+    },
+    {
+      "claim": "Mismo episodio con la tina volcada («overturned bucket»), las ochocientas miríadas de dioses que ríen a la vez, la respuesta de Uzume, Tajikarao que toma la mano de la diosa y la cuerda tendida detrás.",
+      "source": "Universidad de Texas en Austin, adaptado de la traducción de Donald Philippi",
+      "url": "https://laits.utexas.edu/~mr56267/HIST_341K/Asuka_and_Nara_pages/Kojiki-Amaterasu.html"
+    },
+    {
+      "claim": "El Kojiki y el Nihongi relatan la danza de Uzume sobre una tina, con el cuerpo descubierto, y la salida de Amaterasu.",
+      "source": "Encyclopedia of Shinto, Universidad Kokugakuin, entrada Amenouzume",
+      "url": "https://d-museum.kokugakuin.ac.jp/eos/detail/?id=9422"
+    },
+    {
+      "claim": "Gallos de largo canto, espejo en las ramas del árbol, puerta entreabierta, Tajikarao y la cuerda sagrada de Futodama.",
+      "source": "Nippon.com, Tales from Kojiki, 10 de diciembre de 2025",
+      "url": "https://www.nippon.com/en/japan-topics/b11203/the-sun-goddess-amaterasu-and-the-cave-of-heaven.html"
+    }
+  ],
+  "do_not_use": [
+    "Que el mito describa un eclipse solar: es una interpretación que circula, y ninguna de las páginas leídas la sostiene.",
+    "Que el espejo de la cueva sea el que se guarda en Ise: no lo dice el pasaje y no se comprobó en las fuentes abiertas.",
+    "«Ocho millones de dioses» como cifra exacta: el texto dice ochocientas miríadas, una forma de decir todos.",
+    "Que el pasaje diga que Amaterasu tomó su reflejo por otra diosa: Chamberlain solo dice que se asombró y miró. Lo del rival es la lectura habitual.",
+    "Mezclar el Kojiki con el Nihon shoki: difieren en detalles, como el número de dioses (ochenta miríadas en el segundo)."
+  ],
+  "status": "draft"
+}

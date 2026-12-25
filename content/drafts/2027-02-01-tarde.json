@@ -1,0 +1,64 @@
+{
+  "id": "2027-02-01-tarde",
+  "slot": "tarde",
+  "pillar": "cita",
+  "core": {
+    "subject": "Campoamor y la dolora Las dos linternas",
+    "hook": "La frase del cristal con que se mira cierra un poema sobre dos linternas.",
+    "body": [
+      "Ramón de Campoamor, poeta asturiano nacido en 1817, llamó «doloras» a una parte de sus poemas. La primera colección es de 1846. Una de las doloras se titula «Las dos linternas».",
+      "La primera linterna es la de Diógenes, el filósofo griego que buscaba un hombre con una luz en la mano. La segunda es la de quien habla. La de Diógenes es oscura y todo lo vuelve triste. La otra es blanca y todo lo aclara.",
+      "Con la suya, Diógenes no encuentra a nadie que valga: para él, Alejandro es un miserable y Sócrates un loco. Con la otra, cada hombre parece un héroe. El poema pregunta entonces: «¿Cuál mentirá de los dos?».",
+      "No elige. Repite los cuatro versos que se hicieron famosos. También circulan con un cambio, «nada es verdad ni mentira». La edición de 1892, publicada en vida del autor, dice «nada hay verdad»."
+    ],
+    "question": "¿De qué color es el cristal con que miramos a quien nos cae mal?",
+    "quote": {
+      "text": "Y es que en el mundo traidor\nnada hay verdad ni mentira:\ntodo es según el color\ndel cristal con que se mira.",
+      "author": "Ramón de Campoamor",
+      "work": "«Las dos linternas», Doloras, LIX (ed. de 1892)",
+      "attribution_verified": true
+    }
+  },
+  "card": {
+    "renderer": "quote_card",
+    "variant": "gold",
+    "title": "Ramón de Campoamor",
+    "subtitle": "Las dos linternas, Doloras",
+    "body": "Y es que en el mundo traidor nada hay verdad ni mentira: todo es según el color del cristal con que se mira."
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": ["#Campoamor", "#Poesia", "#Citas"],
+    "extended": ["#LiteraturaEspañola", "#Diogenes", "#Doloras", "#SigloXIX", "#Asturias"]
+  },
+  "sources": [
+    {
+      "claim": "Texto de la dolora LIX, dedicada a Gumersindo Laverde Ruiz (p. 183 según el índice): «Y es que en el mundo traidor / Nada hay verdad ni mentira: / Todo es según el color / Del cristal con que se mira», al final de las partes I y III. La linterna de Diógenes es oscura y la otra blanca; Alejandro y Sócrates; pregunta «¿Cuál mentirá de los dos?».",
+      "source": "Doloras y poemas por Ramón de Campoamor, con prólogo de Elías Zerolo, tomo I, décimanona edición, París, Garnier Hermanos, 1892 (texto OCR de Internet Archive)",
+      "url": "https://archive.org/stream/dolorasypoemaspo01camp/dolorasypoemaspo01camp_djvu.txt"
+    },
+    {
+      "claim": "Atribuye los cuatro versos a «Las dos linternas», de Doloras y humoradas, con la variante «nada es verdad ni mentira».",
+      "source": "Wikiquote en español, Ramón de Campoamor",
+      "url": "https://es.wikiquote.org/wiki/Ram%C3%B3n_de_Campoamor"
+    },
+    {
+      "claim": "Navia, 1817 - Madrid, 1901; Doloras, 1846.",
+      "source": "Biografías y Vidas, Ramón de Campoamor",
+      "url": "https://www.biografiasyvidas.com/biografia/c/campoamor.htm"
+    },
+    {
+      "claim": "Nació el 24 de septiembre de 1817 en Piñera, Navia (Asturias), y murió el 11 de febrero de 1901 en Madrid; Doloras, 1846.",
+      "source": "Wikipedia en español, Ramón de Campoamor",
+      "url": "https://es.wikipedia.org/wiki/Ram%C3%B3n_de_Campoamor"
+    }
+  ],
+  "do_not_use": [
+    "Las variantes «en este mundo traidor» y «nada es verdad ni mentira» como texto de Campoamor: la edición de 1892 dice «en el mundo traidor» y «nada hay verdad».",
+    "Que «Las dos linternas» estuviera ya en la primera edición de 1846: no se pudo comprobar. La edición leída es la decimonovena, de 1892.",
+    "Presentarlo como refrán anónimo: es el estribillo de esta dolora.",
+    "Decir que el texto se cotejó en una edición crítica: Cervantes Virtual da 403 y se leyó el OCR de la edición de Garnier.",
+    "La fecha de muerte del 11 de abril de 1901, que da Wikisource: las demás fuentes dicen 11 de febrero."
+  ],
+  "status": "draft"
+}
