@@ -1,0 +1,220 @@
+{
+  "pieza": "2026-12-24-tlaxcaltecas-samurais",
+  "diseno": "collage",
+  "escenas": [
+    {
+      "tipo": "texto",
+      "voz": "Dicen que hubo tlaxcaltecas contra samuráis.",
+      "pantalla": {
+        "texto": "Dicen que hubo tlaxcaltecas contra samuráis."
+      },
+      "figura": "tlaxcalteca-samurai"
+    },
+    {
+      "tipo": "texto",
+      "voz": "La batalla existió. Pero alguien falta en la historia.",
+      "pantalla": {
+        "texto": "La batalla existió. Pero alguien falta en la historia.",
+        "rotulos": [
+          "La batalla existió.",
+          "Pero alguien falta",
+          "en la historia"
+        ],
+        "destacar": [
+          "Pero alguien falta"
+        ]
+      },
+      "figura": "carta-lacrada"
+    },
+    {
+      "tipo": "nombre_ano",
+      "voz": "Fue en Filipinas, en 1582. El gobernador avisó al rey:",
+      "pantalla": {
+        "etiqueta": "Fue en",
+        "nombre": "Filipinas",
+        "ano": "1582",
+        "rotulos": [
+          "Fue en Filipinas,",
+          "en 1582.",
+          "El gobernador",
+          "avisó al rey:"
+        ],
+        "destacar": [
+          "en 1582."
+        ]
+      },
+      "figura": "gobernador-escribe"
+    },
+    {
+      "tipo": "cita",
+      "voz": "Los japoneses son la gente más belicosa que hay, por aquí.",
+      "pantalla": {
+        "texto": "Los japoneses son la gente más belicosa que hay por aquí.",
+        "destacar": [
+          "japoneses",
+          "belicosa"
+        ]
+      }
+    },
+    {
+      "tipo": "texto",
+      "voz": "En el mar, doscientos saltaron a una galera española, con picas y corazas.",
+      "pantalla": {
+        "texto": "En el mar, doscientos saltaron a una galera española, con picas y corazas.",
+        "rotulos": [
+          "En el mar,",
+          "doscientos saltaron",
+          "a una galera española,",
+          "con picas y corazas"
+        ],
+        "destacar": [
+          "doscientos saltaron"
+        ]
+      },
+      "figura": "abordaje-galera"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Tomaron media cubierta. Y allí los frenaron.",
+      "pantalla": {
+        "texto": "Tomaron media cubierta. Y allí los frenaron.",
+        "rotulos": [
+          "Tomaron",
+          "media cubierta.",
+          "Y allí",
+          "los frenaron"
+        ],
+        "destacar": [
+          "los frenaron"
+        ]
+      },
+      "figura": "abordaje-galera"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Y río arriba fue peor: sesenta soldados contra mil enemigos.",
+      "pantalla": {
+        "texto": "Y río arriba fue peor: sesenta soldados contra mil enemigos.",
+        "rotulos": [
+          "Y río arriba",
+          "fue peor:",
+          "sesenta soldados",
+          "contra mil enemigos"
+        ],
+        "destacar": [
+          "contra mil enemigos"
+        ]
+      },
+      "figura": "fuerte-rio"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Resistieron, y fundaron allí una ciudad.",
+      "pantalla": {
+        "texto": "Resistieron, y fundaron allí una ciudad.",
+        "rotulos": [
+          "Resistieron,",
+          "y fundaron allí",
+          "una ciudad"
+        ],
+        "destacar": [
+          "una ciudad"
+        ]
+      },
+      "figura": "fuerte-rio"
+    },
+    {
+      "tipo": "texto",
+      "voz": "¿Y los tlaxcaltecas? En tres cartas de aquel año no aparecen.",
+      "pantalla": {
+        "texto": "¿Y los tlaxcaltecas? En tres cartas de aquel año no aparecen.",
+        "rotulos": [
+          "¿Y los tlaxcaltecas?",
+          "En tres cartas",
+          "de aquel año",
+          "no aparecen"
+        ],
+        "destacar": [
+          "no aparecen"
+        ]
+      },
+      "figura": "tres-cartas"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Los samuráis, tampoco. Las cartas hablan de piratas japoneses.",
+      "pantalla": {
+        "texto": "Los samuráis, tampoco. Las cartas hablan de piratas japoneses.",
+        "rotulos": [
+          "Los samuráis,",
+          "tampoco.",
+          "Las cartas hablan",
+          "de piratas japoneses"
+        ],
+        "destacar": [
+          "de piratas japoneses"
+        ]
+      },
+      "figura": "pirata-japones"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Pero una carta deja una pista: en la galera también había indios.",
+      "pantalla": {
+        "texto": "Pero una carta deja una pista: en la galera también había indios.",
+        "rotulos": [
+          "Pero una carta",
+          "deja una pista:",
+          "en la galera",
+          "también había indios"
+        ],
+        "destacar": [
+          "también había indios"
+        ]
+      },
+      "figura": "remeros-espaldas"
+    },
+    {
+      "tipo": "texto",
+      "voz": "No dice de qué tierra eran. No dice ni un nombre.",
+      "pantalla": {
+        "texto": "No dice de qué tierra eran. No dice ni un nombre.",
+        "rotulos": [
+          "No dice",
+          "de qué tierra eran.",
+          "No dice",
+          "ni un nombre"
+        ],
+        "destacar": [
+          "ni un nombre"
+        ]
+      },
+      "figura": "remeros-espaldas",
+      "tono": "sobrio"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Quizá había tlaxcaltecas. Quizá no. En esas cartas, nadie lo apuntó.",
+      "pantalla": {
+        "texto": "Quizá había tlaxcaltecas. Quizá no. En esas cartas, nadie lo apuntó.",
+        "rotulos": [
+          "Quizá había tlaxcaltecas.",
+          "Quizá no.",
+          "En esas cartas,",
+          "nadie lo apuntó"
+        ],
+        "destacar": [
+          "nadie lo apuntó"
+        ]
+      },
+      "tono": "sobrio"
+    },
+    {
+      "tipo": "pregunta",
+      "voz": "¿A ti también te habían contado lo de los samuráis?",
+      "pantalla": {
+        "texto": "¿A ti también te habían contado lo de los samuráis?"
+      }
+    }
+  ]
+}

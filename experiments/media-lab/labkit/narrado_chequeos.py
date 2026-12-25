@@ -102,6 +102,11 @@ def _tokens(texto: str) -> list[str]:
     return [t for t, _ in _tokens_con_origen(texto)]
 
 
+def _suena(palabra: str) -> str:
+    """La b y la v suenan igual en español: el reconocedor escribe «velicosa» por «belicosa»."""
+    return palabra.replace("v", "b")
+
+
 def _contexto(palabras: list[str], desde: int, hasta: int, margen: int = 2) -> str:
     return " ".join(palabras[max(0, desde - margen):hasta + margen])
 
@@ -124,7 +129,7 @@ def comparar(guion_voz: list[str], transcrito: str, nombres: list[str] | dict | 
 
     Se normalizan los dos lados: cifras a palabras (`numero_en_palabras`), minúsculas, sin tildes y sin
     nada que no sea letra, de modo que la división de palabras («por qué»/«porqué»), la puntuación y las
-    cifras no cuentan. Todo lo demás debe coincidir exacto.
+    cifras no cuentan; tampoco b por v, que suenan igual. Todo lo demás debe coincidir exacto.
 
     `nombres` son nombres propios del guion que un reconocedor puede escribir distinto («Nietzsche»
     como «Niche», «Frankl» como «Franco»): una lista, o `{escrito: [formas aceptadas, p. ej. el dicho]}`.
@@ -160,11 +165,11 @@ def comparar(guion_voz: list[str], transcrito: str, nombres: list[str] | dict | 
             i += 1
             pos_guion += 1
             continue
-        objetivo = "".join(palabras)
+        objetivo = _suena("".join(palabras))
         acumulado, j, inicios = "", i, []
         while len(acumulado) < len(objetivo) and j < len(dicho):
             inicios.append(len(acumulado))
-            acumulado += dicho[j]
+            acumulado += _suena(dicho[j])
             j += 1
         if acumulado != objetivo:
             k = 0
@@ -178,7 +183,7 @@ def comparar(guion_voz: list[str], transcrito: str, nombres: list[str] | dict | 
                 offset += len(p)
             else:
                 idx = len(palabras) - 1
-            tok = next((t for t, ini in enumerate(inicios) if ini <= k), len(inicios) - 1) if inicios else 0
+            tok = max((t for t, ini in enumerate(inicios) if ini <= k), default=0)
             tok = i + max(tok, 0)
             if k >= len(acumulado):
                 dijo = "(nada más)"

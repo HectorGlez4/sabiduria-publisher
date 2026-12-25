@@ -576,6 +576,10 @@ def seccion_chequeos() -> None:
     check("gracias" in (nc.comparar(voz, voz[0] + " " + voz[1] + " gracias por ver") or ""),
           "dice cuáles sobran")
     check(nc.comparar(voz, "quien tiene un porque") is not None, "detecta que la voz se corta")
+    belicosa = ["Son la gente más belicosa que hay."]
+    check(nc.comparar(belicosa, "son la gente mas velicosa que hay") is None, "b y v suenan igual")
+    m = nc.comparar(belicosa, "son la gente mas bellicosa que hay") or ""
+    check("dijo «…gente mas bellicosa que hay…»" in m, "otra letra sigue fallando, y el mensaje señala la palabra")
 
     nombre = ["La escribió Friedrich Nietzsche en 1888."]
     dicho = "la escribio friedrich niche en mil ochocientos ochenta y ocho"

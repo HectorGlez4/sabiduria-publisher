@@ -1,0 +1,87 @@
+{
+  "id": "2026-12-24-tlaxcaltecas-samurais",
+  "pillar": "curiosidad",
+  "core": {
+    "subject": "la leyenda de los tlaxcaltecas contra samuráis y lo que dicen las cartas de 1582",
+    "hook": "Dicen que hubo tlaxcaltecas contra samuráis. La batalla existió, pero alguien falta en la historia.\n\nFue en Filipinas, en 1582. En tres cartas de aquel año no aparecen los tlaxcaltecas. Los samuráis, tampoco: hablan de piratas japoneses.\n\nUna carta deja una pista: en la galera también había indios. No dice de qué tierra eran, ni un nombre. Quizá había tlaxcaltecas y quizá no: en esas cartas, nadie lo apuntó.\n\n«Los japoneses son la gente más belicosa que hay por aquí.» Gonzalo Ronquillo de Peñalosa, carta al rey, 16 de junio de 1582.",
+    "body": [
+      "Fue en Filipinas, en 1582, según dicen las cartas. El gobernador español avisó al rey de lo belicosos que eran los japoneses.",
+      "En el mar, doscientos saltaron a una galera española, con picas y corazas: tomaron media cubierta y allí los frenaron.",
+      "Y río arriba fue peor: sesenta soldados contra mil enemigos, según una carta. Los españoles resistieron, y fundaron allí una ciudad.",
+      "En tres cartas de aquel año no aparecen los tlaxcaltecas. Los samuráis, tampoco: las cartas hablan de piratas japoneses.",
+      "Una carta deja una pista: en la galera también había indios. No dice de qué tierra eran, ni un nombre. Quizá había tlaxcaltecas y quizá no: en esas cartas, nadie lo apuntó."
+    ],
+    "question": "¿A ti también te habían contado lo de los samuráis?",
+    "quote": {
+      "text": "Los japoneses son la gente más belicosa que hay por aquí.",
+      "author": "Gonzalo Ronquillo de Peñalosa",
+      "work": "Carta al rey, 16 de junio de 1582 (AGI, Filipinas, 6, R.4, N.49)",
+      "attribution_verified": true
+    }
+  },
+  "sources": [
+    {
+      "claim": "La cita, en castellano y con signatura de archivo",
+      "source": "Wikipedia, Combates de Cagayán; coincide con historiasamurai.com y con la traducción inglesa de Blair y Robertson",
+      "url": "https://es.wikipedia.org/wiki/Combates_de_Cagay%C3%A1n"
+    },
+    {
+      "claim": "Abordaje de doscientos hombres con picas y corazas hasta el palo mayor; unos sesenta soldados contra mil; «indios» en la galera (Román, 25 jun 1582). Piratas japoneses (Ronquillo, 1 jul 1582). Ninguna de las tres cartas nombra tlaxcaltecas, mexicanos, samuráis ni ronin",
+      "source": "Blair y Robertson, The Philippine Islands, vol. V (traducción inglesa), búsqueda en el texto completo",
+      "url": "https://www.gutenberg.org/files/16501/16501.txt"
+    },
+    {
+      "claim": "Fundación de Segovia (Nueva Segovia) en Cagayán",
+      "source": "Blair y Robertson, vol. V, nota 19 y texto",
+      "url": "https://www.gutenberg.org/files/16501/16501.txt"
+    },
+    {
+      "claim": "La presencia de tlaxcaltecas es de fuentes modernas: Calleja Leal (2022) y otros, sin documento de 1582 localizado",
+      "source": "Wikipedia, Combates de Cagayán",
+      "url": "https://es.wikipedia.org/wiki/Combates_de_Cagay%C3%A1n"
+    }
+  ],
+  "do_not_use": [],
+  "slot": "tarde",
+  "card": {
+    "renderer": "text_card",
+    "variant": "cream"
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": [
+      "#Historia",
+      "#Tlaxcala",
+      "#Samurais",
+      "#Filipinas"
+    ],
+    "extended": []
+  },
+  "status": "published",
+  "results": {
+    "instagram_reel_movil": {
+      "shared_at": "2026-12-25T19:39:45+00:00",
+      "nota": "Compartido desde el móvil; visto en la cuenta con «Contenu IA»; `verificar` quedó incierto porque no pudo leer el contador. Ver narrados/registro.jsonl"
+    },
+    "facebook_reel_movil": {
+      "shared_at": "2026-12-25T19:45:22+00:00",
+      "url": "https://www.facebook.com/reel/1549104043772600",
+      "nota": "Compartido desde el menú del Reel en Instagram; visto en la Página con «Contenido de IA»"
+    },
+    "threads_web": {
+      "shared_at": "2026-12-25T19:45:50+00:00",
+      "url": "https://www.threads.com/@sabiduriabolsillo/post/DhYjTC2gJby",
+      "nota": "Publicado desde Chrome con una copia de 9 MB; hora aproximada; en dos mensajes encadenados porque el texto pasa de 500 caracteres; visto en el perfil con «AI content»"
+    },
+    "tiktok_movil": {
+      "shared_at": "2026-12-25T19:48:00+00:00",
+      "nota": "Publicado desde el móvil en @sabiduriabolsillo; visto en el perfil con el aviso de contenido generado por IA"
+    },
+    "linkedin_web": {
+      "shared_at": "2026-12-25T19:49:30+00:00",
+      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7542315559980277760",
+      "nota": "Publicado desde Chrome como la Página, con una copia de 9 MB; hora aproximada; visto en la Página; sin subtítulos automáticos; el editor no ofrece etiqueta de IA, el texto acaba con «Voz e imágenes creadas con IA.»"
+    }
+  },
+  "nota": "Pieza solo de reel narrado (publicada a mano). Sin publish_at a propósito, como la de Navidad: así ritmo.py no la reemite."
+}
