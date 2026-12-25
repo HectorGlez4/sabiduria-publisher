@@ -1,0 +1,70 @@
+{
+  "id": "2027-02-02-noche",
+  "slot": "noche",
+  "pillar": "civilizacion",
+  "core": {
+    "subject": "Laocoonte y el brazo que encontró Ludwig Pollak",
+    "hook": "El Laocoonte del Vaticano llevó durante más de cuatro siglos un brazo que no era el suyo.",
+    "body": [
+      "Laocoonte era sacerdote en Troya. En la Eneida desconfía del caballo de madera: dice que teme a los griegos incluso cuando traen regalos, y le clava una lanza. Dos serpientes salen del mar y lo matan junto a sus dos hijos. Los troyanos meten el caballo en la ciudad.",
+      "En 1506 apareció en una viña de Roma, en el Esquilino, un mármol antiguo con esa escena. Julio II lo compró enseguida. Le faltaba el brazo derecho, y se discutió cómo había sido. En 1532, Montorsoli le puso uno extendido hacia lo alto, en gesto heroico.",
+      "A comienzos del siglo XX, el anticuario Ludwig Pollak vio en el taller de un cantero romano un brazo de mármol doblado. Lo compró, y en 1906 lo regaló al Vaticano. Pasó medio siglo sin colocarse. A partir de 1957 se retiró el brazo heroico y se montó el otro. Un orificio de la pieza encajaba con el del hombro.",
+      "Pollak no llegó a verlo. Era judío. En octubre de 1943 le ofrecieron refugio en el Vaticano y no lo aceptó. Se lo llevaron con su familia a Auschwitz. El brazo que hoy se ve no se alza triunfante. Se dobla hacia atrás, por detrás del hombro."
+    ],
+    "question": "¿Qué dolor hemos preferido recordar como heroísmo?"
+  },
+  "card": {
+    "renderer": "text_card",
+    "variant": "gold",
+    "title": "El brazo de Laocoonte",
+    "subtitle": "Museos Vaticanos, 1506-1957",
+    "body": "Le pusieron un brazo en alto, de héroe. El que apareció siglos después estaba doblado. Lo halló Ludwig Pollak, asesinado en Auschwitz antes de verlo en su sitio."
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": ["#Laocoonte", "#Mitologia", "#Escultura"],
+    "extended": ["#LudwigPollak", "#Vaticano", "#Eneida", "#Troya", "#HistoriaDelArte", "#Roma"]
+  },
+  "sources": [
+    {
+      "claim": "Hallado en 1506 en la viña de Felice de Fredis; restauración de Montorsoli según la idea del brazo extendido en gesto heroico; Pollak vio y compró el brazo en el taller de un cantero en la Via delle Sette Sale; donación en 1906; recolocación en 1957-59 por Filippo Magi; Pollak no aceptó el refugio que se le ofrecía en octubre de 1943, se lo llevaron con su familia y fue enviado a Auschwitz.",
+      "source": "Vatican News, Vatican Museums: Laocoön and 'the Arm of Memory', mayo de 2024",
+      "url": "https://www.vaticannews.va/en/vatican-city/news/2024-05/segreti-musei-vaticani-braccio-laocoonte-ludwig-pollak-nogara.html"
+    },
+    {
+      "claim": "Hallado en 1506 en el Esquilino; Julio II lo compró inmediatamente; sacerdote en Troya atacado con sus dos hijos por serpientes marinas.",
+      "source": "Museos Vaticanos, Laocoön, Museo Pio Clementino",
+      "url": "https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/museo-pio-clementino/Cortile-Ottagono/laocoonte.html"
+    },
+    {
+      "claim": "Laocoonte teme a los griegos aun cuando traen regalos, arroja la lanza al caballo, y dos serpientes venidas del mar matan a sus hijos y lo apresan a él.",
+      "source": "Virgilio, Eneida, libro II, traducción de A. S. Kline (Poetry in Translation)",
+      "url": "https://www.poetryintranslation.com/PITBR/Latin/VirgilAeneidII.php"
+    },
+    {
+      "claim": "Montorsoli añadió en 1532 una versión aún más recta; el brazo de Pollak quedó medio siglo en los almacenes; en 1957 el museo decidió que pertenecía al grupo; la unión quedó garantizada por un orificio de taladro (Paolo Liverani).",
+      "source": "Wikipedia en inglés, Laocoön and His Sons",
+      "url": "https://en.wikipedia.org/wiki/Laoco%C3%B6n_and_His_Sons"
+    },
+    {
+      "claim": "Pollak, que halló el brazo, murió en Auschwitz hacia el 23 de octubre de 1943, antes de que se montara la pieza.",
+      "source": "Wikipedia en inglés, Ludwig Pollak",
+      "url": "https://en.wikipedia.org/wiki/Ludwig_Pollak"
+    },
+    {
+      "claim": "El orificio del brazo coincidía con el del hombro; brazo de Montorsoli de 1532; montaje a finales de los años cincuenta.",
+      "source": "Mental Floss, Why the Laocoön Sculpture Had the Wrong Arm for Four Centuries",
+      "url": "https://www.mentalfloss.com/article/92168/why-laocoon-sculpture-had-wrong-arm-four-centuries"
+    }
+  ],
+  "do_not_use": [
+    "Un año exacto para el hallazgo del brazo: Vatican News apunta a 1903 y las demás fuentes dicen 1905. La donación sí es de 1906.",
+    "Que Miguel Ángel acertó al proponer el brazo doblado, contado como hecho seguro: Vatican News lo trata como versión popular.",
+    "Que Miguel Ángel falsificó el Laocoonte: es una hipótesis moderna, sin aceptación general.",
+    "Que nadie duda del brazo: según el resumen de Wikipedia, Mary Beard es escéptica con la identificación.",
+    "El 14 de enero de 1506 como fecha segura del hallazgo: otras fuentes dicen febrero.",
+    "Que Laocoonte era sin más sacerdote de Apolo o de Neptuno: Virgilio dice Neptuno y los Museos Vaticanos dicen Apolo.",
+    "Que las serpientes castigaron a Laocoonte por decir la verdad, como explicación única: cambia según el autor antiguo."
+  ],
+  "status": "draft"
+}

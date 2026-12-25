@@ -1,0 +1,80 @@
+{
+  "id": "2027-02-02-tarde",
+  "slot": "tarde",
+  "pillar": "cita",
+  "core": {
+    "subject": "François Villon y las nieves de antaño (1461)",
+    "hook": "Las nieves de antaño no eran antiguas. Eran las del año pasado.",
+    "body": [
+      "François Villon escribió hacia 1461 un largo poema en forma de testamento. Dentro puso una balada que pregunta por mujeres desaparecidas: Flora, la bella romana; Tais; Eloísa; Juana de Arco, quemada en Ruan.",
+      "Cada estrofa pregunta dónde están. Ninguna contesta. Todas terminan con el mismo verso: «Mais où sont les neiges d'antan». El título, «Balada de las damas de antaño», no es suyo. Se lo puso el poeta Clément Marot al editarlo en el siglo XVI.",
+      "En el francés de Villon, «antan» quería decir «el año pasado». Viene del latín «ante annum», igual que nuestro «antaño». La nieve del verso no es legendaria. Es la del invierno anterior, y ya no queda nada de ella.",
+      "Poco después, Villon fue condenado a la horca. El 5 de enero de 1463 el Parlamento de París cambió la pena por diez años de destierro. Salió de la ciudad y se perdió su rastro. Nadie sabe dónde ni cuándo murió."
+    ],
+    "question": "¿Qué teníamos hace un año que ya no está?",
+    "quote": {
+      "text": "Pero ¿dónde están las nieves de antaño?",
+      "author": "François Villon",
+      "work": "«Ballade des dames du temps jadis», El testamento (1461)",
+      "attribution_verified": true
+    }
+  },
+  "card": {
+    "renderer": "quote_card",
+    "variant": "cream",
+    "title": "François Villon",
+    "subtitle": "El testamento, 1461",
+    "body": "Pero ¿dónde están las nieves de antaño?"
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": ["#Villon", "#Poesia", "#Citas"],
+    "extended": ["#LiteraturaFrancesa", "#EdadMedia", "#Paris", "#Poetas", "#PasoDelTiempo"]
+  },
+  "sources": [
+    {
+      "claim": "Texto de la balada dentro de Le Grand Testament: «Dictes-moy où, n'en quel pays, / Est Flora, la belle Romaine», con el estribillo «Mais où sont les neiges d'antan!» (la versión española es traducción propia).",
+      "source": "Œuvres complètes de François Villon, edición de La Monnoye puesta al día por Pierre Jannet, París, A. Lemerre, 1876 (Wikisource)",
+      "url": "https://fr.wikisource.org/wiki/Le_Grand_Testament"
+    },
+    {
+      "claim": "Misma edición de La Monnoye y Jannet, balada en las páginas 34-35, con el mismo estribillo.",
+      "source": "Œuvres complètes de François Villon, Project Gutenberg 12246",
+      "url": "https://www.gutenberg.org/cache/epub/12246/pg12246-images.html"
+    },
+    {
+      "claim": "Hacia 1461, «d'antan» significa «de l'année dernière», atestiguado en Villon; del latín «ante annum», «hace un año».",
+      "source": "CNRTL (CNRS), etimología de antan",
+      "url": "https://www.cnrtl.fr/etymologie/antan"
+    },
+    {
+      "claim": "Villon rotuló el poema solo como «Ballade»; el título es de Clément Marot, en su edición de 1533; antan en su sentido original de «el año pasado»; nombra a Flora, Tais, Eloísa y Juana de Arco.",
+      "source": "Wikipedia en inglés, Ballade des dames du temps jadis",
+      "url": "https://en.wikipedia.org/wiki/Ballade_des_dames_du_temps_jadis"
+    },
+    {
+      "claim": "El Testamento, de 1461; sentencia de horca anulada y destierro de París por diez años el 5 de enero de 1463; después se pierde su rastro.",
+      "source": "Larousse, Encyclopédie, François Villon",
+      "url": "https://www.larousse.fr/encyclopedie/litterature/Villon/177833"
+    },
+    {
+      "claim": "La balada pertenece al Testamento, hacia 1461, y menciona a Juana, «the good maid of Lorraine», quemada en Ruan.",
+      "source": "Cours de Civilisation Française de la Sorbonne, Where are the snows of yesteryear?",
+      "url": "https://www.ccfs-sorbonne.fr/en/?p=108790"
+    },
+    {
+      "claim": "El español «antaño» viene del latín «ante annum».",
+      "source": "Wikcionario en español, antaño",
+      "url": "https://es.wiktionary.org/wiki/antaño"
+    }
+  ],
+  "do_not_use": [
+    "Que Villon tituló el poema «Ballade des dames du temps jadis»: el título es de Marot. La fecha de esa edición también baila: 1533 en Wikipedia, 1532 en Universalis.",
+    "Que Villon murió ahorcado, o que murió el 5 de enero de 1463: esa es la fecha del destierro.",
+    "Que «antan» significaba ya «hace mucho tiempo» en el verso: CNRTL lo registra en Villon como «del año pasado».",
+    "Que Rossetti inventó la palabra inglesa «yesteryear»: la popularizó, pero hay un uso anterior según el OED.",
+    "El tercer verso del envío como cita segura: la misma edición sale como «Qu'à ce refrain» en Wikisource y «Que ce refrain» en Gutenberg.",
+    "Que «antaño» conserve en español el sentido de «el año pasado»: el diccionario de la RAE no se pudo leer."
+  ],
+  "status": "draft"
+}

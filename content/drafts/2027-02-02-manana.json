@@ -1,0 +1,65 @@
+{
+  "id": "2027-02-02-manana",
+  "slot": "manana",
+  "pillar": "arte-ciencia",
+  "core": {
+    "subject": "Thomas Harriot y el dibujo lunar de julio de 1609",
+    "hook": "Casi cuatro meses antes que Galileo, un inglés dibujó la Luna con telescopio. No entendió lo que veía.",
+    "body": [
+      "El 26 de julio de 1609, a las nueve de la noche, Thomas Harriot apuntó un telescopio de seis aumentos a una Luna de cinco días y la dibujó. Es el dibujo lunar hecho con telescopio más antiguo que se conoce. Los primeros de Galileo son de finales de noviembre de ese año.",
+      "Harriot era matemático y había viajado a Roanoke, en Norteamérica, en 1585. En su boceto, la línea que separa la luz de la sombra sale quebrada e irregular. La registró tal cual, pero no supo qué la quebraba.",
+      "Galileo sí. Conocía la perspectiva y sabía cómo la luz y la sombra delatan un relieve. Donde Harriot había visto una línea rara, él vio montañas y cráteres, y lo publicó en marzo de 1610.",
+      "El libro llegó a manos de Harriot. El 17 de julio de 1610 volvió a dibujar la Luna, y esta vez aparecieron los accidentes que se le habían escapado un año antes. Nunca publicó sus observaciones. La Luna era la misma. Había cambiado lo que sabía mirar."
+    ],
+    "question": "¿Qué hemos tenido delante mucho tiempo sin saber verlo?"
+  },
+  "card": {
+    "renderer": "text_card",
+    "variant": "gold",
+    "title": "Harriot y la Luna",
+    "subtitle": "Inglaterra, 26 de julio de 1609",
+    "body": "Dibujó la Luna con telescopio meses antes que Galileo. Vio una línea quebrada y no supo explicarla. Solo reconoció las montañas después de leer el libro del otro."
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": ["#ThomasHarriot", "#Astronomia", "#Luna"],
+    "extended": ["#Galileo", "#HistoriaDeLaCiencia", "#Telescopio", "#Ciencia", "#SigloXVII"]
+  },
+  "sources": [
+    {
+      "claim": "El 26 de julio de 1609 a las 9 de la noche dibujó la Luna, de cinco días, con un telescopio de 6 aumentos; la dibujó de nuevo el 17 de julio de 1610; no publicó sus resultados; murió el 2 de julio de 1621.",
+      "source": "MacTutor, Universidad de St Andrews, biografía de Thomas Harriot",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Harriot/"
+    },
+    {
+      "claim": "Harriot vio que la línea entre luz y sombra era irregular, pero solo comprendió que había montañas y cráteres tras ver la imagen de Galileo; el libro, publicado el 13 de marzo de 1610, le llegó desde Venecia; dibujo del 17 de julio de 1610 con el rasgo que se le había escapado; Galileo sabía de perspectiva, luz y sombra; Harriot nunca publicó sus observaciones telescópicas.",
+      "source": "William R. Shea, One giant artistic leap for mankind, Tate Etc., número 20, otoño de 2010",
+      "url": "https://tate.org.uk/tate-etc/issue-20-autumn-2010/one-giant-artistic-leap-mankind"
+    },
+    {
+      "claim": "Dibujo fechado el 26 de julio de 1609, telescopio de seis aumentos; Galileo dibujó la Luna a finales de noviembre y principios de diciembre del mismo año; Harriot navegó a Norteamérica en 1585.",
+      "source": "National Geographic, London, July 26, 1609: Our first giant leap towards the Moon",
+      "url": "https://www.nationalgeographic.com/premium/article/1609-giant-leap-moon-london"
+    },
+    {
+      "claim": "Equivalencia de calendario: 5 de agosto de 1609, 26 de julio en el calendario juliano; casi cuatro meses antes de la observación de Galileo del 30 de noviembre de 1609; expedición a la isla de Roanoke en 1585.",
+      "source": "Wikipedia en inglés, Thomas Harriot",
+      "url": "https://en.wikipedia.org/wiki/Thomas_Harriot"
+    },
+    {
+      "claim": "Harriot no publicó ni difundió su trabajo como hizo Galileo; sus dibujos se expusieron en Petworth House.",
+      "source": "Royal Astronomical Society, Moon at Petworth",
+      "url": "https://ras.ac.uk/moon-at-petworth"
+    }
+  ],
+  "do_not_use": [
+    "La fecha del 26 de julio sin saber que es del calendario juliano, todavía vigente en Inglaterra: en el gregoriano, el de Galileo, es el 5 de agosto. La diferencia sigue siendo de casi cuatro meses.",
+    "Que Harriot «descubrió» las montañas de la Luna antes que Galileo: las dibujó sin interpretarlas.",
+    "Que Harriot inventó el telescopio o fue con certeza el primero en mirar la Luna con uno: lo que se sostiene es que su dibujo es el más antiguo conocido.",
+    "La carta de William Lower que compara la Luna con una tarta: circula mucho, pero no se pudo leer en ninguna fuente abierta.",
+    "El lugar exacto de la observación: Wikipedia dice Syon House y National Geographic dice Kew.",
+    "Un motivo seguro para no publicar: la prisión de su mecenas, el miedo a la acusación de ateísmo y la falta de necesidad son conjeturas.",
+    "La fecha de publicación de los papeles: Tate dice hallados en 1784 y publicados en 1833; Wikipedia dice publicados en 1784."
+  ],
+  "status": "draft"
+}

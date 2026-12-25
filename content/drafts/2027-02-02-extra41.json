@@ -1,0 +1,75 @@
+{
+  "id": "2027-02-02-extra41",
+  "slot": "tarde",
+  "pillar": "cita",
+  "core": {
+    "subject": "Yosano Akiko y el poema a su hermano soldado (1904)",
+    "hook": "En plena guerra, una poeta japonesa le pidió a su hermano que no muriera.",
+    "body": [
+      "Septiembre de 1904. Japón está en guerra con Rusia. La revista Myōjō publica un poema de Yosano Akiko, hija de unos confiteros de Sakai. Lleva un subtítulo: lamento por mi hermano menor, que está en el ejército que cerca Port Arthur.",
+      "El poema le ruega que no entregue la vida. Le pregunta si sus padres le enseñaron a matar. Y se atreve a decir que el emperador no va en persona a la batalla.",
+      "El crítico Ōmachi Keigetsu lo llamó pensamiento peligroso. Ella respondió en noviembre, en la misma revista. Lo peligroso, vino a decir, era empujar a todos a morir. La poesía estaba para decir el corazón verdadero.",
+      "El hermano sobrevivió a la guerra. Pero la historia no termina limpia. En 1942, el año de su muerte, Akiko despidió en otro poema a su cuarto hijo, oficial de la marina, y le pidió que luchara con valor."
+    ],
+    "question": "¿Qué convicción nuestra resistiría el paso de casi cuarenta años?",
+    "quote": {
+      "text": "¿Acaso tus padres te pusieron un acero en la mano\ny te enseñaron a matar?\n¿Te criaron hasta los veinticuatro años\npara que mataras y murieras?",
+      "author": "Yosano Akiko",
+      "work": "«Kimi shinitamou koto nakare», revista Myōjō, septiembre de 1904",
+      "attribution_verified": true
+    }
+  },
+  "card": {
+    "renderer": "quote_card",
+    "variant": "cream",
+    "title": "Yosano Akiko",
+    "subtitle": "Poema a su hermano, 1904",
+    "body": "¿Acaso tus padres te pusieron un acero en la mano y te enseñaron a matar? ¿Te criaron hasta los veinticuatro años para que mataras y murieras?"
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": ["#YosanoAkiko", "#Poesia", "#Citas"],
+    "extended": ["#LiteraturaJaponesa", "#Japon", "#Paz", "#MujeresEnLaHistoria", "#Poetas"]
+  },
+  "sources": [
+    {
+      "claim": "Primera estrofa en japonés, versos 5 a 8: «親は刃をにぎらせて / 人を殺せとをしへしや / 人を殺して死ねよとて / 二十四までをそだてしや» (la versión española es traducción propia); Myōjō, número de septiembre de 1904; subtítulo sobre el hermano en el ejército que cerca Port Arthur; recogido en Koigoromo (1905); hija de un confitero de Sakai; crítica de Ōmachi Keigetsu en Taiyō.",
+      "source": "Mynavi News, artículo del 1 de marzo de 2024 con el poema completo",
+      "url": "https://news.mynavi.jp/article/20240301-2896065/"
+    },
+    {
+      "claim": "Misma estrofa, con diferencias solo de grafía; Myōjō, septiembre de 1904; Keigetsu lo acusó de ser expresión de un pensamiento peligroso que menosprecia al Estado.",
+      "source": "Serai (Shogakukan), 17 de septiembre de 2017",
+      "url": "https://serai.jp/hobby/247042"
+    },
+    {
+      "claim": "Misma estrofa; septiembre de 1904 en Myōjō; la familia tenía la confitería Surugaya; su defensa del «corazón verdadero» en la poesía.",
+      "source": "Nippon.com en japonés, 20 de junio de 2025",
+      "url": "https://www.nippon.com/ja/japan-topics/b07232/"
+    },
+    {
+      "claim": "Verso sobre el emperador que no va en persona a la batalla; Hirakibumi, réplica en Myōjō, noviembre de 1904; el hermano vivió hasta 1944 y su unidad no participó directamente en el sitio de Port Arthur; cuarto hijo, oficial de la marina, y poema bélico en Hakuōshū (1942); 7 de diciembre de 1878 - 29 de mayo de 1942.",
+      "source": "Wikipedia en japonés, 与謝野晶子",
+      "url": "https://ja.wikipedia.org/wiki/与謝野晶子"
+    },
+    {
+      "claim": "En 1942 elogió en un poema a su hijo, teniente de la marina, y lo animó a luchar con valor.",
+      "source": "Wikipedia en inglés, Akiko Yosano",
+      "url": "https://en.wikipedia.org/wiki/Akiko_Yosano"
+    },
+    {
+      "claim": "Nació el 7 de diciembre de 1878 y murió el 29 de mayo de 1942; el poema se publicó durante la guerra ruso-japonesa.",
+      "source": "Biblioteca Nacional de la Dieta de Japón, Portraits of Modern Japanese Historical Figures",
+      "url": "https://www.ndl.go.jp/portrait/e/datas/347.html"
+    }
+  ],
+  "do_not_use": [
+    "Que el gobierno prohibió el poema: Wikipedia en inglés dice que se intentó, pero ninguna fuente japonesa leída lo menciona.",
+    "Que el hermano combatió en Port Arthur: es lo que Akiko creía al escribir. Según Wikipedia en japonés, su unidad no participó directamente en el sitio.",
+    "El nombre del hermano: las fuentes dan Chūzaburō, Sōshichi y otras lecturas.",
+    "Presentar a Akiko como pacifista toda su vida: en 1932 y en 1942 escribió poemas a favor de la guerra.",
+    "«La poesía canta el corazón verdadero» como cita literal de Hirakibumi: no se pudo leer el original, solo paráfrasis.",
+    "Decir que el texto se cotejó en una edición crítica: se cotejó en tres publicaciones japonesas que lo transcriben y que coinciden salvo en la grafía."
+  ],
+  "status": "draft"
+}
