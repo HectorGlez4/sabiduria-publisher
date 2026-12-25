@@ -7,8 +7,28 @@
     <link>https://sabiduriadebolsillo.net/</link>
     <description>Historia, filosofía y curiosidades verificadas antes de salir.</description>
     <language>es</language>
-    <lastBuildDate>Fri, 25 Dec 2026 06:56:29 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 14:57:58 +0000</lastBuildDate>
     <atom:link href="https://sabiduria.work-it.fr/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Se vive con la esperanza de llegar a ser un recuerdo.</title>
+      <link>https://sabiduriadebolsillo.net/?de=facebook</link>
+      <guid isPermaLink="false">sdb-2026-11-28-re55-reel</guid>
+      <pubDate>Sun, 29 Nov 2026 02:26:00 +0000</pubDate>
+      <description><![CDATA["Se vive con la esperanza de llegar a ser un recuerdo."
+— Antonio Porchia, Voces (1943)
+
+Antonio Porchia nació en Conflenti, en Calabria, en 1885, y emigró muy joven a Buenos Aires con su madre y sus hermanos. Fue cestero, carpintero, trabajador del puerto y tipógrafo. Publicó un solo libro, a los 58 años: Voces, en 1943, mil ejemplares costeados por él mismo. No se vendieron. Los guardó en casa de unos amigos de La Boca.
+
+Terminó donándolos a la Sociedad Protectora de Bibliotecas Populares, que los repartió por bibliotecas rurales del país. Ahí lo encontró el escritor francés Roger Caillois, que le dijo que cambiaría todo lo que había escrito por esas líneas. En 1949 salió en París la traducción francesa, en una tirada de 950 ejemplares. André Breton escribió después que el pensamiento más dúctil en lengua española era, para él, el de aquel argentino.
+
+Porchia nunca dio el libro por cerrado: en cada reedición añadía aforismos y retiraba otros. Murió en noviembre de 1968. La frase sobre el recuerdo la escribió un hombre que había regalado su obra entera sin saber jamás en qué manos iba a caer.
+
+¿De quién te gustaría ser un recuerdo?
+
+#SabiduriaDeBolsillo]]></description>
+      <enclosure url="https://raw.githubusercontent.com/HectorGlez4/sabiduria-publisher/main/assets/2026-11-28-re55-reel.png" type="image/png" length="0"/>
+      <media:content url="https://raw.githubusercontent.com/HectorGlez4/sabiduria-publisher/main/assets/2026-11-28-re55-reel.png" medium="image" type="image/png"/>
+    </item>
     <item>
       <title>MIYAMOTO MUSASHI GANÓ MÁS DE SESENTA COMBATES Y SU ÚLTIMO ESCRITO CASI NO HABLA DE ESPADAS</title>
       <link>https://sabiduriadebolsillo.net/?de=facebook</link>
@@ -488,26 +508,6 @@ Desde entonces basta cronometrar el ciclo de una de esas estrellas para saber a 
 #SabiduriaDeBolsillo #HenriettaLeavitt #Astronomia #MujeresEnLaCiencia]]></description>
       <enclosure url="https://raw.githubusercontent.com/HectorGlez4/sabiduria-publisher/main/assets/2026-11-20-re55-reel.png" type="image/png" length="0"/>
       <media:content url="https://raw.githubusercontent.com/HectorGlez4/sabiduria-publisher/main/assets/2026-11-20-re55-reel.png" medium="image" type="image/png"/>
-    </item>
-    <item>
-      <title>«No hay que olvidar el ánimo del principiante.»</title>
-      <link>https://sabiduriadebolsillo.net/?de=facebook</link>
-      <guid isPermaLink="false">sdb-2026-11-20-re53-reel</guid>
-      <pubDate>Fri, 20 Nov 2026 22:26:00 +0000</pubDate>
-      <description><![CDATA["No hay que olvidar el ánimo del principiante."
-— Zeami Motokiyo, Kakyō, «Okudan» (1424)
-
-Zeami Motokiyo (c. 1363 - c. 1443) fue actor, dramaturgo y teórico del teatro nō, e hijo de Kan'ami, que dirigía la compañía familiar. El Kakyō, un solo volumen, se fue componiendo hasta 1424 y lo entregó como transmisión secreta a su hijo Motomasa, que murió en 1432. La frase cierra el Okudan, la sección final, considerada el núcleo de su pensamiento sobre el oficio. No era un libro para el público: los tratados de Zeami quedaron dentro de la familia y de un círculo de guerreros de alto rango. Varios reaparecieron en un puesto de libros usados en 1908, y el conjunto completo no se publicó hasta 1940.
-
-Shoshin, la palabra traducida como ánimo del principiante, no significa aquí conservar el entusiasmo del primer día ni mantenerse fiel al propósito inicial. Zeami distingue tres. El primero es el shoshin del acierto y el error: no olvidar el arte torpe de la juventud, porque solo recordando lo inexperto que se era puede medirse con exactitud lo que se hace ahora. El segundo es el shoshin de cada momento: en cada etapa, de la plenitud a la vejez, se aprende un arte propio de esa edad, y recordar cada uno de esos estrenos es lo que ensancha el repertorio. El tercero es el shoshin de la vejez, porque incluso entonces hay algo que se empieza.
-
-Lo que viajó fue otra cosa. En Occidente la palabra se hizo célebre por Mente zen, mente de principiante, el libro de Shunryū Suzuki de 1970, donde nombra la apertura y la ausencia de ideas previas. En el uso corriente japonés se deslizó hacia perseverar en el propósito con que se empezó. Las dos versiones halagan. La de Zeami no: le está diciendo a un profesional que tenga a mano el recuerdo de su propia torpeza, porque es la única regla fiable que tiene para medirse. El principiante no es una llama que se conserva. Es un patrón de medida.
-
-¿Recuerdas todavía lo mal que lo hacías al empezar?
-
-#SabiduriaDeBolsillo #Zeami #TeatroNoh #Japon]]></description>
-      <enclosure url="https://raw.githubusercontent.com/HectorGlez4/sabiduria-publisher/main/assets/2026-11-20-re53-reel.png" type="image/png" length="0"/>
-      <media:content url="https://raw.githubusercontent.com/HectorGlez4/sabiduria-publisher/main/assets/2026-11-20-re53-reel.png" medium="image" type="image/png"/>
     </item>
   </channel>
 </rss>
