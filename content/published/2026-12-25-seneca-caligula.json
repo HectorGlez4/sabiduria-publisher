@@ -58,7 +58,7 @@
     "extended": []
   },
   "status": "published",
-  "nota": "Pieza solo de reel narrado (publicada a mano). Sin publish_at a propósito, como la de Navidad: así ritmo.py no la reemite. Pendiente: Instagram y TikTok, a la espera del móvil. No compartir desde Instagram a Facebook ni a Threads: ya está en las dos.",
+  "nota": "Pieza solo de reel narrado (publicada a mano). Sin publish_at a propósito, como la de Navidad: así ritmo.py no la reemite.",
   "results": {
     "threads_web": {
       "shared_at": "2026-12-26T03:36:30+00:00",
@@ -74,6 +74,14 @@
       "shared_at": "2026-12-26T03:39:03+00:00",
       "url": "https://www.facebook.com/reel/2331943557379469",
       "nota": "Publicado desde Chrome (facebook.com/reels/create) como la Página; hora aproximada; visto con «Contenido de IA»; sin compartir en los canales"
+    },
+    "instagram_reel_movil": {
+      "shared_at": "2026-12-26T17:40:08+00:00",
+      "nota": "Compartido desde el móvil; `verificar` lo dio por verificado (4193 → 4194); con la mención de IA; sin cruces a Threads ni Facebook. Ver narrados/registro.jsonl"
+    },
+    "tiktok_movil": {
+      "shared_at": "2026-12-26T17:45:07+00:00",
+      "nota": "Publicado desde el móvil en @sabiduriabolsillo; visto en el perfil con el aviso de contenido generado por IA"
     }
   }
 }
