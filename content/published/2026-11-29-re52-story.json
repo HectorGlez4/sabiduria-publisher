@@ -74,12 +74,25 @@
     "Que el hangul se adoptara de inmediato. Se repite que la élite letrada lo despreció durante siglos, pero en esta investigación no se abrió una fuente institucional que lo sostenga. No se afirma nada sobre su recepción posterior.",
     "El precio o las circunstancias del hallazgo de 1940 en Andong. Circulan versiones novelescas sobre cuánto se pagó por el ejemplar. Las fuentes consultadas solo dicen que se encontró por casualidad."
   ],
-  "status": "ready",
+  "status": "published",
   "targets": [
     "facebook_story",
     "instagram_story"
   ],
   "publish_at": "2026-11-29T19:26:00Z",
-  "results": {},
+  "results": {
+    "facebook_story": {
+      "post_id": "2283494252381860",
+      "photo_id": "1196884396469552",
+      "url": null,
+      "caduca": "24h",
+      "published_at": "2026-12-26T05:05:06.087454+00:00"
+    },
+    "instagram_story": {
+      "via": "telefono",
+      "pendiente": true,
+      "encolada_en": "2026-12-26T05:05:06.087867+00:00"
+    }
+  },
   "reemision_de": "2026-10-18-extra86"
 }

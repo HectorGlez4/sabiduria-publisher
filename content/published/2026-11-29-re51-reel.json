@@ -2,7 +2,7 @@
   "id": "2026-11-29-re51-reel",
   "slot": "manana",
   "pillar": "arte-ciencia",
-  "status": "ready",
+  "status": "published",
   "core": {
     "subject": "el mecanismo de Anticitera",
     "hook": "El aparato más complejo que dejó la Antigüedad griega salió del mar en 1901 y pasó medio siglo catalogado como un bulto de bronce corroído.",
@@ -76,6 +76,12 @@
     "facebook_reel"
   ],
   "publish_at": "2026-11-29T17:26:00Z",
-  "results": {},
+  "results": {
+    "facebook_reel": {
+      "post_id": "2258131768167734",
+      "url": "/reel/2258131768167734/",
+      "published_at": "2026-12-26T04:42:56.974099+00:00"
+    }
+  },
   "reemision_de": "2026-09-19-extra95"
 }
