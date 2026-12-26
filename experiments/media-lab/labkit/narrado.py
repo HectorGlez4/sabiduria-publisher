@@ -40,6 +40,7 @@ from . import narrado_voz as nv
 
 RAIZ = Path(__file__).resolve().parents[3]
 HUECOS_COLLAGE = {"tachado": 1.3}  # pausa mínima tras la frase: la mano arranca la etiqueta y cae el sello
+TRAMO_OIDO = 15.0  # s de cada tramo cuando la ida y vuelta se oye por partes
 
 
 class SinCandidatas(Exception):
@@ -337,16 +338,29 @@ def _capturas(guion: dict, tiempos: list[dict], collage: bool) -> list[float]:
     return salida
 
 
+def _tramos(tiempos: list[dict], hasta: float) -> list[tuple[float, float]]:
+    """El audio de 0 a `hasta` en tramos seguidos de unos `TRAMO_OIDO` s, cortados a mitad de las pausas entre frases."""
+    cortes = [0.0]
+    for antes, t in zip(tiempos, tiempos[1:]):
+        if t["fin"] - cortes[-1] > TRAMO_OIDO:
+            cortes.append(round((antes["fin"] + t["inicio"]) / 2, 3))
+    return list(zip(cortes, cortes[1:] + [hasta]))
+
+
 def _ida_y_vuelta(guion: dict, tabla: dict, ctx: ng.Contexto, audio: Path, h: Herramientas,
-                  ultima: Callable[[], Path]) -> list[str]:
+                  ultima: Callable[[], Path], tramos: Callable[[], list[Path]]) -> list[str]:
     """Lo que se oye en el vídeo, contra el guion entero. Whisper se come a veces la última frase, corta y tras
-    una pausa: si no cuadra, se añade lo que se oye en el tramo de esa frase (`ultima`) y se exige otra vez todo."""
+    una pausa: si no cuadra, se añade lo que se oye en el tramo de esa frase (`ultima`) y se exige otra vez todo.
+    También repite a veces una palabra en un audio largo: entonces se oye de nuevo entero, por `tramos`, y se
+    exige lo mismo. Una palabra repetida o perdida de verdad en la voz sigue sin cuadrar."""
     nombres = {n: [d for d in [npr.dicho(tabla, n)] if d]
                for e in guion["escenas"] for n in ng.nombres_propios(e["voz"], ctx)}
     voces = [e["voz"] for e in guion["escenas"]]
     oido = h.transcribir(audio)["texto"]
     mensaje = nc.comparar(voces, oido, nombres)
     if mensaje and nc.comparar(voces, f"{oido} {h.transcribir(ultima())['texto']}", nombres) is None:
+        return []
+    if mensaje and nc.comparar(voces, " ".join(h.transcribir(t)["texto"] for t in tramos()), nombres) is None:
         return []
     return [mensaje] if mensaje else []
 
@@ -397,7 +411,9 @@ def _construir_pasos(pieza_id, guion, tabla, ctx, motor, salida, h, informe, fig
     pausa = round((tiempos[-2]["fin"] + tiempos[-1]["inicio"]) / 2, 3)
     audio = h.recortar_audio(mp4, hasta, salida / "ida.wav")
     problemas = _ida_y_vuelta(guion, tabla, ctx, audio, h,
-                              lambda: h.recortar_audio(mp4, hasta, salida / "cola.wav", desde=pausa))
+                              lambda: h.recortar_audio(mp4, hasta, salida / "cola.wav", desde=pausa),
+                              lambda: [h.recortar_audio(mp4, b, salida / f"tramo-{n}.wav", desde=a)
+                                       for n, (a, b) in enumerate(_tramos(tiempos, hasta), 1)])
     if problemas:
         raise _Parada("ida_y_vuelta", problemas)
     hoja = salida / "hoja.jpg"

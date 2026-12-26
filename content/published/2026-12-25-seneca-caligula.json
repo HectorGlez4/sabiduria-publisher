@@ -1,0 +1,79 @@
+{
+  "id": "2026-12-25-seneca-caligula",
+  "pillar": "curiosidad",
+  "core": {
+    "subject": "Séneca, el enfermo al que Calígula dejó vivir",
+    "hook": "Calígula mandó matar a Séneca. Lo salvó su mala salud.\n\nUna mujer convenció al emperador de que moriría pronto. Lo cuenta Dion Casio, más de siglo y medio después.\n\nDe joven, Séneca estuvo tan enfermo que quiso rendirse. Lo frenó pensar en su padre. Años después escribió:\n\n«A veces, también vivir es un acto de valentía.» Cartas a Lucilio, 78.",
+    "body": [
+      "Calígula mandó matar a Séneca. Lo salvó su mala salud. ¿Su delito? El de hablar demasiado bien en el Senado. Según Dion Casio, lo salvó una mujer cercana al emperador: le dijo que Séneca estaba muy enfermo, y que moriría pronto. Calígula la creyó. Pero, ¿quién murió antes?",
+      "Séneca conocía bien la enfermedad: de joven, estuvo tan mal que quiso rendirse. Lo frenó pensar en su padre, ya anciano, que no soportaría perderlo. Y muchos años después, lo contó en una carta. ¿Qué lo curó? Según él, la filosofía, y los amigos que velaban junto a su cama.",
+      "A Calígula lo asesinaron a los veintiocho años. El enfermo le sobrevivió más de veinte. Séneca fue maestro de otro emperador: Nerón. Y Nerón también ordenó su muerte. Esta vez nadie lo salvó. Pero aquellos años de más nos dejaron sus cartas."
+    ],
+    "question": "¿Quién te ayudó a seguir a ti?",
+    "quote": {
+      "text": "A veces, también vivir es un acto de valentía.",
+      "author": "Séneca",
+      "work": "Cartas a Lucilio, 78, 2",
+      "attribution_verified": true
+    }
+  },
+  "sources": [
+    {
+      "claim": "Calígula ordenó matar a Séneca por defender bien una causa en el Senado; lo perdonó porque una mujer de su entorno dijo que tenía tisis avanzada y moriría pronto",
+      "source": "Dion Casio, Historia romana, 59, 19, 7-8 (trad. Cary)",
+      "url": "https://lexundria.com/dio/59.19/cy"
+    },
+    {
+      "claim": "«aliquando enim et vivere fortiter facere est»; de joven, enfermo y muy delgado, pensó muchas veces en acabar con su vida y lo frenó la vejez de su padre; lo ayudaron la filosofía y los amigos. Traducción propia del latín",
+      "source": "Séneca, Cartas a Lucilio, 78, 1-4 (latín)",
+      "url": "https://www.thelatinlibrary.com/sen/seneca.ep9.shtml"
+    },
+    {
+      "claim": "Calígula, nacido el 31 de agosto del 12, asesinado el 24 de enero del 41, a los 28 años",
+      "source": "Wikipedia, Caligula",
+      "url": "https://en.wikipedia.org/wiki/Caligula"
+    },
+    {
+      "claim": "Nerón, de quien Séneca había sido maestro, ordenó su muerte (65)",
+      "source": "Tácito, Anales, XV, 60-64 (trad. Church y Brodribb)",
+      "url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)/Book_15"
+    }
+  ],
+  "do_not_use": [
+    "Dar por probado que Séneca conspiró contra Nerón",
+    "Detalles de cómo murió Séneca"
+  ],
+  "slot": "tarde",
+  "card": {
+    "renderer": "text_card",
+    "variant": "cream"
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": [
+      "#Séneca",
+      "#Estoicismo",
+      "#Historia"
+    ],
+    "extended": []
+  },
+  "status": "published",
+  "nota": "Pieza solo de reel narrado (publicada a mano). Sin publish_at a propósito, como la de Navidad: así ritmo.py no la reemite. Pendiente: Instagram y TikTok, a la espera del móvil. No compartir desde Instagram a Facebook ni a Threads: ya está en las dos.",
+  "results": {
+    "threads_web": {
+      "shared_at": "2026-12-26T03:36:30+00:00",
+      "url": "https://www.threads.com/@sabiduriabolsillo/post/DhZZnNJAJIT",
+      "nota": "Publicado desde Chrome con una copia de 9 MB; hora aproximada; visto con «AI content»"
+    },
+    "linkedin_web": {
+      "shared_at": "2026-12-26T03:37:10+00:00",
+      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7542433294580092928",
+      "nota": "Publicado desde Chrome como la Página; hora aproximada; visto en la Página; sin subtítulos automáticos; el texto acaba con «Voz e imágenes creadas con IA.»"
+    },
+    "facebook_web": {
+      "shared_at": "2026-12-26T03:39:03+00:00",
+      "url": "https://www.facebook.com/reel/2331943557379469",
+      "nota": "Publicado desde Chrome (facebook.com/reels/create) como la Página; hora aproximada; visto con «Contenido de IA»; sin compartir en los canales"
+    }
+  }
+}

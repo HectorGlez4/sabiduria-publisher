@@ -1,0 +1,225 @@
+{
+  "pieza": "2026-12-25-seneca-caligula",
+  "diseno": "collage",
+  "escenas": [
+    {
+      "tipo": "texto",
+      "voz": "Calígula mandó matar a Séneca. Lo salvó su mala salud.",
+      "pantalla": {
+        "texto": "Calígula mandó matar a Séneca. Lo salvó su mala salud."
+      },
+      "figura": "caligula-senala"
+    },
+    {
+      "tipo": "texto",
+      "voz": "¿Su delito? Hablar demasiado bien en el Senado.",
+      "pantalla": {
+        "texto": "¿Su delito? Hablar demasiado bien en el Senado.",
+        "rotulos": [
+          "¿Su delito?",
+          "Hablar demasiado bien",
+          "en el Senado"
+        ],
+        "destacar": [
+          "Hablar demasiado bien"
+        ]
+      },
+      "figura": "seneca-senado"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Según Dion Casio, lo salvó una mujer cercana al emperador.",
+      "pantalla": {
+        "texto": "Según Dion Casio, lo salvó una mujer cercana al emperador.",
+        "rotulos": [
+          "Según Dion Casio,",
+          "lo salvó una mujer",
+          "cercana al emperador"
+        ],
+        "destacar": [
+          "lo salvó una mujer"
+        ]
+      },
+      "figura": "mujer-susurra"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Le dijo que Séneca estaba muy enfermo, y que moriría pronto.",
+      "pantalla": {
+        "texto": "Le dijo que Séneca estaba muy enfermo, y que moriría pronto.",
+        "rotulos": [
+          "Le dijo que Séneca",
+          "estaba muy enfermo,",
+          "y que moriría pronto"
+        ],
+        "destacar": [
+          "y que moriría pronto"
+        ]
+      },
+      "figura": "mujer-susurra"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Calígula la creyó. Pero, ¿quién murió antes?",
+      "pantalla": {
+        "texto": "Calígula la creyó. Pero, ¿quién murió antes?",
+        "rotulos": [
+          "Calígula la creyó.",
+          "Pero,",
+          "¿quién murió antes?"
+        ],
+        "destacar": [
+          "¿quién murió antes?"
+        ]
+      },
+      "figura": "caligula-senala"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Séneca conocía bien la enfermedad. De joven, estuvo tan mal que quiso rendirse.",
+      "pantalla": {
+        "texto": "Séneca conocía bien la enfermedad. De joven, estuvo tan mal que quiso rendirse.",
+        "rotulos": [
+          "Séneca conocía bien",
+          "la enfermedad.",
+          "De joven,",
+          "estuvo tan mal",
+          "que quiso rendirse"
+        ],
+        "destacar": [
+          "que quiso rendirse"
+        ]
+      },
+      "figura": "seneca-joven-cama",
+      "tono": "sobrio"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Lo frenó pensar en su padre, ya anciano, que no soportaría perderlo.",
+      "pantalla": {
+        "texto": "Lo frenó pensar en su padre, ya anciano, que no soportaría perderlo.",
+        "rotulos": [
+          "Lo frenó pensar",
+          "en su padre,",
+          "ya anciano,",
+          "que no soportaría",
+          "perderlo"
+        ],
+        "destacar": [
+          "en su padre,"
+        ]
+      },
+      "figura": "padre-anciano",
+      "tono": "sobrio"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Muchos años después, lo contó en una carta:",
+      "pantalla": {
+        "texto": "Muchos años después, lo contó en una carta:",
+        "rotulos": [
+          "Muchos años después,",
+          "lo contó",
+          "en una carta:"
+        ],
+        "destacar": [
+          "en una carta:"
+        ]
+      },
+      "figura": "seneca-escribe"
+    },
+    {
+      "tipo": "cita",
+      "voz": "A veces, también vivir es un acto de valentía.",
+      "pantalla": {
+        "texto": "A veces, también vivir es un acto de valentía.",
+        "destacar": [
+          "vivir",
+          "valentía"
+        ]
+      }
+    },
+    {
+      "tipo": "texto",
+      "voz": "¿Qué lo curó? Según él, la filosofía, y los amigos que velaban junto a su cama.",
+      "pantalla": {
+        "texto": "¿Qué lo curó? Según él, la filosofía, y los amigos que velaban junto a su cama.",
+        "rotulos": [
+          "¿Qué lo curó?",
+          "Según él,",
+          "la filosofía,",
+          "y los amigos",
+          "que velaban",
+          "junto a su cama"
+        ],
+        "destacar": [
+          "y los amigos"
+        ]
+      },
+      "figura": "amigos-cama"
+    },
+    {
+      "tipo": "texto",
+      "voz": "A Calígula lo asesinaron a los veintiocho años. El enfermo le sobrevivió más de veinte.",
+      "pantalla": {
+        "texto": "A Calígula lo asesinaron a los veintiocho años. El enfermo le sobrevivió más de veinte.",
+        "rotulos": [
+          "A Calígula",
+          "lo asesinaron",
+          "a los veintiocho años.",
+          "El enfermo",
+          "le sobrevivió",
+          "más de veinte"
+        ],
+        "destacar": [
+          "más de veinte"
+        ]
+      },
+      "figura": "caligula-senala"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Fue maestro de otro emperador: Nerón. Y Nerón también ordenó su muerte.",
+      "pantalla": {
+        "texto": "Fue maestro de otro emperador: Nerón. Y Nerón también ordenó su muerte.",
+        "rotulos": [
+          "Fue maestro",
+          "de otro emperador:",
+          "Nerón.",
+          "Y Nerón también",
+          "ordenó su muerte"
+        ],
+        "destacar": [
+          "ordenó su muerte"
+        ]
+      },
+      "figura": "neron"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Esta vez nadie lo salvó. Pero aquellos años de más nos dejaron sus cartas.",
+      "pantalla": {
+        "texto": "Esta vez nadie lo salvó. Pero aquellos años de más nos dejaron sus cartas.",
+        "rotulos": [
+          "Esta vez",
+          "nadie lo salvó.",
+          "Pero aquellos años de más",
+          "nos dejaron",
+          "sus cartas"
+        ],
+        "destacar": [
+          "sus cartas"
+        ]
+      },
+      "figura": "seneca-escribe",
+      "tono": "sobrio"
+    },
+    {
+      "tipo": "pregunta",
+      "voz": "¿Quién te ayudó a seguir a ti?",
+      "pantalla": {
+        "texto": "¿Quién te ayudó a seguir a ti?"
+      }
+    }
+  ]
+}

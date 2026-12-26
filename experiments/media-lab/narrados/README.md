@@ -56,7 +56,8 @@ aprobados; la voz de cada frase; que la narración dure 25–60 s (fase `tiempos
 `hyperframes check` (errores, zona segura, texto bajo el mínimo); el render; el audio del mp4 (25–60 s, sin
 silencios de más de 1,2 s mientras se habla, −17…−15 LUFS, pico ≤ −1,5 dB); y la ida y vuelta: Whisper
 transcribe el audio del mp4 hasta 0,3 s después de la última frase (en el silencio final se inventa frases) y debe
-decir exactamente el guion. Solo en la posición de un nombre escrito con
+decir exactamente el guion. Si no cuadra, se oye aparte la última frase y, si aún no, todo el audio por tramos: el
+guion entero tiene que salir igual de exacto. Solo en la posición de un nombre escrito con
 mayúscula se admite otra palabra, y debe parecerse (≥ 0,6) al nombre o a su `dicho` aprobado.
 `cita_tiempos` dice si las palabras de la cita entran con los tiempos de Whisper (`transcritos`) o
 repartidas por igual porque Whisper no dio las mismas palabras (`repartidos`).

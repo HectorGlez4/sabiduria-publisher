@@ -108,6 +108,11 @@ def _suena(palabra: str) -> str:
     return re.sub(r"c(?=[ei])", "s", re.sub(r"(?<!c)h", "", palabra.replace("v", "b")))
 
 
+def _juntar(antes: str, palabra: str) -> str:
+    """Las palabras seguidas, como suenan: la s final ante otra s no se oye («los salvó» es «lo salvó»)."""
+    return antes + (palabra[1:] if antes.endswith("s") and palabra.startswith("s") else palabra)
+
+
 def _contexto(palabras: list[str], desde: int, hasta: int, margen: int = 2) -> str:
     return " ".join(palabras[max(0, desde - margen):hasta + margen])
 
@@ -166,24 +171,21 @@ def comparar(guion_voz: list[str], transcrito: str, nombres: list[str] | dict | 
             i += 1
             pos_guion += 1
             continue
-        objetivo = "".join(_suena(p) for p in palabras)
+        objetivo, finales = "", []     # finales: hasta dónde llega cada palabra del guion en `objetivo`
+        for p in palabras:
+            objetivo = _juntar(objetivo, _suena(p))
+            finales.append(len(objetivo))
         acumulado, j, inicios = "", i, []
         while len(acumulado) < len(objetivo) and j < len(dicho):
             inicios.append(len(acumulado))
-            acumulado += _suena(dicho[j])
+            acumulado = _juntar(acumulado, _suena(dicho[j]))
             j += 1
         if acumulado != objetivo:
             k = 0
             while k < min(len(acumulado), len(objetivo)) and acumulado[k] == objetivo[k]:
                 k += 1
-            offset = 0
-            for n, p in enumerate(palabras):  # palabra del guion donde empieza la divergencia
-                if k < offset + len(_suena(p)):
-                    idx = n
-                    break
-                offset += len(_suena(p))
-            else:
-                idx = len(palabras) - 1
+            # palabra del guion donde empieza la divergencia
+            idx = next((n for n, final in enumerate(finales) if k < final), len(palabras) - 1)
             tok = max((t for t, ini in enumerate(inicios) if ini <= k), default=0)
             tok = i + max(tok, 0)
             if k >= len(acumulado):

@@ -583,6 +583,12 @@ def seccion_chequeos() -> None:
     labrada = ["Las orejas horadadas de un cacique de noche."]
     check(nc.comparar(labrada, "las orejas oradadas de un casique de noche") is None,
           "la h muda y la c de «cacique» suenan igual que sin h y con s")
+    check(nc.comparar(["Esta vez nadie lo salvó."], "Esta vez nadie los salvó") is None,
+          "la s final ante otra s no se oye: «los salvó» es «lo salvó»")
+    check(nc.comparar(["Esta vez nadie lo vio."], "Esta vez nadie los vio") is not None,
+          "una s que sí se oye sigue contando")
+    check("cartas cartas" in (nc.comparar(["nos dejaron sus cartas.", "¿Quién?"], "nos dejaron sus cartas cartas quién") or ""),
+          "una palabra repetida sigue contando")
     check(nc.comparar(labrada, "las orejas oradadas de un casique de noce") is not None, "la h de «ch» sí cuenta")
     check(nc.comparar(labrada, "las orejas horadadas de un casisue de noche") is not None, "la c ante u no es una s")
     m = nc.comparar(labrada, "las orejas oradadas de un cacique de coche") or ""
@@ -2327,6 +2333,16 @@ def seccion_construir_collage() -> None:
     f = Falsas()
     # Whisper se come a veces la última frase, corta y tras una pausa: se vuelve a oír solo ese tramo
     voces = [e["voz"] for e in guion["escenas"]]
+
+    def tiempos_de(voces):      # las duraciones que da `Falsas.sintetizar`
+        return nv.linea_de_tiempo([e["tipo"] for e in guion["escenas"]],
+                                  [round(3.5 + 0.1 * (k + 1), 1) for k in range(len(voces))], nr.HUECOS_COLLAGE)
+
+    def por_tramos(dichas):     # lo que se oye en cada recorte, según qué frases caen dentro
+        ts = tiempos_de(dichas)
+        return {f"tramo-{n}.wav": " ".join(v for v, t in zip(dichas, ts) if desde <= t["inicio"] < hasta)
+                for n, (desde, hasta) in enumerate(nr._tramos(ts, 99.0), 1)}
+
     f2 = Falsas()
     f2.oidos = {"ida.wav": " ".join(voces[:-1]), "cola.wav": voces[-1]}
     inf, _ = correr(f2)
@@ -2339,6 +2355,23 @@ def seccion_construir_collage() -> None:
     f2.oidos = {"ida.wav": " ".join(voces[1:-1]), "cola.wav": voces[-1]}
     inf, _ = correr(f2)
     check(inf["fase"] == "ida_y_vuelta", "la cola no perdona una frase perdida antes")
+    # En un audio largo Whisper repite a veces una palabra: se oye por tramos, y todos juntos dicen el guion entero
+    repe = " ".join(voces[:-1]) + " " + voces[-2].split()[-1] + " " + voces[-1]
+    tramos = nr._tramos(tiempos_de(voces), 99.0)
+    check(tramos[0][0] == 0 and tramos[-1][1] == 99.0 and len(tramos) > 1
+          and all(x[1] == y[0] for x, y in zip(tramos, tramos[1:])), f"los tramos cubren todo el audio, sin huecos ({tramos})")
+    f2 = Falsas()
+    f2.oidos = {"ida.wav": repe, "cola.wav": voces[-1], **por_tramos(voces)}
+    inf, _ = correr(f2)
+    check(inf["ok"] is True, f"una palabra repetida solo en el audio largo no frena ({inf['problemas']})")
+    f2 = Falsas()
+    f2.oidos = {"ida.wav": repe, "cola.wav": voces[-1], **por_tramos(voces[:-2] + [voces[-2] + " " + voces[-2].split()[-1], voces[-1]])}
+    inf, _ = correr(f2)
+    check(inf["fase"] == "ida_y_vuelta", "si la palabra se repite también por tramos, falla")
+    f2 = Falsas()
+    f2.oidos = {"ida.wav": repe, "cola.wav": voces[-1], **por_tramos([""] + voces[1:])}
+    inf, _ = correr(f2)
+    check(inf["fase"] == "ida_y_vuelta", "si por tramos falta una frase, falla")
     inf, _ = correr(f, herramientas=f.herramientas(recortar_audio=rota("ffmpeg (recortar)")))
     check(inf["ok"] is False and inf["fase"] == "ida_y_vuelta" and "transcribir" not in f.orden,
           f"recortar falla: fase «ida_y_vuelta», nada transcrito del mp4 ({inf['fase']})")
