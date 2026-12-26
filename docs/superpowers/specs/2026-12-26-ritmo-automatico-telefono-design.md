@@ -1,6 +1,6 @@
 # Ritmo automático desde el teléfono: reels narrados y una frase por hora
 
-Fecha: 2026-12-26. Estado: **pendiente de aprobación del usuario**. Tamaño: proyecto, en tres fases.
+Fecha: 2026-12-26. Estado: aprobado por el usuario el 2026-12-26. Tamaño: proyecto, en tres fases.
 Amplía `2026-11-19-reels-narrados-design.md` y `2026-12-23-reels-collage-design.md`; lo que aquí no se cambia
 sigue como allí.
 
