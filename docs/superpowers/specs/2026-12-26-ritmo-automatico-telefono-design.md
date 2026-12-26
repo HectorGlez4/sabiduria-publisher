@@ -45,7 +45,10 @@ No ha dicho qué resultado espera (alcance, seguidores o visitas). Este diseño 
 
 ## Diseño
 
-### 1. Horario (hora de Madrid, la que ya usa el bucle del sitio)
+### 1. Horario (hora de Ciudad de México)
+
+Es la hora que ya usa el publicador para su cadencia. Las tareas de la app siguen el reloj del Mac: si el Mac cambia de
+zona horaria, hay que ajustar sus horas.
 
 | Qué | Cuándo |
 |---|---|
