@@ -1,0 +1,70 @@
+{
+  "id": "2027-02-03-tarde",
+  "slot": "tarde",
+  "pillar": "cita",
+  "core": {
+    "subject": "Espronceda y la Canción del pirata (1835)",
+    "hook": "El pirata más famoso de la poesía española está condenado a muerte, y se ríe.",
+    "body": [
+      "La «Canción del pirata» apareció en 1835 en El Artista, una revista de Madrid. José de Espronceda no había cumplido los veintiocho. Generaciones de escolares la aprendieron de memoria.",
+      "El estribillo se recuerda como un himno alegre. El poema es más áspero. El pirata cuenta que está sentenciado a muerte y que se ríe. Dice que ya dio la vida por perdida el día en que se sacudió el yugo del esclavo. Su libertad tiene precio, y él lo conoce.",
+      "El autor también sabía algo de condenas. Adolescente aún, entró en una sociedad secreta contra Fernando VII, los Numantinos. Le impusieron cinco años de encierro en un convento de Guadalajara y cumplió unas semanas. Vivió exiliado en Lisboa, Londres y París, y volvió con la amnistía de 1833. Un año después lo encarcelaron tres semanas sin juicio.",
+      "Murió en 1842, a los treinta y cuatro años. El barco sigue navegando en la memoria de quien lo aprendió en la escuela."
+    ],
+    "question": "¿Qué estaríamos dispuestos a dar por perdido a cambio de ser libres?",
+    "quote": {
+      "text": "Que es mi barco mi tesoro,\nque es mi Dios la libertad,\nmi ley, la fuerza y el viento,\nmi única patria, la mar.",
+      "author": "José de Espronceda",
+      "work": "«Canción del pirata», El Artista, tomo I, 1835",
+      "attribution_verified": true
+    }
+  },
+  "card": {
+    "renderer": "quote_card",
+    "variant": "cream",
+    "title": "José de Espronceda",
+    "subtitle": "Canción del pirata, 1835",
+    "body": "Que es mi barco mi tesoro, que es mi Dios la libertad, mi ley, la fuerza y el viento, mi única patria, la mar."
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": ["#Espronceda", "#Poesia", "#Citas"],
+    "extended": ["#CancionDelPirata", "#Romanticismo", "#LiteraturaEspañola", "#Libertad", "#Poetas"]
+  },
+  "sources": [
+    {
+      "claim": "Estribillo cotejado, con las mismas palabras y solo diferencias de puntuación y mayúsculas; texto basado en la versión original de El Artista, tomo I, 1835, p. 43; sociedad secreta de los Numantinos; condena a cinco años en un monasterio de Guadalajara, de la que cumplió muy pocas semanas; exilio en Portugal, Londres y París; regreso en 1833 con la amnistía; tres semanas de cárcel sin juicio en 1834; nacimiento el 25 de marzo de 1808.",
+      "source": "Espronceda, El estudiante de Salamanca and Other Selections, edición de George Tyler Northup, Project Gutenberg",
+      "url": "https://www.gutenberg.org/files/15781/15781-h/15781-h.htm"
+    },
+    {
+      "claim": "Estribillo idéntico al citado, puntuación incluida; el pirata se declara sentenciado a muerte y se ríe; dio la vida por perdida al sacudirse el yugo del esclavo.",
+      "source": "Leyendas y arquetipos del Romanticismo español (Sanders), Humanities LibreTexts",
+      "url": "https://human.libretexts.org/Bookshelves/Languages/Spanish/Spanish_Literature_Bookshelf/Leyendas_y_arquetipos_del_Romanticismo_espanol_(Sanders)/04%3A_Jose_de_Espronceda/4.02%3A_La_canci%C3%B3n_del_pirata_(1835)"
+    },
+    {
+      "claim": "Mismo estribillo, con las mismas palabras, en el texto de las Obras poéticas completas de 1876 (Barcelona, Jané Hermanos).",
+      "source": "Wikisource en español, Canción del pirata",
+      "url": "https://es.wikisource.org/wiki/Canci%C3%B3n_del_pirata"
+    },
+    {
+      "claim": "Publicada por primera vez en 1835 en El Artista y recogida en Poesías (1840).",
+      "source": "Wikipedia en inglés, Canción del pirata",
+      "url": "https://en.wikipedia.org/wiki/Canci%C3%B3n_del_pirata"
+    },
+    {
+      "claim": "Durante décadas los escolares la aprendieron de memoria; pertenencia a los Numantinos (1823-1825); muerte en Madrid el 23 de mayo de 1842, a los 34 años.",
+      "source": "Wikipedia en español, José de Espronceda",
+      "url": "https://es.wikipedia.org/wiki/Jos%C3%A9_de_Espronceda"
+    }
+  ],
+  "do_not_use": [
+    "Decir que la puntuación es la de 1835: las palabras coinciden en los tres textos leídos, pero comas y mayúsculas varían. La forma citada es la modernizada de LibreTexts. No se vio el facsímil de El Artista.",
+    "Que lo encarcelaron a los 14 años por sus versos: lo recoge una cita de Wikipedia en inglés y no encaja con la edición de Northup.",
+    "Que estuvo preso en el castillo de San Jorge de Lisboa: Northup dice que no hay pruebas.",
+    "El lugar de nacimiento sin matiz: Northup da Villafranca de los Barros; Wikipedia en español, Almendralejo.",
+    "Que el pirata es un autorretrato o que el poema nació de su condena: es una lectura, no un dato. Se le señalan modelos en Byron y en canciones francesas de piratas.",
+    "Un motivo único para su destierro a Cuéllar: las fuentes dan versiones distintas."
+  ],
+  "status": "draft"
+}

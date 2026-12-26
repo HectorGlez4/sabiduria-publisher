@@ -1,0 +1,65 @@
+{
+  "id": "2027-02-03-manana",
+  "slot": "manana",
+  "pillar": "figura",
+  "core": {
+    "subject": "Chiune Sugihara y los visados de Kaunas (1940)",
+    "hook": "Tokio le dijo que no. El cónsul siguió firmando visados hasta que se marchó de la ciudad.",
+    "body": [
+      "Kaunas, Lituania, finales de julio de 1940. Frente al consulado de Japón se reúnen familias judías que huyen de la guerra. Necesitan un visado de tránsito para cruzar la Unión Soviética y salir por el Pacífico. El cónsul se llama Chiune Sugihara.",
+      "Telegrafió a Tokio varias veces. La respuesta no cambió: solo podían recibirlo quienes tuvieran visado para un tercer país y dinero para el viaje. Muchos llevaban apenas una anotación para Curazao, obra del cónsul holandés Jan Zwartendijk. Algunos, ni eso. Sugihara firmó.",
+      "Lo hizo durante semanas, y siguió en el hotel cuando el consulado ya había cerrado. El número más alto de su lista es el 2.139. Como un visado podía amparar a una familia, nadie sabe con exactitud cuántas personas viajaron con ellos.",
+      "En 1947 tuvo que dejar el servicio diplomático. Después trabajó en lo que encontró, también como traductor de ruso. En 1968 lo localizó Jehoshua Nishri, agregado de la embajada de Israel en Tokio. Yad Vashem lo reconoció como Justo entre las Naciones. Murió el 31 de julio de 1986."
+    ],
+    "question": "¿Cuándo deja de bastar la respuesta «yo solo cumplía las normas»?"
+  },
+  "card": {
+    "renderer": "text_card",
+    "variant": "gold",
+    "title": "El cónsul de Kaunas",
+    "subtitle": "Chiune Sugihara, Lituania, 1940",
+    "body": "Pidió permiso a Tokio para dar visados a refugiados judíos y se lo negaron. Los firmó de todos modos. El número más alto de su lista es el 2.139."
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": ["#ChiuneSugihara", "#Historia", "#SegundaGuerraMundial"],
+    "extended": ["#Holocausto", "#Japon", "#Lituania", "#JustosEntreLasNaciones", "#Memoria"]
+  },
+  "sources": [
+    {
+      "claim": "Al dejar Lituania había emitido visados a 2.140 personas, que amparaban además a unas 300, sobre todo niños; Tokio le recordó que los refugiados debían tener completados los trámites de entrada y dinero para el viaje; dejó el servicio en 1947 en una gran reducción de personal; Justo entre las Naciones en 1984, ceremonia en Jerusalén en enero de 1985.",
+      "source": "United States Holocaust Memorial Museum, Holocaust Encyclopedia, Chiune (Sempo) Sugihara",
+      "url": "https://encyclopedia.ushmm.org/content/en/article/chiune-sempo-sugihara"
+    },
+    {
+      "claim": "El número más alto de la lista es el 2.139; visados finales en el hotel hasta su partida el 4 o 5 de septiembre; Jan Zwartendijk estampó anotaciones para Curazao entre el 24 de julio y el 2 de agosto de 1940; trabajó después como traductor y en el comercio con la Unión Soviética.",
+      "source": "JewishGen, Sugihara Database",
+      "url": "https://www.jewishgen.org/databases/Lithuania/Sugihara.htm"
+    },
+    {
+      "claim": "La gente se reunió ante el consulado la mañana del 27 de julio de 1940; pidió permiso por cable, Tokio lo negó y varios cables más no lograron la aprobación; exigencia de visado final y dinero; también dio visados a algunos sin visado de Curazao; siguió en el hotel; más de 2.000 visados de tránsito.",
+      "source": "PBS / WGBH, Sugihara: Conspiracy of Kindness, transcripción parcial",
+      "url": "https://www.pbs.org/wgbh/sugihara/readings/excerpt.html"
+    },
+    {
+      "claim": "Más de 2.000 certificados, válidos para familias; en 1947 se le ordenó dimitir y obedeció, y la causa es discutida; trabajos ocasionales y traductor de ruso para la NHK; Jehoshua Nishri, agregado de la embajada de Israel en Tokio, lo localizó en 1968; murió el 31 de julio de 1986.",
+      "source": "Eldad Nakar, Sugihara Chiune and the Visas to Save Lives, The Asia-Pacific Journal: Japan Focus, vol. 6, n.º 1, 2008",
+      "url": "https://apjjf.org/?p=24720"
+    },
+    {
+      "claim": "Consultó tres veces al Ministerio de Exteriores y siempre se le exigió visado de destino más allá de Japón; murió el 31 de julio de 1986 en Kamakura.",
+      "source": "Wikipedia en inglés, Chiune Sugihara",
+      "url": "https://en.wikipedia.org/wiki/Chiune_Sugihara"
+    }
+  ],
+  "do_not_use": [
+    "«Salvó a 6.000 personas» como dato cerrado: la cifra procede del título de las memorias de su esposa (1990). Circulan estimaciones de 3.000 a 10.000.",
+    "Que lo despidieron por los visados: es la versión de la familia. USHMM y JewishGen hablan de una reducción de personal, y Nakar deja la causa abierta.",
+    "Fechas exactas de inicio y fin: JewishGen da del 9 de julio al 26 de agosto; Wikipedia, del 18 de julio al 28 de agosto.",
+    "Que lanzaba visados desde la ventanilla del tren o que entregó el sello a un refugiado: lo primero descansa en testimonios; lo segundo lo niega su hijo Nobuki.",
+    "Que en 1968 supo por fin que sus visados habían servido: circula en prensa, pero ninguna página leída lo sostiene.",
+    "La frase «puede que desobedeciera a mi gobierno, pero si no lo hacía desobedecería a Dios» como cita de 1940: es posterior y la recoge la película de PBS de 2005.",
+    "Que Yad Vashem lo reconoció en 1985: JewishGen y Nakar dan ese año, USHMM da 1984 para el título y enero de 1985 para la ceremonia."
+  ],
+  "status": "draft"
+}

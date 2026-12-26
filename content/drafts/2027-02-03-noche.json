@@ -1,0 +1,60 @@
+{
+  "id": "2027-02-03-noche",
+  "slot": "noche",
+  "pillar": "civilizacion",
+  "core": {
+    "subject": "Nanahuatzin, el dios llagado que se hizo sol",
+    "hook": "En el mito nahua, el sol no es el dios más rico ni el más fuerte. Es el enfermo que saltó primero.",
+    "body": [
+      "Aún era de noche en el mundo. Los dioses se reunieron en Teotihuacan y preguntaron quién se encargaría de alumbrar. Tecuciztécatl se ofreció enseguida. Nadie más quiso. Entonces señalaron a Nanahuatzin, cubierto de llagas, que escuchaba a un lado. Aceptó.",
+      "Ayunaron cuatro días. Tecuciztécatl ofrendó plumas de quetzal, bolas de oro y espinas de jade. Nanahuatzin llevó cañas verdes y espinas de maguey con su propia sangre. Por incienso, las costras de sus llagas.",
+      "Llegada la medianoche, Tecuciztécatl corrió hacia la hoguera y retrocedió. Lo intentó cuatro veces. Después llamaron a Nanahuatzin. Cerró los ojos y se arrojó de una vez. Solo entonces lo siguió el otro. Uno salió convertido en sol. El otro fue la luna, y le golpearon la cara con un conejo para apagar su brillo.",
+      "El relato lo contaron ancianos nahuas en el siglo XVI y abre el libro VII del Códice Florentino. Termina con una observación sobria: Tecuciztécatl habría sido el sol, si hubiera saltado primero."
+    ],
+    "question": "¿Cuántas veces hemos confundido la mejor ofrenda con el mayor valor?"
+  },
+  "card": {
+    "renderer": "text_card",
+    "variant": "gold",
+    "title": "El dios que saltó primero",
+    "subtitle": "Nanahuatzin, Códice Florentino, libro VII",
+    "body": "El dios rico ofrendó oro y jade, y retrocedió cuatro veces ante el fuego. El dios llagado cerró los ojos y saltó. Por eso, dice el mito nahua, uno es la luna y el otro es el sol."
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": ["#Nanahuatzin", "#Mitologia", "#CulturaNahua"],
+    "extended": ["#Teotihuacan", "#CodiceFlorentino", "#QuintoSol", "#Mexico", "#HistoriaAntigua"]
+  },
+  "sources": [
+    {
+      "claim": "Relato completo traducido del náhuatl: reunión en Teotihuacan, ofrecimiento de Tecuciztécatl y elección de Nanahuatzin; cuatro días de ayuno; plumas de quetzal, bolas de oro, espinas de jade y coral frente a cañas verdes, espinas de maguey con sangre y raeduras de las llagas como copal; cuatro intentos fallidos; Nanahuatzin cierra los ojos y se arroja de una vez; conejo contra el rostro de Tecuciztécatl; cierre: habría sido el sol si hubiera saltado primero; lo referían los ancianos.",
+      "source": "El nuevo sol en Teotihuacan, traducción al español alojada por el College of the Holy Cross",
+      "url": "https://college.holycross.edu/faculty/cstone/span312/El_nuevo_sol.pdf"
+    },
+    {
+      "claim": "El relato abre el libro VII de Sahagún; informantes de México-Tlatelolco; Tecuciztécatl rico y presuntuoso, Nanahuatzin pobre y con una enfermedad de la piel; cuatro días de penitencia, cuatro intentos fallidos, salto a la primera de Nanahuatzin; conejo arrojado a la luna; diferencias con la Leyenda de los Soles.",
+      "source": "Guy Stresser-Péan, La leyenda azteca del nacimiento del sol y de la luna, CEMCA, OpenEdition Books",
+      "url": "https://books.openedition.org/cemca/4046"
+    },
+    {
+      "claim": "Libro VII del Códice Florentino, Ms. Mediceo Palatino 218-20, Biblioteca Medicea Laurenziana, fechado en 1577.",
+      "source": "Getty Research Institute, Digital Florentine Codex, libro 7",
+      "url": "https://florentinecodex.getty.edu/book/7"
+    },
+    {
+      "claim": "Nanahuatzin, enfermo y pobre, salta tras los cuatro intentos fallidos de Tecuciztécatl; el conejo arrojado al rostro le quita el brillo a la luna.",
+      "source": "Wikipedia en inglés, Nanāhuātzin",
+      "url": "https://en.wikipedia.org/wiki/Nanahuatzin"
+    }
+  ],
+  "do_not_use": [
+    "Presentarlo como la única versión: en la Leyenda de los Soles el fuego arde cuatro años, el rival se llama Nahui Técpatl y el conejo no se arroja, se marca.",
+    "Que el sol echó a andar en cuanto salió: en el relato queda quieto, los dioses mueren por él y al final lo mueve el viento de Ehécatl. La pieza no lo cuenta por espacio, pero no debe negarlo.",
+    "Que es un mito de los constructores de Teotihuacan: lo contaron nahuas del siglo XVI, cuando la ciudad llevaba unos siete siglos abandonada.",
+    "Que Nanahuatzin tenía sífilis: es una interpretación moderna; el texto habla de llagas.",
+    "Que se ofreció voluntario: lo eligieron los dioses y él aceptó.",
+    "El nombre del traductor de la versión española: el PDF del Holy Cross no lo indica.",
+    "Decir que se cotejó el náhuatl: el artículo de Estudios de Cultura Náhuatl con la paleografía no se pudo abrir."
+  ],
+  "status": "draft"
+}

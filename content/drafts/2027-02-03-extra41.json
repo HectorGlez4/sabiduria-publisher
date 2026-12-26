@@ -1,0 +1,65 @@
+{
+  "id": "2027-02-03-extra41",
+  "slot": "tarde",
+  "pillar": "cita",
+  "core": {
+    "subject": "Yunus Emre y el pareado Sevelim, sevilelim",
+    "hook": "El verso más querido de Turquía no dice en los manuscritos lo que todos recitan.",
+    "body": [
+      "Yunus Emre fue un poeta místico de Anatolia, a caballo entre los siglos XIII y XIV. Escribió en turco. De su vida se sabe muy poco, y no quedó ningún manuscrito de su mano. Los más antiguos que se conocen son del siglo XV.",
+      "En Turquía se recita así: vengan, conozcámonos, hagamos fácil la tarea. En 2022, el filólogo İdris Nebi Uysal comparó los seis manuscritos que cita con ese poema. En ninguno aparece «conozcámonos». El verbo antiguo significa consultarse, hablar las cosas.",
+      "La segunda línea, en cambio, apenas varía de una copia a otra: amemos, seamos amados, el mundo no le queda a nadie. El poema acaba de comparar la vida con un puente que se cruza.",
+      "Quizá la versión antigua pide algo más difícil. Conocerse puede ser cosa de un momento. Consultarse exige escuchar al otro antes de decidir."
+    ],
+    "question": "¿Con quién nos falta sentarnos a hablar las cosas?",
+    "quote": {
+      "text": "Vengan, consultémonos, hagamos fácil la tarea;\namemos, seamos amados: el mundo no le queda a nadie.",
+      "author": "Yunus Emre",
+      "work": "Diván, «Hak cihâna toludur», quinto pareado (ed. Tatcı, 2008)",
+      "attribution_verified": true
+    }
+  },
+  "card": {
+    "renderer": "quote_card",
+    "variant": "cream",
+    "title": "Yunus Emre",
+    "subtitle": "Diván, siglos XIII-XIV",
+    "body": "Vengan, consultémonos, hagamos fácil la tarea; amemos, seamos amados: el mundo no le queda a nadie."
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": ["#YunusEmre", "#Poesia", "#Citas"],
+    "extended": ["#PoesiaTurca", "#Sufismo", "#Anatolia", "#Amor", "#Poetas"]
+  },
+  "sources": [
+    {
+      "claim": "Texto crítico de Tatcı (2008, p. 122): «Gelün tanşuk idelüm işi kolay tutalum / Sevelüm sevilelüm dünyâ kimseye kalmaz» (la versión española es traducción propia); transcripción del poema en seis manuscritos; en ninguno aparece tanış ol-, sino danışık / tanışık / tanşuk et-, consultar; la segunda línea es igual en todos salvo pequeñas diferencias; es el quinto de seis pareados y el cuarto compara el mundo con un puente.",
+      "source": "İdris Nebi Uysal, Yunus Emre araştırmalarının bugünkü durumu, Selçuk Türkiyat (SUTAD), n.º 55, agosto de 2022, pp. 1-19",
+      "url": "https://dergipark.org.tr/en/download/article-file/2601127"
+    },
+    {
+      "claim": "Hacia 1240 - hacia 1320; poca información fiable sobre su vida; no hay autógrafo; los manuscritos más antiguos conocidos son del siglo XV; se le atribuyeron poemas ajenos.",
+      "source": "Zekeriya Baskal, Mystical Poetry of Yunus Emre, Encyclopedia.com",
+      "url": "https://encyclopedia.com/arts/culture-magazines/mystical-poetry-yunus-emre"
+    },
+    {
+      "claim": "Recoge el pareado con el verbo de los manuscritos, «Gelin tanşık edelim», citando la edición de Gölpınarlı, p. 383; información insuficiente y contradictoria sobre su vida.",
+      "source": "Wikipedia en turco, Yunus Emre",
+      "url": "https://tr.wikipedia.org/wiki/Yunus_Emre"
+    },
+    {
+      "claim": "Forma popular que se recita hoy: «Gelin tanış olalım, işi kolay kılalım. / Sevelim sevilelim, dünya kimseye kalmaz».",
+      "source": "Wikiquote en turco, Yunus Emre",
+      "url": "https://tr.wikiquote.org/wiki/Yunus_Emre"
+    }
+  ],
+  "do_not_use": [
+    "«Vengan, conozcámonos» como texto del manuscrito: es la forma popular. Ninguno de los seis manuscritos transcritos por Uysal la trae.",
+    "Que la atribución del poema es segura más allá de toda duda: la edición crítica lo incluye y el poeta se nombra en el último pareado, pero no hay autógrafo y circularon poemas de otros Yunus.",
+    "Que el poema está en todos los manuscritos: Uysal señala que falta en el de Karaman y en el de Vahitpaşa de 1492.",
+    "Fechas de vida exactas o un lugar de tumba seguro: son discutidos.",
+    "Que «dünya kimseye kalmaz» es idéntico en todas las copias: dos de ellas, Fatih y Türk Tarih Kurumu, traen «dünyeye kimse kalmaz», nadie se queda en el mundo.",
+    "Que se consultó la edición de Tatcı directamente: su texto se leyó a través del artículo de Uysal, que lo reproduce y da la página."
+  ],
+  "status": "draft"
+}
