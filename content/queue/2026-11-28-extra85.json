@@ -65,7 +65,7 @@
     "La traducción al español es propia.",
     "Verificación incompleta: no se leyó una edición crítica ni los últimos 23.096 caracteres de Gutenberg; el contexto histórico (1643, 1644, censura posterior) se apoya en resúmenes de búsqueda y no en una fuente de primera mano, y la lectura de Gutenberg no se confirmó contra un facsímil de 1644. Revisar antes de encolar."
   ],
-  "status": "ready",
+  "status": "blocked",
   "publish_at": "2026-11-29T04:26:00Z",
   "results": {
     "facebook": {
@@ -79,7 +79,7 @@
       "encolada_en": "2026-12-25T18:40:56.863389+00:00"
     },
     "threads": {
-      "error": "HTTP 400 · code=190 subcode=0 · Error validating access token: Session has expired on Monday, 26-Oct-26 13:37:08 PDT. The current time is Friday, 25-Dec-26 12:41:46 PST."
+      "error": "HTTP 400 · code=190 subcode=0 · Error validating access token: Session has expired on Monday, 26-Oct-26 13:37:08 PDT. The current time is Friday, 25-Dec-26 16:40:44 PST."
     }
   },
   "targets": [
@@ -87,6 +87,9 @@
     "instagram",
     "threads"
   ],
-  "attempts": 2,
-  "last_attempt": "2026-12-25T20:41:46.577329+00:00"
+  "attempts": 3,
+  "last_attempt": "2026-12-26T00:40:44.897521+00:00",
+  "blocked_reason": [
+    "falló 3 veces en la plataforma; último error: threads: HTTP 400 · code=190 subcode=0 · Error validating access token: Session has expired on Monday, 26-Oct-26 13:37:08 PDT. The current time is Friday, 25-Dec-26 16:40:44 PST."
+  ]
 }
