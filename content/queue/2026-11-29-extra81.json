@@ -66,12 +66,15 @@
     "La traducción al español es propia, no de una edición concreta.",
     "Verificación incompleta: ninguna edición crítica ni PDF consultado; los datos de publicación (1825, 1826, 1831) vienen de resúmenes de búsqueda. Revisar antes de encolar."
   ],
-  "status": "ready",
+  "status": "blocked",
   "publish_at": "2026-11-29T15:26:00Z",
   "results": {},
   "targets": [
     "facebook",
     "instagram",
     "threads"
+  ],
+  "blocked_reason": [
+    "variante 'gold' repetida: la ultima publicacion real (2026-10-25-extra85) tambien salio gold"
   ]
 }
