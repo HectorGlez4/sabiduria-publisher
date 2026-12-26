@@ -2,7 +2,7 @@
   "id": "2026-11-29-re54-story",
   "slot": "noche",
   "pillar": "civilizacion",
-  "status": "ready",
+  "status": "published",
   "core": {
     "subject": "los bronces de Benín y el latón de las manillas",
     "hook": "Se llaman bronces de Benín, pero son de latón. Y el latón llegó en forma de moneda: las pulseras con las que Europa pagaba en la costa africana.",
@@ -79,6 +79,19 @@
     "instagram_story"
   ],
   "publish_at": "2026-11-29T23:26:00Z",
-  "results": {},
+  "results": {
+    "facebook_story": {
+      "post_id": "1193108113296727",
+      "photo_id": "1197576023067056",
+      "url": null,
+      "caduca": "24h",
+      "published_at": "2026-12-26T20:47:03.097633+00:00"
+    },
+    "instagram_story": {
+      "via": "telefono",
+      "pendiente": true,
+      "encolada_en": "2026-12-26T20:47:03.098238+00:00"
+    }
+  },
   "reemision_de": "2026-09-19-extra96"
 }

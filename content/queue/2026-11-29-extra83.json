@@ -65,12 +65,15 @@
     "Que Nietzsche escribiera el libro «poco antes de su colapso» de enero de 1889: no se verificó con fuente y no se usa.",
     "Verificación incompleta: la segunda mitad de Gutenberg no se leyó, no se consultó una edición crítica impresa ni se pudo comprobar la fecha de publicación (enero o febrero de 1889) y la tercera fuente es un resumen de búsqueda. Revisar antes de encolar."
   ],
-  "status": "ready",
+  "status": "blocked",
   "publish_at": "2026-11-30T01:26:00Z",
   "results": {},
   "targets": [
     "facebook",
     "instagram",
     "threads"
+  ],
+  "blocked_reason": [
+    "variante 'gold' repetida: la ultima publicacion real (2026-10-25-extra85) tambien salio gold"
   ]
 }
