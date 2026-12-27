@@ -7,8 +7,27 @@
     <link>https://sabiduriadebolsillo.net/</link>
     <description>Historia, filosofía y curiosidades verificadas antes de salir.</description>
     <language>es</language>
-    <lastBuildDate>Sat, 26 Dec 2026 20:47:03 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 23:50:43 +0000</lastBuildDate>
     <atom:link href="https://sabiduria.work-it.fr/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>La ciudad más grande de América en su tiempo tuvo cien mil habitantes y no sabemos cómo la llamaban ellos.</title>
+      <link>https://sabiduriadebolsillo.net/?de=facebook</link>
+      <guid isPermaLink="false">sdb-2026-11-29-re55-reel</guid>
+      <pubDate>Mon, 30 Nov 2026 02:26:00 +0000</pubDate>
+      <description><![CDATA[La ciudad más grande de América en su tiempo tuvo cien mil habitantes y no sabemos cómo la llamaban ellos.
+
+Teotihuacán, en el altiplano central de México, floreció entre el año 50 y el 650 de nuestra era. El levantamiento que dirigió el arqueólogo René Millon en los años sesenta cartografió unas dos mil hectáreas y registró más de cinco mil estructuras. Hacia el año 350 vivían allí unas cien mil personas. La mayoría no lo hacía en casas sueltas: la ciudad estaba organizada en unos dos mil trescientos conjuntos amurallados de varias familias, agrupadas alrededor de patios, muchas veces dedicadas a un mismo oficio, como la obsidiana o la cerámica.
+
+Hacia el año 250 se instalaron en ella grupos venidos de lejos, en barrios propios: uno oaxaqueño, otro de comerciantes de la costa del Golfo. Alrededor del 550 el centro ceremonial fue incendiado y los objetos rituales aparecieron rotos y esparcidos a propósito. Los grupos nahuas llegaron al valle en el siglo XIII y encontraron las pirámides en ruinas, abandonadas desde hacía unos seiscientos años. Les pareció que un lugar así solo podía explicarse de una manera y lo llamaron Teotihuacán: el sitio donde se hicieron los dioses.
+
+Ese es el nombre con el que la ciudad entró en la historia y con el que la inscribió la Unesco en 1987. No es el suyo. El que usaban sus habitantes, los que trazaron la calzada y levantaron las pirámides, no aparece en ninguna parte: se perdió seis siglos antes de que alguien volviera a mirar hacia allí.
+
+¿Cuánto de lo que damos por antiguo lo nombró alguien que llegó después?
+
+#SabiduriaDeBolsillo #Teotihuacan #Mesoamerica #Arqueologia]]></description>
+      <enclosure url="https://raw.githubusercontent.com/HectorGlez4/sabiduria-publisher/main/assets/2026-11-29-re55-reel.png" type="image/png" length="0"/>
+      <media:content url="https://raw.githubusercontent.com/HectorGlez4/sabiduria-publisher/main/assets/2026-11-29-re55-reel.png" medium="image" type="image/png"/>
+    </item>
     <item>
       <title>La tradición rapanui siempre dijo que los moái caminaron. Se archivó como leyenda.</title>
       <link>https://sabiduriadebolsillo.net/?de=facebook</link>
@@ -488,25 +507,6 @@ Los glifos no empezaron a leerse como escritura fonética hasta 1952, cuando el 
 #SabiduriaDeBolsillo #CodiceDeDresde #Mayas #Mesoamerica]]></description>
       <enclosure url="https://raw.githubusercontent.com/HectorGlez4/sabiduria-publisher/main/assets/2026-11-21-re55-reel.png" type="image/png" length="0"/>
       <media:content url="https://raw.githubusercontent.com/HectorGlez4/sabiduria-publisher/main/assets/2026-11-21-re55-reel.png" medium="image" type="image/png"/>
-    </item>
-    <item>
-      <title>La ciudad más antigua de América levantó seis pirámides y no dejó una sola muralla.</title>
-      <link>https://sabiduriadebolsillo.net/?de=facebook</link>
-      <guid isPermaLink="false">sdb-2026-11-21-re53-reel</guid>
-      <pubDate>Sat, 21 Nov 2026 22:26:00 +0000</pubDate>
-      <description><![CDATA[La ciudad más antigua de América levantó seis pirámides y no dejó una sola muralla.
-
-Caral está a 23 kilómetros del Pacífico, tierra adentro, en el valle de Supe. Los fechados por radiocarbono publicados en Science en 2001 por Ruth Shady, Jonathan Haas y Winifred Creamer sitúan su arquitectura monumental, su asentamiento urbano y su agricultura de riego entre el 2627 y el 1977 antes de Cristo. Es contemporánea de las primeras pirámides de Egipto y de las ciudades de Mesopotamia.
-
-La zona central ocupa 65 hectáreas con arquitectura monumental, residencial y no residencial, y Caral es uno de dieciocho grandes sitios precerámicos del mismo valle. Seis estructuras piramidales, plazas circulares hundidas, un sistema de canales. Todo lo que se espera de un Estado consolidado.
-
-Lo que no ha aparecido son armas, fortificaciones ni restos humanos con marcas de violencia. Es una ausencia, y una ausencia no demuestra nada por sí sola: puede que aún no se haya excavado donde estaban. Pero llevan más de treinta años buscando en dieciocho sitios, y en un lugar donde se construyó tanto durante seis siglos, nadie construyó un muro para defenderse de nadie.
-
-¿Qué crees que hace falta para que un lugar no necesite murallas?
-
-#SabiduriaDeBolsillo]]></description>
-      <enclosure url="https://raw.githubusercontent.com/HectorGlez4/sabiduria-publisher/main/assets/2026-11-21-re53-reel.png" type="image/png" length="0"/>
-      <media:content url="https://raw.githubusercontent.com/HectorGlez4/sabiduria-publisher/main/assets/2026-11-21-re53-reel.png" medium="image" type="image/png"/>
     </item>
   </channel>
 </rss>

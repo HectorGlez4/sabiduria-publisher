@@ -2,7 +2,7 @@
   "id": "2026-11-29-re55-reel",
   "slot": "noche",
   "pillar": "civilizacion",
-  "status": "ready",
+  "status": "published",
   "core": {
     "subject": "Teotihuacán: la ciudad que llegó sin su nombre",
     "hook": "La ciudad más grande de América en su tiempo tuvo cien mil habitantes y no sabemos cómo la llamaban ellos.",
@@ -71,6 +71,12 @@
     "facebook_reel"
   ],
   "publish_at": "2026-11-30T02:26:00Z",
-  "results": {},
+  "results": {
+    "facebook_reel": {
+      "post_id": "1048495007622623",
+      "url": "/reel/1048495007622623/",
+      "published_at": "2026-12-26T23:50:43.063851+00:00"
+    }
+  },
   "reemision_de": "2026-09-19-extra97"
 }
