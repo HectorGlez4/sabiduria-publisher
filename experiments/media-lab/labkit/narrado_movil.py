@@ -3,7 +3,8 @@ Publicar un reel narrado desde el móvil del laboratorio, paso a paso (fase 2).
 
 La ruta es la de la sonda del 22 nov (`narrados/sonda-movil-2026-11-22.md`): subir el mp4 a
 MediaStore → perfil de la marca → portada → «Créer» → galería «Nouveau reel» → la casilla del vídeo
-subido → editor → «Suivant» → detalles → pie, mención IA y cruces apagados → «Partager» (`publicar`, una vez) →
+subido → editor → «Suivant» → detalles → pie, mención IA y cruce a Facebook encendidos, cruce a Threads apagado →
+«Partager» (`publicar`, una vez) →
 `verificar` (recuento del perfil y pie del Reel más reciente; registro y borrado del vídeo). Cada paso lee `build/movil.json`,
 hace su parte y lo deja en el paso siguiente. Nada se adivina: si una pantalla no es la esperada,
 PantallaInesperada y no se toca más.
@@ -331,11 +332,12 @@ def _miniatura_estable(subido_en: str, duracion_ms: int, zona: ZoneInfo) -> tupl
 # solo aquí, y a cambio `_faltas` exige que, si la fila está, su interruptor esté apagado.
 PERMITIR_INTERRUPTORES = (textos.texto("instagram", "partager_aussi"), textos.texto("instagram", "cruce_story"))
 
-# (clave, texto de `textos` que ancla la fila, cómo debe quedar, nombre en los mensajes)
+# (clave, texto de `textos` que ancla la fila, cómo debe quedar, nombre en los mensajes). Facebook va encendido desde el
+# 27 dic por decisión del usuario: el reel sale allí dos veces (este cruce y el subido directo) para comparar cuál rinde más.
 FILAS = (("ia", "mencion_ia", True, "mención IA"),
          ("essai", "essai", False, "Essai"),
          ("threads", "cruce_threads", False, "cruce a Threads"),
-         ("facebook", "cruce_facebook", False, "cruce a Facebook"))
+         ("facebook", "cruce_facebook", True, "cruce a Facebook"))
 
 
 def _normal(valor: str) -> str:
@@ -494,7 +496,7 @@ def _faltas(xml: str, pie: str, cancion: str | None = None) -> dict[str, str]:
 
 def detalles_listos(xml: str, pie: str) -> list[str]:
     """Lo que NO está todavía bien en la pantalla de detalles de este volcado, un mensaje por condición y cada uno con
-    su nombre: mención IA apagada; cruce a Threads o a Facebook encendido; «Essai» encendido; el campo del pie no
+    su nombre: mención IA apagada; cruce a Threads encendido o a Facebook apagado; «Essai» encendido; el campo del pie no
     empieza por la primera línea de `pie`; «Audio d’origine» ausente. Una fila que no se ve entera entre las dos barras
     (o con algo encima de su interruptor) es «no está en pantalla»: nunca se da por buena. Vacía = todo bien. Pura."""
     return list(_faltas(xml, pie).values())
@@ -906,7 +908,7 @@ def poner_pie(pieza_id: str, ev: Path, raiz: Path | None = None) -> dict:
 
     Teléfono listo → detalles con el campo del pie → pegar el pie → teclado y desplegable cerrados → primera lectura
     (quieta) con el pie en el campo → deslizar la lista → mención IA encendida → «Essai» apagado → cruce a Threads
-    apagado → cruce a Facebook apagado (cada uno se toca solo si está al revés, con `pasos.tocar` y
+    apagado → cruce a Facebook encendido (cada uno se toca solo si está al revés, con `pasos.tocar` y
     PERMITIR_INTERRUPTORES, y se espera a verlo cambiado) → segunda lectura (quieta, con todas las filas enteras) →
     `detalles_listos_en_dos` vacío → capturas de las dos vistas → estado. Cualquier otra pantalla en medio:
     PantallaInesperada sin cerrarla. Nunca toca «Partager» ni «Enregistrer le brouillon»."""

@@ -841,7 +841,7 @@ def seccion_interruptores() -> None:
     check(any("pie" in f for f in faltan), "en 06 no se ve el campo del pie: el pie no está confirmado")
 
     fin = pantalla_fin()
-    bien = con_estados(fin, {"ia": True, "essai": False, "threads": False, "facebook": False}, INTERRUPTORES_FIN)
+    bien = con_estados(fin, {"ia": True, "essai": False, "threads": False, "facebook": True}, INTERRUPTORES_FIN)
     arriba_ok = con_pie(fixture("05-detalles.xml"), pie)
     check(nm.detalles_listos_en_dos(arriba_ok, bien, pie) == [], "pie arriba e interruptores abajo, todo bien: []")
     check([f for f in nm.detalles_listos(bien, pie) if "pie" not in f] == [], "abajo solo falta el pie")
@@ -849,7 +849,7 @@ def seccion_interruptores() -> None:
     check(len(sin_pie) == 1 and "pie" in sin_pie[0], f"el campo con el texto de ayuda: falta el pie ({sin_pie})")
     otro_pie = nm.detalles_listos_en_dos(con_pie(fixture("05-detalles.xml"), "Otro texto\n\n#x"), bien, pie)
     check(len(otro_pie) == 1 and "pie" in otro_pie[0], "otro pie en el campo: falta el pie")
-    con_essai = con_estados(fin, {"ia": True, "essai": True, "threads": False, "facebook": False}, INTERRUPTORES_FIN)
+    con_essai = con_estados(fin, {"ia": True, "essai": True, "threads": False, "facebook": True}, INTERRUPTORES_FIN)
     check([f for f in nm.detalles_listos_en_dos(arriba_ok, con_essai, pie)] != []
           and all("Essai" in f for f in nm.detalles_listos_en_dos(arriba_ok, con_essai, pie)), "«Essai» encendido: falta")
     sin_audio = bien.replace("Audio d’origine", "Ma chanson")
@@ -857,8 +857,8 @@ def seccion_interruptores() -> None:
           "sin «Audio d’origine»: falta el audio original")
     check(any("Facebook" in f for f in nm.detalles_listos_en_dos(
         arriba_ok, con_estados(fixture("06-detalles-abajo.xml"), {"ia": True, "essai": False, "threads": False,
-                                                                   "facebook": False}, INTERRUPTORES_06), pie)),
-          "con Facebook cortado contra la barra no vale aunque marque apagado")
+                                                                   "facebook": True}, INTERRUPTORES_06), pie)),
+          "con Facebook cortado contra la barra no vale aunque marque encendido")
     tapado = bien.replace("</hierarchy>",
                           '<node index="9" text="" resource-id="" class="android.widget.FrameLayout" '
                           'package="com.instagram.android" content-desc="" clickable="true" enabled="true" '
@@ -952,8 +952,8 @@ def seccion_filas_diciembre() -> None:
         check(n is not None and not pantalla.es_envio(xml, n, nm.PERMITIR_INTERRUPTORES), f"{clave}: tocarlo no envía nada")
     check(nm._filas_fuera(xml) == {}, f"todas las filas a la vista ({nm._filas_fuera(xml)})")
     faltas = nm._faltas(xml, "pie")
-    check({"ia", "threads", "facebook"} <= set(faltas) and "essai" not in faltas and "audio" not in faltas,
-          f"faltan la mención IA y apagar los dos cruces ({faltas})")
+    check({"ia", "threads"} <= set(faltas) and not {"facebook", "essai", "audio"} & set(faltas),
+          f"faltan la mención IA y apagar Threads; Facebook se queda encendido ({faltas})")
     check("story" not in faltas, "«Votre story» apagada: bien")
     fila = 'checkable="true" checked="false"'
     i = xml.rindex(fila, 0, xml.index('text="Votre story"'))
@@ -1019,11 +1019,11 @@ def seccion_poner_pie() -> None:
         res, err = correr_pie(sim, raiz, ev)
         check(err is None, f"camino feliz sin error ({err!r})")
         check(sim.pegados == [pie], "pega el pie de la pieza, entero")
-        check(sim.toques == [campo, centro["ia"], centro["threads"], centro["facebook"]],
-              f"toca el campo, la mención IA, Threads y Facebook, en ese orden; «Essai» ya estaba apagado ({sim.toques})")
+        check(sim.toques == [campo, centro["ia"], centro["threads"]],
+              f"toca el campo, la mención IA y Threads, en ese orden; «Essai» y Facebook ya estaban bien ({sim.toques})")
         check(sin_toques_en_la_barra(sim), "ningún toque dentro de «Partager» ni de «Enregistrer le brouillon»")
-        check(sim.estados == {"ia": True, "essai": False, "threads": False, "facebook": False},
-              f"queda la IA encendida y lo demás apagado ({sim.estados})")
+        check(sim.estados == {"ia": True, "essai": False, "threads": False, "facebook": True},
+              f"quedan la IA y Facebook encendidos y lo demás apagado ({sim.estados})")
         sim.posicion = "arriba"
         xml_arriba = sim.pantalla()
         sim.posicion = "abajo"
@@ -1052,18 +1052,18 @@ def seccion_poner_pie() -> None:
 
     with tempfile.TemporaryDirectory() as d:
         raiz, ev = preparado_abierto(d), pathlib.Path(d) / "ev"
-        sim = DetallesSimulado(atascados={"facebook"})
+        sim = DetallesSimulado(facebook=False, atascados={"facebook"})
         res, err = correr_pie(sim, raiz, ev)
         check(isinstance(err, PantallaInesperada) and narrado.estado_movil(PIEZA, raiz)["paso"] == "abierto",
-              f"Facebook no se apaga: se para y sigue «abierto» ({err!r})")
+              f"Facebook no se enciende: se para y sigue «abierto» ({err!r})")
 
     with tempfile.TemporaryDirectory() as d:
         raiz, ev = preparado_abierto(d), pathlib.Path(d) / "ev"
-        sim = DetallesSimulado(reenciende={"facebook": "threads"})
+        sim = DetallesSimulado(facebook=False, reenciende={"facebook": "threads"})
         res, err = correr_pie(sim, raiz, ev)
         check(isinstance(err, PantallaInesperada) and "Threads" in str(err)
               and narrado.estado_movil(PIEZA, raiz)["paso"] == "abierto" and len(sim.capturas) == 1,
-              f"apagar Facebook vuelve a encender Threads: la segunda lectura lo ve y se para ({err!r})")
+              f"encender Facebook vuelve a encender Threads: la segunda lectura lo ve y se para ({err!r})")
         check(sim.toques == [campo, centro["ia"], centro["threads"], centro["facebook"]],
               f"y no vuelve a tocar Threads por su cuenta ({sim.toques})")
 
@@ -1078,11 +1078,11 @@ def seccion_poner_pie() -> None:
 
     with tempfile.TemporaryDirectory() as d:
         raiz, ev = preparado_abierto(d), pathlib.Path(d) / "ev"
-        sim = DetallesSimulado(ia=True, essai=True, threads=False, facebook=False)
+        sim = DetallesSimulado(ia=True, essai=True, threads=False)
         res, err = correr_pie(sim, raiz, ev)
         check(err is None and sim.toques == [campo, centro["essai"]],
               f"«Essai» encendido se apaga y lo que ya está bien no se toca ({err!r}, {sim.toques})")
-        check(sim.estados == {"ia": True, "essai": False, "threads": False, "facebook": False}, "queda todo bien")
+        check(sim.estados == {"ia": True, "essai": False, "threads": False, "facebook": True}, "queda todo bien")
 
     with tempfile.TemporaryDirectory() as d:
         raiz, ev = preparado_abierto(d), pathlib.Path(d) / "ev"
@@ -1169,7 +1169,7 @@ CENTRO_PLUS_TARD = (540, (1730 + 1860) // 2)
 
 
 class PublicarSimulado(DetallesSimulado):
-    """Los detalles del reel ya listos (pie pegado, IA encendida, cruces y «Essai» apagados), con la lista abajo. Un toque
+    """Los detalles del reel ya listos (pie pegado, IA y Facebook encendidos, Threads y «Essai» apagados), con la lista abajo. Un toque
     en «Partager» llama a `al_compartir` y pasa a `tras_compartir` (el último se repite); uno en «Désactiver et
     partager», con el aviso en pantalla, pasa a `tras_desactivar`. `retoque(xml)` cambia la pantalla de detalles."""
 
@@ -1177,7 +1177,7 @@ class PublicarSimulado(DetallesSimulado):
                  retoque=None, al_compartir=None, **kw):
         kw.setdefault("ia", True)
         kw.setdefault("threads", False)
-        kw.setdefault("facebook", False)
+        kw.setdefault("facebook", True)
         super().__init__(pie_pegado=pie, **kw)
         self.posicion = "abajo"
         self.tras_compartir, self.tras_desactivar = list(tras_compartir), list(tras_desactivar)
@@ -1381,11 +1381,12 @@ def seccion_publicar() -> None:
              busca="pie")
     negativa("el pie en pantalla es otro (desde el principio)", pie="Otro texto\n\n#x", busca="pie")
     negativa("Threads vuelve a estar encendido", threads=True, busca="Threads")
+    negativa("Facebook vuelve a estar apagado", facebook=False, busca="Facebook")
     negativa("la mención IA está apagada", ia=False, busca="IA")
     negativa("«Essai» encendido", essai=True, busca="Essai")
     # Con dos share_button la pantalla ya no cuenta como los detalles (`_es_detalles_reel` exige uno): se para en e/f.
     negativa("dos share_button", retoque=con_dos_botones)
-    fin_ok = con_estados(pantalla_fin(), {"ia": True, "essai": False, "threads": False, "facebook": False},
+    fin_ok = con_estados(pantalla_fin(), {"ia": True, "essai": False, "threads": False, "facebook": True},
                          INTERRUPTORES_FIN)
     check(nm._problemas_del_boton(fin_ok) == [] and any("2 share_button" in p for p in nm._problemas_del_boton(
         con_dos_botones(fin_ok))) and nm._problemas_del_boton(boton_apagado(fin_ok)) != []
@@ -1459,7 +1460,7 @@ def seccion_publicar() -> None:
 
     with tempfile.TemporaryDirectory() as d:
         raiz, ev = preparado_listo(d), pathlib.Path(d) / "ev"
-        detalles = con_estados(pantalla_fin(), {"ia": True, "essai": False, "threads": False, "facebook": False},
+        detalles = con_estados(pantalla_fin(), {"ia": True, "essai": False, "threads": False, "facebook": True},
                                INTERRUPTORES_FIN)
         sim = PublicarSimulado(pie=pie, tras_compartir=(detalles,))
         res, err = correr_publicar(sim, raiz, ev)
@@ -1599,7 +1600,7 @@ def seccion_publicar() -> None:
     boton = next(n for n in telefono.nodos(XML_AVISO_AUDIO) if n["texto"] == "Désactiver et partager")
     check(not pantalla.es_envio(XML_AVISO_AUDIO, boton, ignorar=nm.PERMITIR_AVISO_AUDIO),
           "con PERMITIR_AVISO_AUDIO la guardia deja tocar «Désactiver et partager»")
-    fin = con_estados(pantalla_fin(), {"ia": True, "essai": False, "threads": False, "facebook": False},
+    fin = con_estados(pantalla_fin(), {"ia": True, "essai": False, "threads": False, "facebook": True},
                       INTERRUPTORES_FIN)
     prohibidos = [(fin, next(n for n in telefono.nodos(fin) if n["resource_id"] == f"{IG}:id/share_button")),
                   (fin, next(n for n in telefono.nodos(fin) if n["resource_id"] == f"{IG}:id/save_draft_button")),
@@ -1641,7 +1642,7 @@ def seccion_descartar() -> None:
         return not any(dentro(t, b) for t in sim.toques for b in prohibidas)
 
     detalles_listos_xml = con_estados(pantalla_fin(), {"ia": True, "essai": False, "threads": False,
-                                                       "facebook": False}, INTERRUPTORES_FIN)
+                                                       "facebook": True}, INTERRUPTORES_FIN)
     for paso, inicial, detalles in (("listo", "detalles", detalles_listos_xml), ("abierto", "detalles", None)):
         with tempfile.TemporaryDirectory() as d:
             raiz, ev = preparado_listo(d), pathlib.Path(d) / "ev"
@@ -2830,7 +2831,7 @@ def seccion_ola_final() -> None:
             problemas = nm._problemas_de_cuenta(editado)
             check(len(problemas) == 1 and esperado in problemas[0],
                   f"{f} con {nombre}: los detalles no están listos y el mensaje dice qué hay ({problemas})")
-    listo = con_estados(pantalla_fin(), {"ia": True, "essai": False, "threads": False, "facebook": False},
+    listo = con_estados(pantalla_fin(), {"ia": True, "essai": False, "threads": False, "facebook": True},
                         INTERRUPTORES_FIN)
     check(not any("cuenta" in p for p in nm._listo_para_compartir(listo, [], pie))
           and any("cuenta_ajena" in p for p in nm._listo_para_compartir(
