@@ -1,0 +1,216 @@
+{
+    "pieza": "2026-12-27-platon-esclavo",
+    "diseno": "collage",
+    "escenas": [
+        {
+            "tipo": "texto",
+            "voz": "A Platón no lo vendieron por deudas.",
+            "pantalla": {
+                "texto": "A Platón no lo vendieron por deudas."
+            },
+            "figura": "platon-cadenas"
+        },
+        {
+            "tipo": "texto",
+            "voz": "Lo vendieron como esclavo por una frase.",
+            "pantalla": {
+                "texto": "Lo vendieron como esclavo por una frase.",
+                "rotulos": [
+                    "Lo vendieron",
+                    "como esclavo",
+                    "por una frase"
+                ],
+                "destacar": [
+                    "por una frase"
+                ]
+            },
+            "figura": "platon-cadenas"
+        },
+        {
+            "tipo": "texto",
+            "voz": "Cuentan que viajó a Siracusa y criticó la tiranía delante del tirano.",
+            "pantalla": {
+                "texto": "Cuentan que viajó a Siracusa y criticó la tiranía delante del tirano.",
+                "rotulos": [
+                    "Cuentan que viajó",
+                    "a Siracusa y criticó",
+                    "la tiranía",
+                    "delante del tirano"
+                ],
+                "destacar": [
+                    "delante del tirano"
+                ]
+            },
+            "figura": "platon-habla"
+        },
+        {
+            "tipo": "texto",
+            "voz": "Dionisio le dijo: «Hablas como un viejo». Y Platón: «Y tú, como un tirano».",
+            "pantalla": {
+                "texto": "Dionisio le dijo: «Hablas como un viejo». Y Platón: «Y tú, como un tirano».",
+                "rotulos": [
+                    "Dionisio le dijo:",
+                    "«Hablas como un viejo».",
+                    "Y Platón: «Y tú,",
+                    "como un tirano»"
+                ],
+                "destacar": [
+                    "como un tirano»"
+                ]
+            },
+            "figura": "dionisio"
+        },
+        {
+            "tipo": "texto",
+            "voz": "Quiso matarlo. Lo convencieron de que no, y mandó venderlo.",
+            "pantalla": {
+                "texto": "Quiso matarlo. Lo convencieron de que no, y mandó venderlo.",
+                "rotulos": [
+                    "Quiso matarlo.",
+                    "Lo convencieron de que no,",
+                    "y mandó venderlo"
+                ],
+                "destacar": [
+                    "y mandó venderlo"
+                ]
+            },
+            "figura": "dionisio",
+            "tono": "sobrio"
+        },
+        {
+            "tipo": "texto",
+            "voz": "Lo llevaron a Egina. Allí, la ley condenaba a muerte al primer ateniense que llegara.",
+            "pantalla": {
+                "texto": "Lo llevaron a Egina. Allí, la ley condenaba a muerte al primer ateniense que llegara.",
+                "rotulos": [
+                    "Lo llevaron a Egina.",
+                    "Allí, la ley condenaba",
+                    "a muerte al primer",
+                    "ateniense que llegara"
+                ],
+                "destacar": [
+                    "a muerte al primer"
+                ]
+            },
+            "figura": "barco-egina",
+            "tono": "sobrio"
+        },
+        {
+            "tipo": "texto",
+            "voz": "Se libró por algo que alguien dijo en broma. «Es un filósofo».",
+            "pantalla": {
+                "texto": "Se libró por algo que alguien dijo en broma. «Es un filósofo».",
+                "rotulos": [
+                    "Se libró por algo",
+                    "que alguien dijo",
+                    "en broma.",
+                    "«Es un filósofo»"
+                ],
+                "destacar": [
+                    "«Es un filósofo»"
+                ]
+            },
+            "figura": "jueces-egina"
+        },
+        {
+            "tipo": "texto",
+            "voz": "Pero seguía en venta. Aníceris, otro filósofo, pagó veinte minas por él.",
+            "pantalla": {
+                "texto": "Pero seguía en venta. Aníceris, otro filósofo, pagó veinte minas por él.",
+                "rotulos": [
+                    "Pero seguía en venta.",
+                    "Aníceris,",
+                    "otro filósofo, pagó",
+                    "veinte minas por él"
+                ],
+                "destacar": [
+                    "veinte minas por él"
+                ]
+            },
+            "figura": "aniceris"
+        },
+        {
+            "tipo": "texto",
+            "voz": "Quisieron devolverle el dinero, y no lo aceptó.",
+            "pantalla": {
+                "texto": "Quisieron devolverle el dinero, y no lo aceptó.",
+                "rotulos": [
+                    "Quisieron",
+                    "devolverle el dinero,",
+                    "y no lo aceptó"
+                ],
+                "destacar": [
+                    "y no lo aceptó"
+                ]
+            },
+            "figura": "aniceris"
+        },
+        {
+            "tipo": "texto",
+            "voz": "Según otra versión, con ese dinero le compró a Platón un pequeño jardín.",
+            "pantalla": {
+                "texto": "Según otra versión, con ese dinero le compró a Platón un pequeño jardín.",
+                "rotulos": [
+                    "Según otra versión,",
+                    "con ese dinero",
+                    "le compró a Platón",
+                    "un pequeño jardín"
+                ],
+                "destacar": [
+                    "un pequeño jardín"
+                ]
+            },
+            "figura": "jardin-academia"
+        },
+        {
+            "tipo": "texto",
+            "voz": "Estaba en la Academia. Allí enseñó Platón, y Aristóteles pasó veinte años con él.",
+            "pantalla": {
+                "texto": "Estaba en la Academia. Allí enseñó Platón, y Aristóteles pasó veinte años con él.",
+                "rotulos": [
+                    "Estaba en la Academia.",
+                    "Allí enseñó Platón,",
+                    "y Aristóteles pasó",
+                    "veinte años con él"
+                ],
+                "destacar": [
+                    "veinte años con él"
+                ]
+            },
+            "figura": "platon-aristoteles"
+        },
+        {
+            "tipo": "texto",
+            "voz": "En La República se lee:",
+            "pantalla": {
+                "texto": "En La República se lee:",
+                "rotulos": [
+                    "En La República",
+                    "se lee:"
+                ],
+                "destacar": [
+                    "se lee:"
+                ]
+            },
+            "figura": "platon-aristoteles"
+        },
+        {
+            "tipo": "cita",
+            "voz": "Un espíritu libre no debe aprender nada como esclavo.",
+            "pantalla": {
+                "texto": "Un espíritu libre no debe aprender nada como esclavo.",
+                "destacar": [
+                    "libre",
+                    "esclavo"
+                ]
+            }
+        },
+        {
+            "tipo": "pregunta",
+            "voz": "Mándaselo a quien te enseñó algo sin obligarte.",
+            "pantalla": {
+                "texto": "Mándaselo a quien te enseñó algo sin obligarte."
+            }
+        }
+    ]
+}

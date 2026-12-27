@@ -1,0 +1,93 @@
+{
+  "id": "2026-12-27-platon-esclavo",
+  "pillar": "curiosidad",
+  "core": {
+    "subject": "Platón vendido como esclavo y el jardín de la Academia",
+    "hook": "A Platón no lo vendieron por deudas. Lo vendieron como esclavo por una frase.\n\nCuentan que en Siracusa llamó tirano al tirano Dionisio, y que otro filósofo, Aníceris, pagó veinte minas por él.\n\nLo escribieron autores muy posteriores y Platón nunca lo menciona, así que hoy se ve con dudas. La cita sí está en La República, en boca de Sócrates.",
+    "body": [
+      "Según cuentan, Platón viajó a Siracusa y criticó la tiranía delante de Dionisio. El tirano le dijo que hablaba como un viejo («hablas como un viejo»), y él respondió: «y tú, como un tirano». Dionisio quiso matarlo; lo convencieron de que no, y mandó venderlo.",
+      "En Egina, la ley condenaba a muerte al primer ateniense que llegara. Lo salvó una broma: que Platón es un filósofo. Aníceris pagó veinte minas por él, y cuando quisieron devolverle el dinero no lo aceptó.",
+      "Según otra versión, con ese dinero le compró a Platón un pequeño jardín que estaba en la Academia, donde Aristóteles pasó veinte años con él. Si alguien te enseñó algo sin obligarte, mándaselo."
+    ],
+    "question": "Mándaselo a quien te enseñó algo sin obligarte.",
+    "quote": {
+      "text": "Un espíritu libre no debe aprender nada como esclavo.",
+      "author": "Platón",
+      "work": "La República, libro VII (536e), trad. Patricio de Azcárate, 1872",
+      "attribution_verified": true
+    }
+  },
+  "sources": [
+    {
+      "claim": "Diálogo con Dionisio, venta en Egina por orden del tirano, ley contra el primer ateniense, absolución por la broma de que era filósofo, rescate de Aníceris por veinte minas (otros dicen treinta), dinero rechazado y, según otros, usado para comprarle el pequeño jardín de la Academia",
+      "source": "Diógenes Laercio, Vidas, III, 18-21 (trad. Hicks)",
+      "url": "https://en.wikisource.org/wiki/Lives_of_the_Eminent_Philosophers/Book_III"
+    },
+    {
+      "claim": "Dionisio encargó a Polis matar a Platón en el viaje o venderlo como esclavo; lo vendió en Egina",
+      "source": "Plutarco, Vida de Dion, 5",
+      "url": "https://en.wikisource.org/wiki/Plutarch%27s_Lives_(Clough)/Life_of_Dion"
+    },
+    {
+      "claim": "El relato de la venta viene de fuentes tardías y se considera dudoso",
+      "source": "Internet Encyclopedia of Philosophy, Plato",
+      "url": "https://iep.utm.edu/plato/"
+    },
+    {
+      "claim": "Aristóteles pasó veinte años con Platón",
+      "source": "Diógenes Laercio, Vidas, V, 9 (trad. Hicks)",
+      "url": "https://en.wikisource.org/wiki/Lives_of_the_Eminent_Philosophers/Book_V"
+    },
+    {
+      "claim": "Texto de la cita, leído en el facsímil, p. 84: «Porque un espíritu libre no debe aprender nada como esclavo»; habla Sócrates",
+      "source": "Platón, Obras completas, ed. de Patricio de Azcárate, tomo 8, Madrid 1872",
+      "url": "https://www.filosofia.org/cla/pla/img/azf08051.pdf"
+    }
+  ],
+  "do_not_use": [
+    "Que la venta sea un hecho probado: es tradición tardía",
+    "Que con toda seguridad el dinero comprara el jardín: es una de las versiones",
+    "Una fecha exacta de la fundación de la Academia"
+  ],
+  "slot": "tarde",
+  "card": {
+    "renderer": "text_card",
+    "variant": "cream"
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": [
+      "#Platon",
+      "#Filosofia",
+      "#Historia"
+    ],
+    "extended": []
+  },
+  "status": "published",
+  "nota": "Pieza solo de reel narrado (publicada a mano). Sin publish_at a propósito, como la de Navidad: así ritmo.py no la reemite.",
+  "results": {
+    "instagram_reel_movil": {
+      "shared_at": "2026-12-27T15:45:45+00:00",
+      "nota": "Compartido desde el móvil; `verificar` lo dio por verificado (4197 → 4198); con la mención de IA; sin cruces a Threads ni Facebook; canción «Merry Christmas» a volumen 1 y voz a 100, puesta con `narrado musica`; la voz se comprobó grabando el reel publicado"
+    },
+    "tiktok_movil": {
+      "shared_at": "2026-12-27T15:54:08+00:00",
+      "nota": "Publicado desde el móvil en @sabiduriabolsillo; visto en el perfil; etiqueta de IA activada; sonido «Salt on Still Water» (Elinor Vahl) a volumen 1 y voz a 100; la voz se comprobó grabando el vídeo publicado"
+    },
+    "threads_web": {
+      "shared_at": "2026-12-27T15:46:40+00:00",
+      "url": "https://www.threads.com/@sabiduriabolsillo/post/DhdRAtKAI5k",
+      "nota": "Publicado desde Chrome con una copia de 8 MB; hora aproximada; visto con «AI content»"
+    },
+    "facebook_web": {
+      "shared_at": "2026-12-27T15:49:30+00:00",
+      "url": "https://www.facebook.com/reel/3666986353471451",
+      "nota": "Publicado desde Chrome (facebook.com/reels/create) como la Página; hora aproximada; visto con «Contenido de IA»; sin compartir en los canales"
+    },
+    "linkedin_web": {
+      "shared_at": "2026-12-27T15:49:30+00:00",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7542980120488222720",
+      "nota": "Publicado desde Chrome como la Página; hora aproximada; visto en la Página; sin subtítulos automáticos; el texto acaba con «Voz e imágenes creadas con IA.»"
+    }
+  }
+}
