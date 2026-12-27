@@ -829,8 +829,9 @@ def seccion_interfaz() -> None:
     check(e["bloqueado"] is None and e["listo"] is False, "sin isKeyguardShowing no se sabe: no listo")
     lista = "List of devices attached\nRFCW117Q7FA\tunauthorized usb:0-1\nR5CXB1AWYNF\tdevice usb:0-2\n"
     check(T.elegir_serial(lista) == "R5CXB1AWYNF", "serie: el primer teléfono autorizado, no uno sin autorizar")
-    check(T.elegir_serial(lista.replace("unauthorized", "device")) == T.SERIALES[0],
-          "serie: con los dos autorizados, el preferido")
+    check(T.SERIALES == ("R5CXB1AWYNF",), "serie: solo el teléfono dedicado a la IA")
+    solo_otro = "List of devices attached\nRFCW117Q7FA\tdevice\n"
+    check(T.elegir_serial(solo_otro) == "R5CXB1AWYNF", "serie: el otro móvil conectado no sustituye al dedicado")
     check(T.elegir_serial("List of devices attached\n") == T.SERIALES[0], "serie: sin teléfonos, el preferido")
     check(T.teclado_desde_dumpsys("  mInputShown=true\n") is True, "teclado visible")
     check(T.teclado_desde_dumpsys("  mInputShown=false\n") is False, "teclado oculto")

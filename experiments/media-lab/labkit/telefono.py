@@ -22,10 +22,10 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from pathlib import Path
 
-# Teléfonos del laboratorio, por preferencia: el SM-S918B original (1080×2316), que volvió el
-# 2026-11-04, y el SM-S721B (1080×2340) que lo sustituyó en 2026-09. Se usa el primero que adb
-# vea autorizado; MEDIA_LAB_SERIAL manda sobre los dos.
-SERIALES = ("RFCW117Q7FA", "R5CXB1AWYNF")
+# Solo el SM-S721B (1080×2340), dedicado a la IA. El SM-S918B (RFCW117Q7FA) enseña contactos reales del usuario en
+# la hoja de compartir: no lo sustituye aunque esté conectado (decisión del 2026-12-26). MEDIA_LAB_SERIAL manda
+# sobre esto, para usar otro a mano.
+SERIALES = ("R5CXB1AWYNF",)
 _serial: str | None = None
 REMOTO_UI = "/sdcard/lab-ui.xml"
 URI_IMAGENES = "content://media/external/images/media"
