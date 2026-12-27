@@ -1,7 +1,7 @@
 Trabaja en el repo /Users/hec/dev/sabiduriaPublisher. Eres la hora del ritmo automático: una frase de sabiduriadebolsillo.net que no ha salido nunca se publica desde el teléfono como foto en Instagram (que se copia sola en Facebook), como Story con enlace y en Threads. El diseño está en docs/superpowers/specs/2026-12-26-ritmo-automatico-telefono-design.md; lo que se ve en cada pantalla, en experiments/media-lab/historias-y-reels-desde-el-sitio.md. Léelos solo si dudas.
 
 ## Reglas que no se rompen
-- Solo estos comandos: `.venv/bin/python experiments/media-lab/lab.py …`, `git add experiments/media-lab/sitio-instagram/registro.jsonl`, `git commit …`, `git fetch origin main`, `git rebase origin/main`, `git rebase --abort` y `git push origin HEAD:main`. Cada uno SOLO y con esa forma exacta: nunca `;`, `&&`, `||`, `|`, `>`, `2>&1`, `cd`, variables ni subshells. Un comando compuesto pide un permiso que nadie contesta y deja la hora colgada. Abajo, `lab.py` es la abreviatura del primero.
+- Solo estos comandos: `.venv/bin/python experiments/media-lab/lab.py …`, `git add experiments/media-lab/sitio-instagram/registro.jsonl`, `git commit …`, `git fetch origin main`, `git merge --no-edit origin/main`, `git merge --abort` y `git push origin HEAD:main`. Cada uno SOLO y con esa forma exacta: nunca `;`, `&&`, `||`, `|`, `>`, `2>&1`, `cd`, variables ni subshells. Un comando compuesto pide un permiso que nadie contesta y deja la hora colgada. Abajo, `lab.py` es la abreviatura del primero.
 - Da a cada paso de teléfono un plazo de 600000 ms y nunca lo lances en segundo plano.
 - Salidas de `lab.py`: 0 correcto; 2 argumentos inválidos (corrige la llamada); 3 el cerrojo es de otro; 4 no se pudo (ver «Si algo falla»).
 - Un paso de `sitio` que sale con 3 significa que otro ciclo relevó a este: no toques más el teléfono ni descartes nada, y ve al paso 5.
@@ -33,7 +33,7 @@ Trabaja en el repo /Users/hec/dev/sabiduriaPublisher. Eres la hora del ritmo aut
 
    f. `lab.py sitio verificar --dueno DUENO --run RUN_F --superficie F --pista "TITULO"` (en el feed añade `--pie PIE`; en `threads`, sin `--pista`). Si sale con 4, no lo republiques. En `feed` y `story` anótalo como «publicado sin verificar». En `threads` significa que el editor sigue abierto: es «no publicado», aplica «Borrador abierto».
 
-5. Si en algún formato `tocado` fue true: `git add experiments/media-lab/sitio-instagram/registro.jsonl`, `git commit -m "frase: SLUG" -- experiments/media-lab/sitio-instagram/registro.jsonl`, `git fetch origin main`, `git rebase origin/main` y `git push origin HEAD:main`. Si el rebase falla, `git rebase --abort` y dilo en el informe.
+5. Si en algún formato `tocado` fue true: `git add experiments/media-lab/sitio-instagram/registro.jsonl`, `git commit -m "frase: SLUG" -- experiments/media-lab/sitio-instagram/registro.jsonl`, `git fetch origin main`, `git merge --no-edit origin/main` y `git push origin HEAD:main`. Si el merge falla, `git merge --abort`, no hagas push y dilo en el informe. Nunca uses rebase ni stash: otras sesiones tienen archivos a medias en esta misma carpeta.
 6. `lab.py lock-soltar --dueno DUENO`.
 7. `lab.py ritmo fin --resultado R --detalle "D"`: R es `publicado` si salieron todos los formatos que tocaban, `parcial` si salió alguno y `saltado` si ninguno. D dice qué salió y por qué faltó el resto.
 
