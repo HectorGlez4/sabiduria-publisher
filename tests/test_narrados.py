@@ -2468,6 +2468,37 @@ def seccion_construir_collage() -> None:
             check(e.herramienta == "ffmpeg (recortar)", f"recortar_audio: un audio que no llega al corte es un error ({e})")
 
 
+def seccion_muestras_check() -> None:
+    print("\nInstantes del chequeo de maquetación")
+    import subprocess
+    from pathlib import Path
+    from labkit import narrado_chequeos as nc
+    html = ('<div data-duration="57.25"><section id="s0" class="clip" data-start="0" data-duration="3.211" x>'
+            '<section id="s1" class="clip" data-start="2.711" data-duration="54.539" x></div>')
+    m = nc.muestras_check(html)
+    check(len(m) == 9, "siguen siendo nueve instantes")
+    check(not any(2.711 <= t <= 3.211 for t in m), "ninguno cae mientras una hoja sube sobre otra")
+    check(3.211 < m[0] < 3.4, "el que caía en la subida pasa justo al final de ella")
+    check(m[1:] == [round(57.25 * (2 * i + 1) / 18, 3) for i in range(1, 9)], "los demás no se mueven")
+    check(nc.muestras_check('<div data-duration="10"></div>') == [round(10 * (2 * i + 1) / 18, 3) for i in range(9)],
+          "sin hojas que suban, los instantes de siempre")
+    vistos = []
+    originales = nc._correr, nc._requiere
+    nc._requiere = lambda n: n
+    nc._correr = lambda orden, *a, **k: vistos.append(orden) or subprocess.CompletedProcess([], 0, "{}", "")
+    try:
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "index.html").write_text(html, encoding="utf-8")
+            try:
+                nc.chequeo_hyperframes(Path(d))
+            except nc.ChequeoFallido:
+                pass  # el informe vacío no interesa aquí
+    finally:
+        nc._correr, nc._requiere = originales
+    check("--at" in vistos[0] and vistos[0][vistos[0].index("--at") + 1] == ",".join(f"{t:g}" for t in m),
+          "el chequeo recibe esos instantes")
+
+
 SECCIONES = [
     seccion_guion,
     seccion_pronuncia,
@@ -2483,6 +2514,7 @@ SECCIONES = [
     seccion_pagina_collage,
     seccion_efectos,
     seccion_construir_collage,
+    seccion_muestras_check,
 ]
 
 

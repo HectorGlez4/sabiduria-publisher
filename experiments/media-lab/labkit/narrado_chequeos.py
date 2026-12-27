@@ -357,11 +357,33 @@ def problemas_de_check(informe: dict, codigo_salida: int = 0) -> list[str]:
     return problemas
 
 
+MUESTRAS_CHECK = 9       # las que toma `hyperframes check` si no se le dice cuáles
+_DURACION = re.compile(r'data-duration="([\d.]+)"')
+_SECCION = re.compile(r'<section [^>]*data-start="([\d.]+)" data-duration="([\d.]+)"')
+
+
+def muestras_check(html: str) -> list[float]:
+    """Los nueve instantes de siempre (puntos medios de la duración). El que cae mientras una hoja sube sobre
+    la anterior, que la tapa a propósito, pasa al final de esa subida: ahí ya se mira la hoja nueva entera."""
+    total = float(_DURACION.search(html).group(1))
+    hojas = [(float(i), float(i) + float(d)) for i, d in _SECCION.findall(html)]
+    subidas = [(nueva[0], vieja[1]) for vieja, nueva in zip(hojas, hojas[1:]) if nueva[0] < vieja[1]]
+    muestras = []
+    for i in range(MUESTRAS_CHECK):
+        t = total * (2 * i + 1) / (2 * MUESTRAS_CHECK)
+        for desde, hasta in subidas:
+            if desde <= t <= hasta:
+                t = hasta + 0.05
+        muestras.append(round(t, 3))
+    return muestras
+
+
 def chequeo_hyperframes(proyecto: Path) -> list[str]:
     """Corre `hyperframes check` en el proyecto; devuelve sus errores y los avisos de zona segura y de
     texto bajo el mínimo. `timeline_track_too_dense` y `nested_structure_needs_subcomposition` se ignoran.
     Si el chequeo no corrió de verdad lanza ChequeoFallido (ver `problemas_de_check`)."""
-    r = _correr([_requiere("npx"), "--yes", VERSION, "check", "--no-cache", "--json"],
+    instantes = ",".join(f"{t:g}" for t in muestras_check((Path(proyecto) / "index.html").read_text(encoding="utf-8")))
+    r = _correr([_requiere("npx"), "--yes", VERSION, "check", "--no-cache", "--json", "--at", instantes],
                 "hyperframes check", LIMITE_CHECK, cwd=str(proyecto), env=_entorno())
     try:
         informe = json.loads(r.stdout)
