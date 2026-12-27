@@ -63,12 +63,15 @@
     "Las parejas de opuestos del cuerpo están resumidas y traducidas por la redacción, no citadas literalmente; no presentarlas entre comillas como texto de Dickens en español.",
     "Mariano José de Larra, «Escribir en Madrid es llorar» (Horas de invierno, El Español, 25 de diciembre de 1836): se descartó en esta ejecución porque el texto no se pudo leer en fuente primaria (Cervantes Virtual da 403; Wikisource no lo tiene). Queda pendiente, no descartado como falso."
   ],
-  "status": "ready",
+  "status": "blocked",
   "publish_at": "2026-11-30T04:26:00Z",
   "results": {},
   "targets": [
     "facebook",
     "instagram",
     "threads"
+  ],
+  "blocked_reason": [
+    "variante 'gold' repetida: la ultima publicacion real (2026-10-25-extra85) tambien salio gold"
   ]
 }
