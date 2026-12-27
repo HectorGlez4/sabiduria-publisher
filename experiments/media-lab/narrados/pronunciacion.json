@@ -228,5 +228,45 @@
     "aprobado_por": "Hector Gonzalez",
     "dicho": "Kepler",
     "fecha": "2026-12-27"
+  },
+  "Santiago": {
+    "aprobado_por": "Hector Gonzalez",
+    "dicho": "Santiago",
+    "fecha": "2026-12-27"
+  },
+  "Camino": {
+    "aprobado_por": "Hector Gonzalez",
+    "dicho": "Camino",
+    "fecha": "2026-12-27"
+  },
+  "Elías": {
+    "aprobado_por": "Hector Gonzalez",
+    "dicho": "Elías",
+    "fecha": "2026-12-27"
+  },
+  "Valiña": {
+    "aprobado_por": "Hector Gonzalez",
+    "dicho": "Valiña",
+    "fecha": "2026-12-27"
+  },
+  "Galicia": {
+    "aprobado_por": "Hector Gonzalez",
+    "dicho": "Galicia",
+    "fecha": "2026-12-27"
+  },
+  "Pirineos": {
+    "aprobado_por": "Hector Gonzalez",
+    "dicho": "Pirineos",
+    "fecha": "2026-12-27"
+  },
+  "Guardia": {
+    "aprobado_por": "Hector Gonzalez",
+    "dicho": "Guardia",
+    "fecha": "2026-12-27"
+  },
+  "Civil": {
+    "aprobado_por": "Hector Gonzalez",
+    "dicho": "Civil",
+    "fecha": "2026-12-27"
   }
 }

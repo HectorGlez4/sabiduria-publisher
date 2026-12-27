@@ -1,0 +1,213 @@
+{
+    "pieza": "2026-12-27-camino-flechas",
+    "diseno": "collage",
+    "escenas": [
+        {
+            "tipo": "texto",
+            "voz": "En 1978, Santiago registró trece peregrinos.",
+            "pantalla": {
+                "texto": "En 1978, Santiago registró trece peregrinos."
+            },
+            "figura": "camino-vacio"
+        },
+        {
+            "tipo": "texto",
+            "voz": "Trece, en todo el año.",
+            "pantalla": {
+                "texto": "Trece, en todo el año.",
+                "rotulos": [
+                    "Trece,",
+                    "en todo el año"
+                ],
+                "destacar": [
+                    "en todo el año"
+                ]
+            },
+            "figura": "camino-vacio"
+        },
+        {
+            "tipo": "texto",
+            "voz": "Quien ayudó a resucitar el Camino fue un cura de aldea, con un bote de pintura.",
+            "pantalla": {
+                "texto": "Quien ayudó a resucitar el Camino fue un cura de aldea, con un bote de pintura.",
+                "rotulos": [
+                    "Quien ayudó",
+                    "a resucitar el Camino",
+                    "fue un cura de aldea,",
+                    "con un bote de pintura"
+                ],
+                "destacar": [
+                    "con un bote de pintura"
+                ]
+            },
+            "figura": "valina-bote"
+        },
+        {
+            "tipo": "texto",
+            "voz": "Elías Valiña vivía en las montañas de Galicia.",
+            "pantalla": {
+                "texto": "Elías Valiña vivía en las montañas de Galicia.",
+                "rotulos": [
+                    "Elías Valiña",
+                    "vivía en las montañas",
+                    "de Galicia"
+                ],
+                "destacar": [
+                    "de Galicia"
+                ]
+            },
+            "figura": "cebreiro"
+        },
+        {
+            "tipo": "texto",
+            "voz": "Llevaba años estudiando la ruta medieval. Sabía por dónde pasaba.",
+            "pantalla": {
+                "texto": "Llevaba años estudiando la ruta medieval. Sabía por dónde pasaba.",
+                "rotulos": [
+                    "Llevaba años",
+                    "estudiando",
+                    "la ruta medieval.",
+                    "Sabía por dónde pasaba"
+                ],
+                "destacar": [
+                    "Sabía por dónde pasaba"
+                ]
+            },
+            "figura": "valina-libros"
+        },
+        {
+            "tipo": "texto",
+            "voz": "Pero había tramos enteros olvidados, o enterrados bajo el asfalto.",
+            "pantalla": {
+                "texto": "Pero había tramos enteros olvidados, o enterrados bajo el asfalto.",
+                "rotulos": [
+                    "Pero había tramos",
+                    "enteros olvidados,",
+                    "o enterrados",
+                    "bajo el asfalto"
+                ],
+                "destacar": [
+                    "bajo el asfalto"
+                ]
+            },
+            "figura": "camino-perdido"
+        },
+        {
+            "tipo": "texto",
+            "voz": "Entonces consiguió la pintura que sobraba de las carreteras.",
+            "pantalla": {
+                "texto": "Entonces consiguió la pintura que sobraba de las carreteras.",
+                "rotulos": [
+                    "Entonces consiguió",
+                    "la pintura",
+                    "que sobraba",
+                    "de las carreteras"
+                ],
+                "destacar": [
+                    "que sobraba"
+                ]
+            },
+            "figura": "valina-bote"
+        },
+        {
+            "tipo": "texto",
+            "voz": "Y con unos voluntarios fue de cruce en cruce, pintando flechas amarillas.",
+            "pantalla": {
+                "texto": "Y con unos voluntarios fue de cruce en cruce, pintando flechas amarillas.",
+                "rotulos": [
+                    "Y con unos voluntarios",
+                    "fue de cruce en cruce,",
+                    "pintando",
+                    "flechas amarillas"
+                ],
+                "destacar": [
+                    "flechas amarillas"
+                ]
+            },
+            "figura": "valina-flecha"
+        },
+        {
+            "tipo": "texto",
+            "voz": "Su familia cuenta que un día, en los Pirineos, lo paró la Guardia Civil.",
+            "pantalla": {
+                "texto": "Su familia cuenta que un día, en los Pirineos, lo paró la Guardia Civil.",
+                "rotulos": [
+                    "Su familia cuenta",
+                    "que un día, en los Pirineos,",
+                    "lo paró",
+                    "la Guardia Civil"
+                ],
+                "destacar": [
+                    "la Guardia Civil"
+                ]
+            },
+            "figura": "guardias"
+        },
+        {
+            "tipo": "texto",
+            "voz": "Murió en 1989, sin ver lo que venía.",
+            "pantalla": {
+                "texto": "Murió en 1989, sin ver lo que venía.",
+                "rotulos": [
+                    "Murió en 1989,",
+                    "sin ver",
+                    "lo que venía"
+                ],
+                "destacar": [
+                    "sin ver"
+                ]
+            },
+            "figura": "flecha-piedra",
+            "tono": "sobrio"
+        },
+        {
+            "tipo": "texto",
+            "voz": "En 2025 llegaron más de quinientos treinta mil peregrinos.",
+            "pantalla": {
+                "texto": "En 2025 llegaron más de quinientos treinta mil peregrinos.",
+                "rotulos": [
+                    "En 2025 llegaron",
+                    "más de quinientos",
+                    "treinta mil peregrinos"
+                ],
+                "destacar": [
+                    "más de quinientos"
+                ]
+            },
+            "figura": "peregrinos"
+        },
+        {
+            "tipo": "texto",
+            "voz": "Y esto fue lo que respondió a los guardias:",
+            "pantalla": {
+                "texto": "Y esto fue lo que respondió a los guardias:",
+                "rotulos": [
+                    "Y esto fue lo que",
+                    "respondió",
+                    "a los guardias:"
+                ],
+                "destacar": [
+                    "respondió"
+                ]
+            },
+            "figura": "valina-bote"
+        },
+        {
+            "tipo": "cita",
+            "voz": "Estoy preparando una invasión.",
+            "pantalla": {
+                "texto": "Estoy preparando una invasión.",
+                "destacar": [
+                    "invasión"
+                ]
+            }
+        },
+        {
+            "tipo": "pregunta",
+            "voz": "Mándaselo a quien haría el Camino contigo.",
+            "pantalla": {
+                "texto": "Mándaselo a quien haría el Camino contigo."
+            }
+        }
+    ]
+}

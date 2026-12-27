@@ -1,0 +1,111 @@
+{
+  "id": "2026-12-27-camino-flechas",
+  "pillar": "curiosidad",
+  "core": {
+    "subject": "Elías Valiña y las flechas amarillas del Camino de Santiago",
+    "hook": "En 1978, Santiago registró trece peregrinos en todo el año. En 2025 fueron más de 530.000.\n\nEntre una cifra y otra hay un cura de aldea, Elías Valiña, que con unos voluntarios pintó flechas amarillas de cruce en cruce.\n\nUn día lo paró la Guardia Civil. Lo que contestó lo cuenta su familia, y circula en varias versiones.",
+    "body": [
+      "En 1978, las estadísticas de la catedral de Santiago anotaron trece peregrinos en todo el año. Había tramos enteros de la vieja ruta medieval olvidados o bajo el asfalto.",
+      "Y quien ayudó a resucitar el Camino fue Elías Valiña, cura de O Cebreiro, una aldea en las montañas de Galicia. Él sabía por dónde pasaba la ruta: llevaba años estudiando el Camino: le dedicó su tesis doctoral en 1965. En los años ochenta, con pintura sobrante de las carreteras y un grupo de voluntarios, fue marcando los cruces con flechas amarillas.",
+      "Su familia cuenta que un día, en los Pirineos, lo paró la Guardia Civil y él respondió: «estoy preparando una invasión». El cura murió en 1989, sin ver lo que venía. En 2025 llegaron a Santiago más de 530.000 peregrinos. Si alguien haría el Camino contigo, mándaselo."
+    ],
+    "question": "Mándaselo a quien haría el Camino contigo.",
+    "quote": {
+      "text": "Estoy preparando una invasión.",
+      "author": "Elías Valiña",
+      "work": "Respuesta a la Guardia Civil en los Pirineos, según su sobrino (COPE, 2018)",
+      "attribution_verified": true
+    }
+  },
+  "sources": [
+    {
+      "claim": "Tabla anual de peregrinos: 1978, 13; 1977, 31; 1985, 690; 1989, IV Jornada Mundial de la Juventud; 2025, 530.723 (estadísticas del archivo de la Catedral). Tabla leída en el texto original.",
+      "source": "Wikipedia, «Camino de Santiago»",
+      "url": "https://es.wikipedia.org/wiki/Camino_de_Santiago"
+    },
+    {
+      "claim": "2025: 530.987 peregrinos según la Oficina del Peregrino; las cifras de otras fuentes varían, todas por encima de 530.000",
+      "source": "EWTN Noticias, 9 de enero de 2026",
+      "url": "https://www.ewtnnews.com/es/mundo/espana/camino-de-santiago-bate-record-de-peregrinos-en-2025-superando-los-500000"
+    },
+    {
+      "claim": "Primeras flechas a principios de los ochenta con voluntarios, en los cruces del Camino Francés, con botes mediados de pintura sobrante de la empresa que pintaba la N-6",
+      "source": "Xacopedia, «Flecha amarilla»",
+      "url": "http://xacopedia.com/flecha_amarilla"
+    },
+    {
+      "claim": "Muerte el 11 de diciembre de 1989 en Lugo; señalizó la ruta desde Roncesvalles con voluntarios",
+      "source": "Xacopedia, «Valiña Sampedro, Elías»",
+      "url": "http://xacopedia.com/Vali%C3%B1a_Sampedro_El%C3%ADas"
+    },
+    {
+      "claim": "Anécdota contada por su sobrino: en el Pirineo la Guardia Civil lo paró y él dijo «Estoy preparando una invasión»; el sobrino niega que el color se eligiera por la pintura de carretera",
+      "source": "COPE, 25 de julio de 2018",
+      "url": "https://www.cope.es/religion/historias/noticias/elias-valino-sacerdote-que-preparo-una-invasion-peregrinos-santiago-20180725_242948"
+    },
+    {
+      "claim": "Misma frase atribuida por su sobrino José Manuel; botes de pintura de carretera; muerto en 1989 a los 60 años",
+      "source": "Cuatro, 12 de noviembre de 2025",
+      "url": "https://www.cuatro.com/noticias/sociedad/20251112/elias-valina-cura-revivio-camino-santiago-flecha-amarilla-guia-peregrinos_18_017557982.html"
+    },
+    {
+      "claim": "Tesis doctoral de 1965 sobre el Camino; cura de O Cebreiro desde 1959",
+      "source": "Wikipedia, «Elías Valiña»",
+      "url": "https://es.wikipedia.org/wiki/El%C3%ADas_Vali%C3%B1a"
+    }
+  ],
+  "do_not_use": [
+    "Que salvara el Camino él solo: hubo voluntarios, asociaciones, dos visitas papales y campañas públicas",
+    "Que eligiera el amarillo por ser la pintura de carretera: su sobrino lo niega",
+    "El Citroën: una sola fuente",
+    "1984 como fecha exacta de las primeras flechas: las fuentes difieren",
+    "Que en 1978 solo caminaran trece personas: son las registradas",
+    "La frase como documentada: es tradición familiar, con variantes («desde Francia»)"
+  ],
+  "slot": "tarde",
+  "card": {
+    "renderer": "text_card",
+    "variant": "cream"
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": [
+      "#CaminoDeSantiago",
+      "#Historia",
+      "#Peregrinos"
+    ],
+    "extended": []
+  },
+  "status": "published",
+  "nota": "Pieza solo de reel narrado (publicada a mano). Sin publish_at a propósito, como la de Navidad: así ritmo.py no la reemite.",
+  "results": {
+    "instagram_reel_movil": {
+      "shared_at": "2026-12-27T23:37:21+00:00",
+      "nota": "Compartido desde el móvil; `verificar` lo dio por verificado (4199 → 4200); con la mención de IA; cruce a Facebook encendido y a Threads apagado; canción «Have Yourself A Merry Little Christmas» a volumen 1 y voz a 100, puesta con `narrado musica`; la voz se comprobó grabando el reel publicado"
+    },
+    "facebook_cruce": {
+      "shared_at": "2026-12-27T23:37:21+00:00",
+      "url": "https://www.facebook.com/reel/2231772127437987",
+      "nota": "Copia que Instagram compartió sola en la Página; hora la de Instagram; reconocida por la canción de Frank Sinatra; visto con «Contenido de IA»; doble a propósito, para comparar con `facebook_web`"
+    },
+    "facebook_web": {
+      "shared_at": "2026-12-27T23:43:30+00:00",
+      "url": "https://www.facebook.com/reel/1860647512024739",
+      "nota": "Publicado desde Chrome (facebook.com/reels/create) como la Página; hora aproximada; «Audio original», sin canción; visto con «Contenido de IA»; sin compartir en los canales"
+    },
+    "threads_web": {
+      "shared_at": "2026-12-27T23:42:40+00:00",
+      "url": "https://www.threads.com/@sabiduriabolsillo/post/DheIB6qAJOC",
+      "nota": "Publicado desde Chrome con una copia de 8,3 MB; hora aproximada; visto con «AI content»"
+    },
+    "linkedin_web": {
+      "shared_at": "2026-12-27T23:43:30+00:00",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7543099372473909248",
+      "nota": "Publicado desde Chrome como la Página; hora aproximada; visto en la Página; sin subtítulos automáticos; el texto acaba con «Voz e imágenes creadas con IA.»"
+    },
+    "tiktok_movil": {
+      "shared_at": "2026-12-27T23:45:55+00:00",
+      "nota": "Publicado desde el móvil en @sabiduriabolsillo; visto en el perfil; etiqueta de IA activada; sonido «Slow Atmosphere» (Slow Waters) a volumen 1 y voz a 100; la voz se comprobó grabando el vídeo publicado"
+    }
+  }
+}
