@@ -1,0 +1,81 @@
+{
+  "id": "2026-12-27-balmis-ninos",
+  "pillar": "curiosidad",
+  "core": {
+    "subject": "Los niños de la expedición Balmis e Isabel Zendal",
+    "hook": "Veintidós niños cruzaron el océano con una cura en el brazo.\n\nEra 1803 y la vacuna de la viruela no aguantaba el viaje a América. El médico Balmis la llevó viva, de brazo en brazo entre los veintidós.\n\nLos cuidaba Isabel Zendal, y uno era su hijo. Cuando ella siguió hasta Filipinas con otros veintiséis, Balmis escribió que «ha derramado todas las ternuras de la más sensible madre».",
+    "body": [
+      "Veintidós niños cruzaron el océano con una cura en el brazo. Era 1803. La vacuna de la viruela no aguantaba el viaje a América. El médico Balmis la llevó viva, de brazo en brazo. La ponía en dos niños. Unos diez días después, en otros dos.",
+      "Casi todos eran huérfanos, y algunos tenían tres años. Si la cadena se rompía, todo estaba perdido. Y casi se rompió. A Venezuela llegó un solo niño con la vacuna activa. La usaron ese mismo día, y la cadena siguió.",
+      "¿Y quién cuidaba a los niños? Isabel Zendal, la única mujer de la expedición. Uno era su hijo. Luego cuidó a otros veintiséis, hasta Filipinas. Su apellido se escribió de más de diez maneras. Pero Balmis dijo de ella:"
+    ],
+    "question": "¿Quién te cuidó a ti sin que nadie lo supiera?",
+    "quote": {
+      "text": "Ha derramado todas las ternuras de la más sensible madre sobre los veintiséis angelitos que tiene a su cuidado.",
+      "author": "Francisco Javier Balmis",
+      "work": "Informe desde Macao, 1806",
+      "attribution_verified": true
+    }
+  },
+  "sources": [
+    {
+      "claim": "Isabel, rectora de la Casa de Expósitos de La Coruña y única mujer de la expedición; uno de los niños era hijo suyo; cuidó también a los niños que fueron de México a Filipinas; más de diez grafías de su apellido; texto de la cita, del informe de Balmis desde Macao en 1806 (la frase empieza antes: «La miserable Rectora que con el excesivo trabajo...»)",
+      "source": "Ramírez Martín y Tuells, Doña Isabel, la enfermera de la Real Expedición Filantrópica de la Vacuna",
+      "url": "https://balmis.org/articulos/dona-isabel-la-enfermera-de-la-real-expedicion-filantropica-de-la-vacuna/"
+    },
+    {
+      "claim": "Llegada a Puerto Cabello el 20 de marzo de 1804 con un solo niño con vacuna, en sazón de ser empleada ese mismo día, según carta de Balmis; vacunaron a niños del pueblo para salvarla",
+      "source": "Sabatino, Cuando la vacuna llegó a Venezuela, El Nacional (2026)",
+      "url": "https://www.elnacional.com/columnas/2026/03/cuando-la-vacuna-llego-a-venezuela/"
+    },
+    {
+      "claim": "Salida de La Coruña el 30 de noviembre de 1803 con 22 niños expósitos de tres a nueve años; la vacuna pasaba de unos a otros cada nueve o diez días",
+      "source": "Wikipedia, Real Expedición Filantrópica de la Vacuna",
+      "url": "https://es.wikipedia.org/wiki/Real_Expedici%C3%B3n_Filantr%C3%B3pica_de_la_Vacuna"
+    },
+    {
+      "claim": "Los niños se vacunaban de dos en dos",
+      "source": "Tucker, Scourge (2001), p. 31, citado en Wikipedia, Balmis Expedition",
+      "url": "https://en.wikipedia.org/wiki/Balmis_Expedition"
+    }
+  ],
+  "do_not_use": [
+    "Que murió, o que no murió, un niño en el viaje: las fuentes se contradicen",
+    "Que fue la primera vacuna en todos los sitios: en Puerto Rico ya la había",
+    "Una cifra total de vacunados: las fuentes no coinciden",
+    "Que los 26 de la cita eran los 22 del primer viaje: son los de México a Filipinas"
+  ],
+  "slot": "tarde",
+  "card": {
+    "renderer": "text_card",
+    "variant": "cream"
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": [
+      "#Balmis",
+      "#IsabelZendal",
+      "#Historia"
+    ],
+    "extended": []
+  },
+  "status": "published",
+  "nota": "Pieza solo de reel narrado (publicada a mano). Sin publish_at a propósito, como la de Navidad: así ritmo.py no la reemite.",
+  "results": {
+    "threads_web": {
+      "shared_at": "2026-12-27T04:24:30+00:00",
+      "url": "https://www.threads.com/@sabiduriabolsillo/post/DhcD40ygG1_",
+      "nota": "Publicado desde Chrome con una copia de 9 MB; hora aproximada; visto con «AI content»"
+    },
+    "facebook_web": {
+      "shared_at": "2026-12-27T04:24:30+00:00",
+      "url": "https://www.facebook.com/reel/1165561419415205",
+      "nota": "Publicado desde Chrome (facebook.com/reels/create) como la Página; hora aproximada; visto con «Contenido de IA»; sin compartir en los canales"
+    },
+    "linkedin_web": {
+      "shared_at": "2026-12-27T04:25:15+00:00",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7542807862796800000",
+      "nota": "Publicado desde Chrome como la Página; hora aproximada; visto en la Página; sin subtítulos automáticos; el texto acaba con «Voz e imágenes creadas con IA.»"
+    }
+  }
+}

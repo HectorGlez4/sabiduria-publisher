@@ -1,0 +1,201 @@
+{
+    "pieza": "2026-12-27-balmis-ninos",
+    "diseno": "collage",
+    "escenas": [
+        {
+            "tipo": "texto",
+            "voz": "Veintidós niños cruzaron el océano con una cura en el brazo.",
+            "pantalla": {
+                "texto": "Veintidós niños cruzaron el océano con una cura en el brazo."
+            },
+            "figura": "nino-brazo"
+        },
+        {
+            "tipo": "texto",
+            "voz": "Era 1803. La vacuna de la viruela no aguantaba el viaje a América.",
+            "pantalla": {
+                "texto": "Era 1803. La vacuna de la viruela no aguantaba el viaje a América.",
+                "rotulos": [
+                    "Era 1803.",
+                    "La vacuna de la viruela",
+                    "no aguantaba",
+                    "el viaje a América"
+                ],
+                "destacar": [
+                    "el viaje a América"
+                ]
+            },
+            "figura": "barco-vacuna"
+        },
+        {
+            "tipo": "texto",
+            "voz": "El médico Balmis la llevó viva, de brazo en brazo.",
+            "pantalla": {
+                "texto": "El médico Balmis la llevó viva, de brazo en brazo.",
+                "rotulos": [
+                    "El médico Balmis",
+                    "la llevó viva,",
+                    "de brazo en brazo"
+                ],
+                "destacar": [
+                    "de brazo en brazo"
+                ]
+            },
+            "figura": "balmis"
+        },
+        {
+            "tipo": "texto",
+            "voz": "La ponía en dos niños. Unos diez días después, en otros dos.",
+            "pantalla": {
+                "texto": "La ponía en dos niños. Unos diez días después, en otros dos.",
+                "rotulos": [
+                    "La ponía en dos niños.",
+                    "Unos diez días después,",
+                    "en otros dos"
+                ],
+                "destacar": [
+                    "en otros dos"
+                ]
+            },
+            "figura": "brazo-a-brazo"
+        },
+        {
+            "tipo": "texto",
+            "voz": "Casi todos eran huérfanos, y algunos tenían tres años.",
+            "pantalla": {
+                "texto": "Casi todos eran huérfanos, y algunos tenían tres años.",
+                "rotulos": [
+                    "Casi todos",
+                    "eran huérfanos,",
+                    "y algunos tenían",
+                    "tres años"
+                ],
+                "destacar": [
+                    "tres años"
+                ]
+            },
+            "figura": "ninos-fila",
+            "tono": "sobrio"
+        },
+        {
+            "tipo": "texto",
+            "voz": "Si la cadena se rompía, todo estaba perdido.",
+            "pantalla": {
+                "texto": "Si la cadena se rompía, todo estaba perdido.",
+                "rotulos": [
+                    "Si la cadena",
+                    "se rompía,",
+                    "todo estaba perdido"
+                ],
+                "destacar": [
+                    "todo estaba perdido"
+                ]
+            },
+            "figura": "barco-vacuna",
+            "tono": "sobrio"
+        },
+        {
+            "tipo": "texto",
+            "voz": "Y casi se rompió. A Venezuela llegó un solo niño con la vacuna activa.",
+            "pantalla": {
+                "texto": "Y casi se rompió. A Venezuela llegó un solo niño con la vacuna activa.",
+                "rotulos": [
+                    "Y casi se rompió.",
+                    "A Venezuela llegó",
+                    "un solo niño",
+                    "con la vacuna activa"
+                ],
+                "destacar": [
+                    "un solo niño"
+                ]
+            },
+            "figura": "nino-solo"
+        },
+        {
+            "tipo": "texto",
+            "voz": "La usaron ese mismo día, y la cadena siguió.",
+            "pantalla": {
+                "texto": "La usaron ese mismo día, y la cadena siguió.",
+                "rotulos": [
+                    "La usaron",
+                    "ese mismo día,",
+                    "y la cadena siguió"
+                ],
+                "destacar": [
+                    "y la cadena siguió"
+                ]
+            },
+            "figura": "brazo-a-brazo"
+        },
+        {
+            "tipo": "texto",
+            "voz": "¿Y quién cuidaba a los niños? Isabel Zendal, la única mujer de la expedición.",
+            "pantalla": {
+                "texto": "¿Y quién cuidaba a los niños? Isabel Zendal, la única mujer de la expedición.",
+                "rotulos": [
+                    "¿Y quién cuidaba",
+                    "a los niños?",
+                    "Isabel Zendal,",
+                    "la única mujer",
+                    "de la expedición"
+                ],
+                "destacar": [
+                    "Isabel Zendal,"
+                ]
+            },
+            "figura": "isabel-zendal"
+        },
+        {
+            "tipo": "texto",
+            "voz": "Uno era su hijo. Luego cuidó a otros veintiséis, hasta Filipinas.",
+            "pantalla": {
+                "texto": "Uno era su hijo. Luego cuidó a otros veintiséis, hasta Filipinas.",
+                "rotulos": [
+                    "Uno era su hijo.",
+                    "Luego cuidó",
+                    "a otros veintiséis,",
+                    "hasta Filipinas"
+                ],
+                "destacar": [
+                    "hasta Filipinas"
+                ]
+            },
+            "figura": "isabel-ninos"
+        },
+        {
+            "tipo": "texto",
+            "voz": "Su apellido se escribió de más de diez maneras. Pero Balmis dijo de ella:",
+            "pantalla": {
+                "texto": "Su apellido se escribió de más de diez maneras. Pero Balmis dijo de ella:",
+                "rotulos": [
+                    "Su apellido se escribió",
+                    "de más de diez maneras.",
+                    "Pero Balmis",
+                    "dijo de ella:"
+                ],
+                "destacar": [
+                    "dijo de ella:"
+                ]
+            },
+            "figura": "balmis"
+        },
+        {
+            "tipo": "cita",
+            "voz": "Ha derramado todas las ternuras de la más sensible madre sobre los veintiséis angelitos que tiene a su cuidado.",
+            "pantalla": {
+                "texto": "Ha derramado todas las ternuras de la más sensible madre sobre los veintiséis angelitos que tiene a su cuidado.",
+                "destacar": [
+                    "ternuras",
+                    "angelitos"
+                ]
+            }
+        },
+        {
+            "tipo": "pregunta",
+            "voz": "¿Quién te cuidó a ti sin que nadie lo supiera?",
+            "pantalla": {
+                "texto": "¿Quién te cuidó a ti sin que nadie lo supiera?"
+            }
+        }
+    ]
+}
