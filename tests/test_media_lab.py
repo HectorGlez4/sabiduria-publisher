@@ -6650,6 +6650,18 @@ def seccion_ritmo_estado() -> None:
             lab_cli.RITMO, lab_cli.emitir, tel.estado, lab_cli.subprocess.run = antes
 
 
+def seccion_ritmo_encargo() -> None:
+    print("\n32. Ritmo automático: el encargo de cada hora")
+    ruta = ROOT / "experiments" / "media-lab" / "ritmo" / "frase-prompt.md"
+    texto = ruta.read_text(encoding="utf-8") if ruta.exists() else ""
+    for f in ("lab.py ritmo estado", "lock-tomar --dueno sitio --nuevo", "sitio elegir", "PushNotification", "--via mac",
+              "ritmo pausar", "ritmo fin", "VERDICT: PASS", "run_in_background: false", "lock-soltar --dueno sitio",
+              "visual-qa-gate.md"):
+        check(f in texto, f"el encargo de la frase menciona {f}")
+    for f in ("sitio cola", "tiktok", "linkedin", "--superficie reel"):
+        check(bool(texto) and f not in texto.lower(), f"el encargo de la frase no usa {f}")
+
+
 SECCIONES = [
     seccion_portapapeles,
     seccion_encargos,
@@ -6682,6 +6694,7 @@ SECCIONES = [
     seccion_ritmo_cruces,
     seccion_ritmo_elegir,
     seccion_ritmo_estado,
+    seccion_ritmo_encargo,
 ]
 
 
