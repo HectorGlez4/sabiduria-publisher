@@ -1081,22 +1081,26 @@ def _tema_confirmado(ev: Path, tema: str | None) -> bool:
 # --- sabiduriadebolsillo.net → Stories y Reels (historias-y-reels-desde-el-sitio.md) ---------
 
 REGISTRO_SITIO = LAB / "sitio-instagram" / "registro.jsonl"
+HILOS_SITIO = ROOT / "content" / "hilos_sitio.json"
+PRUEBAS_ELEGIR = 5  # frases que se comprueban en el sitio antes de rendirse
 CORPUS_SITIO = Path.home() / "dev" / "sitio-sdb" / "corpus" / "citas"
 
 
 def _citas_del_corpus() -> list[dict]:
     import yaml
+    cargador = getattr(yaml, "CSafeLoader", yaml.SafeLoader)  # son más de 11.000 archivos
     citas = []
     for f in sorted(CORPUS_SITIO.glob("*.md")):
-        partes = f.read_text(encoding="utf-8").split("---")
-        if len(partes) >= 3:
-            citas.append(yaml.safe_load(partes[1]) or {})
+        # Solo cierra el frontmatter una línea que sea «---»: hay URL que lo llevan dentro.
+        partes = re.split(r"^---\s*$", f.read_text(encoding="utf-8"), maxsplit=2, flags=re.M)
+        if len(partes) == 3:
+            citas.append(yaml.load(partes[1], Loader=cargador) or {})
     return citas
 
 
 def _ya_en_produccion(citas: list[dict]) -> set[str]:
     """Slugs cuyas citas ya salieron por el publicador (content/published/)."""
-    textos_pub = " ".join(f.read_text(encoding="utf-8") for f in (ROOT / "content" / "published").glob("*.json"))
+    textos_pub = " ".join(f.read_text(encoding="utf-8") for f in PUBLICADAS.glob("*.json"))
     return {c["slug"] for c in citas if c.get("texto") and c["texto"][:60] in textos_pub}
 
 
@@ -1204,16 +1208,7 @@ def cmd_sitio(a) -> int:
     registro = si.leer_registro(REGISTRO_SITIO)
     recientes = [e["pista"] for e in reversed(registro) if e.get("pista")]  # LinkedIn no lleva música
     if a.paso == "elegir":
-        citas = _citas_del_corpus()
-        usadas = si.usadas_desde(registro) | _ya_en_produccion(citas)
-        cita = si.elegir_cita(citas, usadas, rng)
-        _exigir(cita is not None, "no queda ninguna cita apta sin usar")
-        emitir({"ok": True, "run": f"SITIO-{datetime.now(timezone.utc):%Y%m%d-%H%M}",
-                "slug": cita["slug"], "url": f"{si.SITIO}{cita['slug']}/", "texto": cita["texto"],
-                "autor": cita.get("autor"), "obra": (cita.get("procedencia") or {}).get("obra"),
-                # Un diseño al azar por formato, independiente: el mismo ciclo puede salir en tres colores.
-                "plantillas": {sup: rng.choice(si.PLANTILLAS) for sup in si.SUPERFICIES}})
-        return 0
+        return _sitio_elegir(registro, rng)
     if a.paso == "cola":
         return _sitio_cola()
     ev = _evidencia(a.run)
@@ -1258,6 +1253,36 @@ def cmd_sitio(a) -> int:
         "verificar": lambda: si.verificar(a.superficie, ev, a.pista, pie),
     }
     return _paso_telefono(ev, f"sitio-{a.paso}-inesperada", pasos[a.paso])
+
+
+def _sitio_elegir(registro: list[dict], rng) -> int:
+    """Una frase al azar que no ha salido nunca y cuya página responde, o salida 4."""
+    from labkit import sitio_instagram as si
+    citas = _citas_del_corpus()
+    usadas = si.usadas_siempre(registro, json.loads(HILOS_SITIO.read_text(encoding="utf-8")))
+    usadas |= _ya_en_produccion(si.aptas(citas, usadas))  # solo las que podrían salir: buscarlas todas tarda 11 s
+    for _ in range(PRUEBAS_ELEGIR):
+        cita = si.elegir_cita(citas, usadas, rng)
+        if cita is None:
+            emitir({"ok": False, "error": "no queda ninguna frase apta sin usar"})
+            return 4
+        url = f"{si.SITIO}{cita['slug']}/"
+        publicada = si.esta_publicada(url)
+        if publicada is None:
+            emitir({"ok": False, "error": "sabiduriadebolsillo.net no responde: no se elige a ciegas"})
+            return 4
+        if publicada:
+            break
+        usadas.add(cita["slug"])  # retirada desde la última copia local del corpus
+    else:
+        emitir({"ok": False, "error": f"{PRUEBAS_ELEGIR} frases seguidas ya no están en el sitio: actualiza sitio-sdb"})
+        return 4
+    emitir({"ok": True, "run": f"SITIO-{datetime.now(timezone.utc):%Y%m%d-%H%M}",
+            "slug": cita["slug"], "url": url, "texto": cita["texto"], "quedan": len(si.aptas(citas, usadas)),
+            "autor": cita.get("autor"), "obra": (cita.get("procedencia") or {}).get("obra"),
+            # Un diseño al azar por formato, independiente: el mismo ciclo puede salir en tres colores.
+            "plantillas": {sup: rng.choice(si.PLANTILLAS) for sup in si.SUPERFICIES}})
+    return 0
 
 
 def _sitio_directo(a, ev: Path) -> int:

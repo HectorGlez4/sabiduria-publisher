@@ -20,6 +20,8 @@ import shlex
 import subprocess
 import sys
 import time
+import urllib.error
+import urllib.request
 import unicodedata
 from collections import Counter
 from datetime import datetime, timedelta, timezone
@@ -205,11 +207,26 @@ def solapa(caja: tuple[int, int, int, int], bloques_: list[tuple[int, int]], mar
     return any(y1 - margen < fin and inicio < y2 + margen for inicio, fin in bloques_)
 
 
+def aptas(citas: list[dict], usadas: set[str], largo_max: int = 140) -> list[dict]:
+    """Las de dominio público, cortas y no usadas. `citas` son los frontmatter del corpus."""
+    return [c for c in citas if c.get("estadoDerechos") == "dominio-público"
+            and len(c.get("texto", "")) <= largo_max and c.get("slug") not in usadas]
+
+
 def elegir_cita(citas: list[dict], usadas: set[str], rng: random.Random, largo_max: int = 140) -> dict | None:
-    """Una cita de dominio público, corta y no usada. `citas` son los frontmatter del corpus."""
-    aptas = [c for c in citas if c.get("estadoDerechos") == "dominio-público"
-             and len(c.get("texto", "")) <= largo_max and c.get("slug") not in usadas]
-    return rng.choice(aptas) if aptas else None
+    quedan = aptas(citas, usadas, largo_max)
+    return rng.choice(quedan) if quedan else None
+
+
+def esta_publicada(url: str) -> bool | None:
+    """La página de la cita sigue en el sitio: False si la retiraron (404, 410), None si no se pudo saber."""
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=15):
+            return True
+    except urllib.error.HTTPError as e:
+        return False if e.code in (404, 410) else None
+    except OSError:  # URLError y TimeoutError incluidos
+        return None
 
 
 LIMITE_PIE = 2200  # el de Instagram: un pie más largo se corta sin aviso
@@ -258,10 +275,9 @@ def anotar(ruta: Path, entrada: dict) -> None:
         f.write(json.dumps(entrada, ensure_ascii=False) + "\n")
 
 
-def usadas_desde(registro: list[dict], dias: int = 90, ahora: datetime | None = None) -> set[str]:
-    ahora = ahora or datetime.now(timezone.utc)
-    return {e["slug"] for e in registro
-            if datetime.fromisoformat(e["publicado_en"]) >= ahora - timedelta(days=dias)}
+def usadas_siempre(registro: list[dict], hilos: dict) -> set[str]:
+    """Slugs que ya salieron, por el móvil (`registro`) o por la API de Threads (`content/hilos_sitio.json`)."""
+    return {e["slug"] for e in registro} | set(hilos)
 
 
 # --- Teléfono ------------------------------------------------------------------

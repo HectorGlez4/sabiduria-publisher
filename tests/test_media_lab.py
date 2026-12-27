@@ -6295,7 +6295,9 @@ def seccion_sitio_instagram() -> None:
     ahora = datetime(2026, 11, 3, tzinfo=timezone.utc)
     registro = [{"slug": "viejo", "publicado_en": (ahora - timedelta(days=91)).isoformat()},
                 {"slug": "nuevo", "publicado_en": (ahora - timedelta(days=5)).isoformat()}]
-    check(si.usadas_desde(registro, ahora=ahora) == {"nuevo"}, "una cita vuelve a valer a los 90 días")
+    check(si.usadas_siempre(registro, {"en-hilos": {}}) == {"viejo", "nuevo", "en-hilos"},
+          "una frase que ya salió no vuelve nunca, tampoco si salió por la API de Threads")
+    check([c["slug"] for c in si.aptas(citas, {"d"})] == ["a"], "aptas: dominio público, corta y sin usar")
     check(si.story_reciente("Story de sabiduriabolsillo, il y a 26 secondes", "sabiduriabolsillo"),
           "una Story de hace segundos también es reciente")
     check(si.story_reciente("Story de sabiduriabolsillo, il y a 4 minutes", "sabiduriabolsillo")
@@ -6480,6 +6482,80 @@ def seccion_ritmo_cruces() -> None:
         si._volcar, si.telefono.tocar, si.time.sleep = antes
 
 
+def seccion_ritmo_elegir() -> None:
+    print("\n30. Ritmo automático: frases nunca repetidas y que siguen en el sitio")
+    import argparse
+    import random
+    import tempfile
+    import lab as lab_cli
+    from labkit import sitio_instagram as si
+
+    citas = [{"slug": x, "texto": f"frase {x}", "estadoDerechos": "dominio-público"} for x in ("a", "d", "vieja", "hilo")]
+    emitido: list[dict] = []
+    antes = (lab_cli._citas_del_corpus, lab_cli.REGISTRO_SITIO, lab_cli.HILOS_SITIO, lab_cli.PUBLICADAS, lab_cli.emitir,
+             si.esta_publicada)
+    with tempfile.TemporaryDirectory() as d:
+        carpeta = pathlib.Path(d)
+        (carpeta / "registro.jsonl").write_text(
+            '{"slug": "vieja", "publicado_en": "2025-01-01T00:00:00+00:00"}\n', encoding="utf-8")
+        (carpeta / "hilos.json").write_text('{"hilo": {}}', encoding="utf-8")
+        lab_cli._citas_del_corpus = lambda: citas
+        lab_cli.REGISTRO_SITIO, lab_cli.HILOS_SITIO = carpeta / "registro.jsonl", carpeta / "hilos.json"
+        lab_cli.PUBLICADAS, lab_cli.emitir = carpeta / "nada", emitido.append
+
+        def elegir(publicada) -> int:
+            emitido.clear()
+            si.esta_publicada = publicada
+            return lab_cli.cmd_sitio(argparse.Namespace(paso="elegir"))
+        try:
+            fallos = 0
+            for _ in range(12):  # el azar empieza unas veces por la retirada y otras por la buena
+                codigo = elegir(lambda url: not url.endswith("/a/"))
+                fallos += not (codigo == 0 and emitido[0]["slug"] == "d" and emitido[0]["quedan"] in (1, 2))
+            check(fallos == 0, "una frase retirada del sitio se descarta y se prueba otra")
+            check(elegir(lambda url: None) == 4 and "no responde" in emitido[0]["error"],
+                  "si el sitio no responde no se elige a ciegas")
+            check(elegir(lambda url: False) == 4 and "slug" not in emitido[0], "si todas están retiradas, no se elige")
+        finally:
+            (lab_cli._citas_del_corpus, lab_cli.REGISTRO_SITIO, lab_cli.HILOS_SITIO, lab_cli.PUBLICADAS, lab_cli.emitir,
+             si.esta_publicada) = antes
+
+    antes_corpus = lab_cli.CORPUS_SITIO
+    with tempfile.TemporaryDirectory() as d:
+        (pathlib.Path(d) / "x.md").write_text(
+            '---\nslug: x\nurl: "https://ejemplo.com/a---b"\n---\ncuerpo\n---\notro\n', encoding="utf-8")
+        lab_cli.CORPUS_SITIO = pathlib.Path(d)
+        try:
+            leidas = lab_cli._citas_del_corpus()
+        except Exception as e:
+            leidas = repr(e)[:80]
+        finally:
+            lab_cli.CORPUS_SITIO = antes_corpus
+    check(leidas == [{"slug": "x", "url": "https://ejemplo.com/a---b"}],
+          f"un «---» dentro de una URL no corta el frontmatter ({leidas})")
+
+    import io
+    import urllib.error
+    def responde(que):
+        def abrir(*_a, **_k):
+            if isinstance(que, Exception):
+                raise que
+            return que
+        return abrir
+    antes_abrir = si.urllib.request.urlopen
+    try:
+        casos = [(contextlib.closing(io.BytesIO()), True), (urllib.error.HTTPError("u", 404, "", {}, None), False),
+                 (urllib.error.HTTPError("u", 410, "", {}, None), False), (urllib.error.HTTPError("u", 503, "", {}, None), None),
+                 (urllib.error.URLError("sin red"), None), (TimeoutError(), None)]
+        res = []
+        for que, _ in casos:
+            si.urllib.request.urlopen = responde(que)
+            res.append(si.esta_publicada("https://sabiduriadebolsillo.net/cita/x/"))
+        check(res == [e for _, e in casos], f"404 y 410 son retirada; 503, sin red o tarde, no se sabe ({res})")
+    finally:
+        si.urllib.request.urlopen = antes_abrir
+
+
 SECCIONES = [
     seccion_portapapeles,
     seccion_encargos,
@@ -6510,6 +6586,7 @@ SECCIONES = [
     seccion_sitio_instagram,
     seccion_cola_instagram,
     seccion_ritmo_cruces,
+    seccion_ritmo_elegir,
 ]
 
 

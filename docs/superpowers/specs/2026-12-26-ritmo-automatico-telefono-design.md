@@ -78,9 +78,8 @@ Reutiliza el ciclo `sitio` (`experiments/media-lab/sitio-instagram/ciclo-prompt.
   Reel, medidas en noviembre, frente a 11 de la foto.
 - **Sin TikTok ni LinkedIn:** 16 frases diarias allí serían demasiadas; esas dos redes quedan para los reels.
 - Dominio público, hasta 140 caracteres y **nunca repetida**: hoy el código solo mira 90 días y las piezas
-  publicadas; pasa a mirar todo el registro y también `content/hilos_sitio.json`. Medido el 26 dic: 2.610 frases aptas
-  sin usar en la copia local, unos 160 días. Esa copia tiene 4.424 citas y el sitio publica 11.052, así que
-  actualizarla da más. Con menos de 14 días de frases, un aviso.
+  publicadas; pasa a mirar todo el registro y también `content/hilos_sitio.json`. Medido el 26 dic: 2.611 frases aptas
+  sin usar, unos 163 días. De las 11.052 del sitio, 6.628 son «atribuidas» y no de dominio público: no se usan. Con menos de 14 días de frases, un aviso.
 - La revisión visual independiente de cada captura se mantiene.
 
 ### 3. La fábrica de reels
