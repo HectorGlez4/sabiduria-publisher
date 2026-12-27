@@ -258,8 +258,9 @@ def escribir_pie(pie: str, ev: Path) -> dict:
     return {"captura": str(captura), "avatar": color}
 
 
-def publicar(ev: Path) -> dict:
-    """El único toque que publica en LinkedIn. Solo lo llama quien ya tiene el PASS del revisor."""
+def publicar(ev: Path, al_tocar=lambda: None) -> dict:
+    """El único toque que publica en LinkedIn. Solo lo llama quien ya tiene el PASS del revisor.
+    `al_tocar` corre justo antes del toque."""
     _exigir_listo()
     xml1 = telefono.volcado(timeout=20)
     time.sleep(1.5)
@@ -274,6 +275,7 @@ def publicar(ev: Path) -> dict:
     if not pagina:
         raise PantallaInesperada(f"el autor no es la Página (avatar {color}): no se publica")
     publicado_en = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    al_tocar()
     telefono.tocar(*botones[1]["centro"])
     time.sleep(8)
     return {"publicado_en": publicado_en, "captura_antes": str(antes),

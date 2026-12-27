@@ -1083,6 +1083,7 @@ def _tema_confirmado(ev: Path, tema: str | None) -> bool:
 # --- sabiduriadebolsillo.net → Stories y Reels (historias-y-reels-desde-el-sitio.md) ---------
 
 REGISTRO_SITIO = LAB / "sitio-instagram" / "registro.jsonl"
+REDES_RITMO = ("instagram", "threads", "linkedin", "tiktok")  # las de labkit/ritmo.py
 RITMO = LAB / "ritmo"  # estado.json y bitacora.jsonl, fuera de git
 HILOS_SITIO = ROOT / "content" / "hilos_sitio.json"
 PRUEBAS_ELEGIR = 5  # frases que se comprueban en el sitio antes de rendirse
@@ -1409,7 +1410,7 @@ def _sitio_directo(a, ev: Path) -> int:
     pie = Path(a.pie).read_text(encoding="utf-8").rstrip("\n") if a.pie else None
 
     def publicar() -> dict:
-        res = li.publicar(ev, al_tocar=toque) if red == "threads" else li.publicar(ev)
+        res = li.publicar(ev, al_tocar=toque)
         si.anotar(REGISTRO_SITIO, {"run": a.run, "slug": a.slug, "superficie": red,
                                    "pista": a.pista if red == "tiktok" else None,
                                    "publicado_en": res["publicado_en"]})
@@ -1422,8 +1423,7 @@ def _sitio_directo(a, ev: Path) -> int:
         "verificar": lambda: li.verificar(ev),
         "descartar": lambda: li.descartar(ev),
     }
-    return _paso_telefono(ev, f"{red}-{a.paso}-inesperada", pasos[a.paso],
-                          extra=toque.campos if red == "threads" else dict)
+    return _paso_telefono(ev, f"{red}-{a.paso}-inesperada", pasos[a.paso], extra=toque.campos)
 
 
 PUBLICADAS = ROOT / "content" / "published"
@@ -1734,10 +1734,10 @@ def construir() -> argparse.ArgumentParser:
     q.add_argument("--clave", required=True)
     q.add_argument("--via", required=True, choices=("push", "mac"))
     q = ps.add_parser("pausar", help="dejar de publicar en una red hasta que el usuario la reanude")
-    q.add_argument("--red", required=True, choices=("instagram", "threads"))
+    q.add_argument("--red", required=True, choices=REDES_RITMO)
     q.add_argument("--motivo", required=True)
     q = ps.add_parser("reanudar", help="quitar la pausa de una red (solo cuando lo diga el usuario)")
-    q.add_argument("--red", required=True, choices=("instagram", "threads"))
+    q.add_argument("--red", required=True, choices=REDES_RITMO)
     q = ps.add_parser("fin", help="anotar en la bitácora cómo acabó la hora")
     q.add_argument("--resultado", required=True, choices=("publicado", "parcial", "saltado"))
     q.add_argument("--detalle", required=True)

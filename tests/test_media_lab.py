@@ -6596,9 +6596,11 @@ def seccion_ritmo_estado() -> None:
     p1 = R.pausar(R.pausar({}, "instagram", "CAPTCHA", t), "instagram", "CAPTCHA", t + H)
     check(claves(p1) == ["pausa-instagram"] and R.evaluar(p1, LISTO, t)[1], "una red en pausa: un aviso y sigue la otra")
     p2 = R.pausar(p1, "threads", "otra cuenta", t)
-    check(not R.evaluar(p2, LISTO, t)[1], "con las dos redes en pausa no se sigue")
+    check(R.evaluar(p2, LISTO, t)[1], "con Instagram y Threads en pausa siguen TikTok y LinkedIn")
+    p2 = R.pausar(R.pausar(p2, "tiktok", "CAPTCHA", t), "linkedin", "otra cuenta", t)
+    check(not R.evaluar(p2, LISTO, t)[1], "con todas las redes en pausa no se sigue")
     p3 = R.reanudar(p2, "instagram")
-    check(list(p3["pausas"]) == ["threads"] and claves(p3) == ["pausa-threads"], "reanudar quita la pausa y su aviso")
+    check("instagram" not in p3["pausas"] and "pausa-instagram" not in claves(p3) and "threads" in p3["pausas"], "reanudar quita la pausa y su aviso")
 
     poca = R.anotar_reserva(R.anotar_reserva({}, 223, t), 222, t)
     check(claves(poca) == ["frases"] and "222" in R.pendientes(poca)[0]["texto"], "menos de 14 días de frases: un aviso")
@@ -6658,7 +6660,9 @@ def seccion_ritmo_encargo() -> None:
               "ritmo pausar", "ritmo fin", "VERDICT: PASS", "run_in_background: false", "lock-soltar --dueno DUENO",
               "visual-qa-gate.md"):
         check(f in texto, f"el encargo de la frase menciona {f}")
-    for f in ("sitio cola", "tiktok", "linkedin", "--superficie reel"):
+    for f in ("--superficie threads", "--superficie linkedin", "--superficie tiktok", "ritmo pausar --red tiktok", "CAPTCHA"):
+        check(f in texto, f"el encargo lleva la frase a todas las redes: {f}")
+    for f in ("sitio cola", "--superficie reel"):
         check(bool(texto) and f not in texto.lower(), f"el encargo de la frase no usa {f}")
 
 
@@ -6714,6 +6718,28 @@ def seccion_ritmo_revision() -> None:
             tel.volcado = lambda **k: "<hierarchy></hierarchy>"
             check(cli("sitio publicar --run R-THREADS --superficie threads --veredicto PASS --slug tres") == 4
                   and emitido[0].get("tocado") is False, "publicar en Threads: también dice si llegó a tocar")
+
+            from labkit import sitio_linkedin as li, sitio_tiktok as tt
+            for red, mod in (("tiktok", tt), ("linkedin", li)):
+                orig, llamadas = (mod.publicar, mod._exigir_listo), []
+
+                def cae(ev, al_tocar=None):
+                    llamadas.append(al_tocar)
+                    al_tocar()
+                    raise tel.TelefonoError("device not found")
+                mod._exigir_listo = lambda: None
+                try:
+                    quieto = cli(f"sitio publicar --run R-{red} --superficie {red} --veredicto PASS --slug no-{red} --pista T")
+                    check(quieto == 4 and emitido[0].get("tocado") is False, f"publicar en {red}: dice que no llegó a tocar")
+                    mod.publicar = cae
+                    try:
+                        cli(f"sitio publicar --run R-{red} --superficie {red} --veredicto PASS --slug si-{red} --pista T")
+                    except TypeError:
+                        pass
+                    check(emitido and emitido[0].get("tocado") is True and f"si-{red}" in si.usadas_siempre(registro(), {})
+                          and f"no-{red}" not in si.usadas_siempre(registro(), {}), f"publicar en {red}: el intento queda anotado")
+                finally:
+                    mod.publicar, mod._exigir_listo = orig
 
             # 2. Una frase ya publicada en una pieza cuenta aunque cambien los saltos, las comillas o la puntuación.
             (c / "pub" / "x.json").write_text(json.dumps(

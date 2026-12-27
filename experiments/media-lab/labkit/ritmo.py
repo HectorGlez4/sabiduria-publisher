@@ -14,7 +14,7 @@ import os
 from datetime import datetime
 from pathlib import Path
 
-REDES = ("instagram", "threads")
+REDES = ("instagram", "threads", "linkedin", "tiktok")  # Facebook sale con la foto de Instagram
 MINIMO_FRASES = 14 * 16  # 14 días a 16 frases
 FALTA, VUELVE, FRASES = "telefono-falta", "telefono-vuelve", "frases"
 
