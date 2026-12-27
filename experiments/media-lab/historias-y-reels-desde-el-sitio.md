@@ -24,7 +24,22 @@ pantalla cambie.
 | Reel | Francisco de Quevedo, *El alguacil endemoniado* | Siena / Vertical | Emilia · BODYPAINTING (n.º 4) | 2026-11-04 18:58 | script, SM-S918B |
 | Story | Francisco de Quevedo, *El alguacil endemoniado* | Tinta / Vertical | Guns N' Roses · November Rain (n.º 3) | 2026-11-04 19:03 | script, SM-S918B |
 
-## El bucle
+## Qué corre ahora: una frase por hora (desde el 27 dic 2026)
+
+La tarea `sabiduria-frase-hora` de la app de Claude publica una frase nueva cada hora, de 08:00 a 23:00 (hora de
+México), en Instagram (feed y Story), Facebook (copia del feed), Threads, LinkedIn y TikTok. Su encargo es
+[`ritmo/frase-prompt.md`](ritmo/frase-prompt.md). Sustituye al bucle de abajo y a los workflows `publicar` y `hilos`,
+que están apagados. Necesita el Mac despierto, la app abierta y el teléfono conectado y sin bloquear; si falta el
+teléfono, no publica y avisa una vez.
+
+- **Pausar todo:** apaga la tarea en «Scheduled», en la barra lateral de la app.
+- **Ver qué pasó cada hora:** `ritmo/bitacora.jsonl`.
+- **Reanudar una red pausada** (otra cuenta activa o un CAPTCHA), después de arreglarlo a mano en el teléfono:
+  `lab.py ritmo reanudar --red instagram` (o `threads`, `linkedin`, `tiktok`). Solo cuando lo diga el usuario.
+- **Volver a GitHub:** pausa la tarea y corre `gh workflow enable publicar` y `gh workflow enable hilos`.
+- «Mantener pantalla activa» no se puede encender en el SM-S721B: lo bloquea el administrador (MaaS360). No forzarlo.
+
+## El bucle anterior (pausado)
 
 Cada ciclo: una cita al azar (dominio público, ≤140 caracteres, sin repetir en 90 días ni
 estar en `content/published/`) sale en **feed, Reel y Story**. Cada formato lleva un
