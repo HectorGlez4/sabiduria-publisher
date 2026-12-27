@@ -23,7 +23,7 @@ No ha dicho qué resultado espera (alcance, seguidores o visitas). Este diseño 
 
 - Publicar por API, por Chrome o por GitHub Actions cuando falte el teléfono.
 - Encender, desbloquear o introducir el PIN del teléfono, y cambiar sus ajustes.
-- Música en los reels, voz de pago, vídeo generado.
+- Música mezclada dentro del vídeo, voz de pago, vídeo generado. (La música de la app sí: ver la sección 4.)
 - Renovar el token de Threads: publicar desde el móvil no lo necesita.
 - Vaciar la cola antigua o borrar las tareas pausadas.
 
@@ -123,6 +123,16 @@ trabajo para la siguiente.
   apaga. Con la etiqueta de IA activada.
 - **TikTok y LinkedIn** llegan en la fase 3. Hoy solo se han hecho a mano. LinkedIn lleva la línea «Voz e imágenes
   creadas con IA.», aprobada por el usuario para Frankl, porque no se encontró etiqueta.
+- **Música a volumen 1 en Instagram y TikTok** (decisión del usuario, 26 dic 2026: ayuda a que se comparta más y no
+  tapa la voz). Se añade en el editor de cada app, nunca en el mp4: así cuenta como canción de la plataforma y el
+  máster sirve para las demás redes.
+  - Canción de tendencia, no explícita y distinta de la anterior, con las reglas de `elegir_pista`.
+  - Música en **1 de 100** y audio original del vídeo en **100**. Se fija siempre, porque la app puede recordar el
+    último valor o empezar en otro.
+  - Antes de publicar se leen los dos volúmenes en la pantalla. Si no se pueden leer o no son 1 y 100, se quita la
+    música y el reel sale solo con su voz: una canción alta estropea el reel, y que falte no.
+  - La etiqueta de la canción no puede tapar rótulos ni subtítulos; lo mira el revisor de la captura.
+  - Facebook y Threads reciben lo que copie Instagram. Se comprueba en el primer reel que la voz no llega silenciada.
 - El registro se comitea y se sube antes de `verificar`, como protección contra duplicados.
 - **«Incierto».** Hoy detiene todo hasta que mire una persona. Pasa a ser: la cita queda bloqueada para siempre, el
   vídeo se conserva, el usuario recibe un aviso y nunca se republica. La misma sesión conserva el cerrojo 15 minutos,
@@ -161,8 +171,9 @@ corre nada y **tampoco puede haber aviso**.
 
 1. **Frases y avisos.** Ciclo de tres formatos, comprobación del teléfono, avisos, apagado de GitHub y arranque.
 2. **Reels.** Fábrica, firmas automáticas, reserva y publicación en Instagram, Facebook y Threads. Antes de
-   programarla, una pasada completa supervisada por la sesión que la construye.
-3. **TikTok y LinkedIn** para los reels.
+   programarla, una pasada completa supervisada por la sesión que la construye. Empieza por una sonda sin publicar del
+   control de volumen de Instagram, que nunca se ha usado en este proyecto.
+3. **TikTok y LinkedIn** para los reels, con la misma sonda del volumen en TikTok.
 
 Cada fase tiene su propio plan y funciona sin la siguiente.
 
