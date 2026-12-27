@@ -16,6 +16,8 @@ No ha dicho qué resultado espera (alcance, seguidores o visitas). Este diseño 
 
 - 3 reels animados y narrados al día, de 50 a 60 s, que suben a 4 cuando la reserva aguante.
 - Una frase de sabiduriadebolsillo.net cada hora dentro del horario.
+- **Todo el contenido, frases y reels, sale en las cinco redes:** Instagram, Facebook, Threads, LinkedIn y TikTok
+  (decisión del usuario, 26 dic 2026).
 - Ningún paso espera a una persona, ni para crear ni para publicar.
 - Todo sale desde el teléfono. Sin teléfono no sale nada y el usuario recibe un aviso.
 
@@ -70,13 +72,16 @@ zona horaria, hay que ajustar sus horas.
 Reutiliza el ciclo `sitio` (`experiments/media-lab/sitio-instagram/ciclo-prompt.md`), con estos cambios:
 
 - **Solo frases del sitio.** No consulta la cola antigua (`sitio cola`).
-- **Tres formatos:** foto en Instagram, Story con el sticker de enlace y Threads directo con `?de=threads`. La foto
+- **Cinco formatos:** foto en Instagram, Story con el sticker de enlace, Threads directo con `?de=threads`, foto en la
+  Página de LinkedIn y tarjeta vertical con música en TikTok. La foto
   de Instagram se copia sola en la Página de Facebook. Su copia automática en Threads se **apaga**: con el
   directo encendido, cada frase saldría allí dos veces. Cambia la decisión del 4 de noviembre de dejar los dos
   cruces encendidos, anterior al Threads directo. El código usa hoy un solo interruptor para ambos.
 - **Sin Reel de frase**, para no competir con los narrados. Se renuncia a unas 188 visualizaciones de mediana por
   Reel, medidas en noviembre, frente a 11 de la foto.
-- **Sin TikTok ni LinkedIn:** 16 frases diarias allí serían demasiadas; esas dos redes quedan para los reels.
+- **TikTok y LinkedIn, 16 veces al día.** El primer diseño las dejaba fuera por parecer demasiadas; el usuario decidió
+  incluirlas. En noviembre TikTok sacó un CAPTCHA con un ritmo mayor. Cada red se pausa por separado: si una falla,
+  las demás siguen.
 - Dominio público, hasta 140 caracteres y **nunca repetida**: hoy el código solo mira 90 días y las piezas
   publicadas; pasa a mirar todo el registro y también `content/hilos_sitio.json`. Medido el 26 dic: 2.611 frases aptas
   sin usar, unos 163 días. De las 11.052 del sitio, 6.628 son «atribuidas» y no de dominio público: no se usan. Con menos de 14 días de frases, un aviso.
@@ -121,7 +126,7 @@ trabajo para la siguiente.
   `verificar`.
 - **Instagram, Facebook y Threads** salen de una vez, dejando encendidos los cruces de Instagram, que hoy el código
   apaga. Con la etiqueta de IA activada.
-- **TikTok y LinkedIn** llegan en la fase 3. Hoy solo se han hecho a mano. LinkedIn lleva la línea «Voz e imágenes
+- **TikTok y LinkedIn** salen también con cada reel, por sus propios pasos, que hoy solo se han hecho a mano. LinkedIn lleva la línea «Voz e imágenes
   creadas con IA.», aprobada por el usuario para Frankl, porque no se encontró etiqueta.
 - **Música a volumen 1 en Instagram y TikTok** (decisión del usuario, 26 dic 2026: ayuda a que se comparta más y no
   tapa la voz). Se añade en el editor de cada app, nunca en el mp4: así cuenta como canción de la plataforma y el
@@ -169,11 +174,12 @@ corre nada y **tampoco puede haber aviso**.
 
 ## Fases
 
-1. **Frases y avisos.** Ciclo de tres formatos, comprobación del teléfono, avisos, apagado de GitHub y arranque.
+1. **Frases y avisos.** Ciclo de cinco formatos, comprobación del teléfono, avisos, apagado de GitHub y arranque.
 2. **Reels.** Fábrica, firmas automáticas, reserva y publicación en Instagram, Facebook y Threads. Antes de
    programarla, una pasada completa supervisada por la sesión que la construye. Empieza por una sonda sin publicar del
    control de volumen de Instagram, que nunca se ha usado en este proyecto.
-3. **TikTok y LinkedIn** para los reels, con la misma sonda del volumen en TikTok.
+3. **TikTok y LinkedIn** para los reels, con la misma sonda del volumen en TikTok. Hasta entonces los reels no cumplen
+   el objetivo de las cinco redes, así que esta fase va justo detrás de la 2.
 
 Cada fase tiene su propio plan y funciona sin la siguiente.
 
@@ -188,7 +194,7 @@ Cada fase tiene su propio plan y funciona sin la siguiente.
 - **Límite de uso del plan.** En noviembre, un ciclo cada 15 minutos lo agotó. Uno por hora es mucho menos, pero la
   fábrica suma un gasto sin medir. Se mide en la primera semana; si no cabe, se reduce antes la fábrica que la frase.
 - **Límite de Canva.** Puede impedir llegar a 3 reels diarios. La fase 2 lo mide antes de prometer el cuarto.
-- **Bloqueo de cuentas.** 16 frases en tres formatos más los reels son unas 50 publicaciones diarias.
+- **Bloqueo de cuentas.** 16 frases en cinco formatos más los reels en cinco redes son cerca de 100 publicaciones diarias.
 - **Cambios en las apps.** Ya rompieron pasos en diciembre. Una pantalla inesperada detiene ese paso y no publica.
 
 ## Cómo se sabe que funciona
