@@ -1,0 +1,220 @@
+{
+    "pieza": "2026-12-27-madre-kepler",
+    "diseno": "collage",
+    "escenas": [
+        {
+            "tipo": "texto",
+            "voz": "A esta mujer, su propio hijo la llamó bruja.",
+            "pantalla": {
+                "texto": "A esta mujer, su propio hijo la llamó bruja."
+            },
+            "figura": "katharina"
+        },
+        {
+            "tipo": "texto",
+            "voz": "Otro de sus hijos dejó los planetas para salvarla. Era Kepler, el astrónomo.",
+            "pantalla": {
+                "texto": "Otro de sus hijos dejó los planetas para salvarla. Era Kepler, el astrónomo.",
+                "rotulos": [
+                    "Otro de sus hijos",
+                    "dejó los planetas",
+                    "para salvarla.",
+                    "Era Kepler, el astrónomo"
+                ],
+                "destacar": [
+                    "para salvarla."
+                ]
+            },
+            "figura": "kepler-carta"
+        },
+        {
+            "tipo": "texto",
+            "voz": "En 1615, una antigua amiga dijo que Katharina la envenenó con una bebida.",
+            "pantalla": {
+                "texto": "En 1615, una antigua amiga dijo que Katharina la envenenó con una bebida.",
+                "rotulos": [
+                    "En 1615,",
+                    "una antigua amiga",
+                    "dijo que Katharina",
+                    "la envenenó",
+                    "con una bebida"
+                ],
+                "destacar": [
+                    "la envenenó"
+                ]
+            },
+            "figura": "katharina-copa"
+        },
+        {
+            "tipo": "texto",
+            "voz": "De pronto, todo era culpa suya. Un maestro cojo, una niña enferma, hasta una vaca inquieta.",
+            "pantalla": {
+                "texto": "De pronto, todo era culpa suya. Un maestro cojo, una niña enferma, hasta una vaca inquieta.",
+                "rotulos": [
+                    "De pronto, todo",
+                    "era culpa suya.",
+                    "Un maestro cojo,",
+                    "una niña enferma,",
+                    "hasta una vaca inquieta"
+                ],
+                "destacar": [
+                    "era culpa suya."
+                ]
+            },
+            "figura": "pueblo-acusa"
+        },
+        {
+            "tipo": "texto",
+            "voz": "El funcionario que la perseguía llevó a ocho mujeres a la hoguera.",
+            "pantalla": {
+                "texto": "El funcionario que la perseguía llevó a ocho mujeres a la hoguera.",
+                "rotulos": [
+                    "El funcionario",
+                    "que la perseguía",
+                    "llevó a ocho mujeres",
+                    "a la hoguera"
+                ],
+                "destacar": [
+                    "a la hoguera"
+                ]
+            },
+            "figura": "alguacil",
+            "tono": "sobrio"
+        },
+        {
+            "tipo": "texto",
+            "voz": "A ella, con más de setenta años, la encadenaron al suelo.",
+            "pantalla": {
+                "texto": "A ella, con más de setenta años, la encadenaron al suelo.",
+                "rotulos": [
+                    "A ella, con más",
+                    "de setenta años,",
+                    "la encadenaron",
+                    "al suelo"
+                ],
+                "destacar": [
+                    "la encadenaron"
+                ]
+            },
+            "figura": "katharina-celda",
+            "tono": "sobrio"
+        },
+        {
+            "tipo": "texto",
+            "voz": "Kepler cruzó tierras en guerra para defenderla.",
+            "pantalla": {
+                "texto": "Kepler cruzó tierras en guerra para defenderla.",
+                "rotulos": [
+                    "Kepler cruzó",
+                    "tierras en guerra",
+                    "para defenderla"
+                ],
+                "destacar": [
+                    "para defenderla"
+                ]
+            },
+            "figura": "kepler-viaje"
+        },
+        {
+            "tipo": "texto",
+            "voz": "Y la defendió como científico. La gente enferma y muere todos los días, sin brujas.",
+            "pantalla": {
+                "texto": "Y la defendió como científico. La gente enferma y muere todos los días, sin brujas.",
+                "rotulos": [
+                    "Y la defendió",
+                    "como científico.",
+                    "La gente enferma y muere",
+                    "todos los días,",
+                    "sin brujas"
+                ],
+                "destacar": [
+                    "sin brujas"
+                ]
+            },
+            "figura": "kepler-defensa"
+        },
+        {
+            "tipo": "texto",
+            "voz": "El acta recogió que, «por desgracia», su hijo la ayudaba.",
+            "pantalla": {
+                "texto": "El acta recogió que, «por desgracia», su hijo la ayudaba.",
+                "rotulos": [
+                    "El acta recogió que,",
+                    "«por desgracia»,",
+                    "su hijo la ayudaba"
+                ],
+                "destacar": [
+                    "«por desgracia»,"
+                ]
+            },
+            "figura": "kepler-defensa"
+        },
+        {
+            "tipo": "texto",
+            "voz": "Tras un año presa, le enseñaron los instrumentos de tortura.",
+            "pantalla": {
+                "texto": "Tras un año presa, le enseñaron los instrumentos de tortura.",
+                "rotulos": [
+                    "Tras un año presa,",
+                    "le enseñaron",
+                    "los instrumentos",
+                    "de tortura"
+                ],
+                "destacar": [
+                    "de tortura"
+                ]
+            },
+            "figura": "katharina-celda",
+            "tono": "sobrio"
+        },
+        {
+            "tipo": "texto",
+            "voz": "No confesó, y quedó libre. Murió unos meses después.",
+            "pantalla": {
+                "texto": "No confesó, y quedó libre. Murió unos meses después.",
+                "rotulos": [
+                    "No confesó,",
+                    "y quedó libre.",
+                    "Murió unos",
+                    "meses después"
+                ],
+                "destacar": [
+                    "y quedó libre."
+                ]
+            },
+            "figura": "katharina"
+        },
+        {
+            "tipo": "texto",
+            "voz": "Esto les respondió:",
+            "pantalla": {
+                "texto": "Esto les respondió:",
+                "rotulos": [
+                    "Esto les",
+                    "respondió:"
+                ],
+                "destacar": [
+                    "respondió:"
+                ]
+            },
+            "figura": "katharina"
+        },
+        {
+            "tipo": "cita",
+            "voz": "Aunque me sacaran una vena tras otra, no tendría nada que confesar.",
+            "pantalla": {
+                "texto": "Aunque me sacaran una vena tras otra, no tendría nada que confesar.",
+                "destacar": [
+                    "nada"
+                ]
+            }
+        },
+        {
+            "tipo": "pregunta",
+            "voz": "Mándaselo a la mujer que defenderías contra todos.",
+            "pantalla": {
+                "texto": "Mándaselo a la mujer que defenderías contra todos."
+            }
+        }
+    ]
+}

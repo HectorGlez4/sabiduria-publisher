@@ -1,0 +1,90 @@
+{
+  "id": "2026-12-27-madre-kepler",
+  "pillar": "curiosidad",
+  "core": {
+    "subject": "Katharina Kepler, la madre del astrónomo acusada de brujería",
+    "hook": "A esta mujer, su propio hijo la llamó bruja. Otro dejó los planetas para salvarla: el astrónomo Johannes Kepler.\n\nKatharina pasó más de un año encadenada. Él la defendió: los males que le achacaban tenían causas naturales.\n\nQuedó libre en 1621 y murió unos meses después. Su respuesta ante la tortura nos llega en varias versiones; esta es una traducción.",
+    "body": [
+      "En 1615, en Leonberg, una antigua amiga dijo que Katharina la envenenó con una bebida. De pronto, todo era culpa suya: un maestro cojo, una niña enferma, una vaca inquieta. El funcionario que la perseguía, Lutherus Einhorn, llevó a ocho mujeres a la hoguera.",
+      "La detuvieron en 1620, con más de setenta años, y la encadenaron al suelo de una celda. Kepler, matemático imperial, cruzó tierras en guerra para defenderla. Alegó que la gente enferma y muere todos los días, sin brujas. El acta del juicio anotó que ella comparecía, «por desgracia», con la ayuda de su hijo.",
+      "Tras un año presa le enseñaron los instrumentos de tortura para que confesara. Esto les respondió: que no tenía nada que confesar. No confesó, y quedó libre en 1621. Murió unos meses después. Si hay una mujer a la que defenderías contra todos, mándaselo."
+    ],
+    "question": "Mándaselo a la mujer que defenderías contra todos.",
+    "quote": {
+      "text": "Aunque me sacaran una vena tras otra, no tendría nada que confesar.",
+      "author": "Katharina Kepler",
+      "work": "Respuesta ante los instrumentos de tortura, Güglingen, 1621 (trad. propia)",
+      "attribution_verified": true
+    }
+  },
+  "sources": [
+    {
+      "claim": "Acusación de 1615 por una antigua amiga (bebida envenenada), maestro cojo; su hijo Heinrich fue el primero en llamarla bruja en público; 7 de agosto de 1620, 73 años; encadenada al suelo y vigilada; Kepler se mudó desde Linz y viajó por tierras de la guerra de los Treinta Años; texto de su defensa (vaca de Stahlen, niña de Haller, «many persons die everyday»); libre en 1621 y muerta antes de seis meses. Lectura directa.",
+      "source": "Ulinka Rublack, «The Astronomer & the Witch: Kepler's Mother», Gresham College, 1 de junio de 2021",
+      "url": "https://www.gresham.ac.uk/sites/default/files/2021-06-01-1800_RUBLACK_Kepler-T.pdf"
+    },
+    {
+      "claim": "El acta: «Verhaftin erscheint leider mit Beystandt Ihres Herrn Sohns Johann Kepplers Mathematici»; respuesta: «Wenn ihr mir schon eine Ader nach der anderen aus dem Leib ziehen würdet, wüsste ich nichts zu bekennen»; territio como primer grado de tortura; 405 días presa",
+      "source": "Hans-Joachim Albinus, Stuttgarter Zeitung, 20 de octubre de 2021",
+      "url": "https://www.stuttgarter-zeitung.de/lokales/boeblingen/ende-des-hexenprozesses-habgier-gemischt-mit-kleingeistigem-denunziantentum-79004021.html"
+    },
+    {
+      "claim": "Misma respuesta en inglés («one vein after another out of my body»); quince acusadas y ocho ejecutadas con Einhorn; Kepler escribió la mayor parte del alegato de 128 páginas; liberada en octubre de 1621",
+      "source": "American Physical Society, APS News, agosto de 2015",
+      "url": "https://www.aps.org/apsnews/2015/08/kepler-mother-imprisoned-witchcraft"
+    },
+    {
+      "claim": "Misma respuesta en estilo indirecto y misma fórmula del acta",
+      "source": "Wikipedia (alemán), «Katharina Kepler»",
+      "url": "https://de.wikipedia.org/wiki/Katharina_Kepler"
+    }
+  ],
+  "do_not_use": [
+    "Que Johannes la llamara bruja: fue su hermano Heinrich",
+    "Que Kepler negara la existencia de la brujería: creía en ella",
+    "Que la condenaran: no hubo condena",
+    "Que la torturaran físicamente: le enseñaron los instrumentos",
+    "La relación con el Somnium como prueba del juicio"
+  ],
+  "slot": "tarde",
+  "card": {
+    "renderer": "text_card",
+    "variant": "cream"
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": [
+      "#Kepler",
+      "#Historia",
+      "#CazaDeBrujas"
+    ],
+    "extended": []
+  },
+  "status": "published",
+  "nota": "Pieza solo de reel narrado (publicada a mano). Sin publish_at a propósito, como la de Navidad: así ritmo.py no la reemite.",
+  "results": {
+    "instagram_reel_movil": {
+      "shared_at": "2026-12-27T21:43:45+00:00",
+      "nota": "Compartido desde el móvil; `verificar` lo dio por verificado (4198 → 4199); con la mención de IA; sin cruces a Threads ni Facebook; canción «Ven a Mi Casa Esta Navidad» a volumen 1 y voz a 100, puesta con `narrado musica`; la voz se comprobó grabando el reel publicado"
+    },
+    "tiktok_movil": {
+      "shared_at": "2026-12-27T21:52:28+00:00",
+      "nota": "Publicado desde el móvil en @sabiduriabolsillo; visto en el perfil; etiqueta de IA activada; sonido «Mystery in the Dark» (Ash Holt) a volumen 1 y voz a 100; la voz se comprobó grabando el vídeo publicado"
+    },
+    "threads_web": {
+      "shared_at": "2026-12-27T21:49:20+00:00",
+      "url": "https://www.threads.com/@sabiduriabolsillo/post/Dhd7B42gOTP",
+      "nota": "Publicado desde Chrome con una copia de 8,8 MB; hora aproximada; visto con «AI content»"
+    },
+    "facebook_web": {
+      "shared_at": "2026-12-27T21:50:50+00:00",
+      "url": "https://www.facebook.com/reel/1476108258007311",
+      "nota": "Publicado desde Chrome (facebook.com/reels/create) como la Página; hora aproximada; visto con «Contenido de IA»; sin compartir en los canales"
+    },
+    "linkedin_web": {
+      "shared_at": "2026-12-27T21:50:50+00:00",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7543070995331571713",
+      "nota": "Publicado desde Chrome como la Página; hora aproximada; visto en la Página; sin subtítulos automáticos; el texto acaba con «Voz e imágenes creadas con IA.»"
+    }
+  }
+}
