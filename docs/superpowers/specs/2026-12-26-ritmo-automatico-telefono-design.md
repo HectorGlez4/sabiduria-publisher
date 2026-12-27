@@ -101,14 +101,26 @@ Cada pasada hace un reel, y cada paso falla cerrado:
    cada uno con su fuente en `sources`. El guion sigue sin poder decir nada que la pieza no diga.
 3. **Revisor de datos.** Otro agente, sin ver las razones del primero, abre cada fuente y comprueba cada afirmación
    y la cita. Un solo dato sin confirmar devuelve la pieza. Tras dos rechazos se abandona el tema.
-4. **Dibujos.** Primero los ya aprobados que encajen. Los que falten, en Canva, en láminas de cuatro.
-5. **Revisor de dibujos.** Mira cada uno con las reglas actuales: sin letras, banderas ni insignias, sin halo, sin
+4. **Guion.** Pasa dos controles por código antes de gastar dibujos ni voz (aprobados por el usuario el 26 dic 2026):
+   - **Frases gastadas.** Una lista propia en español, editable, con los giros que suenan a IA: «no es solo X, es Y»,
+     «lo que nadie te cuenta», «esto lo cambia todo» y parecidos. Se busca en la voz, los rótulos y el pie, sin
+     distinguir mayúsculas ni tildes. Una coincidencia devuelve el guion con la frase señalada. La cita verificada
+     queda exenta, porque no se puede retocar. Negar una atribución («Esta frase no es de…») sigue valiendo.
+   - **Rotación de ganchos.** `guion.json` declara la fórmula usada, de las de `ganchos.md`. Se rechaza si falta, si no
+     está en la lista o si es la misma que la del último reel que entró en la reserva. Como la reserva sale por orden,
+     tampoco se repite en reels publicados seguidos.
+   - La fórmula «Nadie te cuenta» se retira de `ganchos.md`, porque choca con el primer control.
+   - Tras tres guiones rechazados, la pasada termina y lo anota. Nunca se afloja la lista para que uno pase.
+   - No se usa la nota de ganchos de instagram-agent-skill: está hecha para inglés y no mide retención. La fórmula se
+     guarda con cada reel para compararla más adelante con las métricas propias.
+5. **Dibujos.** Primero los ya aprobados que encajen. Los que falten, en Canva, en láminas de cuatro.
+6. **Revisor de dibujos.** Mira cada uno con las reglas actuales: sin letras, banderas ni insignias, sin halo, sin
    partir de una foto real; retrato solo de quien murió hace más de 100 años y tiene aspecto documentado.
-6. **Nombres.** Para cada nombre nuevo se sintetiza una frase y Whisper la transcribe. Vale si se parece al nombre
+7. **Nombres.** Para cada nombre nuevo se sintetiza una frase y Whisper la transcribe. Vale si se parece al nombre
    (≥ 0,6, el umbral actual). Tras tres grafías fallidas, el guion se reescribe sin ese nombre.
-7. **Construir.** `narrado construir`, con todos sus controles, incluidos el volumen y la ida y vuelta de la voz. La
+8. **Construir.** `narrado construir`, con todos sus controles, incluidos el volumen y la ida y vuelta de la voz. La
    duración pasa a exigir de 50 a 60 s para los reels de la fábrica.
-8. **Revisor final.** Mira `hoja.jpg` y fotogramas del vídeo. Con PASS, el reel entra en la reserva.
+9. **Revisor final.** Mira `hoja.jpg` y fotogramas del vídeo. Con PASS, el reel entra en la reserva.
 
 **Firma de las aprobaciones.** Las automáticas se firman `revisor-automatico`, con la fecha y el veredicto. Las que ya
 existen, firmadas por el usuario con su nombre o como `usuario`, siguen valiendo sin tocarlas. El agente que crea algo nunca firma su propia aprobación. `etiqueta_arrancada.json` sigue siendo
