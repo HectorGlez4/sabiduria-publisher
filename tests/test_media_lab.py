@@ -6797,6 +6797,77 @@ def seccion_ritmo_revision() -> None:
         check(f in texto, f"el encargo trata {f}")
 
 
+def seccion_musica_diciembre() -> None:
+    # El id de la fila cambia de una apertura a otra (visto a las 19:43 y a las 19:44): manda la descripción.
+    print("\n34. Música: la lista de «Populaires» de Instagram 460 (25 dic)")
+    from labkit import sitio_instagram as si
+
+    def n(rid: str, texto: str = "", desc: str = "", caja: str = "[0,0][100,100]") -> str:
+        return (f'<node text="{texto}" content-desc="{desc}" resource-id="{rid}" class="android.view.View" '
+                f'package="com.instagram.android" clickable="true" bounds="{caja}" />')
+    xml = "<hierarchy>" + "".join((
+        n("audio_browser_track_0_335895011265803", desc="Classement 1, A gagné des places, Sélection de la piste Aquel Nap "
+          "ZzZz de Rauw Alejandro, explicite, Populaire, 4:55", caja="[0,1548][1080,1717]"),
+        n("song_title", "Aquel Nap ZzZz", "Aquel Nap ZzZz explicite", "[279,1583][571,1633]"),
+        n("artist_name", "Rauw Alejandro • 4:55"),
+        n("com.instagram.android:id/track_container", desc="Classement 3, A gagné des places, Sélection de la piste El Burrito "
+          "Sabanero de La Rondallita, Populaire, 3:07", caja="[0,1886][1080,2055]"),
+        n("song_title", "El Burrito Sabanero", caja="[279,1921][642,1971]"),
+        n("artist_name", "La Rondallita • 3:07"))) + "</hierarchy>"
+    filas = si.filas_de_pistas(xml)
+    check([(f.puesto, f.titulo, f.artista, f.explicita) for f in filas] ==
+          [(1, "Aquel Nap ZzZz", "Rauw Alejandro", True), (3, "El Burrito Sabanero", "La Rondallita", False)],
+          f"el puesto sale de «Classement N» ({filas})")
+    check(bool(filas) and filas[-1].centro == (460, 1946), "y se toca el centro del título")
+
+    # «Partager aussi sur…» (26 dic): la fila es un Switch a todo lo ancho que solo responde sobre el interruptor, y
+    # apagar Threads pregunta si es solo esta publicación o todas. «Todas» cambiaría los ajustes de la cuenta.
+    from labkit import telefono as tel
+    encendidos, dialogo, toques = {"Threads": True, "Facebook": True}, [False], []
+    caja_de = {"Threads": (250, 385), "Facebook": (385, 520)}
+
+    def pantalla() -> str:
+        if dialogo[0]:
+            return "<hierarchy>" + n("igds_alert_dialog_primary_button", "Ne pas partager cette publication",
+                                     caja="[217,1081][863,1217]") + n(
+                "igds_alert_dialog_secondary_button", "Arrêter de partager toutes les publications",
+                caja="[217,1218][863,1354]") + "</hierarchy>"
+        return "<hierarchy>" + "".join(
+            f'<node text="" content-desc="" resource-id="" class="android.widget.Switch" package="com.instagram.android" '
+            f'clickable="true" checkable="true" checked="{str(encendidos[r]).lower()}" bounds="[0,{y0}][1080,{y1}]" />'
+            + n("share_table_title", si.CRUCES[r], caja=f"[192,{y0 + 14}][530,{y0 + 70}]")
+            for r, (y0, y1) in caja_de.items()) + "</hierarchy>"
+
+    def tocar(x: int, y: int) -> None:
+        toques.append((x, y))
+        if dialogo[0]:
+            if 1081 <= y <= 1217:
+                encendidos["Threads"], dialogo[0] = False, False
+            return
+        for r, (y0, y1) in caja_de.items():
+            if y0 <= y < y1 and 889 <= x <= 1035:
+                if r == "Threads" and encendidos[r]:
+                    dialogo[0] = True
+                else:
+                    encendidos[r] = not encendidos[r]
+    antes = (si._volcar, tel.tocar, si.time.sleep)
+    si._volcar, tel.tocar, si.time.sleep = pantalla, tocar, lambda s: None
+    try:
+        res = si._fijar_sueltos({"Facebook"})
+    except si.PantallaInesperada as e:
+        res = str(e)
+    finally:
+        si._volcar, tel.tocar, si.time.sleep = antes
+    check(res == {"Threads": "apagado", "Facebook": "ya estaba"} and encendidos == {"Threads": False, "Facebook": True},
+          f"apaga Threads en el interruptor y solo para esta publicación ({res})")
+    # El resumen de las redes encendidas pasó de debajo de la fila a su derecha, algo más abajo que el título o igual.
+    fila = n("title", "Partager aussi sur...", caja="[147,1922][588,1979]")
+    check(si.resumen_de_cruces("<hierarchy>" + n("inline_subtitle", "Tout le monde", caja="[381,1795][945,1844]") + fila
+                               + n("app_title", "Sabiduria De Bolsillo", caja="[622,1922][945,2005]") + "</hierarchy>")
+          == {"Facebook"}, "el resumen se lee también a la derecha de la fila")
+    check(si.resumen_de_cruces(f"<hierarchy>{fila}</hierarchy>") == set(), "y sin resumen no hay ninguna red encendida")
+
+
 SECCIONES = [
     seccion_portapapeles,
     seccion_encargos,
@@ -6831,6 +6902,7 @@ SECCIONES = [
     seccion_ritmo_estado,
     seccion_ritmo_encargo,
     seccion_ritmo_revision,
+    seccion_musica_diciembre,
 ]
 
 

@@ -93,7 +93,8 @@ def por_id(xml: str, rid: str, paquete: str = IG) -> list[dict]:
 
 def filas_de_pistas(xml: str) -> list[Pista]:
     """Las filas visibles de la pestaña «Populaires», en orden. Cada fila es un `track_number`
-    seguido de su `song_title` y su `artist_name` («Artista • 2:33»). Instagram marca las
+    seguido de su `song_title` y su `artist_name` («Artista • 2:33»); desde Instagram 460 (25 dic 2026) no
+    hay `track_number` y el puesto va en la descripción de la fila («Classement 3, …»), cuyo id cambia. Instagram marca las
     explícitas con «explicite» en el content-desc del título."""
     fuera, actual = [], {}
     for n in telefono.nodos(xml):
@@ -102,6 +103,8 @@ def filas_de_pistas(xml: str) -> list[Pista]:
         rid = _rid(n)
         if rid == "track_number" and n["texto"].isdigit():
             actual = {"puesto": int(n["texto"])}
+        elif m := re.match(r"Classement (\d+),", n["desc"]):
+            actual = {"puesto": int(m[1])}
         elif rid == "song_title" and "puesto" in actual:
             actual.update(titulo=n["texto"], explicita="explicite" in n["desc"].lower(), centro=n["centro"])
         elif rid == "artist_name" and "titulo" in actual:
@@ -754,6 +757,7 @@ def redes_de_cruce(pieza: str | None) -> set[str]:
     return set() if pieza else {"Facebook"}
 
 
+SOLO_ESTA = "Ne pas partager cette publication"  # lo pregunta al apagar Threads
 FILA_CRUCES = "Partager aussi sur"  # sin los puntos: «…» o «...» según la versión
 
 
@@ -773,14 +777,15 @@ def _composer_con_cruces() -> tuple[str, str]:
 
 
 def resumen_de_cruces(xml: str) -> set[str]:
-    """Redes encendidas según el resumen bajo la fila «Partager aussi sur…» (el composer de la foto)."""
+    """Redes encendidas según el resumen de la fila «Partager aussi sur…» (el composer de la foto): debajo hasta
+    diciembre, a su derecha desde Instagram 460."""
     fila = telefono.buscar(xml, contiene=FILA_CRUCES, paquete=IG)
     if fila is None:
         return set()
-    y0 = fila["bounds"][3]
-    debajo = [n for n in telefono.nodos(xml) if n["package"] == IG and y0 <= n["bounds"][1] <= y0 + 160]
+    y0, y1 = fila["bounds"][1] - 10, fila["bounds"][3] + 160
+    junto = [n for n in telefono.nodos(xml) if n["package"] == IG and y0 <= n["bounds"][1] <= y1]
     # El resumen puede venir en un nodo («sabiduriabolsillo • Sabiduria De Bolsillo») o en uno por red.
-    textos = " · ".join(f"{n['texto']} {n['desc']}" for n in debajo)
+    textos = " · ".join(f"{n['texto']} {n['desc']}" for n in junto)
     return {red for red, titulo in CRUCES.items() if titulo in textos}
 
 
@@ -795,9 +800,17 @@ def _fijar_sueltos(redes: set[str]) -> dict:
         if bool(n["checked"]) == encender:
             estado[red] = "ya estaba"
             continue
-        telefono.tocar(*n["centro"])
+        x, y = n["centro"]
+        if n["bounds"][2] - n["bounds"][0] > 400:  # la fila entera: desde el 25 dic solo responde sobre el interruptor
+            x = n["bounds"][2] - 118
+        telefono.tocar(x, y)
         time.sleep(1.5)
-        n = interruptor_junto_a(_volcar(), titulo)
+        xml = _volcar()
+        if telefono.buscar(xml, texto=SOLO_ESTA, paquete=IG) is not None:
+            _tocar_texto(xml, SOLO_ESTA)  # la otra opción, «toutes les publications», cambiaría la cuenta
+            time.sleep(1.5)
+            xml = _volcar()
+        n = interruptor_junto_a(xml, titulo)
         if n is None or bool(n["checked"]) != encender:
             raise PantallaInesperada(f"«{titulo}» ({red}) no quedó {'encendido' if encender else 'apagado'}")
         estado[red] = "encendido" if encender else "apagado"
