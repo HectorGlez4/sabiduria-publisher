@@ -118,5 +118,35 @@
     "aprobado_por": "Hector Gonzalez",
     "dicho": "Senado",
     "fecha": "2026-12-25"
+  },
+  "Argel": {
+    "aprobado_por": "Hector Gonzalez",
+    "dicho": "Argel",
+    "fecha": "2026-12-26"
+  },
+  "Constantinopla": {
+    "aprobado_por": "Hector Gonzalez",
+    "dicho": "Constantinopla",
+    "fecha": "2026-12-26"
+  },
+  "Miguel": {
+    "aprobado_por": "Hector Gonzalez",
+    "dicho": "Miguel",
+    "fecha": "2026-12-26"
+  },
+  "Cervantes": {
+    "aprobado_por": "Hector Gonzalez",
+    "dicho": "Cervantes",
+    "fecha": "2026-12-26"
+  },
+  "Quijote": {
+    "aprobado_por": "Hector Gonzalez",
+    "dicho": "Quijote",
+    "fecha": "2026-12-26"
+  },
+  "Sancho": {
+    "aprobado_por": "Hector Gonzalez",
+    "dicho": "Sancho",
+    "fecha": "2026-12-26"
   }
 }

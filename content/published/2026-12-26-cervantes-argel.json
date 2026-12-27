@@ -1,0 +1,83 @@
+{
+  "id": "2026-12-26-cervantes-argel",
+  "pillar": "curiosidad",
+  "core": {
+    "subject": "El cautiverio de Cervantes en Argel y sus cuatro fugas",
+    "hook": "Este esclavo intentó fugarse cuatro veces. Las cuatro fallaron.\n\nDos veces lo traicionaron. Y las dos dijo que el único culpable era él.\n\nSe llamaba Miguel de Cervantes. Pasó casi cinco años cautivo en Argel. Décadas después, puso esto en boca de don Quijote:\n\n«La libertad, Sancho, es uno de los más preciosos dones que a los hombres dieron los cielos.» Segunda parte, capítulo 58.",
+    "body": [
+      "Este esclavo intentó fugarse cuatro veces. Las cuatro fallaron. Era un soldado español, con la mano izquierda inútil. En 1575, unos corsarios lo capturaron y lo llevaron a Argel. Por llevar cartas de gente poderosa, lo creyeron importante. Y pidieron una fortuna.",
+      "La primera vez, su guía lo abandonó. La segunda, un cómplice lo delató. Lo amenazaron con torturarlo. Y él dijo que el único culpable era él. La tercera falló. En la cuarta, otra traición. Y otra vez, cargó con la culpa.",
+      "En 1580, ya estaba encadenado en un barco a Constantinopla. Y justo entonces, un fraile reunió el dinero de su rescate. Y volvió libre, pero con deudas. ¿Su nombre? Miguel de Cervantes. Años después, su don Quijote dijo:"
+    ],
+    "question": "¿Qué volverías a intentar tú?",
+    "quote": {
+      "text": "La libertad, Sancho, es uno de los más preciosos dones que a los hombres dieron los cielos.",
+      "author": "Miguel de Cervantes",
+      "work": "Don Quijote de la Mancha, II, 58",
+      "attribution_verified": true
+    }
+  },
+  "sources": [
+    {
+      "claim": "Capturado en septiembre de 1575 con cartas de don Juan de Austria y del duque de Sessa, que hicieron creer que era persona importante; cuatro intentos de fuga; en el segundo y en el cuarto se declaró único responsable pese a las amenazas; rescatado el 19 de septiembre de 1580, ya encadenado a bordo rumbo a Constantinopla, con dinero que fray Juan Gil completó con préstamos",
+      "source": "John Ormsby, introducción a Don Quixote (1885)",
+      "url": "https://www.gutenberg.org/ebooks/996"
+    },
+    {
+      "claim": "Las deudas del rescate tardó años en pagarlas; testimonios de otros cautivos sobre su negativa a inculpar a nadie",
+      "source": "Albert F. Calvert, The Life of Cervantes (1905)",
+      "url": "https://gutenberg.org/files/64752/old/64752-h/64752-h.htm"
+    },
+    {
+      "claim": "Texto literal de la cita, en boca de don Quijote; la frase sigue tras punto y coma",
+      "source": "Don Quijote, II, 58, Centro Virtual Cervantes",
+      "url": "https://cvc.cervantes.es/literatura/clasicos/quijote/edicion/parte2/cap58/default.htm"
+    }
+  ],
+  "do_not_use": [
+    "Una cifra exacta del rescate: las fuentes no coinciden",
+    "Que perdió la mano: la conservó, inutilizada",
+    "Explicar por qué no lo mataron: no se sabe con certeza"
+  ],
+  "slot": "tarde",
+  "card": {
+    "renderer": "text_card",
+    "variant": "cream"
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": [
+      "#Cervantes",
+      "#DonQuijote",
+      "#Historia"
+    ],
+    "extended": []
+  },
+  "status": "published",
+  "nota": "Pieza solo de reel narrado (publicada a mano). Sin publish_at a propósito, como la de Navidad: así ritmo.py no la reemite.",
+  "results": {
+    "instagram_reel_movil": {
+      "shared_at": "2026-12-27T02:15:39+00:00",
+      "nota": "Compartido desde el móvil; `verificar` lo dio por verificado (4195 → 4196); con la mención de IA; sin cruces a Threads ni Facebook; canción «Merry Christmas» (Vladimir Takinov) a volumen 1 y voz a 100; la voz se comprobó grabando el reel publicado"
+    },
+    "tiktok_movil": {
+      "shared_at": "2026-12-27T02:24:46+00:00",
+      "nota": "Publicado desde el móvil en @sabiduriabolsillo; visto en el perfil con el aviso de IA; sonido «Spectacular Moment» (life motivation) a volumen 1 y voz a 100; la voz se comprobó grabando el vídeo publicado"
+    },
+    "threads_web": {
+      "shared_at": "2026-12-27T02:28:02+00:00",
+      "url": "https://www.threads.com/@sabiduriabolsillo/post/Dhb2iC_AGGo",
+      "nota": "Publicado desde Chrome con una copia de 9 MB; hora aproximada; visto con «AI content»"
+    },
+    "facebook_web": {
+      "shared_at": "2026-12-27T02:28:31+00:00",
+      "url": "https://www.facebook.com/reel/2604747486704292",
+      "nota": "Publicado desde Chrome (facebook.com/reels/create) como la Página; hora aproximada; visto con «Contenido de IA»; sin compartir en los canales"
+    },
+    "linkedin_web": {
+      "shared_at": "2026-12-27T02:29:18+00:00",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7542778735976927232",
+      "nota": "Publicado desde Chrome como la Página; hora aproximada; visto en la Página; sin subtítulos automáticos; el texto acaba con «Voz e imágenes creadas con IA.»"
+    }
+  }
+}

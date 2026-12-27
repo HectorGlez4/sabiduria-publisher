@@ -1,0 +1,204 @@
+{
+    "pieza": "2026-12-26-cervantes-argel",
+    "diseno": "collage",
+    "escenas": [
+        {
+            "tipo": "texto",
+            "voz": "Este esclavo intentó fugarse cuatro veces. Las cuatro fallaron.",
+            "pantalla": {
+                "texto": "Este esclavo intentó fugarse cuatro veces. Las cuatro fallaron."
+            },
+            "figura": "cautivo-cadena"
+        },
+        {
+            "tipo": "texto",
+            "voz": "Era un soldado español, con la mano izquierda inútil.",
+            "pantalla": {
+                "texto": "Era un soldado español, con la mano izquierda inútil.",
+                "rotulos": [
+                    "Era un soldado español,",
+                    "con la mano izquierda",
+                    "inútil"
+                ],
+                "destacar": [
+                    "inútil"
+                ]
+            },
+            "figura": "soldado-cartas"
+        },
+        {
+            "tipo": "texto",
+            "voz": "En 1575, unos corsarios lo capturaron y lo llevaron a Argel.",
+            "pantalla": {
+                "texto": "En 1575, unos corsarios lo capturaron y lo llevaron a Argel.",
+                "rotulos": [
+                    "En 1575,",
+                    "unos corsarios",
+                    "lo capturaron",
+                    "y lo llevaron a Argel"
+                ],
+                "destacar": [
+                    "y lo llevaron a Argel"
+                ]
+            },
+            "figura": "corsarios-galera"
+        },
+        {
+            "tipo": "texto",
+            "voz": "Por llevar cartas de gente poderosa, lo creyeron importante. Y pidieron una fortuna.",
+            "pantalla": {
+                "texto": "Por llevar cartas de gente poderosa, lo creyeron importante. Y pidieron una fortuna.",
+                "rotulos": [
+                    "Por llevar cartas",
+                    "de gente poderosa,",
+                    "lo creyeron importante.",
+                    "Y pidieron una fortuna"
+                ],
+                "destacar": [
+                    "Y pidieron una fortuna"
+                ]
+            },
+            "figura": "soldado-cartas"
+        },
+        {
+            "tipo": "texto",
+            "voz": "La primera vez, su guía lo abandonó. La segunda, un cómplice lo delató.",
+            "pantalla": {
+                "texto": "La primera vez, su guía lo abandonó. La segunda, un cómplice lo delató.",
+                "rotulos": [
+                    "La primera vez,",
+                    "su guía lo abandonó.",
+                    "La segunda,",
+                    "un cómplice lo delató"
+                ],
+                "destacar": [
+                    "un cómplice lo delató"
+                ]
+            },
+            "figura": "cueva-jardin"
+        },
+        {
+            "tipo": "texto",
+            "voz": "Lo amenazaron con torturarlo. Y él dijo que el único culpable era él.",
+            "pantalla": {
+                "texto": "Lo amenazaron con torturarlo. Y él dijo que el único culpable era él.",
+                "rotulos": [
+                    "Lo amenazaron",
+                    "con torturarlo.",
+                    "Y él dijo",
+                    "que el único culpable",
+                    "era él"
+                ],
+                "destacar": [
+                    "era él"
+                ]
+            },
+            "figura": "gobernador",
+            "tono": "sobrio"
+        },
+        {
+            "tipo": "texto",
+            "voz": "La tercera falló. En la cuarta, otra traición. Y otra vez, cargó con la culpa.",
+            "pantalla": {
+                "texto": "La tercera falló. En la cuarta, otra traición. Y otra vez, cargó con la culpa.",
+                "rotulos": [
+                    "La tercera falló.",
+                    "En la cuarta,",
+                    "otra traición.",
+                    "Y otra vez,",
+                    "cargó con la culpa"
+                ],
+                "destacar": [
+                    "cargó con la culpa"
+                ]
+            },
+            "figura": "cautivo-cadena",
+            "tono": "sobrio"
+        },
+        {
+            "tipo": "texto",
+            "voz": "En 1580, ya estaba encadenado en un barco a Constantinopla.",
+            "pantalla": {
+                "texto": "En 1580, ya estaba encadenado en un barco a Constantinopla.",
+                "rotulos": [
+                    "En 1580,",
+                    "ya estaba encadenado",
+                    "en un barco",
+                    "a Constantinopla"
+                ],
+                "destacar": [
+                    "a Constantinopla"
+                ]
+            },
+            "figura": "corsarios-galera"
+        },
+        {
+            "tipo": "texto",
+            "voz": "Y justo entonces, un fraile reunió el dinero de su rescate.",
+            "pantalla": {
+                "texto": "Y justo entonces, un fraile reunió el dinero de su rescate.",
+                "rotulos": [
+                    "Y justo entonces,",
+                    "un fraile",
+                    "reunió el dinero",
+                    "de su rescate"
+                ],
+                "destacar": [
+                    "de su rescate"
+                ]
+            },
+            "figura": "fraile-monedas"
+        },
+        {
+            "tipo": "texto",
+            "voz": "Y volvió libre, pero con deudas. ¿Su nombre? Miguel de Cervantes.",
+            "pantalla": {
+                "texto": "Y volvió libre, pero con deudas. ¿Su nombre? Miguel de Cervantes.",
+                "rotulos": [
+                    "Y volvió libre,",
+                    "pero con deudas.",
+                    "¿Su nombre?",
+                    "Miguel de Cervantes"
+                ],
+                "destacar": [
+                    "Miguel de Cervantes"
+                ]
+            },
+            "figura": "cervantes-escribe"
+        },
+        {
+            "tipo": "texto",
+            "voz": "Años después, su don Quijote dijo:",
+            "pantalla": {
+                "texto": "Años después, su don Quijote dijo:",
+                "rotulos": [
+                    "Años después,",
+                    "su don Quijote",
+                    "dijo:"
+                ],
+                "destacar": [
+                    "dijo:"
+                ]
+            },
+            "figura": "quijote-sancho"
+        },
+        {
+            "tipo": "cita",
+            "voz": "La libertad, Sancho, es uno de los más preciosos dones que a los hombres dieron los cielos.",
+            "pantalla": {
+                "texto": "La libertad, Sancho, es uno de los más preciosos dones que a los hombres dieron los cielos.",
+                "destacar": [
+                    "libertad",
+                    "cielos"
+                ]
+            }
+        },
+        {
+            "tipo": "pregunta",
+            "voz": "¿Qué volverías a intentar tú?",
+            "pantalla": {
+                "texto": "¿Qué volverías a intentar tú?"
+            }
+        }
+    ]
+}
