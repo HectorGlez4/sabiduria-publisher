@@ -1253,8 +1253,7 @@ def cmd_sitio(a) -> int:
         "compartir": compartir,
         "musica": lambda: si.poner_musica(a.superficie, ev, recientes, rng),
         "enlace": lambda: si.poner_enlace(a.url, ev),
-        # Piezas de la cola: Threads y Facebook ya salieron por API, así que sus cruces van apagados.
-        "pie": lambda: si.escribir_pie(a.superficie, pie, ev, cruzar=not a.pieza),
+        "pie": lambda: si.escribir_pie(a.superficie, pie, ev, redes=si.redes_de_cruce(a.pieza)),
         "publicar": publicar,
         "verificar": lambda: si.verificar(a.superficie, ev, a.pista, pie),
     }

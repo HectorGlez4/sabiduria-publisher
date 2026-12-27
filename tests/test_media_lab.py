@@ -6442,6 +6442,44 @@ def seccion_cola_instagram() -> None:
                       f"{sup}: la tarjeta entera cabe en la zona que no tapa el editor ({caja})")
 
 
+def seccion_ritmo_cruces() -> None:
+    print("\n29. Ritmo automático: la foto se copia en Facebook y no en Threads")
+    from labkit import sitio_instagram as si
+    check(si.redes_de_cruce(None) == {"Facebook"}, "la frase se copia en Facebook y no en Threads")
+    check(si.redes_de_cruce("2026-11-29-re52-story") == set(), "una pieza de la cola no se copia en ninguna")
+
+    encendidos = {si.CRUCES["Threads"]: True, si.CRUCES["Facebook"]: True}
+    alturas = {si.CRUCES["Threads"]: 500, si.CRUCES["Facebook"]: 700}
+
+    def volcar() -> str:
+        filas = "".join(
+            f'<node text="{t}" content-desc="" resource-id="" class="android.widget.TextView" '
+            f'package="com.instagram.android" clickable="false" bounds="[40,{y}][700,{y + 60}]" />'
+            f'<node text="" content-desc="" resource-id="com.instagram.android:id/toggle" class="android.widget.Switch" '
+            f'package="com.instagram.android" clickable="true" checked="{str(encendidos[t]).lower()}" '
+            f'bounds="[900,{y - 10}][1040,{y + 70}]" />' for t, y in alturas.items())
+        return f"<hierarchy>{filas}</hierarchy>"
+
+    toques = []
+
+    def tocar(x: int, y: int) -> None:
+        toques.append((x, y))
+        for t, alto in alturas.items():
+            if alto - 10 <= y <= alto + 70:
+                encendidos[t] = not encendidos[t]
+
+    antes = si._volcar, si.telefono.tocar, si.time.sleep
+    si._volcar, si.telefono.tocar, si.time.sleep = volcar, tocar, lambda s: None
+    try:
+        estado = si._fijar_sueltos({"Facebook"})
+        check(estado == {"Threads": "apagado", "Facebook": "ya estaba"}, f"apaga solo Threads ({estado})")
+        check(len(toques) == 1, "no toca el interruptor que ya está bien")
+        si._fijar_sueltos(set())
+        check(not any(encendidos.values()), "sin redes, apaga las dos (piezas de la cola)")
+    finally:
+        si._volcar, si.telefono.tocar, si.time.sleep = antes
+
+
 SECCIONES = [
     seccion_portapapeles,
     seccion_encargos,
@@ -6471,6 +6509,7 @@ SECCIONES = [
     seccion_excepciones_s1,
     seccion_sitio_instagram,
     seccion_cola_instagram,
+    seccion_ritmo_cruces,
 ]
 
 

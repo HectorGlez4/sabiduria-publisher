@@ -672,9 +672,9 @@ def poner_enlace(url: str, ev: Path) -> dict:
             "captura": str(telefono.captura(ev / "03-enlace.png"))}
 
 
-def escribir_pie(superficie: str, pie: str, ev: Path, cruzar: bool = True) -> dict:
-    """Feed o Reel: del editor al composer y el pie pegado con tildes (`phone_clipboard.py`). `cruzar` deja
-    Threads y Facebook de «Partager aussi sur…» encendidos (bucle del sitio) o apagados (piezas de la cola)."""
+def escribir_pie(superficie: str, pie: str, ev: Path, redes: set[str]) -> dict:
+    """Feed o Reel: del editor al composer y el pie pegado con tildes (`phone_clipboard.py`). `redes`
+    son las de «Partager aussi sur…» que quedan encendidas; las demás, apagadas (ver `redes_de_cruce`)."""
     if superficie == "story":
         raise ValueError("la Story no lleva pie: el enlace va en el sticker")
     _exigir_listo()
@@ -706,7 +706,7 @@ def escribir_pie(superficie: str, pie: str, ev: Path, cruzar: bool = True) -> di
     salida = {"captura": str(telefono.captura(ev / "04-composer.png"))}
     if superficie == "reel":
         salida["copia_en_story"] = _sin_copia_en_la_story()
-    salida["cruces"] = ajustar_cruces(cruzar)
+    salida["cruces"] = ajustar_cruces(redes)
     salida["captura_opciones"] = str(telefono.captura(ev / "04b-composer-opciones.png"))
     return salida
 
@@ -729,6 +729,13 @@ def interruptor_junto_a(xml: str, titulo: str) -> dict | None:
 
 # Filas de «Partager aussi sur…» en el composer, por el nombre que enseñan (visto el 8 nov en el Reel).
 CRUCES = {"Threads": CUENTA, "Facebook": "Sabiduria De Bolsillo"}
+
+
+def redes_de_cruce(pieza: str | None) -> set[str]:
+    """La frase del sitio se copia solo en Facebook: en Threads sale en directo, con su enlace, y el cruce la
+    repetiría (26 dic 2026; cambia la decisión del 4 nov, anterior al directo). Una pieza de la cola, en ninguna:
+    ya salió por API."""
+    return set() if pieza else {"Facebook"}
 
 
 FILA_CRUCES = "Partager aussi sur"  # sin los puntos: «…» o «...» según la versión
@@ -761,9 +768,11 @@ def resumen_de_cruces(xml: str) -> set[str]:
     return {red for red, titulo in CRUCES.items() if titulo in textos}
 
 
-def _fijar_sueltos(encender: bool) -> dict:
+def _fijar_sueltos(redes: set[str]) -> dict:
+    """Enciende los interruptores de `redes` y apaga los demás de CRUCES."""
     estado = {}
     for red, titulo in CRUCES.items():
+        encender = red in redes
         n = interruptor_junto_a(_volcar(), titulo)
         if n is None:
             raise PantallaInesperada(f"no aparece el interruptor «{titulo}» ({red})")
@@ -779,24 +788,21 @@ def _fijar_sueltos(encender: bool) -> dict:
     return estado
 
 
-def ajustar_cruces(encender: bool) -> dict:
-    """Threads y Facebook de «Partager aussi sur…». El bucle del sitio los quiere encendidos (decisión del usuario
-    del 2026-11-04); las piezas de la cola, apagados, porque esas redes ya salieron por API (2026-11-13).
-    Instagram recuerda la última elección: por eso se fija el estado en cada publicación y no solo se apaga.
-    Si ya está como debe, no se toca nada."""
+def ajustar_cruces(redes: set[str]) -> dict:
+    """Deja encendidas en «Partager aussi sur…» solo las `redes` dadas (claves de CRUCES). Instagram recuerda la
+    última elección: por eso se fija el estado en cada publicación. Si ya está como debe, no se toca nada."""
     xml, forma = _composer_con_cruces()
     if forma == "sueltos":
-        return _fijar_sueltos(encender)
-    quiero = set(CRUCES) if encender else set()
-    if resumen_de_cruces(xml) == quiero:
+        return _fijar_sueltos(redes)
+    if resumen_de_cruces(xml) == redes:
         return {red: "ya estaba" for red in CRUCES}
     telefono.tocar(*telefono.buscar(xml, contiene=FILA_CRUCES, paquete=IG)["centro"])
     _esperar(lambda x: interruptor_junto_a(x, CRUCES["Facebook"]) is not None, "la pantalla «Partager aussi sur…»")
-    estado = _fijar_sueltos(encender)
+    estado = _fijar_sueltos(redes)
     telefono.tecla(4)
     time.sleep(2)
     xml, _ = _composer_con_cruces()
-    if resumen_de_cruces(xml) != quiero:
+    if resumen_de_cruces(xml) != redes:
         raise PantallaInesperada(f"el resumen de «{FILA_CRUCES}» no quedó como se pidió: {resumen_de_cruces(xml)}")
     return estado
 
