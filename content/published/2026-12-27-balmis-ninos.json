@@ -62,6 +62,14 @@
   "status": "published",
   "nota": "Pieza solo de reel narrado (publicada a mano). Sin publish_at a propósito, como la de Navidad: así ritmo.py no la reemite.",
   "results": {
+    "instagram_reel_movil": {
+      "shared_at": "2026-12-27T04:54:02+00:00",
+      "nota": "Compartido desde el móvil; `verificar` lo dio por verificado (4196 → 4197); con la mención de IA; sin cruces a Threads ni Facebook; canción «Somewhere in My Memory» (The City of Prague Philharmonic Orchestra) a volumen 1 y voz a 100; la voz se comprobó grabando el reel publicado"
+    },
+    "tiktok_movil": {
+      "shared_at": "2026-12-27T05:00:47+00:00",
+      "nota": "Publicado desde el móvil en @sabiduriabolsillo; visto en el perfil con el aviso de IA; sonido «The Ancient Chime» (Hollow River) a volumen 1 y voz a 100; la voz se comprobó grabando el vídeo publicado"
+    },
     "threads_web": {
       "shared_at": "2026-12-27T04:24:30+00:00",
       "url": "https://www.threads.com/@sabiduriabolsillo/post/DhcD40ygG1_",
