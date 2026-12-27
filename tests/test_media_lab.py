@@ -6866,6 +6866,12 @@ def seccion_musica_diciembre() -> None:
                                + n("app_title", "Sabiduria De Bolsillo", caja="[622,1922][945,2005]") + "</hierarchy>")
           == {"Facebook"}, "el resumen se lee también a la derecha de la fila")
     check(si.resumen_de_cruces(f"<hierarchy>{fila}</hierarchy>") == set(), "y sin resumen no hay ninguna red encendida")
+    # «Ajoutez un lien»: el ✓ se quedó sin id; se busca a la derecha del título. A la izquierda está «atrás».
+    lien = (n("", desc="@2131955078", caja="[11,338][146,473]") + n("link_sticker_list_title", "Ajoutez un lien",
+            caja="[369,375][711,437]") + n("link_sticker_list_web_url_edit_text", "https://x", caja="[45,524][1035,597]"))
+    listo = si._listo_del_enlace(f'<hierarchy>{lien}{n("", desc="@2131966477", caja="[934,338][1069,473]")}</hierarchy>')
+    check(listo is not None and listo["centro"] == (1001, 405), f"el ✓ del enlace se encuentra sin id ({listo})")
+    check(si._listo_del_enlace(f"<hierarchy>{lien}</hierarchy>") is None, "y si no está, no se toca otra cosa")
 
 
 SECCIONES = [

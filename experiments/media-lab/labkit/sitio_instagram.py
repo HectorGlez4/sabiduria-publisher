@@ -644,6 +644,18 @@ def _sticker(xml: str) -> dict | None:
     return s[0] if len(s) == 1 else None
 
 
+def _listo_del_enlace(xml: str) -> dict | None:
+    """El ✓ de «Ajoutez un lien»: por su id, o el único botón a la derecha del título (Instagram 460 le quitó el id)."""
+    con_id = por_id(xml, "link_sticker_list_done_button")
+    titulo = por_id(xml, "link_sticker_list_title")
+    if con_id or not titulo:
+        return con_id[0] if len(con_id) == 1 else None
+    x, y = titulo[0]["bounds"][2], titulo[0]["centro"][1]
+    fila = [n for n in telefono.nodos(xml) if n["package"] == IG and n["desc"] and n["bounds"][0] > x
+            and n["bounds"][1] <= y <= n["bounds"][3]]
+    return fila[0] if len(fila) == 1 else None
+
+
 def poner_enlace(url: str, ev: Path) -> dict:
     """Sticker de enlace en el hueco libre más alto entre la cita y la firma. Si no cabe sin
     tapar texto, SinHueco: la Story no se publica."""
@@ -671,7 +683,10 @@ def poner_enlace(url: str, ev: Path) -> dict:
     escrita = por_id(xml, "link_sticker_list_web_url_edit_text")
     if not escrita or escrita[0]["texto"] != url:
         raise PantallaInesperada(f"la URL escrita no coincide: {escrita and escrita[0]['texto']!r}")
-    _tocar_id(xml, "link_sticker_list_done_button")
+    listo = _listo_del_enlace(xml)
+    if listo is None:
+        raise PantallaInesperada("no aparece el ✓ de «Ajoutez un lien»")
+    telefono.tocar(*listo["centro"])
     xml = _esperar(lambda x: _sticker(x) is not None, "el sticker en el lienzo")
     caja = _sticker(xml)["bounds"]
     destino = centro_del_hueco(texto, caja[3] - caja[1])
