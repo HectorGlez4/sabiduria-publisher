@@ -194,6 +194,7 @@ móvil imprime JSON y su código de salida dice qué hacer.
 .venv/bin/python experiments/media-lab/lab.py lock-tomar --dueno narrado --nuevo
 .venv/bin/python experiments/media-lab/lab.py narrado subir --pieza ID
 .venv/bin/python experiments/media-lab/lab.py narrado abrir --pieza ID
+.venv/bin/python experiments/media-lab/lab.py narrado musica --pieza ID
 .venv/bin/python experiments/media-lab/lab.py narrado pie --pieza ID
 .venv/bin/python experiments/media-lab/lab.py narrado publicar --pieza ID
 git add experiments/media-lab/narrados/registro.jsonl
@@ -206,6 +207,9 @@ git log -1 --stat
 ```
 
 El push solo cuando el usuario lo diga.
+
+`musica` pone una canción de «Populaires» a volumen 1 y comprueba que la voz del vídeo sigue activa y a 100 (Instagram la
+silencia al añadir la canción). Si falla, `descartar` y volver a `subir`; sin canción, `pie` y `publicar` funcionan igual.
 
 Si `lock-tomar` sale con 3, para y avisa al usuario: otro ciclo tiene el teléfono. Con el móvil bloqueado o con otra
 cuenta activa de Instagram, para y avisa al usuario: no desbloquees ni cambies de cuenta.

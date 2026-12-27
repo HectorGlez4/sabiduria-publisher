@@ -2922,9 +2922,173 @@ def seccion_ola_final() -> None:
 
 
 
+class MusicaSimulada(TelefonoSimulado):
+    """El editor de Reels del 27 dic 2026 (volcados 18–26): detalles ⇄ editor → línea de tiempo → hoja «Volume».
+    Mientras la línea se reproduce no hay volcado; con la voz silenciada, «Volume» del clip no abre nada; el altavoz
+    solo existe con la línea al principio y su texto no cambia nunca."""
+
+    def __init__(self, *, silenciada=True, reactivable=True, tope=100, clip="25-volumen-clip-100.xml", **kw):
+        super().__init__([""], **kw)
+        self.donde, self.sonando, self.sel, self.inicio = "detalles", False, None, False
+        self.silenciada, self.reactivable, self.volumen, self.tope = silenciada, reactivable, 100, tope
+        self.clip, self.con_cancion = clip, False
+
+    def pantalla(self) -> str:
+        if self.donde == "detalles":
+            return fixture("05-detalles.xml")
+        if self.donde == "editor":
+            return fixture("18-editor-con-cancion.xml" if self.con_cancion else "04-editor.xml")
+        if self.donde == "hoja-clip":
+            return fixture(self.clip)
+        if self.donde == "hoja-cancion":
+            return fixture("21-volumen-cancion-100.xml").replace('text="100"', f'text="{self.volumen}"')
+        if self.sel == "clip":
+            return fixture("24-linea-al-inicio.xml" if self.inicio else "23-clip-tocado.xml")
+        return fixture("20-cancion-tocada.xml" if self.sel else "19-linea-de-tiempo.xml")
+
+    def volcado(self, timeout: int = 30) -> str:
+        if self.donde == "linea" and self.sonando:
+            raise telefono.TelefonoError("volcado no válido: ''")
+        self.ultimo = self.pantalla()
+        return self.ultimo
+
+    def tecla(self, codigo: int) -> None:
+        super().tecla(codigo)
+        if codigo == 4 and self.donde == "detalles":
+            self.donde = "editor"
+
+    def deslizar(self, x1: int, y1: int, x2: int, y2: int, ms: int = 400) -> None:
+        super().deslizar(x1, y1, x2, y2, ms)
+        if self.donde == "hoja-cancion":  # medido el 27 dic: 180 → 0, 183 → 1, 840 → 100
+            self.volumen = 0 if x2 <= 181 else min(self.tope, 1 + (x2 - 183) * 99 // 657) if x2 >= 183 else 0
+        elif self.donde == "linea" and x2 > x1 and y1 < 1477:
+            self.inicio = True
+
+    def tocar(self, x: int, y: int) -> None:
+        super().tocar(x, y)
+        en = lambda *b: dentro((x, y), b)  # noqa: E731
+        if self.donde == "editor":
+            if en(34, 2077, 433, 2205):
+                self.donde, self.sonando, self.sel, self.inicio = "linea", True, None, False
+            elif en(775, 2077, 1046, 2205):
+                self.donde = "detalles"
+        elif self.donde == "linea":
+            if en(0, 1201, 158, 1360):
+                self.sonando = not self.sonando
+            elif en(45, 23, 169, 147):
+                self.donde = "editor"
+            elif self.inicio and en(23, 1477, 118, 1579):
+                self.silenciada = not self.silenciada if self.reactivable else self.silenciada
+            elif en(0, 1477, 1080, 1630):
+                self.sel = "clip"
+            elif en(0, 1640, 1080, 1741):
+                self.sel, self.inicio = "cancion", False
+            elif self.sel == "cancion" and en(414, 2001, 574, 2205):
+                self.donde = "hoja-cancion"
+            elif self.sel == "clip" and en(597, 2001, 757, 2205) and not self.silenciada:
+                self.donde = "hoja-clip"
+        elif self.donde.startswith("hoja") and en(822, 2059, 1046, 2205):
+            self.donde = "linea"
+
+
+def correr_musica(sim: MusicaSimulada, raiz: pathlib.Path, ev: pathlib.Path, recientes_vistos: list | None = None):
+    from labkit import narrado_movil as nm
+
+    def elegir(superficie, evidencia, recientes, rng):
+        assert superficie == "reel" and sim.donde == "editor", (superficie, sim.donde)
+        if recientes_vistos is not None:
+            recientes_vistos.extend(recientes)
+        sim.con_cancion = True
+        return {"pista": {"titulo": "Feliz Navidad", "artista": "José Feliciano"}}
+    original, nm.elegir_cancion = nm.elegir_cancion, elegir
+    try:
+        return con_telefono_simulado(sim, lambda: nm.poner_musica(PIEZA, ev, raiz=raiz))
+    finally:
+        nm.elegir_cancion = original
+
+
+def seccion_musica() -> None:
+    print("\n12b. narrado_movil.poner_musica: canción a 1, voz a 100 y comprobadas")
+    from labkit import narrado, narrado_movil as nm
+    from labkit.pantalla import PantallaInesperada
+
+    for silenciada in (True, False):
+        with tempfile.TemporaryDirectory() as d:
+            raiz, ev, vistos = preparado_abierto(d), pathlib.Path(d) / "ev", []
+            narrado.registrar({"pieza": "2026-01-01-a", "cita": "a", "estado": "compartido", "cancion": "Vieja"}, raiz)
+            narrado.registrar({"pieza": "2026-01-02-b", "cita": "b", "estado": "compartido", "cancion": "Nueva"}, raiz)
+            narrado.registrar({"pieza": "2026-01-03-c", "cita": "c", "estado": "compartido"}, raiz)
+            sim = MusicaSimulada(silenciada=silenciada)
+            res, err = correr_musica(sim, raiz, ev, vistos)
+            caso = "voz silenciada por Instagram" if silenciada else "voz ya activa"
+            check(err is None, f"{caso}: sin error ({err!r})")
+            check(sim.volumen == 1 and not sim.silenciada, f"{caso}: canción a 1 y voz activa ({sim.volumen}, {sim.silenciada})")
+            check(sim.donde == "detalles", f"{caso}: acaba en los detalles ({sim.donde})")
+            estado = narrado.estado_movil(PIEZA, raiz)
+            check(estado.get("paso") == "abierto" and estado.get("cancion") == "Feliz Navidad" and estado == res,
+                  f"{caso}: el estado sigue «abierto» y guarda la canción ({estado})")
+            check(vistos == ["Nueva", "Vieja"], f"canciones ya usadas, la más reciente primero ({vistos})")
+
+    for caso, kw in (("la voz no se reactiva", {"reactivable": False}),
+                     ("la voz no está a 100", {"silenciada": False, "clip": "voz-40"}),
+                     ("el volumen no baja a 1", {"tope": 0})):
+        with tempfile.TemporaryDirectory() as d:
+            raiz, ev = preparado_abierto(d), pathlib.Path(d) / "ev"
+            sim = MusicaSimulada(**kw)
+            if kw.get("clip") == "voz-40":
+                normal = fixture("25-volumen-clip-100.xml").replace('text="100"', 'text="40"')
+                sim.clip, previa = "25-volumen-clip-100.xml", sim.pantalla
+                sim.pantalla = lambda sim=sim, previa=previa: normal if sim.donde == "hoja-clip" else previa()
+            res, err = correr_musica(sim, raiz, ev)
+            check(isinstance(err, PantallaInesperada), f"{caso}: se para ({err!r})")
+            check("cancion" not in narrado.estado_movil(PIEZA, raiz), f"{caso}: no se anota la canción")
+
+    with tempfile.TemporaryDirectory() as d:
+        raiz, ev = preparado_abierto(d), pathlib.Path(d) / "ev"
+        narrado.guardar_estado_movil(PIEZA, {**narrado.estado_movil(PIEZA, raiz), "cancion": "X"}, raiz)
+        sim = MusicaSimulada()
+        res, err = correr_musica(sim, raiz, ev)
+        check(isinstance(err, ValueError) and sim.toques == [], f"con canción ya puesta se niega sin tocar ({err!r})")
+
+    print("\n12c. Los detalles con canción: la fila «Audio d’origine» no está, y eso es lo correcto")
+    con, sin = fixture("26-detalles-con-cancion.xml"), pantalla_fin()
+    check(nm._audio_visible(sin) and not nm._audio_visible(con), "la fila está sin canción y falta con ella (volcados reales)")
+    check("audio" not in nm._faltas(con, "x", "Feliz Navidad"), "con canción anotada, que falte la fila no es un problema")
+    check("audio" in nm._faltas(con, "x"), "sin canción anotada, que falte sí lo es")
+    check("audio" in nm._faltas(sin, "x", "Feliz Navidad"), "canción anotada pero la fila sigue ahí: la canción se perdió")
+    check("audio original" not in nm._filas_fuera(con, "Feliz Navidad") and "audio original" in nm._filas_fuera(con),
+          "al deslizar no se busca una fila que no existe")
+
+    print("\n12d. Pie, publicar y descartar con canción")
+    sin_fila = lambda x: x.replace("Audio d’origine", "")  # noqa: E731
+    pie = pie_de_prueba()
+    with tempfile.TemporaryDirectory() as d:
+        raiz, ev = preparado_abierto(d), pathlib.Path(d) / "ev"
+        narrado.guardar_estado_movil(PIEZA, {**narrado.estado_movil(PIEZA, raiz), "cancion": "Feliz Navidad"}, raiz)
+        sim = DetallesSimulado()
+        previa = sim.pantalla
+        sim.pantalla = lambda: sin_fila(previa())
+        res, err = correr_pie(sim, raiz, ev)
+        check(err is None and narrado.estado_movil(PIEZA, raiz)["paso"] == "listo", f"`pie` acaba «listo» con canción ({err!r})")
+    with tempfile.TemporaryDirectory() as d:
+        raiz, ev = preparado_listo(d), pathlib.Path(d) / "ev"
+        narrado.guardar_estado_movil(PIEZA, {**narrado.estado_movil(PIEZA, raiz), "cancion": "Feliz Navidad"}, raiz)
+        sim = PublicarSimulado(pie=pie)
+        previa2 = sim.pantalla
+        sim.pantalla = lambda: sin_fila(previa2())
+        res, err = correr_publicar(sim, raiz, ev)
+        check(err is None and leer_registro(raiz)[-1].get("cancion") == "Feliz Navidad",
+              f"`publicar` comparte con canción y la anota en el registro ({err!r})")
+    sim = MusicaSimulada()
+    sim.donde, sim.con_cancion = "linea", True
+    check(nm._es_linea(sim.pantalla()) and not nm._es_editor(sim.pantalla()), "la línea de tiempo no se confunde con el editor")
+    res, err = con_telefono_simulado(sim, lambda: nm._cerrar_linea(sim.pantalla()))
+    check(err is None and sim.donde == "editor", f"`descartar` sabe cerrar la línea de tiempo ({err!r})")
+
+
 SECCIONES = [seccion_puras, seccion_subir, seccion_borrar, seccion_pie, seccion_apto_y_estado, seccion_miniatura,
              seccion_subir_paso, seccion_abrir, seccion_interruptores, seccion_franja_sin_barra, seccion_filas_diciembre, seccion_dialogo_cruce,
-             seccion_poner_pie, seccion_publicar,
+             seccion_poner_pie, seccion_musica, seccion_publicar,
              seccion_descartar, seccion_verificar, seccion_cli, seccion_guia, seccion_ola_final]
 
 

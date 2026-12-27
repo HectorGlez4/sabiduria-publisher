@@ -47,6 +47,14 @@ TEXTOS: dict[str, dict[str, str]] = {
         "miniatura_video": "Miniature de la vidéo",  # en la descripción de una casilla de vídeo de la galería
         # pantalla de detalles del reel, deslizando hacia abajo (volcados 06 y 07 de la sonda del 22 nov)
         "audio_original": "Audio d’origine",  # a la derecha de «Renommer l’audio»: el vídeo sin música añadida
+        # línea de tiempo del editor de Reels (volcados 19–25 del 27 dic 2026)
+        "reproducir": "Lire",  # content-desc del botón cuando está en pausa
+        "clip_video": "Vidéo-clip",  # content-desc de la pista del vídeo, por prefijo
+        "volumen": "Volume",  # herramienta de una pista y título de su hoja
+        "audio_del_clip": "Audio du clip",  # título del control de volumen de la voz del vídeo
+        "herramienta_clip": "Vitesse",  # solo la ofrece la pista del vídeo
+        "herramienta_cancion": "Fondu",  # solo la ofrece la pista de la canción
+        "cerrar": "Fermer",  # content-desc: de la línea de tiempo al editor
         "mencion_ia": "Ajouter une mention\u00a0IA",  # con espacio duro, como sale en el volcado
         "essai": "Essai",  # content-desc del Switch de fila entera (Reel de prueba)
         "partager_aussi": "Partager aussi sur...",  # cabecera de los cruces: empieza por «partager» (envío)

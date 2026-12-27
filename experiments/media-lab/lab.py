@@ -1125,7 +1125,7 @@ def _ya_en_produccion(citas: list[dict]) -> set[str]:
     return {c["slug"] for c in citas if c.get("texto") and f" {_palabras(c['texto'])} " in publicado}
 
 
-PASOS_NARRADO_MOVIL = ("subir", "abrir", "pie", "publicar", "verificar", "descartar", "limpiar")
+PASOS_NARRADO_MOVIL = ("subir", "abrir", "musica", "pie", "publicar", "verificar", "descartar", "limpiar")
 SALIDA_REVISAR = 3  # el paso terminó pero una persona debe mirar
 
 
@@ -1154,7 +1154,7 @@ def _exigir_cerrojo_narrado() -> None:
 
 
 def _narrado_movil(a) -> int:
-    """`narrado subir|abrir|pie|publicar|verificar|descartar|limpiar --pieza ID`: un paso del móvil por llamada.
+    """`narrado subir|abrir|musica|pie|publicar|verificar|descartar|limpiar --pieza ID`: un paso del móvil por llamada.
     Salidas: 0 el paso hizo lo suyo; 2 negativa o mal uso; 3 terminó pero una persona debe mirar (`verificar`
     «incierto», `descartar` con problemas, `limpiar` sin borrar); 4 pantalla inesperada (con captura)."""
     from labkit import narrado as nr, narrado_movil as nm
@@ -1167,7 +1167,7 @@ def _narrado_movil(a) -> int:
         _exigir(paso == "listo", f"publicar exige el estado «listo» y el móvil de {a.pieza} está en {paso!r}")
     ev = _evidencia(f"NARRADO-{a.pieza}")
     ev.mkdir(parents=True, exist_ok=True)
-    pasos = {"subir": nm.subir, "abrir": nm.abrir, "pie": nm.poner_pie, "publicar": nm.publicar,
+    pasos = {"subir": nm.subir, "abrir": nm.abrir, "musica": nm.poner_musica, "pie": nm.poner_pie, "publicar": nm.publicar,
              "verificar": nm.verificar, "descartar": nm.descartar,
              "limpiar": lambda pieza, evid: nm.limpiar(pieza, evid)}
     codigos = {"verificar": lambda r: 0 if r.get("estado") == "verificado" else SALIDA_REVISAR,
@@ -1762,6 +1762,7 @@ def construir() -> argparse.ArgumentParser:
     q.add_argument("--pieza", help="id de la pieza")
     q.add_argument("--veredicto", help="PASS o FAIL del revisor visual")
     for paso, ayuda in (("subir", "subir el mp4 revisado al teléfono"), ("abrir", "abrir el reel en Instagram"),
+                        ("musica", "tras abrir: canción a volumen 1 y voz a 100"),
                         ("pie", "pegar el pie"), ("publicar", "compartir, una sola vez (no admite más opciones que --pieza)"),
                         ("verificar", "comprobar que salió: recuento y pie"),
                         ("descartar", "salida de cualquier paso anterior a publicar"),

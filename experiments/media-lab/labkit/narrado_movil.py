@@ -18,6 +18,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import random
 import re
 import shlex
 from datetime import datetime, timezone
@@ -37,6 +38,7 @@ TOLERANCIA_MIN = 1  # la casilla lleva la hora de la subida, al minuto
 NO_SUBIR_OTRA_VEZ = ("compartido", "verificado", "incierto")
 
 exigir_cuenta = si.exigir_cuenta
+elegir_cancion = si.poner_musica  # la de las citas: al azar entre «Populaires», nunca explícita
 
 # resource-id (sin el paquete) de cada control, medidos en la sonda del 22 nov
 ID_INICIO = "feed_tab"
@@ -461,8 +463,9 @@ def _primera_linea(pie: str) -> str:
     return primera
 
 
-def _faltas(xml: str, pie: str) -> dict[str, str]:
-    """Lo que no está bien en este volcado, por condición: «ia», «essai», «threads», «facebook», «pie», «audio»."""
+def _faltas(xml: str, pie: str, cancion: str | None = None) -> dict[str, str]:
+    """Lo que no está bien en este volcado, por condición: «ia», «essai», «threads», «facebook», «pie», «audio».
+    Con `cancion` (la que puso `poner_musica`) Instagram quita la fila «Audio d’origine»: si sigue ahí, se perdió."""
     faltas: dict[str, str] = {}
     for clave, texto_clave, quiero, nombre in FILAS:
         n = _interruptor_visible(xml, texto_clave)
@@ -481,7 +484,10 @@ def _faltas(xml: str, pie: str) -> dict[str, str]:
         faltas["pie"] = "pie: el campo no está en pantalla, no se confirma"
     elif not campo["texto"].startswith(primera):
         faltas["pie"] = f"pie: el campo no empieza por la primera línea del pie ({primera[:40]!r}…)"
-    if not _audio_visible(xml):
+    if cancion:
+        if _anclas(xml, _t("audio_original")):
+            faltas["audio"] = f"canción: «{_t('audio_original')}» sigue en los detalles, «{cancion}» no está puesta"
+    elif not _audio_visible(xml):
         faltas["audio"] = f"audio original: «{_t('audio_original')}» no está en pantalla"
     return faltas
 
@@ -494,10 +500,10 @@ def detalles_listos(xml: str, pie: str) -> list[str]:
     return list(_faltas(xml, pie).values())
 
 
-def detalles_listos_en_dos(xml_arriba: str, xml_abajo: str, pie: str) -> list[str]:
+def detalles_listos_en_dos(xml_arriba: str, xml_abajo: str, pie: str, cancion: str | None = None) -> list[str]:
     """`detalles_listos` repartido en dos lecturas, porque el campo del pie y las filas de los interruptores no caben a
     la vez: el pie se confirma en `xml_arriba` y todo lo demás en `xml_abajo`. Vacía = todo bien. Pura."""
-    arriba, abajo = _faltas(xml_arriba, pie), _faltas(xml_abajo, pie)
+    arriba, abajo = _faltas(xml_arriba, pie, cancion), _faltas(xml_abajo, pie, cancion)
     return [f for clave, f in abajo.items() if clave != "pie"] + ([arriba["pie"]] if "pie" in arriba else [])
 
 
@@ -522,6 +528,237 @@ def gesto_de_lista(xml: str, sentido: str) -> tuple[int, int, int, int]:
     return (x, hi, x, hi - recorrido) if sentido == "bajar" else (x, lo, x, lo + recorrido)
 
 
+# ---------------------------------------------------------------- música: una canción a 1 y la voz a 100
+# Medido el 27 dic (Instagram 460, volcados 18–26). Dos trampas: mientras la línea de tiempo se reproduce no hay
+# volcado, y al añadir la canción Instagram silencia la voz del vídeo sin decirlo. El texto del altavoz no lo distingue
+# («Mettre en sourdine» siempre); lo distingue que «Volume» del clip no abre su hoja mientras está silenciado.
+
+VOLUMEN_CANCION, VOLUMEN_VOZ = 1, 100
+ID_MODIFICAR = "clips_left_action_button"
+ID_CERRAR_LINEA = "drawer_close_timeline_layout"
+ID_BANDEJA_AUDIO = "clips_editor_audio_tray"
+ID_REGLA = "timebar_recyclerview"
+ID_ALTAVOZ_CLIP = "track_toggle_button"  # solo sale con la línea al principio
+ID_HOJA_TITULO = "stacked_timeline_bottom_sheet_title"
+ID_HOJA_HECHO = "stacked_timeline_bottom_sheet_done_button"
+ID_VOLUMEN_TITULO = "volume_control_card_title"
+ID_VOLUMEN_BARRA = "volume_control_card_slider"
+ID_VOLUMEN_VALOR = "volume_control_card_slider_value"
+PUNTO_PAUSA = (79, 1280)  # el botón de reproducir y pausar; a ciegas, porque sonando no hay volcado
+INTENTOS_PAUSA = 4
+INTENTOS_VOLUMEN = 14
+INTENTOS_INICIO = 8
+LECTURAS_HOJA = 3
+
+
+def _es_linea(xml: str) -> bool:
+    return bool(_por_id(xml, ID_CERRAR_LINEA))
+
+
+def _con_desc(xml: str, desc: str, *, prefijo: bool = False) -> list[dict]:
+    return [n for n in telefono.nodos(xml) if n["package"] == IG
+            and (_normal(n["desc"]).startswith(desc) if prefijo else _normal(n["desc"]) == desc)]
+
+
+def _linea_en_pausa() -> str:
+    """El volcado de la línea de tiempo parada. Un volcado fallido es que sigue sonando: se toca la pausa y se relee."""
+    for _ in range(INTENTOS_PAUSA):
+        try:
+            xml = telefono.volcado(timeout=12)
+        except telefono.TelefonoError:
+            pasos.exigir_listo()
+            telefono.tocar(*PUNTO_PAUSA)
+            reloj.dormir(1.5)
+            continue
+        if _es_linea(xml) and _con_desc(xml, _t("reproducir")):
+            return xml
+        reloj.dormir(1.5)
+    raise PantallaInesperada("la línea de tiempo del reel no aparece en pausa")
+
+
+def _pista_cancion(xml: str) -> dict:
+    """La banda de la canción: el nodo pulsable y sin descripción dentro de la bandeja de audio (el altavoz sí la trae)."""
+    bandejas = _por_id(xml, ID_BANDEJA_AUDIO)
+    if len(bandejas) == 1:
+        x1, y1, x2, y2 = bandejas[0]["bounds"]
+        dentro = [n for n in telefono.nodos(xml) if n["package"] == IG and n["clickable"] and not n["desc"]
+                  and x1 <= n["bounds"][0] and y1 <= n["bounds"][1] and n["bounds"][2] <= x2 and n["bounds"][3] <= y2]
+        if len(dentro) == 1:
+            return dentro[0]
+    raise PantallaInesperada("la línea de tiempo no enseña una sola canción")
+
+
+def _pista_clip(xml: str) -> dict:
+    clips = _con_desc(xml, _t("clip_video"), prefijo=True)
+    if len(clips) != 1:
+        raise PantallaInesperada(f"se esperaba un solo clip de vídeo en la línea de tiempo y hay {len(clips)}")
+    return clips[0]
+
+
+def _seleccionar(pista, herramienta: str, que: str) -> str:
+    """Toca la pista salvo que ya esté elegida (se sabe por una herramienta que solo tiene ella) y devuelve el volcado."""
+    def elegida(xml: str) -> bool:
+        return _es_linea(xml) and telefono.buscar(xml, texto=_t(herramienta), paquete=IG) is not None
+    xml = pasos.volcado_fresco()
+    if elegida(xml):
+        return xml
+    pasos.exigir_listo()
+    pasos.tocar(pista(xml), xml)
+    return pasos.esperar_que(elegida, f"las herramientas de {que}", app="instagram")
+
+
+def _tocar_volumen(xml: str) -> None:
+    boton = telefono.buscar(xml, texto=_t("volumen"), paquete=IG)
+    if boton is None:
+        raise PantallaInesperada("la pista elegida no ofrece «Volume»")
+    pasos.exigir_listo()
+    pasos.tocar(boton, xml)
+
+
+def _volumen(xml: str) -> tuple[str, int, dict] | None:
+    """(título, valor, barra) de la hoja «Volume» abierta con un solo control; None si no es esa hoja."""
+    titulos, barras, valores = (_por_id(xml, i) for i in (ID_VOLUMEN_TITULO, ID_VOLUMEN_BARRA, ID_VOLUMEN_VALOR))
+    if not any(n["texto"] == _t("volumen") for n in _por_id(xml, ID_HOJA_TITULO)) or not (
+            len(titulos) == len(barras) == len(valores) == 1 and valores[0]["texto"].isdigit()):
+        return None
+    return _normal(titulos[0]["texto"]), int(valores[0]["texto"]), barras[0]
+
+
+def _hoja_volumen() -> str | None:
+    """El volcado con la hoja «Volume», o None si tras LECTURAS_HOJA lecturas válidas no se abre."""
+    for _ in range(LECTURAS_HOJA):
+        reloj.dormir(1.5)
+        xml = pasos.volcado_fresco()
+        if _volumen(xml) is not None:
+            return xml
+    return None
+
+
+def _aceptar_volumen(xml: str) -> None:
+    pasos.exigir_listo()
+    pasos.tocar(_unico(xml, ID_HOJA_HECHO), xml)
+    pasos.esperar_que(_es_linea, "la línea de tiempo tras «Terminé»", app="instagram")
+
+
+def _leer_volumen_cancion() -> tuple[str, int, dict, str]:
+    _tocar_volumen(_seleccionar(_pista_cancion, "herramienta_cancion", "la canción"))
+    xml = _hoja_volumen()
+    leido = _volumen(xml) if xml is not None else None
+    if leido is None or leido[0] == _t("audio_del_clip"):
+        raise PantallaInesperada("no se abre el volumen de la canción")
+    return (*leido, xml)
+
+
+def _bajar_cancion() -> None:
+    """Arrastra la barra hasta leer VOLUMEN_CANCION en pantalla. El tirador va de b0+52 (0) a unos 675 px más (100) y el
+    arrastre no es exacto: se corrige de 3 en 3 px según lo leído."""
+    _, valor, barra, xml = _leer_volumen_cancion()
+    x1, y1, _, y2 = barra["bounds"]
+    y, x = (y1 + y2) // 2, x1 + 70
+    for _ in range(INTENTOS_VOLUMEN):
+        if valor == VOLUMEN_CANCION:
+            break
+        pasos.exigir_listo()
+        telefono.deslizar(x1 + 52 + valor * 675 // 100, y, x, y, 1200)
+        reloj.dormir(1)
+        xml = pasos.volcado_fresco()
+        leido = _volumen(xml)
+        if leido is None:
+            raise PantallaInesperada("la hoja «Volume» de la canción se cerró a medias")
+        valor = leido[1]
+        x += 3 if valor < VOLUMEN_CANCION else -3
+    if valor != VOLUMEN_CANCION:
+        raise PantallaInesperada(f"el volumen de la canción se queda en {valor}, no en {VOLUMEN_CANCION}")
+    _aceptar_volumen(xml)
+
+
+def _tocar_altavoz() -> None:
+    """Toca el altavoz del clip, que solo sale con la línea de tiempo al principio: se arrastra la regla hasta verlo."""
+    for _ in range(INTENTOS_INICIO):
+        xml = pasos.volcado_fresco()
+        altavoces, reglas = _por_id(xml, ID_ALTAVOZ_CLIP), _por_id(xml, ID_REGLA)
+        if len(altavoces) == 1:
+            pasos.exigir_listo()
+            pasos.tocar(altavoces[0], xml)
+            return
+        if len(reglas) != 1:
+            break
+        x1, y1, x2, y2 = reglas[0]["bounds"]
+        pasos.exigir_listo()
+        telefono.deslizar(x1 + 150, (y1 + y2) // 2, x2 - 80, (y1 + y2) // 2, 150)
+        reloj.dormir(1)
+    raise PantallaInesperada("no aparece el altavoz del vídeo al principio de la línea de tiempo")
+
+
+def _activar_voz() -> bool:
+    """Deja la voz del vídeo sonando a VOLUMEN_VOZ. True si estaba silenciada y hubo que reactivarla."""
+    reactivada = False
+    _tocar_volumen(_seleccionar(_pista_clip, "herramienta_clip", "el vídeo"))
+    xml = _hoja_volumen()
+    if xml is None:
+        _tocar_altavoz()
+        reactivada = True
+        reloj.dormir(1)
+        _tocar_volumen(_seleccionar(_pista_clip, "herramienta_clip", "el vídeo"))
+        xml = _hoja_volumen()
+    leido = _volumen(xml) if xml is not None else None
+    if leido is None or leido[0] != _t("audio_del_clip"):
+        raise PantallaInesperada("la voz del vídeo sigue silenciada: no se sigue, el reel saldría mudo")
+    if leido[1] != VOLUMEN_VOZ:
+        raise PantallaInesperada(f"la voz del vídeo está a {leido[1]}, no a {VOLUMEN_VOZ}")
+    _aceptar_volumen(xml)
+    return reactivada
+
+
+def _cerrar_linea(xml: str) -> str:
+    botones = _con_desc(xml, _t("cerrar"))
+    if len(botones) != 1:
+        raise PantallaInesperada("la línea de tiempo no enseña un solo «Fermer»")
+    pasos.exigir_listo()
+    pasos.tocar(botones[0], xml)
+    return pasos.esperar_que(_es_editor, "el editor del reel tras «Fermer»", app="instagram")
+
+
+def _canciones_usadas(raiz: Path | None) -> list[str]:
+    """Las del registro, la más reciente primero: la última no se repite seguida."""
+    return [e["cancion"] for e in reversed(narrado._leer_registro(raiz)) if isinstance(e, dict) and e.get("cancion")]
+
+
+def poner_musica(pieza_id: str, ev: Path, raiz: Path | None = None) -> dict:
+    """Entre `abrir` y `pie`: una canción de «Populaires» a volumen 1 con la voz del vídeo a 100 (regla del usuario del
+    26 dic 2026). El estado sigue «abierto» y gana `cancion`; no comparte.
+
+    Detalles → «atrás» al editor → canción → «Modifier la vidéo», en pausa → volumen de la canción a 1 → voz activa y a
+    100 (Instagram la silencia al añadir la canción) → relectura del volumen de la canción → «Fermer» → «Suivant» →
+    detalles. Cualquier duda es PantallaInesperada y la canción no se anota: entonces `descartar` y empezar de nuevo."""
+    estado = _estado_en(pieza_id, ("abierto",), raiz)
+    if estado.get("cancion"):
+        raise ValueError(f"{pieza_id} ya tiene canción: «{estado['cancion']}»")
+    pasos.exigir_listo()
+    pasos.esperar_que(_es_detalles, f"los detalles «{_t('nuevo_reel')}»", app="instagram")
+    pasos.atras(IG, ev, "musica-1-editor")
+    pasos.esperar_que(_es_editor, "el editor del reel", app="instagram")
+    titulo = elegir_cancion("reel", ev, _canciones_usadas(raiz), random.Random())["pista"]["titulo"]
+    editor = pasos.esperar_que(_es_editor, "el editor del reel con la canción", app="instagram")
+    pasos.tocar(_unico(editor, ID_MODIFICAR), editor)
+    reloj.dormir(3)
+    _linea_en_pausa()
+    _bajar_cancion()
+    _activar_voz()
+    telefono.captura(ev / "musica-2-voz.png")
+    _, valor, _, hoja = _leer_volumen_cancion()
+    if valor != VOLUMEN_CANCION:
+        raise PantallaInesperada(f"al releer, la canción está a {valor}, no a {VOLUMEN_CANCION}")
+    _aceptar_volumen(hoja)
+    editor = _cerrar_linea(pasos.volcado_fresco())
+    pasos.tocar(_unico(editor, ID_SIGUIENTE, desc=_t("siguiente")), editor)
+    pasos.esperar_que(_es_detalles, f"los detalles «{_t('nuevo_reel')}» con la canción", app="instagram")
+    estado.update(cancion=titulo)
+    narrado.guardar_estado_movil(pieza_id, estado, raiz)
+    telefono.captura(ev / "musica-3-detalles.png")
+    return estado
+
+
 # ---------------------------------------------------------------- pie: con el teléfono
 
 def _firma(xml: str) -> tuple:
@@ -538,7 +775,7 @@ def _leer_detalles(descripcion: str) -> str:
     return pasos.esperar_estable(_firma, descripcion=descripcion)[0]
 
 
-def _filas_fuera(xml: str) -> dict[str, str]:
+def _filas_fuera(xml: str, cancion: str | None = None) -> dict[str, str]:
     """Las filas que hacen falta abajo y no se ven enteras: nombre → «encima» (su ancla está por arriba de la barra de
     acción) o «debajo» (por abajo, tapada por la barra o todavía sin volcar)."""
     franja = _franja(xml)
@@ -548,20 +785,20 @@ def _filas_fuera(xml: str) -> dict[str, str]:
             ancla = _ancla_de_fila(xml, _t(texto_clave))
             encima = ancla is not None and franja is not None and ancla["bounds"][1] <= franja[0]
             fuera[nombre] = "encima" if encima else "debajo"
-    if not _audio_visible(xml):
+    if not cancion and not _audio_visible(xml):
         anclas = _anclas(xml, _t("audio_original"))
         fuera["audio original"] = "encima" if anclas and franja and anclas[0]["bounds"][1] <= franja[0] else "debajo"
     return fuera
 
 
-def _filas_a_la_vista() -> str:
+def _filas_a_la_vista(cancion: str | None = None) -> str:
     """Volcado quieto de los detalles con la mención IA, «Essai», los dos cruces y «Audio d’origine» enteros en
     pantalla, deslizando la lista (solo deslizando) MAX_DESLIZAMIENTOS veces como mucho. Si no caben o no aparecen,
     PantallaInesperada."""
     fuera: dict[str, str] = {}
     for intento in range(MAX_DESLIZAMIENTOS + 1):
         xml = _leer_detalles("la pantalla de detalles quieta")
-        fuera = _filas_fuera(xml)
+        fuera = _filas_fuera(xml, cancion)
         if not fuera:
             return xml
         if intento == MAX_DESLIZAMIENTOS:
@@ -595,10 +832,10 @@ def _boton_solo_este_reel(xml: str, texto_clave: str) -> dict | None:
     return botones[0] if len(botones) == 1 else None
 
 
-def _fijar(texto_clave: str, quiero: bool, nombre: str) -> str:
+def _fijar(texto_clave: str, quiero: bool, nombre: str, cancion: str | None = None) -> str:
     """Deja el interruptor de la fila como `quiero`: lo toca solo si está al revés y espera un volcado fresco que lo
     muestre cambiado. Si no cambia, o sale otra pantalla, PantallaInesperada. «ya estaba» o «cambiado»."""
-    xml = _filas_a_la_vista()
+    xml = _filas_a_la_vista(cancion)
     n = _interruptor_visible(xml, texto_clave)
     if n is None:
         raise PantallaInesperada(f"{nombre}: la fila dejó de verse entera")
@@ -674,6 +911,7 @@ def poner_pie(pieza_id: str, ev: Path, raiz: Path | None = None) -> dict:
     `detalles_listos_en_dos` vacío → capturas de las dos vistas → estado. Cualquier otra pantalla en medio:
     PantallaInesperada sin cerrarla. Nunca toca «Partager» ni «Enregistrer le brouillon»."""
     estado = _estado_en(pieza_id, ("abierto",), raiz)
+    cancion = estado.get("cancion")
     pie = narrado_pie.pie(_pieza_publicada(pieza_id, raiz))
     pasos.exigir_listo()
     pasos.esperar_que(_es_detalles, f"los detalles «{_t('nuevo_reel')}» con el campo del pie", app="instagram")
@@ -684,9 +922,9 @@ def poner_pie(pieza_id: str, ev: Path, raiz: Path | None = None) -> dict:
         raise PantallaInesperada(f"tras pegar: {falta}")
     telefono.captura(ev / "pie-1-arriba.png")
     for _, texto_clave, quiero, nombre in FILAS:
-        _fijar(texto_clave, quiero, nombre)
-    xml_abajo = _filas_a_la_vista()
-    faltan = detalles_listos_en_dos(xml_arriba, xml_abajo, pie)
+        _fijar(texto_clave, quiero, nombre, cancion)
+    xml_abajo = _filas_a_la_vista(cancion)
+    faltan = detalles_listos_en_dos(xml_arriba, xml_abajo, pie, cancion)
     if faltan:
         raise PantallaInesperada(f"los detalles no quedaron listos: {'; '.join(faltan)}")
     telefono.captura(ev / "pie-2-abajo.png")
@@ -845,10 +1083,10 @@ def _problemas_de_cuenta(xml: str) -> list[str]:
             "no se sabe con qué cuenta se publicaría"]
 
 
-def _listo_para_compartir(xml: str, emergentes: list[dict], pie: str) -> list[str]:
+def _listo_para_compartir(xml: str, emergentes: list[dict], pie: str, cancion: str | None = None) -> list[str]:
     """Para `pasos.enviar` (sus dos volcados antes del toque): las filas siguen bien y enteras, el botón es único,
     activo y destapado, y ninguna ventana emergente se le cruza."""
-    problemas = ([f for clave, f in _faltas(xml, pie).items() if clave != "pie"] + _problemas_del_boton(xml)
+    problemas = ([f for clave, f in _faltas(xml, pie, cancion).items() if clave != "pie"] + _problemas_del_boton(xml)
                  + _problemas_de_cuenta(xml))
     culpable = pantalla.emergente_solapada(emergentes, [n["bounds"] for n in _por_id(xml, ID_COMPARTIR)])
     if culpable is not None:
@@ -856,7 +1094,7 @@ def _listo_para_compartir(xml: str, emergentes: list[dict], pie: str) -> list[st
     return problemas
 
 
-def _comprobar_antes_de_compartir(pie: str) -> None:
+def _comprobar_antes_de_compartir(pie: str, cancion: str | None = None) -> None:
     """e, f y g de `publicar`: teléfono listo; los detalles delante; dos lecturas frescas sin más que deslizar (arriba
     el pie, abajo los interruptores) con `detalles_listos_en_dos` vacío y el campo igual al pie entero; en la última,
     un solo `share_button`, activo y destapado, y el teclado cerrado. NoPublicar con los motivos si algo falla."""
@@ -866,10 +1104,10 @@ def _comprobar_antes_de_compartir(pie: str) -> None:
         if not _es_detalles_reel(delante):
             raise NoPublicar([f"los detalles «{_t('nuevo_reel')}» no están delante"])
         xml_arriba = _pie_a_la_vista()
-        xml_abajo = _filas_a_la_vista()
+        xml_abajo = _filas_a_la_vista(cancion)
     except (PantallaInesperada, telefono.TelefonoError) as e:
         raise NoPublicar([f"{type(e).__name__}: {e}"]) from e
-    motivos = detalles_listos_en_dos(xml_arriba, xml_abajo, pie)
+    motivos = detalles_listos_en_dos(xml_arriba, xml_abajo, pie, cancion)
     campos = _por_id(xml_arriba, ID_PIE)
     if len(campos) != 1 or campos[0]["texto"] != pie:
         motivos.append("pie: el campo no tiene el pie entero de la pieza")
@@ -998,13 +1236,16 @@ def publicar(pieza_id: str, ev: Path, raiz: Path | None = None) -> dict:
         raise NoPublicar(problemas)
     pie = _pie_comprobado(pieza_id, estado, raiz)  # c
     sha256_mp4 = _exigir_video_en_el_telefono(pieza_id, estado, raiz)  # d
-    _comprobar_antes_de_compartir(pie)  # e, f, g
+    cancion = estado.get("cancion")
+    _comprobar_antes_de_compartir(pie, cancion)  # e, f, g
 
     compartido = {**estado, "paso": "compartido",
                   "compartido_en": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                   "avisos_respondidos": []}
     linea = {"pieza": pieza_id, "cita": clave, "estado": "compartido", "compartido_en": compartido["compartido_en"],
              "sha256_mp4": sha256_mp4, "nombre_remoto": estado.get("nombre_remoto")}
+    if cancion:
+        linea["cancion"] = cancion
     escrito: list[str] = []
     respondidos: list[str] = compartido["avisos_respondidos"]
 
@@ -1048,7 +1289,7 @@ def publicar(pieza_id: str, ev: Path, raiz: Path | None = None) -> dict:
             paquete=IG, nombre_app="Instagram", etiqueta=_t("compartir"), evidencia=ev,
             captura_antes="publicar-1-antes.png", captura_final="publicar-2-despues.png",
             captura_error="publicar-error.png",
-            listo=lambda xml, emergentes: _listo_para_compartir(xml, emergentes, pie),
+            listo=lambda xml, emergentes: _listo_para_compartir(xml, emergentes, pie, cancion),
             botones=lambda xml: _por_id(xml, ID_COMPARTIR),
             observador_nuevo=observador_nuevo, despues=despues, plazo=0)
     except Exception as e:  # noqa: BLE001 — `enviar` solo propaga lo de antes del toque
@@ -1101,6 +1342,9 @@ def _salir_del_compositor(ev: Path) -> list[str]:
     pasos.exigir_listo()
     xml = pasos.volcado_fresco()
     hecho: list[str] = []
+    if _es_linea(xml):
+        xml = _cerrar_linea(xml)
+        hecho.append("línea de tiempo → editor")
     if _es_detalles_reel(xml) or _es_detalles(xml):
         pasos.atras(IG, ev, "descartar-1-editor")
         pasos.esperar_que(_es_editor, "el editor del reel tras «atrás»", app="instagram")
