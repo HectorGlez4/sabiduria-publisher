@@ -357,6 +357,7 @@ def problemas_de_check(informe: dict, codigo_salida: int = 0) -> list[str]:
     return problemas
 
 
+ATERRIZAJE = .15         # desde que la hoja llega hasta que su papel, que cae ampliado, se queda en su tamaño
 MUESTRAS_CHECK = 9       # las que toma `hyperframes check` si no se le dice cuáles
 _DURACION = re.compile(r'data-duration="([\d.]+)"')
 _SECCION = re.compile(r'<section [^>]*data-start="([\d.]+)" data-duration="([\d.]+)"')
@@ -364,7 +365,8 @@ _SECCION = re.compile(r'<section [^>]*data-start="([\d.]+)" data-duration="([\d.
 
 def muestras_check(html: str) -> list[float]:
     """Los nueve instantes de siempre (puntos medios de la duración). El que cae mientras una hoja sube sobre
-    la anterior, que la tapa a propósito, pasa al final de esa subida: ahí ya se mira la hoja nueva entera."""
+    la anterior, que la tapa a propósito, o mientras su papel aterriza ampliado, pasa al final del aterrizaje:
+    ahí ya se mira la hoja nueva entera y en su sitio."""
     total = float(_DURACION.search(html).group(1))
     hojas = [(float(i), float(i) + float(d)) for i, d in _SECCION.findall(html)]
     subidas = [(nueva[0], vieja[1]) for vieja, nueva in zip(hojas, hojas[1:]) if nueva[0] < vieja[1]]
@@ -372,8 +374,8 @@ def muestras_check(html: str) -> list[float]:
     for i in range(MUESTRAS_CHECK):
         t = total * (2 * i + 1) / (2 * MUESTRAS_CHECK)
         for desde, hasta in subidas:
-            if desde <= t <= hasta:
-                t = hasta + 0.05
+            if desde <= t < hasta + ATERRIZAJE:
+                t = hasta + ATERRIZAJE
         muestras.append(round(t, 3))
     return muestras
 

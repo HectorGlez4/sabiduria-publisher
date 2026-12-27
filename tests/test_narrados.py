@@ -2480,6 +2480,9 @@ def seccion_muestras_check() -> None:
     check(not any(2.711 <= t <= 3.211 for t in m), "ninguno cae mientras una hoja sube sobre otra")
     check(3.211 < m[0] < 3.4, "el que caía en la subida pasa justo al final de ella")
     check(m[1:] == [round(57.25 * (2 * i + 1) / 18, 3) for i in range(1, 9)], "los demás no se mueven")
+    cita = ('<div data-duration="59.78"><section id="s11" class="clip" data-start="47.533" data-duration="2.235" x>'
+            '<section id="s12" class="clip" data-start="49.268" data-duration="5.111" x></div>')
+    check(nc.muestras_check(cita)[7] >= 49.888, "ni mientras el papel de la hoja nueva cae ampliado (acaba en 49,888 s)")
     check(nc.muestras_check('<div data-duration="10"></div>') == [round(10 * (2 * i + 1) / 18, 3) for i in range(9)],
           "sin hojas que suban, los instantes de siempre")
     vistos = []
