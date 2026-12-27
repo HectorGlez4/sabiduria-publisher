@@ -30,6 +30,7 @@ import signal
 import subprocess
 import sys
 import tempfile
+import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath
 from zoneinfo import ZoneInfo
@@ -869,21 +870,22 @@ def _evidencia(run_id: str) -> Path:
     return EVIDENCIA / run_id
 
 
-def _paso_telefono(ev: Path, nombre: str, fn, codigo_de=lambda res: 0) -> int:
-    """Ejecuta un paso de teléfono. Ante una pantalla inesperada, un error de adb o de disco
-    intenta una captura `nombre`.png, emite JSON y sale con 4; nunca reintenta nada."""
-    from labkit import pantalla, telefono
+def _paso_telefono(ev: Path, nombre: str, fn, codigo_de=lambda res: 0, extra=dict) -> int:
+    """Ejecuta un paso de teléfono. Ante una pantalla inesperada, un error de adb, de Chrome (CdpError), de disco o
+    un subproceso que no contesta, intenta una captura `nombre`.png, emite JSON y sale con 4; nunca reintenta
+    nada. `extra()` añade campos al JSON, salga bien o mal."""
+    from labkit import cdp, pantalla, telefono
     try:
         res = fn()
-    except (pantalla.PantallaInesperada, telefono.TelefonoError, OSError) as e:
+    except (pantalla.PantallaInesperada, telefono.TelefonoError, cdp.CdpError, OSError, subprocess.TimeoutExpired) as e:
         try:
             captura = telefono.captura(ev / f"{nombre}.png")
         except (telefono.TelefonoError, OSError):
             captura = None
-        emitir({"ok": False, "tipo": type(e).__name__, "error": str(e), "captura": captura})
+        emitir({"ok": False, "tipo": type(e).__name__, "error": str(e), "captura": captura, **extra()})
         return 4
     codigo = codigo_de(res)
-    emitir({"ok": codigo == 0, **res})
+    emitir({"ok": codigo == 0, **res, **extra()})
     return codigo
 
 
@@ -1095,14 +1097,31 @@ def _citas_del_corpus() -> list[dict]:
         # Solo cierra el frontmatter una línea que sea «---»: hay URL que lo llevan dentro.
         partes = re.split(r"^---\s*$", f.read_text(encoding="utf-8"), maxsplit=2, flags=re.M)
         if len(partes) == 3:
-            citas.append(yaml.load(partes[1], Loader=cargador) or {})
+            try:
+                citas.append(yaml.load(partes[1], Loader=cargador) or {})
+            except yaml.YAMLError as e:  # una cita ilegible no puede parar todas las horas
+                print(f"cita ilegible, se salta: {f.name}: {e}", file=sys.stderr)
     return citas
 
 
+def _palabras(texto: str) -> str:
+    """Solo las palabras, en minúsculas y sin tildes: ni saltos, ni comillas, ni puntuación distinguen dos citas."""
+    plano = unicodedata.normalize("NFKD", texto).encode("ascii", "ignore").decode().lower()
+    return " ".join(re.findall(r"[a-z0-9]+", plano))
+
+
+def _textos(nodo) -> list[str]:
+    if isinstance(nodo, str):
+        return [nodo]
+    hijos = nodo.values() if isinstance(nodo, dict) else nodo if isinstance(nodo, list) else ()
+    return [t for h in hijos for t in _textos(h)]
+
+
 def _ya_en_produccion(citas: list[dict]) -> set[str]:
-    """Slugs cuyas citas ya salieron por el publicador (content/published/)."""
-    textos_pub = " ".join(f.read_text(encoding="utf-8") for f in PUBLICADAS.glob("*.json"))
-    return {c["slug"] for c in citas if c.get("texto") and c["texto"][:60] in textos_pub}
+    """Slugs cuyas citas ya salieron por el publicador (content/published/), en cualquier texto de una pieza."""
+    publicado = " | ".join(f" {_palabras(t)} " for f in PUBLICADAS.glob("*.json")
+                           for t in _textos(json.loads(f.read_text(encoding="utf-8"))))
+    return {c["slug"] for c in citas if c.get("texto") and f" {_palabras(c['texto'])} " in publicado}
 
 
 PASOS_NARRADO_MOVIL = ("subir", "abrir", "pie", "publicar", "verificar", "descartar", "limpiar")
@@ -1202,6 +1221,23 @@ def cmd_narrado(a) -> int:
     return 0
 
 
+class _Toque:
+    """Anota en el registro que se va a tocar «publicar», justo antes de hacerlo, y recuerda si se llegó a tocar.
+    La línea del intento no lleva `publicado_en`: gasta la frase, pero no la da por publicada."""
+
+    def __init__(self, a):
+        self.a, self.tocado = a, False
+
+    def __call__(self) -> None:
+        from labkit import sitio_instagram as si
+        si.anotar(REGISTRO_SITIO, {"run": self.a.run, "slug": self.a.slug or self.a.pieza, "superficie": self.a.superficie,
+                                   "intento_en": ahora().isoformat(timespec="seconds")})
+        self.tocado = True
+
+    def campos(self) -> dict:
+        return {"tocado": self.tocado} if self.a.paso == "publicar" else {}
+
+
 def cmd_sitio(a) -> int:
     import random
     from labkit import sitio_instagram as si
@@ -1212,6 +1248,10 @@ def cmd_sitio(a) -> int:
         return _sitio_elegir(registro, rng)
     if a.paso == "cola":
         return _sitio_cola()
+    if a.dueno and not (cerrojo._leer(LOCK)[0] == a.dueno and cerrojo.tomar(LOCK, ahora(), a.dueno)):
+        # Un ciclo que se atascó más de 90 min pudo ser relevado: el teléfono ya es de otro.
+        emitir({"ok": False, "cerrojo": False, "error": f"el cerrojo no es de «{a.dueno}»: no se toca el teléfono"})
+        return 3
     ev = _evidencia(a.run)
     ev.mkdir(parents=True, exist_ok=True)
     if a.superficie in ("linkedin", "threads", "tiktok"):
@@ -1230,9 +1270,10 @@ def cmd_sitio(a) -> int:
     if a.paso == "verificar":
         _exigir(bool(a.pista), "verificar exige --pista")
     pie = Path(a.pie).read_text(encoding="utf-8").rstrip("\n") if a.pie else None
+    toque = _Toque(a)
 
     def publicar() -> dict:
-        res = si.publicar(a.superficie, ev)
+        res = si.publicar(a.superficie, ev, al_tocar=toque)
         si.anotar(REGISTRO_SITIO, {"run": a.run, "slug": a.slug or a.pieza, "superficie": a.superficie,
                                    "pista": a.pista, "publicado_en": res["publicado_en"],
                                    **({"pieza": a.pieza} if a.pieza else {})})
@@ -1253,14 +1294,19 @@ def cmd_sitio(a) -> int:
         "publicar": publicar,
         "verificar": lambda: si.verificar(a.superficie, ev, a.pista, pie),
     }
-    return _paso_telefono(ev, f"sitio-{a.paso}-inesperada", pasos[a.paso])
+    return _paso_telefono(ev, f"sitio-{a.paso}-inesperada", pasos[a.paso], extra=toque.campos)
 
 
 def _sitio_elegir(registro: list[dict], rng) -> int:
     """Una frase al azar que no ha salido nunca y cuya página responde, o salida 4."""
     from labkit import sitio_instagram as si
+    try:
+        hilos = json.loads(HILOS_SITIO.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        emitir({"ok": False, "error": f"no se sabe qué frases salieron ya en Threads: {e}"})
+        return 4
     citas = _citas_del_corpus()
-    usadas = si.usadas_siempre(registro, json.loads(HILOS_SITIO.read_text(encoding="utf-8")))
+    usadas = si.usadas_siempre(registro, hilos)
     usadas |= _ya_en_produccion(si.aptas(citas, usadas))  # solo las que podrían salir: buscarlas todas tarda 11 s
     for _ in range(PRUEBAS_ELEGIR):
         cita = si.elegir_cita(citas, usadas, rng)
@@ -1301,7 +1347,8 @@ def cmd_ritmo(a) -> int:
         pausadas = sorted(estado["pausas"])
         emitir({"ok": seguir, "seguir": seguir, "motivo": ritmo.motivo_telefono(tel)
                 or (None if seguir else "todas las redes en pausa"),
-                "pausadas": pausadas, "avisos": ritmo.pendientes(estado)})
+                "pausadas": pausadas, "avisos": ritmo.pendientes(estado),
+                "dueno": f"frase-{ahora():%Y%m%d-%H%M%S}"})  # el del cerrojo de este ciclo, distinto en cada uno
         return 0 if seguir else 4
     if a.paso == "avisado":
         aviso = estado.get("avisos", {}).get(a.clave)
@@ -1348,6 +1395,7 @@ def _sitio_directo(a, ev: Path) -> int:
     else:
         from labkit import sitio_linkedin as li
     red = a.superficie
+    toque = _Toque(a)
     _exigir(a.paso in ("compartir", "pie", "publicar", "verificar", "descartar"),
             f"en {red} solo hay compartir, pie, publicar, verificar y descartar")
     _exigir(not a.pieza and not a.archivo, f"{red} solo publica citas del sitio, no piezas de la cola")
@@ -1361,7 +1409,7 @@ def _sitio_directo(a, ev: Path) -> int:
     pie = Path(a.pie).read_text(encoding="utf-8").rstrip("\n") if a.pie else None
 
     def publicar() -> dict:
-        res = li.publicar(ev)
+        res = li.publicar(ev, al_tocar=toque) if red == "threads" else li.publicar(ev)
         si.anotar(REGISTRO_SITIO, {"run": a.run, "slug": a.slug, "superficie": red,
                                    "pista": a.pista if red == "tiktok" else None,
                                    "publicado_en": res["publicado_en"]})
@@ -1374,7 +1422,8 @@ def _sitio_directo(a, ev: Path) -> int:
         "verificar": lambda: li.verificar(ev),
         "descartar": lambda: li.descartar(ev),
     }
-    return _paso_telefono(ev, f"{red}-{a.paso}-inesperada", pasos[a.paso])
+    return _paso_telefono(ev, f"{red}-{a.paso}-inesperada", pasos[a.paso],
+                          extra=toque.campos if red == "threads" else dict)
 
 
 PUBLICADAS = ROOT / "content" / "published"
@@ -1492,6 +1541,13 @@ class Analizador(argparse.ArgumentParser):
         raise SystemExit(2)
 
 
+def _dueno(valor: str) -> str:
+    """Type de argparse: los dueños fijos o el de un ciclo del ritmo, que da `ritmo estado`."""
+    if valor in DUENOS_VENTANA or re.fullmatch(r"frase-\d{8}-\d{6}", valor):
+        return valor
+    raise argparse.ArgumentTypeError(f"debe ser uno de {', '.join(DUENOS_VENTANA)} o frase-AAAAMMDD-HHMMSS")
+
+
 def construir() -> argparse.ArgumentParser:
     ap = Analizador(prog="lab.py")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -1501,11 +1557,11 @@ def construir() -> argparse.ArgumentParser:
     p.add_argument("--segundos", type=int, default=30)
     p.set_defaults(func=cmd_esperar)
     p = sub.add_parser("lock-tomar")
-    p.add_argument("--dueno", choices=DUENOS_VENTANA, required=True)
+    p.add_argument("--dueno", type=_dueno, required=True)
     p.add_argument("--nuevo", action="store_true", help="falla si hay un cerrojo vigente, aunque sea del mismo dueño")
     p.set_defaults(func=cmd_lock_tomar)
     p = sub.add_parser("lock-soltar")
-    p.add_argument("--dueno", choices=DUENOS_VENTANA, required=True)
+    p.add_argument("--dueno", type=_dueno, required=True)
     p.set_defaults(func=cmd_lock_soltar)
 
     p = sub.add_parser("turno")
@@ -1665,6 +1721,7 @@ def construir() -> argparse.ArgumentParser:
     p.add_argument("--slug", help="slug de la cita (publicar)")
     p.add_argument("--pista", help="título de la pista que devolvió musica (publicar, verificar)")
     p.add_argument("--veredicto", help="última línea del revisor visual: PASS (publicar)")
+    p.add_argument("--dueno", type=_dueno, help="dueño del cerrojo: si ya no lo tiene, sale con 3 sin tocar nada")
     p.add_argument("--archivo", help="imagen de la pieza de la cola que devolvió `sitio cola` (compartir)")
     p.add_argument("--pieza", help="id de la pieza de la cola (pie, publicar): cruces apagados y la pieza anotada")
     p.set_defaults(func=cmd_sitio)

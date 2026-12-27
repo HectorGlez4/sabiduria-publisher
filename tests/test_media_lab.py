@@ -6654,12 +6654,147 @@ def seccion_ritmo_encargo() -> None:
     print("\n32. Ritmo automático: el encargo de cada hora")
     ruta = ROOT / "experiments" / "media-lab" / "ritmo" / "frase-prompt.md"
     texto = ruta.read_text(encoding="utf-8") if ruta.exists() else ""
-    for f in ("lab.py ritmo estado", "lock-tomar --dueno sitio --nuevo", "sitio elegir", "PushNotification", "--via mac",
-              "ritmo pausar", "ritmo fin", "VERDICT: PASS", "run_in_background: false", "lock-soltar --dueno sitio",
+    for f in ("lab.py ritmo estado", "lock-tomar --dueno DUENO --nuevo", "sitio elegir", "PushNotification", "--via mac",
+              "ritmo pausar", "ritmo fin", "VERDICT: PASS", "run_in_background: false", "lock-soltar --dueno DUENO",
               "visual-qa-gate.md"):
         check(f in texto, f"el encargo de la frase menciona {f}")
     for f in ("sitio cola", "tiktok", "linkedin", "--superficie reel"):
         check(bool(texto) and f not in texto.lower(), f"el encargo de la frase no usa {f}")
+
+
+def seccion_ritmo_revision() -> None:
+    print("\n33. Ritmo automático: lo que encontró la revisión (26 dic)")
+    import argparse
+    import json
+    import re
+    import shlex
+    import subprocess
+    import tempfile
+    from datetime import datetime, timedelta, timezone
+    import lab as lab_cli
+    from labkit import cdp, cerrojo, sitio_instagram as si, sitio_threads as th, telefono as tel
+
+    emitido: list[dict] = []
+    antes = (lab_cli.emitir, lab_cli.REGISTRO_SITIO, lab_cli.PUBLICADAS, lab_cli.LOCK, lab_cli._evidencia, lab_cli.HILOS_SITIO,
+             lab_cli._citas_del_corpus, tel.captura, tel.volcado, tel.tocar, tel.teclado_visible, tel.estado,
+             si._exigir_listo, si._volcar, si._tocar_id, si.time.sleep, th._exigir_listo, lab_cli.RITMO)
+    with tempfile.TemporaryDirectory() as d:
+        c = pathlib.Path(d)
+        lab_cli.emitir, lab_cli.REGISTRO_SITIO, lab_cli.PUBLICADAS = emitido.append, c / "registro.jsonl", c / "pub"
+        lab_cli.LOCK, lab_cli._evidencia, lab_cli.RITMO = c / "lock", lambda run: c / run, c / "ritmo"
+        (c / "pub").mkdir()
+
+        def cli(orden: str) -> int:
+            emitido.clear()
+            a = lab_cli.construir().parse_args(shlex.split(orden))
+            return a.func(a)
+
+        def registro() -> list[dict]:
+            return si.leer_registro(lab_cli.REGISTRO_SITIO)
+        try:
+            # 1 y 5. El toque se anota antes de darlo, y el JSON dice si llegó a darse.
+            si._exigir_listo = th._exigir_listo = lambda: None
+            si.time.sleep = lambda s: None
+            tel.teclado_visible = lambda: False
+            tel.captura = lambda ruta, **k: ruta
+            boton = f'<node text="" content-desc="" resource-id="com.instagram.android:id/{si.PUBLICAR["story"]}" class="x" ' \
+                    'package="com.instagram.android" clickable="true" bounds="[0,0][100,100]" />'
+            si._volcar = lambda: f"<hierarchy>{boton}</hierarchy>"
+
+            def se_cae(*_a) -> None:
+                raise tel.TelefonoError("device not found")
+            si._tocar_id = se_cae
+            orden = "sitio publicar --run R-STORY --superficie story --veredicto PASS --slug una --pista T"
+            check(cli(orden) == 4 and emitido[0].get("tocado") is True, "publicar: si el teléfono cae al tocar, dice tocado")
+            check(si.usadas_siempre(registro(), {}) == {"una"} and "publicado_en" not in registro()[0],
+                  "publicar: la frase queda usada desde antes del toque, sin darla por publicada")
+            si._volcar = lambda: "<hierarchy></hierarchy>"
+            check(cli(orden.replace("una", "dos")) == 4 and emitido[0].get("tocado") is False
+                  and si.usadas_siempre(registro(), {}) == {"una"}, "publicar: si no llega a tocar, lo dice y no gasta la frase")
+            tel.volcado = lambda **k: "<hierarchy></hierarchy>"
+            check(cli("sitio publicar --run R-THREADS --superficie threads --veredicto PASS --slug tres") == 4
+                  and emitido[0].get("tocado") is False, "publicar en Threads: también dice si llegó a tocar")
+
+            # 2. Una frase ya publicada en una pieza cuenta aunque cambien los saltos, las comillas o la puntuación.
+            (c / "pub" / "x.json").write_text(json.dumps(
+                {"core": {"hook": "Nada te turbe,\nnada te \"espante\"; todo se pasa."}}), encoding="utf-8")
+            citas = [{"slug": "santa", "texto": "Nada te turbe, nada te «espante», todo se pasa"},
+                     {"slug": "otra", "texto": "Nada te importe"}]
+            check(lab_cli._ya_en_produccion(citas) == {"santa"}, "una frase partida en líneas o con otras comillas ya salió")
+
+            # 3. Un ciclo atascado no recupera el teléfono de quien lo relevó.
+            t = datetime.now(timezone.utc)
+            tel.estado = lambda: {"adb": True, "despierto": True, "bloqueado": False, "listo": True}
+            cli("ritmo estado")
+            dueno = emitido[0].get("dueno", "")
+            check(bool(re.fullmatch(r"frase-\d{8}-\d{6}", dueno)), f"cada ciclo tiene su dueño de cerrojo ({dueno})")
+            viejo, nuevo = "frase-20261226-080000", "frase-20261226-100000"
+            check(cerrojo.tomar(lab_cli.LOCK, t - timedelta(minutes=95), viejo, nuevo=True)
+                  and cli(f"lock-tomar --dueno {nuevo} --nuevo") == 0, "el nuevo releva al atascado")
+            toques = []
+            si._volcar = lambda: f"<hierarchy>{boton}</hierarchy>"
+            si._tocar_id = lambda *_a: toques.append(1)
+            con_dueno = "sitio publicar --run R2-STORY --superficie story --veredicto PASS --slug cuatro --pista T --dueno "
+            check(cli(con_dueno + viejo) == 3 and not toques, "el atascado no publica: el teléfono ya no es suyo")
+            check(cli(f"lock-soltar --dueno {viejo}") == 3 and lab_cli.LOCK.exists(), "ni suelta el cerrojo ajeno")
+            check(cli(con_dueno + nuevo) == 0 and toques == [1], "el que tiene el cerrojo sí publica")
+            check(registro()[-1].get("publicado_en") and registro()[-1]["slug"] == "cuatro", "y queda registrada")
+
+            # 4. Ningún fallo previsible sale sin JSON.
+            for e in (cdp.CdpError("sin respuesta"), subprocess.TimeoutExpired("scrcpy", 5)):
+                def revienta(e=e):
+                    raise e
+                emitido.clear()
+                try:
+                    codigo = lab_cli._paso_telefono(c, "x", revienta)
+                except Exception as x:
+                    codigo = type(x).__name__
+                check(codigo == 4 and emitido and emitido[0]["ok"] is False, f"{type(e).__name__} sale con 4 y JSON ({codigo})")
+            lab_cli.HILOS_SITIO, lab_cli._citas_del_corpus = c / "no-existe.json", lambda: []
+            try:
+                codigo = cli("sitio elegir")
+            except Exception as x:
+                codigo = type(x).__name__
+            check(codigo == 4, f"elegir: sin el registro de hilos no se elige a ciegas y sale con 4 ({codigo})")
+        finally:
+            (lab_cli.emitir, lab_cli.REGISTRO_SITIO, lab_cli.PUBLICADAS, lab_cli.LOCK, lab_cli._evidencia, lab_cli.HILOS_SITIO,
+             lab_cli._citas_del_corpus, tel.captura, tel.volcado, tel.tocar, tel.teclado_visible, tel.estado,
+             si._exigir_listo, si._volcar, si._tocar_id, si.time.sleep, th._exigir_listo, lab_cli.RITMO) = antes
+
+    antes_corpus = lab_cli.CORPUS_SITIO
+    with tempfile.TemporaryDirectory() as d:
+        (pathlib.Path(d) / "a.md").write_text('---\nslug: "a\n---\n', encoding="utf-8")
+        (pathlib.Path(d) / "b.md").write_text("---\nslug: b\n---\n", encoding="utf-8")
+        lab_cli.CORPUS_SITIO = pathlib.Path(d)
+        try:
+            leidas = lab_cli._citas_del_corpus()
+        except Exception as x:
+            leidas = type(x).__name__
+        finally:
+            lab_cli.CORPUS_SITIO = antes_corpus
+    check(leidas == [{"slug": "b"}], f"una cita ilegible no para todas las horas ({leidas})")
+
+    # El encargo: cada comando existe tal como está escrito, y trata los fallos nuevos.
+    texto = (ROOT / "experiments" / "media-lab" / "ritmo" / "frase-prompt.md").read_text(encoding="utf-8")
+    valores = {"RUN_F": "R-FEED", "PIE": "pie.txt", "URL": "https://x/", "SLUG": "s", "DUENO": "frase-20261226-100000",
+               "CLAVE": "frases", "salida-N": "salida-1", "--resultado R": "--resultado parcial", "--plantilla P": "--plantilla papel",
+               "--superficie F": "--superficie feed"}
+    malos = []
+    ordenes = [o for o in re.findall(r"`lab\.py ([^`]+)`", texto) if "…" not in o]
+    for o in ordenes:
+        o2 = o
+        for k, v in valores.items():
+            o2 = o2.replace(k, v)
+        try:
+            with contextlib.redirect_stdout(None):
+                lab_cli.construir().parse_args(shlex.split(o2))
+        except (SystemExit, Exception):
+            malos.append(o)
+    check(len(ordenes) > 15 and not malos, f"los {len(ordenes)} comandos del encargo existen tal cual ({malos})")
+    sitio = [o for o in ordenes if o.startswith("sitio ") and o != "sitio elegir"]
+    check(all("--dueno DUENO" in o for o in sitio), "cada paso de teléfono dice de quién es el cerrojo")
+    for f in ("`tocado`", "Cualquier otro fallo", "no publicado"):
+        check(f in texto, f"el encargo trata {f}")
 
 
 SECCIONES = [
@@ -6695,6 +6830,7 @@ SECCIONES = [
     seccion_ritmo_elegir,
     seccion_ritmo_estado,
     seccion_ritmo_encargo,
+    seccion_ritmo_revision,
 ]
 
 

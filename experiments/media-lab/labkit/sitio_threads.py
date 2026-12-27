@@ -121,8 +121,9 @@ def escribir_pie(pie: str, ev: Path) -> dict:
     return {"captura": str(telefono.captura(ev / "04-composer-threads.png"))}
 
 
-def publicar(ev: Path) -> dict:
-    """El único toque que publica en Threads. Solo lo llama quien ya tiene el PASS del revisor."""
+def publicar(ev: Path, al_tocar=lambda: None) -> dict:
+    """El único toque que publica en Threads. Solo lo llama quien ya tiene el PASS del revisor. `al_tocar` corre
+    justo antes del toque."""
     _exigir_listo()
     xml1 = telefono.volcado(timeout=20)
     time.sleep(1.5)
@@ -134,6 +135,7 @@ def publicar(ev: Path) -> dict:
         raise PantallaInesperada("el teclado está abierto: no se publica")
     antes = telefono.captura(ev / "05-antes-de-publicar-threads.png")
     publicado_en = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    al_tocar()
     telefono.tocar(*botones[1]["centro"])
     time.sleep(6)
     return {"publicado_en": publicado_en, "captura_antes": str(antes),

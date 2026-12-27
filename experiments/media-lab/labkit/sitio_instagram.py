@@ -276,7 +276,7 @@ def anotar(ruta: Path, entrada: dict) -> None:
 
 
 def usadas_siempre(registro: list[dict], hilos: dict) -> set[str]:
-    """Slugs que ya salieron, por el móvil (`registro`) o por la API de Threads (`content/hilos_sitio.json`)."""
+    """Slugs que ya salieron o se intentó publicar, por el móvil (`registro`) o por la API de Threads (`content/hilos_sitio.json`)."""
     return {e["slug"] for e in registro} | set(hilos)
 
 
@@ -851,8 +851,9 @@ def _sin_copia_en_la_story() -> str:
     return "apagada"
 
 
-def publicar(superficie: str, ev: Path) -> dict:
-    """El único toque que publica. Solo lo llama quien ya tiene el PASS del revisor."""
+def publicar(superficie: str, ev: Path, al_tocar=lambda: None) -> dict:
+    """El único toque que publica. Solo lo llama quien ya tiene el PASS del revisor. `al_tocar` corre justo antes del
+    toque: lo que falle después ya no puede hacer que la frase se elija otra vez."""
     _exigir_listo()
     boton = PUBLICAR[superficie]
     xml1 = _volcar()
@@ -865,6 +866,7 @@ def publicar(superficie: str, ev: Path) -> dict:
         raise PantallaInesperada("el teclado está abierto: no se publica")
     antes = str(telefono.captura(ev / "05-antes-de-publicar.png"))
     publicado_en = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    al_tocar()
     _tocar_id(xml2, boton)
     avisos = []
     # Tras pulsar pueden salir, en cualquier orden y con retraso, el aviso del audio original (Reel: decisión del
