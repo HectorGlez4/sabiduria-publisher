@@ -6485,6 +6485,7 @@ def seccion_ritmo_cruces() -> None:
 def seccion_ritmo_elegir() -> None:
     print("\n30. Ritmo automático: frases nunca repetidas y que siguen en el sitio")
     import argparse
+    import json
     import random
     import tempfile
     import lab as lab_cli
@@ -6493,7 +6494,7 @@ def seccion_ritmo_elegir() -> None:
     citas = [{"slug": x, "texto": f"frase {x}", "estadoDerechos": "dominio-público"} for x in ("a", "d", "vieja", "hilo")]
     emitido: list[dict] = []
     antes = (lab_cli._citas_del_corpus, lab_cli.REGISTRO_SITIO, lab_cli.HILOS_SITIO, lab_cli.PUBLICADAS, lab_cli.emitir,
-             si.esta_publicada)
+             si.esta_publicada, lab_cli.RITMO)
     with tempfile.TemporaryDirectory() as d:
         carpeta = pathlib.Path(d)
         (carpeta / "registro.jsonl").write_text(
@@ -6501,7 +6502,7 @@ def seccion_ritmo_elegir() -> None:
         (carpeta / "hilos.json").write_text('{"hilo": {}}', encoding="utf-8")
         lab_cli._citas_del_corpus = lambda: citas
         lab_cli.REGISTRO_SITIO, lab_cli.HILOS_SITIO = carpeta / "registro.jsonl", carpeta / "hilos.json"
-        lab_cli.PUBLICADAS, lab_cli.emitir = carpeta / "nada", emitido.append
+        lab_cli.PUBLICADAS, lab_cli.emitir, lab_cli.RITMO = carpeta / "nada", emitido.append, carpeta / "ritmo"
 
         def elegir(publicada) -> int:
             emitido.clear()
@@ -6513,12 +6514,14 @@ def seccion_ritmo_elegir() -> None:
                 codigo = elegir(lambda url: not url.endswith("/a/"))
                 fallos += not (codigo == 0 and emitido[0]["slug"] == "d" and emitido[0]["quedan"] in (1, 2))
             check(fallos == 0, "una frase retirada del sitio se descarta y se prueba otra")
+            check("frases" in json.loads((lab_cli.RITMO / "estado.json").read_text(encoding="utf-8"))["avisos"],
+                  "elegir anota que quedan pocas frases")
             check(elegir(lambda url: None) == 4 and "no responde" in emitido[0]["error"],
                   "si el sitio no responde no se elige a ciegas")
             check(elegir(lambda url: False) == 4 and "slug" not in emitido[0], "si todas están retiradas, no se elige")
         finally:
             (lab_cli._citas_del_corpus, lab_cli.REGISTRO_SITIO, lab_cli.HILOS_SITIO, lab_cli.PUBLICADAS, lab_cli.emitir,
-             si.esta_publicada) = antes
+             si.esta_publicada, lab_cli.RITMO) = antes
 
     antes_corpus = lab_cli.CORPUS_SITIO
     with tempfile.TemporaryDirectory() as d:
@@ -6556,6 +6559,97 @@ def seccion_ritmo_elegir() -> None:
         si.urllib.request.urlopen = antes_abrir
 
 
+def seccion_ritmo_estado() -> None:
+    print("\n31. Ritmo automático: un aviso al perder el teléfono, otro al volver, y redes en pausa")
+    import argparse
+    import json
+    import tempfile
+    from datetime import datetime, timedelta, timezone
+    import lab as lab_cli
+    from labkit import ritmo as R, telefono as tel
+
+    LISTO = {"adb": True, "despierto": True, "bloqueado": False, "listo": True}
+    SIN = {"adb": False, "despierto": False, "bloqueado": None, "listo": False}
+    BLOQ = {"adb": True, "despierto": True, "bloqueado": True, "listo": False}
+    APAGADO = {"adb": True, "despierto": False, "bloqueado": True, "listo": False}
+    t, H = datetime(2026, 12, 26, 14, tzinfo=timezone.utc), timedelta(hours=1)
+    claves = lambda e: [a["clave"] for a in R.pendientes(e)]
+
+    e, seguir = R.evaluar({}, SIN, t)
+    check(not seguir and claves(e) == ["telefono-falta"], "sin teléfono: no sigue y un aviso")
+    e2, _ = R.evaluar(e, SIN, t + H)
+    check(claves(e2) == ["telefono-falta"], "si el aviso no se envió, vuelve a salir; no se acumula")
+    e3 = R.marcar_avisado(e2, "telefono-falta")
+    check(claves(R.evaluar(e3, SIN, t + 2 * H)[0]) == [], "ya avisado: silencio mientras siga faltando")
+    e4, seguir = R.evaluar(e3, LISTO, t + 3 * H)
+    check(seguir and claves(e4) == ["telefono-vuelve"], "al volver: sigue y un aviso")
+    check(claves(R.evaluar(R.marcar_avisado(e4, "telefono-vuelve"), LISTO, t + 4 * H)[0]) == [], "y luego silencio")
+    check(claves(R.evaluar(e, LISTO, t + H)[0]) == [], "si vuelve antes de haber avisado, no se avisa de nada")
+    check(claves(R.evaluar(e4, SIN, t + 4 * H)[0]) == [],
+          "si vuelve a faltar sin haber dicho que volvió, el usuario ya lo da por perdido: silencio")
+    e5, _ = R.evaluar(R.marcar_avisado(e4, "telefono-vuelve"), SIN, t + 5 * H)
+    check(claves(e5) == ["telefono-falta"], "una segunda pérdida, tras decir que volvió, se avisa de nuevo")
+    check("bloqueado" in R.motivo_telefono(BLOQ) and "apagada" in R.motivo_telefono(APAGADO)
+          and "conectado" in R.motivo_telefono(SIN) and R.motivo_telefono(LISTO) is None,
+          "el aviso dice qué le pasa al teléfono")
+
+    p1 = R.pausar(R.pausar({}, "instagram", "CAPTCHA", t), "instagram", "CAPTCHA", t + H)
+    check(claves(p1) == ["pausa-instagram"] and R.evaluar(p1, LISTO, t)[1], "una red en pausa: un aviso y sigue la otra")
+    p2 = R.pausar(p1, "threads", "otra cuenta", t)
+    check(not R.evaluar(p2, LISTO, t)[1], "con las dos redes en pausa no se sigue")
+    p3 = R.reanudar(p2, "instagram")
+    check(list(p3["pausas"]) == ["threads"] and claves(p3) == ["pausa-threads"], "reanudar quita la pausa y su aviso")
+
+    poca = R.anotar_reserva(R.anotar_reserva({}, 223, t), 222, t)
+    check(claves(poca) == ["frases"] and "222" in R.pendientes(poca)[0]["texto"], "menos de 14 días de frases: un aviso")
+    check(claves(R.anotar_reserva(R.marcar_avisado(poca, "frases"), 221, t)) == [], "y no se repite cada hora")
+    check(claves(R.anotar_reserva(poca, 224, t)) == [], "con 14 días no se avisa")
+
+    antes = lab_cli.RITMO, lab_cli.emitir, tel.estado, lab_cli.subprocess.run
+    with tempfile.TemporaryDirectory() as d:
+        lab_cli.RITMO = pathlib.Path(d) / "ritmo"
+        ruta = lab_cli.RITMO / "estado.json"
+        emitido: list[dict] = []
+        lab_cli.emitir = emitido.append
+
+        def cli(*argv) -> int:
+            emitido.clear()
+            a = lab_cli.construir().parse_args(["ritmo", *argv])
+            return a.func(a)
+        try:
+            check(R.leer(ruta) == {}, "sin archivo de estado, se empieza de cero")
+            tel.estado = lambda: SIN
+            check(cli("estado") == 4 and emitido[0]["seguir"] is False
+                  and [x["clave"] for x in emitido[0]["avisos"]] == ["telefono-falta"], "CLI: sin teléfono sale con 4")
+
+            def falla(*_a, **_k):
+                raise OSError("sin osascript")
+            lab_cli.subprocess.run = falla
+            check(cli("avisado", "--clave", "telefono-falta", "--via", "mac") == 4
+                  and claves(R.leer(ruta)) == ["telefono-falta"], "si el aviso del Mac falla, sigue pendiente")
+            ordenes = []
+            lab_cli.subprocess.run = lambda o, **k: ordenes.append(o) or argparse.Namespace(returncode=0, stderr="")
+            check(cli("avisado", "--clave", "telefono-falta", "--via", "mac") == 0 and claves(R.leer(ruta)) == [],
+                  "el aviso del Mac enviado queda marcado")
+            check(ordenes[0][0] == "osascript" and "teléfono" in ordenes[0][-1] and "teléfono" not in ordenes[0][2],
+                  "el texto va a osascript como argumento, no dentro del guion")
+            check(cli("avisado", "--clave", "nada", "--via", "push") == 2, "marcar un aviso que no existe es un error")
+            tel.estado = lambda: LISTO
+            check(cli("estado") == 0 and emitido[0]["seguir"] and [x["clave"] for x in emitido[0]["avisos"]]
+                  == ["telefono-vuelve"], "CLI: al volver sale con 0 y avisa")
+            cli("pausar", "--red", "instagram", "--motivo", "CAPTCHA")
+            check(cli("estado") == 0 and emitido[0]["pausadas"] == ["instagram"], "CLI: dice qué red está en pausa")
+            for roto in ('{"a":', "", "[]", "null"):
+                ruta.write_text(roto, encoding="utf-8")
+                check(R.leer(ruta) == {} and cli("estado") == 0, f"un estado roto ({roto!r}) no tumba el ciclo")
+            check(cli("fin", "--resultado", "publicado", "--detalle", "feed, story") == 0, "ritmo fin anota")
+            linea = json.loads((lab_cli.RITMO / "bitacora.jsonl").read_text(encoding="utf-8").splitlines()[-1])
+            check(linea["resultado"] == "publicado" and linea["detalle"] == "feed, story"
+                  and datetime.fromisoformat(linea["hora"]).tzinfo is not None, "la bitácora lleva hora, resultado y detalle")
+        finally:
+            lab_cli.RITMO, lab_cli.emitir, tel.estado, lab_cli.subprocess.run = antes
+
+
 SECCIONES = [
     seccion_portapapeles,
     seccion_encargos,
@@ -6587,6 +6681,7 @@ SECCIONES = [
     seccion_cola_instagram,
     seccion_ritmo_cruces,
     seccion_ritmo_elegir,
+    seccion_ritmo_estado,
 ]
 
 

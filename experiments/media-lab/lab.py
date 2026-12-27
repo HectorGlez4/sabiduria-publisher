@@ -1081,6 +1081,7 @@ def _tema_confirmado(ev: Path, tema: str | None) -> bool:
 # --- sabiduriadebolsillo.net → Stories y Reels (historias-y-reels-desde-el-sitio.md) ---------
 
 REGISTRO_SITIO = LAB / "sitio-instagram" / "registro.jsonl"
+RITMO = LAB / "ritmo"  # estado.json y bitacora.jsonl, fuera de git
 HILOS_SITIO = ROOT / "content" / "hilos_sitio.json"
 PRUEBAS_ELEGIR = 5  # frases que se comprueban en el sitio antes de rendirse
 CORPUS_SITIO = Path.home() / "dev" / "sitio-sdb" / "corpus" / "citas"
@@ -1277,11 +1278,61 @@ def _sitio_elegir(registro: list[dict], rng) -> int:
     else:
         emitir({"ok": False, "error": f"{PRUEBAS_ELEGIR} frases seguidas ya no están en el sitio: actualiza sitio-sdb"})
         return 4
+    from labkit import ritmo
+    quedan = len(si.aptas(citas, usadas))
+    ritmo.guardar(RITMO / "estado.json", ritmo.anotar_reserva(ritmo.leer(RITMO / "estado.json"), quedan, ahora()))
     emitir({"ok": True, "run": f"SITIO-{datetime.now(timezone.utc):%Y%m%d-%H%M}",
-            "slug": cita["slug"], "url": url, "texto": cita["texto"], "quedan": len(si.aptas(citas, usadas)),
+            "slug": cita["slug"], "url": url, "texto": cita["texto"], "quedan": quedan,
             "autor": cita.get("autor"), "obra": (cita.get("procedencia") or {}).get("obra"),
             # Un diseño al azar por formato, independiente: el mismo ciclo puede salir en tres colores.
             "plantillas": {sup: rng.choice(si.PLANTILLAS) for sup in si.SUPERFICIES}})
+    return 0
+
+
+def cmd_ritmo(a) -> int:
+    """El estado del ritmo automático: ver labkit/ritmo.py. Solo `estado` mira el teléfono, sin tocarlo."""
+    from labkit import ritmo, telefono
+    ruta = RITMO / "estado.json"
+    estado = ritmo.leer(ruta)
+    if a.paso == "estado":
+        tel = telefono.estado()
+        estado, seguir = ritmo.evaluar(estado, tel, ahora())
+        ritmo.guardar(ruta, estado)
+        pausadas = sorted(estado["pausas"])
+        emitir({"ok": seguir, "seguir": seguir, "motivo": ritmo.motivo_telefono(tel)
+                or (None if seguir else "todas las redes en pausa"),
+                "pausadas": pausadas, "avisos": ritmo.pendientes(estado)})
+        return 0 if seguir else 4
+    if a.paso == "avisado":
+        aviso = estado.get("avisos", {}).get(a.clave)
+        if aviso is None:
+            return _rechazo("ArgumentoNoValido", [f"no hay ningún aviso «{a.clave}»"])
+        if a.via == "mac":
+            guion = "on run argv\ndisplay notification (item 2 of argv) with title (item 1 of argv)\nend run"
+            try:
+                r = subprocess.run(["osascript", "-e", guion, "Ritmo automático", aviso["texto"]],
+                                   capture_output=True, text=True, timeout=20)
+                error = r.stderr if r.returncode else None
+            except (OSError, subprocess.TimeoutExpired) as e:
+                error = str(e)
+            if error is not None:
+                emitir({"ok": False, "error": f"el aviso del Mac no salió: {error}"})
+                return 4
+        estado = ritmo.marcar_avisado(estado, a.clave)
+    elif a.paso == "pausar":
+        estado = ritmo.pausar(estado, a.red, a.motivo, ahora())
+    elif a.paso == "reanudar":
+        estado = ritmo.reanudar(estado, a.red)
+    else:
+        RITMO.mkdir(parents=True, exist_ok=True)
+        linea = {"hora": datetime.now().astimezone().isoformat(timespec="seconds"),
+                 "resultado": a.resultado, "detalle": a.detalle}
+        with (RITMO / "bitacora.jsonl").open("a", encoding="utf-8") as f:
+            f.write(json.dumps(linea, ensure_ascii=False) + "\n")
+        emitir({"ok": True, **linea})
+        return 0
+    ritmo.guardar(ruta, estado)
+    emitir({"ok": True, "pausadas": sorted(estado.get("pausas", {})), "avisos": ritmo.pendientes(estado)})
     return 0
 
 
@@ -1617,6 +1668,22 @@ def construir() -> argparse.ArgumentParser:
     p.add_argument("--archivo", help="imagen de la pieza de la cola que devolvió `sitio cola` (compartir)")
     p.add_argument("--pieza", help="id de la pieza de la cola (pie, publicar): cruces apagados y la pieza anotada")
     p.set_defaults(func=cmd_sitio)
+
+    p = sub.add_parser("ritmo", help="ritmo automático: teléfono disponible, avisos, redes en pausa y bitácora")
+    p.set_defaults(func=cmd_ritmo)
+    ps = p.add_subparsers(dest="paso", required=True, metavar="paso")
+    ps.add_parser("estado", help="si se puede publicar y qué avisos hay que enviar (4 si no se puede)")
+    q = ps.add_parser("avisado", help="el aviso ya se envió; con --via mac lo envía este comando")
+    q.add_argument("--clave", required=True)
+    q.add_argument("--via", required=True, choices=("push", "mac"))
+    q = ps.add_parser("pausar", help="dejar de publicar en una red hasta que el usuario la reanude")
+    q.add_argument("--red", required=True, choices=("instagram", "threads"))
+    q.add_argument("--motivo", required=True)
+    q = ps.add_parser("reanudar", help="quitar la pausa de una red (solo cuando lo diga el usuario)")
+    q.add_argument("--red", required=True, choices=("instagram", "threads"))
+    q = ps.add_parser("fin", help="anotar en la bitácora cómo acabó la hora")
+    q.add_argument("--resultado", required=True, choices=("publicado", "parcial", "saltado"))
+    q.add_argument("--detalle", required=True)
 
     p = sub.add_parser("narrado", help="reel narrado de una cita: elegir, construir y revisar, un paso por llamada")
     p.set_defaults(func=cmd_narrado)

@@ -16,3 +16,7 @@ experiments/media-lab/results/[0-9]*/
 experiments/media-lab/.venv-voz/
 experiments/media-lab/narrados/*/build/
 experiments/media-lab/narrados/.registro.lock
+# Estado local del ritmo automático: qué avisos se enviaron y qué redes están en pausa.
+experiments/media-lab/ritmo/estado.json
+experiments/media-lab/ritmo/.estado.json.tmp
+experiments/media-lab/ritmo/bitacora.jsonl
