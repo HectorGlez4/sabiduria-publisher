@@ -63,18 +63,33 @@ def _cuenta_es_la_nuestra(xml: str) -> bool:
     return any(n["package"] == TT and n["texto"].strip() == CUENTA for n in telefono.nodos(xml))
 
 
+def _hay_algo_a_medias() -> bool:
+    """Un editor abierto, o una pantalla que no se deja leer (podría serlo): cerrar la app perdería el trabajo."""
+    try:
+        xml = telefono.volcado(timeout=20)
+    except telefono.TelefonoError:
+        return True
+    return _editor(xml) or _pantalla_de_publicar(xml)
+
+
 def _exigir_cuenta() -> None:
     """Abre TikTok en «Profile» y lee el nombre de la cabecera. Sin él, no se sigue."""
-    telefono.lanzar(TT)
-    # TikTok suele abrir en «For You» con un vídeo en marcha, y entonces uiautomator no consigue volcar la pantalla
-    # (16 nov: el ciclo de las 21:21 esperó 30 s a la barra y falló). Se toca «Profile» por su sitio fijo en la barra
-    # de abajo (1080 px de ancho, la quinta pestaña) y se lee la cabecera del perfil, que sí se vuelca.
-    time.sleep(6)
-    telefono.tocar(972, 2110)
-    try:
-        _esperar(_cuenta_es_la_nuestra, f"la cuenta «{CUENTA}» en el perfil de TikTok", plazo=30)
-    except PantallaInesperada:
-        raise PantallaInesperada(f"TikTok no muestra la cuenta «{CUENTA}» en su perfil: no se sigue")
+    for ultimo in (False, True):
+        telefono.lanzar(TT)
+        # TikTok suele abrir en «For You» con un vídeo en marcha, y entonces uiautomator no consigue volcar la pantalla
+        # (16 nov: el ciclo de las 21:21 esperó 30 s a la barra y falló). Se toca «Profile» por su sitio fijo en la
+        # barra de abajo (1080 px de ancho, la quinta pestaña) y se lee la cabecera del perfil, que sí se vuelca.
+        time.sleep(6)
+        telefono.tocar(972, 2110)
+        try:
+            _esperar(_cuenta_es_la_nuestra, f"la cuenta «{CUENTA}» en el perfil de TikTok", plazo=30)
+            return
+        except PantallaInesperada:
+            # `lanzar` reanuda la app donde se quedó; en una pantalla interna no hay barra que tocar (27 dic: «Analyse
+            # vidéo», abierta tras publicar un reel). Un arranque en frío, una sola vez, vuelve a la portada.
+            if ultimo or _hay_algo_a_medias():
+                raise PantallaInesperada(f"TikTok no muestra la cuenta «{CUENTA}» en su perfil: no se sigue")
+            telefono.forzar_cierre(TT)
 
 
 PILDORA = (480, 228)   # mitad izquierda de la píldora de la canción, lejos de su «X», que quita la música

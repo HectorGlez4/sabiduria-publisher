@@ -6900,6 +6900,52 @@ def seccion_musica_diciembre() -> None:
     check(si._listo_del_enlace(f"<hierarchy>{lien}</hierarchy>") is None, "y si no está, no se toca otra cosa")
 
 
+def seccion_tiktok_reinicio() -> None:
+    print("\n35. TikTok: una pantalla interna abierta no deja la frase fuera")
+    from labkit import sitio_tiktok as tt, telefono as tel
+
+    def nodo(*textos: str) -> str:
+        return "<hierarchy>" + "".join(
+            f'<node text="{t}" content-desc="" resource-id="" package="{tt.TT}" class="android.widget.TextView" '
+            f'bounds="[45,{130 + i * 90}][525,{200 + i * 90}]" />' for i, t in enumerate(textos)) + "</hierarchy>"
+
+    analisis, perfil = nodo("Analyse vidéo", "TikTok Studio"), nodo(tt.CUENTA)
+    orig = (tel.lanzar, tel.tocar, tel.volcado, tel.forzar_cierre, tt._esperar, tt.time.sleep)
+
+    def probar(antes: str | None, despues: str) -> tuple[bool, int]:
+        cierres = []
+
+        def volcado(**_k):
+            xml = despues if cierres else antes
+            if xml is None:
+                raise tel.TelefonoError("could not get idle state")
+            return xml
+
+        def esperar(cond, que, plazo=0):
+            try:
+                if cond(volcado()):
+                    return volcado()
+            except tel.TelefonoError:
+                pass
+            raise tt.PantallaInesperada(que)
+        tel.lanzar, tel.tocar, tel.volcado = (lambda _p: None), (lambda *_a: None), volcado
+        tel.forzar_cierre, tt._esperar, tt.time.sleep = cierres.append, esperar, lambda _s: None
+        try:
+            tt._exigir_cuenta()
+            return True, len(cierres)
+        except tt.PantallaInesperada:
+            return False, len(cierres)
+        finally:
+            (tel.lanzar, tel.tocar, tel.volcado, tel.forzar_cierre, tt._esperar, tt.time.sleep) = orig
+
+    check(probar(analisis, perfil) == (True, 1), "abierta en «Analyse vidéo»: se reinicia una vez y sigue")
+    check(probar(perfil, perfil) == (True, 0), "con el perfil a la vista no se reinicia")
+    check(probar(analisis, nodo("@otra")) == (False, 1), "si tras reiniciar no es la cuenta, se para sin insistir")
+    check(probar(nodo("Suivant", "Ta Story"), perfil) == (False, 0), "un editor abierto no se cierra a la fuerza")
+    check(probar(nodo("Publier", "Brouillons"), perfil) == (False, 0), "una publicación a medias no se cierra a la fuerza")
+    check(probar(None, perfil) == (False, 0), "una pantalla que no se puede leer no se cierra a la fuerza")
+
+
 SECCIONES = [
     seccion_portapapeles,
     seccion_encargos,
@@ -6935,6 +6981,7 @@ SECCIONES = [
     seccion_ritmo_encargo,
     seccion_ritmo_revision,
     seccion_musica_diciembre,
+    seccion_tiktok_reinicio,
 ]
 
 
