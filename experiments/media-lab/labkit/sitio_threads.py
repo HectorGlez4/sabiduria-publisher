@@ -10,7 +10,10 @@ Camino (explorado el 15 nov en el SM-S721B, la app en francés):
 - Threads abre «Nouveau thread» con la tarjeta ya puesta y el nombre de la cuenta como texto encima del campo: la
   cuenta se comprueba leyéndolo, no por color.
 - El enlace pegado en el texto sale azul (clicable) y la imagen se queda: no la sustituye la vista previa.
-- La X cierra el editor sin preguntar: es el descarte.
+- La X cierra el editor. Desde el 28 dic pregunta «Enregistrer comme brouillon ?»: el descarte es «Ne pas
+  enregistrer». Sin contestar, el borrador seguía vivo y la siguiente tarjeta se sumaba a él.
+- El 28 dic salió tres horas seguidas el panel «Partagez vos threads dans votre story Instagram» encima del editor.
+  Se cierra sin encender su interruptor, que copiaría cada thread a la Story.
 """
 from __future__ import annotations
 
@@ -28,6 +31,12 @@ TH = "com.instagram.barcelona"
 CUENTA = "sabiduriabolsillo"
 NUEVO = ("New thread", "Nouveau thread", "Nuevo hilo")
 PUBLICAR = ("Post", "Publier", "Publicar")
+PANEL_STORY = ("Partagez vos threads dans votre story", "Share your threads to your Instagram story",
+               "Comparte tus hilos en tu historia")
+CERRAR_PANEL = ("Terminé", "Done", "Listo")
+GUARDAR_BORRADOR = ("Enregistrer comme brouillon ?", "Save as draft?", "Save to drafts?", "¿Guardar como borrador?")
+NO_GUARDAR = ("Ne pas enregistrer", "Don't save", "Don’t save", "No guardar")
+QUITAR_IMAGEN = ("Supprimer la pièce jointe", "Remove attachment", "Eliminar archivo adjunto")
 LIMITE_PIE = 500  # el de Threads; el mismo que `LIMITS["threads"]` en src/variants.py
 MARCA = "?de=threads"  # la Marca de origen que el sitio sí reconoce (sitio-sdb/src/lib/redes.ts)
 
@@ -44,8 +53,47 @@ def pie_threads(texto_plano: str, url: str) -> str:
     return cita + cola
 
 
+def _dice(xml: str, opciones: tuple[str, ...]) -> bool:
+    """Algún nodo de Threads empieza por una de `opciones`, sin mirar saltos de línea ni espacios duros."""
+    return any(n["package"] == TH and " ".join((n["texto"] or n["desc"]).split()).startswith(opciones)
+               for n in telefono.nodos(xml))
+
+
+def _panel_story(xml: str) -> bool:
+    return _dice(xml, PANEL_STORY)
+
+
+def _pregunta_borrador(xml: str) -> bool:
+    return _dice(xml, GUARDAR_BORRADOR)
+
+
+def _quitar_panel(xml: str) -> bool:
+    """Cierra el panel de la Story, si está, sin aceptar nada: «Terminé» solo con el interruptor a la vista y
+    apagado; si no se ve o está encendido, «atrás». Nunca toca el interruptor."""
+    if not _panel_story(xml):
+        return False
+    boton = _un_texto(xml, CERRAR_PANEL, TH)
+    interruptores = [n for n in telefono.nodos(xml) if n["package"] == TH and n["checkable"]
+                     and boton is not None and n["bounds"][3] <= boton["bounds"][1]]
+    if len(interruptores) == 1 and not interruptores[0]["checked"]:
+        telefono.tocar(*boton["centro"])
+    else:
+        telefono.tecla(4)
+    time.sleep(2)
+    return True
+
+
+def _editor_despejado(xml: str) -> bool:
+    """Para `_esperar`: el editor sin el panel encima. Si está el panel, lo cierra y se vuelve a mirar."""
+    return not _quitar_panel(xml) and _editor(xml)
+
+
+def _imagenes(xml: str) -> int:
+    return sum(n["package"] == TH and n["desc"] in QUITAR_IMAGEN for n in telefono.nodos(xml))
+
+
 def _editor(xml: str) -> bool:
-    return _un_texto(xml, NUEVO, TH) is not None and _un_texto(xml, PUBLICAR, TH) is not None
+    return not _panel_story(xml) and _un_texto(xml, NUEVO, TH) is not None and _un_texto(xml, PUBLICAR, TH) is not None
 
 
 def _cuenta_es_la_nuestra(xml: str) -> bool:
@@ -74,9 +122,11 @@ def compartir(url: str, plantilla: str, ev: Path) -> dict:
     """De la cita del sitio al editor de Threads con la tarjeta cuadrada. Termina en el editor, sin texto."""
     _exigir_listo()
     for intento in (1, 2):
+        # Un borrador que quedase abierto de otra hora sumaría esta tarjeta a la suya: se arranca en frío.
+        telefono.forzar_cierre(TH)
         texto_plano = componer_en_el_sitio(url, plantilla, "cuadrado")
         abrir_app_en_la_hoja("Threads")
-        xml = _esperar(_editor, "el editor de Threads", plazo=40)
+        xml = _esperar(_editor_despejado, "el editor de Threads", plazo=40)
         if _imagen_pintada(ev):
             break
         # 18 nov 10:48 y 15:47: el editor abrió con el hueco de la imagen en blanco, y esperar no lo arregla
@@ -84,7 +134,10 @@ def compartir(url: str, plantilla: str, ev: Path) -> dict:
         descartar(ev)
         if intento == 2:
             raise PantallaInesperada("el editor de Threads abrió dos veces sin la tarjeta (hueco en blanco)")
-    _exigir_cuenta(telefono.volcado(timeout=20))
+    xml = _esperar(_editor_despejado, "el editor de Threads con la tarjeta")  # el panel puede tardar en salir
+    _exigir_cuenta(xml)
+    if _imagenes(xml) > 1:
+        raise PantallaInesperada("el editor de Threads lleva más de una imagen: hay un borrador anterior mezclado")
     pie = ev / "pie-threads.txt"
     pie.write_text(pie_threads(texto_plano, url), encoding="utf-8")
     return {"url": url, "plantilla": plantilla, "pie": str(pie), "cuenta": CUENTA,
@@ -94,7 +147,7 @@ def compartir(url: str, plantilla: str, ev: Path) -> dict:
 def escribir_pie(pie: str, ev: Path) -> dict:
     """El texto pegado con tildes (`phone_clipboard.py`) en «Quoi de neuf ?», con el teclado cerrado."""
     _exigir_listo()
-    xml = _esperar(_editor, "el editor de Threads")
+    xml = _esperar(_editor_despejado, "el editor de Threads")
     campo = next((n for n in telefono.nodos(xml) if n["package"] == TH and n["clase"].endswith("EditText")), None)
     if campo is None:
         raise PantallaInesperada("no aparece el campo del texto en el editor de Threads")
@@ -151,6 +204,10 @@ def verificar(ev: Path, plazo_s: int = 60) -> dict:
         except telefono.TelefonoError:
             time.sleep(2)
             continue
+        if _quitar_panel(xml):  # tapa el editor: no prueba que se haya cerrado
+            continue
+        if _pregunta_borrador(xml):
+            raise PantallaInesperada("Threads pregunta si guardar el borrador: no se publicó")
         if not _editor(xml):
             return {"verificado": True, "captura": str(telefono.captura(ev / "07-verificado-threads.png"))}
         time.sleep(3)
@@ -158,8 +215,14 @@ def verificar(ev: Path, plazo_s: int = 60) -> dict:
 
 
 def descartar(ev: Path) -> dict:
-    """Cierra un borrador a medias con la X del editor (Threads no pregunta). Sin editor abierto, no hace nada."""
+    """Cierra un borrador a medias con la X del editor y «Ne pas enregistrer». Sin editor abierto, no hace nada."""
     xml = telefono.volcado(timeout=20)
+    if _quitar_panel(xml):
+        xml = telefono.volcado(timeout=20)
+        if _panel_story(xml):
+            raise PantallaInesperada("el panel de la Story sigue encima del borrador de Threads")
+    if _pregunta_borrador(xml):
+        return _no_guardar(xml, ev)
     if not _editor(xml):
         return {"descartado": False, "motivo": "no había editor abierto",
                 "captura": str(telefono.captura(ev / "descarte-threads.png"))}
@@ -171,6 +234,18 @@ def descartar(ev: Path) -> dict:
     x1, y1, _, y2 = nuevo["bounds"]
     telefono.tocar(max(40, x1 - 85), (y1 + y2) // 2)  # la X está a la izquierda del título, sin texto propio
     time.sleep(2)
-    if _editor(telefono.volcado(timeout=20)):
-        raise PantallaInesperada("el editor de Threads sigue abierto tras la X")
+    return _no_guardar(telefono.volcado(timeout=20), ev)
+
+
+def _no_guardar(xml: str, ev: Path) -> dict:
+    """Tras la X: contesta «Ne pas enregistrer» si Threads pregunta y comprueba que no queda borrador."""
+    if _pregunta_borrador(xml):
+        boton = _un_texto(xml, NO_GUARDAR, TH)
+        if boton is None:
+            raise PantallaInesperada("Threads pregunta si guardar el borrador y no aparece «Ne pas enregistrer»")
+        telefono.tocar(*boton["centro"])
+        time.sleep(2)
+        xml = telefono.volcado(timeout=20)
+    if _editor(xml) or _pregunta_borrador(xml):
+        raise PantallaInesperada("el borrador de Threads sigue abierto tras descartarlo")
     return {"descartado": True, "captura": str(telefono.captura(ev / "descarte-threads.png"))}

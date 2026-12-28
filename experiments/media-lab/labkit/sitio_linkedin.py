@@ -7,7 +7,9 @@ Por qué este camino (explorado el 14 nov en el SM-S918B):
 - Un intent SEND lanzado desde adb abre el editor de LinkedIn VACÍO: descarta la imagen y el texto. Solo los
   acepta cuando llegan por la hoja de compartir de Android, así que la imagen sale del sitio como la de Instagram.
 - El selector de imágenes del editor es Google Fotos con la galería personal del teléfono: elegir «la primera»
-  publicaría cualquier foto que entrase antes. No se usa.
+  publicaría cualquier foto que entrase antes. Desde el 28 dic sí se usa (el usuario pidió la foto y no solo la vista
+  previa del enlace), con dos candados: la hora de la foto elegida es la de la tarjeta recién subida, y lo que
+  LinkedIn enseña antes de «Suivant» se compara por píxeles con la tarjeta.
 - En la hoja, LinkedIn no está en la fila de apps sino en «More» → lista «Apps», y al tocarlo pregunta
   «Private message» o «Share in a post».
 - El editor no tiene selector de autor: publica con la identidad activa, que se ve en el avatar de la cabecera.
@@ -16,7 +18,6 @@ Por qué este camino (explorado el 14 nov en el SM-S918B):
 from __future__ import annotations
 
 import re
-import shlex
 import subprocess
 import sys
 import time
@@ -24,7 +25,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from labkit import telefono
-from labkit.sitio_instagram import (HOJA, FILA_DE_HOJA, CIERRE_PIE, PantallaInesperada, _esperar, _exigir_listo,
+from labkit.sitio_instagram import (CARPETA_COLA, HOJA, FILA_DE_HOJA, CIERRE_PIE, PantallaInesperada, _esperar, _exigir_listo,
                                     componer_en_el_sitio, pie_para, por_id)
 
 LI = "com.linkedin.android"
@@ -122,8 +123,14 @@ EXITO = ("Post successful.", "Post successful", "Le post a bien été publié.",
          "Publicación correcta.")
 PANEL = "https://www.linkedin.com/company/105723257/admin/dashboard/"  # el panel de la Página «Sabiduria de Bolsillo»
 ESCRIBIR = ("Start a post", "Commencer un post", "Crear una publicación", "Empezar una publicación")
-VISTA_PREVIA = ("Sharing preview box", "Fenêtre de présentation du partage", "Vista previa")
-SIN_VISTA_PREVIA = ("Cannot display preview", "Impossible d’afficher l’aperçu", "Impossible d'afficher l'aperçu")
+BOTON_FOTO = ("Photo", "Foto")
+SELECTOR = "photopicker"                       # el selector de fotos de Android (com.google.android.photopicker)
+FOTO_DEL = ("Photo prise le", "Photo taken on", "Foto tomada el", "Foto hecha el")  # «… 28 déc. 2026 10:13»
+ACEPTAR = ("OK", "Done", "Terminé", "Ajouter", "Add", "Listo")
+SIGUIENTE = ("Suivant", "Next", "Siguiente")
+CANCELAR = ("Annuler", "Cancel", "Cancelar")
+IMAGEN_ADJUNTA = ("Image jointe", "Image attached", "Attached image", "Imagen adjunta")
+DIFERENCIA_MAX = 12.0  # RMS (0–255) entre la tarjeta y lo que enseña LinkedIn; el recorte y el color la mueven poco
 
 
 def _boton_escribir(xml: str) -> dict | None:
@@ -147,29 +154,81 @@ def _panel_o_premium(xml: str) -> bool:
     return _boton_escribir(xml) is not None or (_es_premium(xml) and _cerrar_arriba(xml) is not None)
 
 
-def texto_de_la_cita(url: str) -> str:
-    """La atribución canónica que el sitio pone en `data-texto-plano` (la misma que «Copiar la cita»)."""
-    import html
-    import re
-    import urllib.request
-    with urllib.request.urlopen(url, timeout=30) as r:
-        pagina = r.read().decode("utf-8")
-    m = re.search(r'data-texto-plano="([^"]+)"', pagina)
-    if m is None:
-        raise PantallaInesperada(f"la página de la cita no trae data-texto-plano: {url}")
-    return html.unescape(m.group(1))
+def _foto_adjunta(xml: str) -> bool:
+    return any(n["package"] == LI and any(t in n["desc"] for t in IMAGEN_ADJUNTA) for n in telefono.nodos(xml))
+
+
+def _foto_de_las(xml: str, hora: str) -> dict | None:
+    """La primera foto del selector, solo si su hora es `hora` (HH:MM). Cualquier otra es del usuario: None."""
+    fotos = [n for n in telefono.nodos(xml) if SELECTOR in n["package"] and n["desc"].startswith(FOTO_DEL)]
+    return fotos[0] if fotos and fotos[0]["desc"].endswith(f" {hora}") else None
+
+
+def _en_vista_previa(xml: str) -> bool:
+    """La foto a pantalla completa de LinkedIn, entre el selector y el editor («Annuler» y «Suivant»)."""
+    return _un_texto(xml, SIGUIENTE, LI) is not None and _un_texto(xml, CANCELAR, LI) is not None
+
+
+def diferencia_con_la_tarjeta(captura: Path, tarjeta: Path, centro_y: int) -> float:
+    """RMS entre la tarjeta y la franja de la captura donde LinkedIn la enseña: a todo lo ancho, centrada en
+    `centro_y`. Con otra foto se dispara; con la tarjeta queda cerca de 0."""
+    from PIL import Image, ImageChops, ImageStat
+    with Image.open(captura) as im, Image.open(tarjeta) as t:
+        alto = round(im.width * t.height / t.width)
+        arriba = centro_y - alto // 2
+        visto = im.convert("RGB").crop((0, arriba, im.width, arriba + alto)).resize((540, 540))
+        dif = ImageChops.difference(visto, t.convert("RGB").resize((540, 540)))
+        return max(ImageStat.Stat(dif).rms)
+
+
+def _adjuntar(tarjeta: Path, ev: Path) -> None:
+    """Del editor vacío al editor con la tarjeta como foto: subirla, «Photo», elegirla y «Suivant»."""
+    remoto = f"{CARPETA_COLA}/{ev.name}-tarjeta.png"
+    telefono.shell(f"mkdir -p {CARPETA_COLA}")
+    telefono.subir(tarjeta, remoto)
+    hora = telefono.shell(f"date -r {remoto} +%H:%M").strip()
+    if not re.fullmatch(r"\d\d:\d\d", hora):
+        raise PantallaInesperada(f"no se pudo leer la hora de la tarjeta subida: {hora!r}")
+
+    def boton(x: str) -> dict | None:
+        return next((n for n in telefono.nodos(x) if n["package"] == LI and n["desc"] in BOTON_FOTO), None)
+    xml = _esperar(lambda x: boton(x) is not None, "el botón «Photo» del editor", plazo=15)
+    telefono.tocar(*boton(xml)["centro"])
+    xml = _esperar(lambda x: _foto_de_las(x, hora) is not None, f"la tarjeta de las {hora} como primera foto", plazo=25)
+    telefono.tocar(*_foto_de_las(xml, hora)["centro"])
+
+    def aceptar(x: str) -> dict | None:
+        return next((n for n in telefono.nodos(x) if SELECTOR in n["package"] and n["texto"] in ACEPTAR), None)
+    xml = _esperar(lambda x: aceptar(x) is not None, "«OK» en el selector de fotos", plazo=15)
+    telefono.tocar(*aceptar(xml)["centro"])
+    xml = _esperar(_en_vista_previa, "la foto en LinkedIn", plazo=30)
+    lienzo = max((n["bounds"] for n in telefono.nodos(xml) if n["package"] == LI and n["desc"]),
+                 key=lambda b: (b[2] - b[0]) * (b[3] - b[1]))
+    limite = time.monotonic() + 15
+    while True:  # la foto puede tardar en pintarse
+        time.sleep(1.5)
+        captura = telefono.captura(ev / "00-foto-linkedin.png")
+        diferencia = diferencia_con_la_tarjeta(captura, tarjeta, (lienzo[1] + lienzo[3]) // 2)
+        if diferencia <= DIFERENCIA_MAX:
+            break
+        if time.monotonic() >= limite:
+            raise PantallaInesperada(f"la foto elegida en LinkedIn no es la tarjeta (diferencia {diferencia:.1f})")
+    telefono.tocar(*_un_texto(xml, SIGUIENTE, LI)["centro"])
+    _esperar(lambda x: _editor(x) and _foto_adjunta(x), "el editor con la foto", plazo=30)
 
 
 def compartir(url: str, plantilla: str, ev: Path) -> dict:
-    """Abre el editor de la Página desde su panel («Manage pages» → la Página → «Start a post»). Termina en el
-    editor vacío con el avatar dorado. `plantilla` no se usa: la imagen llega con la vista previa del enlace.
+    """Abre el editor de la Página desde su panel («Manage pages» → la Página → «Start a post») y le adjunta la
+    tarjeta cuadrada en `plantilla`. Termina en el editor con la foto, sin texto y con el avatar dorado.
 
     Por qué no la hoja de compartir (16 nov 2026): las 6 publicaciones que salieron por la hoja (Chrome → LinkedIn)
     subían la imagen al 100 % y nunca aparecían ni en la Página ni en el perfil, sin aviso. La misma cita escrita
     en el editor del panel de la Página salió al momento con «Post successful.» y la tarjeta en la vista previa."""
     _exigir_listo()
     pie = ev / "pie-linkedin.txt"
-    pie.write_text(pie_linkedin(texto_de_la_cita(url), url), encoding="utf-8")
+    tarjeta = ev / "tarjeta-linkedin.png"
+    pie.write_text(pie_linkedin(componer_en_el_sitio(url, plantilla, "cuadrado", guardar=tarjeta), url),
+                   encoding="utf-8")
     telefono.forzar_cierre(LI)
     # El panel de la Página por enlace directo: el menú lateral no sirve (17 nov, una oferta de Premium tapaba la
     # Página en «Manage» y fallaron 7 ciclos seguidos).
@@ -185,6 +244,7 @@ def compartir(url: str, plantilla: str, ev: Path) -> dict:
                        plazo=40)
     telefono.tocar(*_boton_escribir(xml)["centro"])
     _esperar(_editor, "el editor de la Página", plazo=30)
+    _adjuntar(tarjeta, ev)
     time.sleep(2)
     if telefono.teclado_visible():
         telefono.tecla(4)
@@ -218,21 +278,8 @@ def escribir_pie(pie: str, ev: Path) -> dict:
     telefono.tocar(*campo["centro"])
     time.sleep(1.5)
     (ev / "pie-linkedin.txt").write_text(pie, encoding="utf-8")
-    # LinkedIn solo saca la vista previa (la tarjeta) de un enlace TECLEADO: pegado entero no la saca (17 nov, en el
-    # SM-S721B). Se pega lo de antes del enlace, el enlace se teclea (es ASCII) y se pega lo de después.
-    m = re.search(r"https://\S+", pie)
-    if m is None:
-        raise ValueError("el pie de LinkedIn no lleva enlace")
-    antes, enlace, despues = pie[:m.start()], m.group(0), pie[m.end():]
-    _pegar(antes, ev / "pie-linkedin-1.txt")
-    primera = pie.splitlines()[0][:30]
-    _esperar(lambda x: telefono.buscar(x, contiene=primera, paquete=LI) is not None, "el pie pegado")
-    telefono.shell(f"input text {shlex.quote(enlace)}")
-    if not despues.startswith("\n"):
-        raise ValueError("tras el enlace del pie de LinkedIn debe venir un salto de línea")
-    telefono.tecla(66)  # el salto tecleado es lo que cierra el enlace y dispara la vista previa
-    time.sleep(1)
-    _pegar(despues[1:], ev / "pie-linkedin-2.txt")
+    # Con la foto adjunta, el enlace va solo como texto: LinkedIn no lo cambia por su vista previa.
+    _pegar(pie, ev / "pie-linkedin.txt")
     _esperar(lambda x: telefono.buscar(x, contiene=CIERRE_PIE, paquete=LI) is not None, "el final del pie")
     escrito = next((n["texto"] for n in telefono.nodos(telefono.volcado(timeout=20))
                     if n["package"] == LI and n["clase"].endswith("EditText")), "")
@@ -243,14 +290,8 @@ def escribir_pie(pie: str, ev: Path) -> dict:
         time.sleep(2)
     if telefono.teclado_visible():
         raise PantallaInesperada("el teclado sigue abierto")
-    # La tarjeta llega como vista previa del enlace (la imagen og: del sitio), debajo del texto; con el teclado
-    # abierto queda tapada y no sale en el volcado. Sin ella no se publica.
-    def vista_previa(x: str) -> bool:
-        if any(n["package"] == LI and any(n["texto"].startswith(t) for t in SIN_VISTA_PREVIA) for n in telefono.nodos(x)):
-            raise PantallaInesperada("LinkedIn no pudo sacar la vista previa del enlace: sin tarjeta no se publica")
-        return any(n["package"] == LI and n["desc"].startswith(VISTA_PREVIA) and "sabiduriadebolsillo.net" in n["desc"]
-                   for n in telefono.nodos(x))
-    _esperar(vista_previa, "la vista previa del enlace", plazo=45)
+    # Con el teclado abierto la foto queda tapada y no sale en el volcado. Sin ella no se publica.
+    _esperar(_foto_adjunta, "la foto de la tarjeta en el editor", plazo=20)
     captura = telefono.captura(ev / "04-composer-linkedin.png")
     pagina, color = autor_es_la_pagina(captura)
     if not pagina:
@@ -310,6 +351,14 @@ def descartar(ev: Path) -> dict:
     """Cierra un borrador a medias (un fallo o un FAIL del revisor): «Close» del editor y «Discard» en el aviso
     «You haven’t finished your post yet». Si el editor ya no está abierto, no hace nada."""
     xml = telefono.volcado(timeout=20)
+    if any(SELECTOR in n["package"] for n in telefono.nodos(xml)):  # se quedó en el selector de fotos
+        telefono.tecla(4)
+        time.sleep(2)
+        xml = telefono.volcado(timeout=20)
+    if _en_vista_previa(xml):
+        telefono.tocar(*_un_texto(xml, CANCELAR, LI)["centro"])
+        time.sleep(2)
+        xml = telefono.volcado(timeout=20)
     if _un_texto(xml, DESCARTAR, LI) is None:
         if not _editor(xml):
             return {"descartado": False, "motivo": "no había editor abierto",

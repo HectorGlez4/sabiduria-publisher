@@ -6395,6 +6395,78 @@ def seccion_cola_instagram() -> None:
     check(li._panel_o_premium(premium) and li._cerrar_arriba(premium)["bounds"][1] < 400
           and li._boton_escribir(premium) is None,
           "LinkedIn: la pantalla de Premium se reconoce y se cierra por su X de arriba (18 nov)")
+    # 28 dic: Threads. El panel de la Story tapaba el editor y la X dejó de descartar.
+    def nodo_th(texto: str, y: int, *, desc: str = "", checkable: bool = False, checked: bool = False) -> str:
+        return (f'<node text="{texto}" content-desc="{desc}" resource-id="" class="x" package="{th.TH}" clickable="true" '
+                f'enabled="true" checkable="{str(checkable).lower()}" checked="{str(checked).lower()}" '
+                f'bounds="[100,{y}][900,{y + 60}]" />')
+
+    def pantalla(*nodos: str) -> str:
+        return "<hierarchy>" + "".join(nodos) + "</hierarchy>"
+    editor_th = pantalla(nodo_th("Nouveau thread", 138), nodo_th("Publier", 1217))
+
+    def panel_th(encendido: bool | None) -> str:
+        interruptor = [] if encendido is None else [nodo_th("", 1840, checkable=True, checked=encendido)]
+        return pantalla(nodo_th("Nouveau thread", 138), nodo_th("Publier", 1100),
+                        nodo_th("Partagez vos\u00a0threads dans votre story Instagram", 1270), *interruptor,
+                        nodo_th("Terminé", 2040))
+    pregunta = pantalla(nodo_th("Enregistrer comme brouillon\u00a0?", 790), nodo_th("Enregistrer", 1187),
+                        nodo_th("Ne pas enregistrer", 1324), nodo_th("Poursuivre la modification", 1461))
+    inicio_th = pantalla(nodo_th("Pour vous", 138))
+    antes_th = tel.volcado, tel.tocar, tel.tecla, tel.captura, tel.teclado_visible, th.time.sleep
+    toques: list = []
+
+    def con(*pantallas: str) -> None:
+        cola_x = list(pantallas)
+        toques.clear()
+        tel.volcado = lambda **k: cola_x.pop(0) if len(cola_x) > 1 else cola_x[0]
+    try:
+        tel.tocar, tel.tecla = (lambda x, y: toques.append(y)), (lambda c: toques.append(f"tecla{c}"))
+        tel.captura, tel.teclado_visible, th.time.sleep = (lambda r, **k: r), (lambda: False), (lambda s: None)
+        toques.clear()
+        check(not th._editor(panel_th(False)) and not th._editor_despejado(panel_th(False)) and toques == [2070],
+              "Threads: el panel de la Story no pasa por editor y se cierra con «Terminé» si el interruptor está apagado")
+        toques.clear()
+        check(not th._editor_despejado(panel_th(True)) and not th._editor_despejado(panel_th(None))
+              and toques == ["tecla4", "tecla4"], "Threads: encendido o sin verse, el panel se cierra con «atrás»")
+        check(th._editor_despejado(editor_th), "Threads: el editor sin panel pasa")
+        con(panel_th(False), editor_th, pregunta, inicio_th)
+        check(th.descartar(pathlib.Path("."))["descartado"] and toques[0] == 2070 and toques[-1] == 1354,
+              "Threads: descartar quita el panel, pulsa la X y contesta «Ne pas enregistrer»")
+        con(pregunta, pregunta)
+        try:
+            th.descartar(pathlib.Path("."))
+            check(False, "Threads: si la pregunta no se va, no se da por descartado")
+        except si.PantallaInesperada:
+            check(True, "Threads: si la pregunta no se va, no se da por descartado")
+        con(panel_th(False), editor_th)
+        try:
+            th.verificar(pathlib.Path("."), plazo_s=0.05)
+            check(False, "Threads: el panel encima del editor no cuenta como publicado")
+        except si.PantallaInesperada:
+            check(True, "Threads: el panel encima del editor no cuenta como publicado")
+    finally:
+        tel.volcado, tel.tocar, tel.tecla, tel.captura, tel.teclado_visible, th.time.sleep = antes_th
+
+    # 28 dic: LinkedIn publica la foto. El selector enseña la galería del usuario: solo vale la recién subida.
+    def foto(desc: str, x: int) -> str:
+        return (f'<node text="" content-desc="{desc}" class="x" package="com.google.android.photopicker" '
+                f'bounds="[{x},1709][{x + 358},2067]" />')
+    galeria = "<hierarchy>" + foto("Photo prise le 28 déc. 2026 10:13", 0) + foto("Photo prise le 27 déc. 2026 09:54", 361) + "</hierarchy>"
+    check(li._foto_de_las(galeria, "10:13")["centro"][0] == 179 and li._foto_de_las(galeria, "09:54") is None
+          and li._foto_de_las(galeria, "10:14") is None, "LinkedIn: solo se elige la primera foto y si es de la hora de la subida")
+    with tempfile.TemporaryDirectory() as d:
+        tarj, buena, mala = (pathlib.Path(d) / f"{x}.png" for x in ("tarj", "buena", "mala"))
+        carta = _Im.new("RGB", (1080, 1080), (250, 247, 240))
+        _Dr.Draw(carta).rectangle((100, 400, 800, 560), fill=(30, 30, 30))
+        carta.save(tarj)
+        fondo = _Im.new("RGB", (1080, 2340), (30, 35, 38))
+        fondo.save(mala)
+        fondo.paste(carta, (0, 518))
+        fondo.save(buena)
+        check(li.diferencia_con_la_tarjeta(buena, tarj, 1058) < 1 and li.diferencia_con_la_tarjeta(mala, tarj, 1058) > li.DIFERENCIA_MAX,
+              "LinkedIn: otra foto en la vista previa no pasa por la tarjeta")
+
     check(li.es_la_pagina((225, 182, 98)) and not li.es_la_pagina((208, 199, 198)),
           "LinkedIn: el avatar dorado de la Página pasa; el de la foto de perfil personal, no")
 

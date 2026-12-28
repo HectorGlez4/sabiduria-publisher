@@ -13,6 +13,7 @@ Textos en francés: es el idioma configurado en el teléfono.
 """
 from __future__ import annotations
 
+import base64
 import json
 import random
 import re
@@ -442,10 +443,11 @@ def _instagram_en_la_hoja(intentos: int = 8) -> str:
     raise PantallaInesperada("Instagram no aparece entero en la fila de apps de la hoja")
 
 
-def componer_en_el_sitio(url: str, plantilla: str, formato: str) -> str:
+def componer_en_el_sitio(url: str, plantilla: str, formato: str, guardar: Path | None = None) -> str:
     """Abre la Página de Cita en Chrome, compone la imagen en `plantilla` y `formato` y pulsa compartir: deja
     abierta la hoja de compartir de Android con la imagen. Devuelve la atribución canónica del sitio (la misma
-    que copia «Copiar la cita»), de la que sale el pie. La usan Instagram y LinkedIn."""
+    que copia «Copiar la cita»), de la que sale el pie. Con `guardar`, en vez de compartir deja la imagen (PNG) en
+    ese archivo del ordenador: así la usa LinkedIn, que no acepta la hoja de compartir."""
     if not _URL_DE_CITA.fullmatch(url):
         raise ValueError(f"no es una URL de cita del sitio: {url}")
     if plantilla not in PLANTILLAS or formato not in ALTO:
@@ -463,7 +465,11 @@ def componer_en_el_sitio(url: str, plantilla: str, formato: str) -> str:
                   f"document.querySelector('.formato[data-id=\"{formato}\"]').click()")
         s.esperar(f"document.querySelector('[data-lienzo]').height === {ALTO[formato]}",
                   descripcion=f"el lienzo {formato}")
-        s.evaluar("document.querySelector('[data-descargar]').click()", gesto=True)
+        if guardar is not None:
+            datos = s.evaluar("document.querySelector('[data-lienzo]').toDataURL('image/png')")
+            guardar.write_bytes(base64.b64decode(datos.split(",", 1)[1]))
+        else:
+            s.evaluar("document.querySelector('[data-descargar]').click()", gesto=True)
     return texto_plano
 
 
