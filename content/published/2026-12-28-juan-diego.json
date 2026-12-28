@@ -1,0 +1,95 @@
+{
+  "id": "2026-12-28-juan-diego",
+  "pillar": "curiosidad",
+  "core": {
+    "subject": "Juan Diego y el día en que rodeó el cerro para no encontrarse con la Virgen",
+    "hook": "Juan Diego quiso esquivar a la Virgen. Tenía prisa: su tío se moría y él iba a buscar un sacerdote.\n\nLo cuenta el Nican Mopohua, el relato en náhuatl impreso en 1649. Varios historiadores dudan de que Juan Diego existiera; la Iglesia lo canonizó en 2002.",
+    "body": [
+      "Cuenta el Nican Mopohua, el relato en náhuatl impreso en 1649, que la Virgen encargó a Juan Diego pedirle un templo al obispo. El obispo no le creyó. Juan Diego le rogó que mandara a alguien importante, y ella contestó que tenía que ser él.",
+      "Entonces su tío enfermó de muerte. De madrugada, Juan Diego salió a buscar un sacerdote y rodeó el cerro para que ella no lo detuviera. Pero le salió al paso, y él la saludó preguntándole cómo había amanecido. Según el relato, el tío sanó en ese instante.",
+      "Varios historiadores dudan de que Juan Diego existiera, porque no se conocen textos de la época que lo mencionen. La Iglesia lo canonizó en 2002: fue el primer santo indígena de América. Si alguien hoy carga con una preocupación, mándaselo."
+    ],
+    "question": "Mándaselo a quien hoy carga con una preocupación.",
+    "quote": {
+      "text": "¿No estoy yo aquí, que soy tu madre?",
+      "author": "La Virgen a Juan Diego",
+      "work": "Nican Mopohua, impreso en 1649",
+      "attribution_verified": true
+    }
+  },
+  "sources": [
+    {
+      "claim": "El encargo del templo, la duda del obispo, el ruego de mandar a alguien estimado, el tío enfermo, el rodeo del cerro para que no lo detuviera, el saludo «¿cómo amaneciste?» y la curación en aquel mismo momento; «¿No estoy aquí, yo, que soy tu madre?»",
+      "source": "Nican Mopohua, traducción española en ACI Prensa",
+      "url": "https://www.aciprensa.com/juanpabloii/viajes/mexico/nican.htm"
+    },
+    {
+      "claim": "La frase en su forma más conocida («¿No estoy yo aquí que soy tu madre?»), el rodeo del cerro, la canonización el 31 de julio de 2002 y el debate sobre su existencia",
+      "source": "Wikipedia (inglés), «Juan Diego»",
+      "url": "https://en.wikipedia.org/wiki/Juan_Diego"
+    },
+    {
+      "claim": "«El primer santo indígena del Continente americano»",
+      "source": "Homilía de canonización de Juan Pablo II, 31 de julio de 2002",
+      "url": "https://www.vatican.va/content/john-paul-ii/es/homilies/2002/documents/hf_jp-ii_hom_20020731_canonization-mexico.html"
+    },
+    {
+      "claim": "Publicado en 1649 por Luis Lasso de la Vega; críticos de su historicidad (Schulenburg, Poole) y comisión histórica de 1998",
+      "source": "Wikipedia, «Juan Diego Cuauhtlatoatzin»",
+      "url": "https://es.wikipedia.org/wiki/Juan_Diego_Cuauhtlatoatzin"
+    }
+  ],
+  "do_not_use": [
+    "Dar el relato por hecho documentado: decir siempre que lo cuenta el relato",
+    "Que haya un retrato auténtico de Juan Diego",
+    "Que el obispo Zumárraga dejara escrito el suceso: no consta",
+    "El día de la semana del 9 de diciembre de 1531: las fuentes difieren"
+  ],
+  "slot": "tarde",
+  "card": {
+    "renderer": "text_card",
+    "variant": "cream"
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": [
+      "#JuanDiego",
+      "#VirgenDeGuadalupe",
+      "#HistoriaDeMexico"
+    ],
+    "extended": []
+  },
+  "status": "published",
+  "nota": "Pieza solo de reel narrado (publicada a mano). Sin publish_at a propósito, como la de Navidad: así ritmo.py no la reemite.",
+  "results": {
+    "instagram_reel_movil": {
+      "shared_at": "2026-12-28T17:19:24+00:00",
+      "nota": "Compartido desde el móvil; `verificar` lo dio por verificado (4206 → 4207); con la mención de IA; cruce a Facebook encendido y a Threads apagado; canción «Diciembre a Diciembre» (ANGEL22) a volumen 1 y voz a 100, elegida excluyendo villancicos con un filtro temporal; la voz se comprobó grabando el reel publicado"
+    },
+    "facebook_cruce": {
+      "shared_at": "2026-12-28T17:19:24+00:00",
+      "url": "https://www.facebook.com/reel/2175110826703174",
+      "nota": "Copia que Instagram compartió sola en la Página; hora la de Instagram; reconocida por la canción; visto con «Contenido de IA»; doble a propósito, para comparar con `facebook_web`"
+    },
+    "facebook_web": {
+      "shared_at": "2026-12-28T17:20:00+00:00",
+      "url": "https://www.facebook.com/reel/2611837122676533",
+      "nota": "Publicado desde Chrome (facebook.com/reels/create) como la Página; hora aproximada; «Audio original», sin canción; visto con «Contenido de IA»; sin compartir en los canales"
+    },
+    "threads_web": {
+      "shared_at": "2026-12-28T17:12:05+00:00",
+      "url": "https://www.threads.com/@sabiduriabolsillo/post/DhgAHz6gDYM",
+      "nota": "Publicado desde Chrome con una copia de 7 MB; hora aproximada; visto con «AI content»"
+    },
+    "linkedin_web": {
+      "shared_at": "2026-12-28T17:20:00+00:00",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7543365251946274816",
+      "nota": "Publicado desde Chrome como la Página; hora aproximada; visto en la Página; sin subtítulos automáticos; el texto acaba con «Voz e imágenes creadas con IA.»"
+    },
+    "tiktok_movil": {
+      "shared_at": "2026-12-28T17:27:14+00:00",
+      "url": "https://www.tiktok.com/@sabiduriabolsillo/video/7724407757637504295",
+      "nota": "Publicado desde el móvil en @sabiduriabolsillo; visto en el perfil público desde Chrome, con la etiqueta de IA; sonido «The Ancient Chime» (Hollow River) a volumen 1 y voz sin tocar; la voz no se comprobó grabando porque la app mostró un rompecabezas de verificación"
+    }
+  }
+}

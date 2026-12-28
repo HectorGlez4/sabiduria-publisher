@@ -268,5 +268,20 @@
     "aprobado_por": "Hector Gonzalez",
     "dicho": "Civil",
     "fecha": "2026-12-27"
+  },
+  "Juan": {
+    "aprobado_por": "Hector Gonzalez",
+    "dicho": "Juan",
+    "fecha": "2026-12-28"
+  },
+  "Diego": {
+    "aprobado_por": "Hector Gonzalez",
+    "dicho": "Diego",
+    "fecha": "2026-12-28"
+  },
+  "Virgen": {
+    "aprobado_por": "Hector Gonzalez",
+    "dicho": "Virgen",
+    "fecha": "2026-12-28"
   }
 }

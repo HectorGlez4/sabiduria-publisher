@@ -1,0 +1,208 @@
+{
+    "pieza": "2026-12-28-juan-diego",
+    "diseno": "collage",
+    "escenas": [
+        {
+            "tipo": "texto",
+            "voz": "Juan Diego quiso esquivar a la Virgen.",
+            "pantalla": {
+                "texto": "Juan Diego quiso esquivar a la Virgen."
+            },
+            "figura": "jd-mira"
+        },
+        {
+            "tipo": "texto",
+            "voz": "Y tenía prisa.",
+            "pantalla": {
+                "texto": "Y tenía prisa.",
+                "rotulos": [
+                    "Y tenía",
+                    "prisa"
+                ],
+                "destacar": [
+                    "prisa"
+                ]
+            },
+            "figura": "jd-mira"
+        },
+        {
+            "tipo": "texto",
+            "voz": "Cuenta el relato náhuatl que ella le encargó pedirle un templo al obispo.",
+            "pantalla": {
+                "texto": "Cuenta el relato náhuatl que ella le encargó pedirle un templo al obispo.",
+                "rotulos": [
+                    "Cuenta el relato náhuatl",
+                    "que ella le encargó",
+                    "pedirle un templo",
+                    "al obispo"
+                ],
+                "destacar": [
+                    "pedirle un templo"
+                ]
+            },
+            "figura": "cerro-luz"
+        },
+        {
+            "tipo": "texto",
+            "voz": "El obispo no le creyó.",
+            "pantalla": {
+                "texto": "El obispo no le creyó.",
+                "rotulos": [
+                    "El obispo",
+                    "no le creyó"
+                ],
+                "destacar": [
+                    "no le creyó"
+                ]
+            },
+            "figura": "zumarraga"
+        },
+        {
+            "tipo": "texto",
+            "voz": "Juan Diego le rogó que mandara a alguien importante. Ella contestó que tenía que ser él.",
+            "pantalla": {
+                "texto": "Juan Diego le rogó que mandara a alguien importante. Ella contestó que tenía que ser él.",
+                "rotulos": [
+                    "Juan Diego le rogó",
+                    "que mandara",
+                    "a alguien importante.",
+                    "Ella contestó",
+                    "que tenía que ser él"
+                ],
+                "destacar": [
+                    "que tenía que ser él"
+                ]
+            },
+            "figura": "jd-rodillas"
+        },
+        {
+            "tipo": "texto",
+            "voz": "Entonces su tío enfermó de muerte.",
+            "pantalla": {
+                "texto": "Entonces su tío enfermó de muerte.",
+                "rotulos": [
+                    "Entonces su tío",
+                    "enfermó de muerte"
+                ],
+                "destacar": [
+                    "enfermó de muerte"
+                ]
+            },
+            "figura": "tio-enfermo",
+            "tono": "sobrio"
+        },
+        {
+            "tipo": "texto",
+            "voz": "De madrugada, salió a buscar un sacerdote.",
+            "pantalla": {
+                "texto": "De madrugada, salió a buscar un sacerdote.",
+                "rotulos": [
+                    "De madrugada,",
+                    "salió a buscar",
+                    "un sacerdote"
+                ],
+                "destacar": [
+                    "un sacerdote"
+                ]
+            },
+            "figura": "jd-antorcha"
+        },
+        {
+            "tipo": "texto",
+            "voz": "Para que ella no lo detuviera, rodeó el cerro.",
+            "pantalla": {
+                "texto": "Para que ella no lo detuviera, rodeó el cerro.",
+                "rotulos": [
+                    "Para que ella",
+                    "no lo detuviera,",
+                    "rodeó el cerro"
+                ],
+                "destacar": [
+                    "rodeó el cerro"
+                ]
+            },
+            "figura": "sendero-cerro"
+        },
+        {
+            "tipo": "texto",
+            "voz": "Pero le salió al paso. Y él la saludó: ¿cómo amaneciste?",
+            "pantalla": {
+                "texto": "Pero le salió al paso. Y él la saludó: ¿cómo amaneciste?",
+                "rotulos": [
+                    "Pero le salió al paso.",
+                    "Y él la saludó:",
+                    "¿cómo amaneciste?"
+                ],
+                "destacar": [
+                    "¿cómo amaneciste?"
+                ]
+            },
+            "figura": "jd-luz"
+        },
+        {
+            "tipo": "texto",
+            "voz": "Según el relato, el tío sanó en ese instante.",
+            "pantalla": {
+                "texto": "Según el relato, el tío sanó en ese instante.",
+                "rotulos": [
+                    "Según el relato,",
+                    "el tío sanó",
+                    "en ese instante"
+                ],
+                "destacar": [
+                    "el tío sanó"
+                ]
+            },
+            "figura": "tio-sano"
+        },
+        {
+            "tipo": "texto",
+            "voz": "En 2002, Juan Diego fue el primer santo indígena de América.",
+            "pantalla": {
+                "texto": "En 2002, Juan Diego fue el primer santo indígena de América.",
+                "rotulos": [
+                    "En 2002, Juan Diego fue",
+                    "el primer santo indígena",
+                    "de América"
+                ],
+                "destacar": [
+                    "el primer santo indígena"
+                ]
+            },
+            "figura": "tilma-rosas"
+        },
+        {
+            "tipo": "texto",
+            "voz": "Y esto fue lo que ella le dijo junto al cerro:",
+            "pantalla": {
+                "texto": "Y esto fue lo que ella le dijo junto al cerro:",
+                "rotulos": [
+                    "Y esto fue",
+                    "lo que ella le dijo",
+                    "junto al cerro:"
+                ],
+                "destacar": [
+                    "lo que ella le dijo"
+                ]
+            },
+            "figura": "jd-luz"
+        },
+        {
+            "tipo": "cita",
+            "voz": "¿No estoy yo aquí, que soy tu madre?",
+            "pantalla": {
+                "texto": "¿No estoy yo aquí, que soy tu madre?",
+                "destacar": [
+                    "madre"
+                ]
+            }
+        },
+        {
+            "tipo": "pregunta",
+            "voz": "Mándaselo a quien hoy carga con una preocupación.",
+            "pantalla": {
+                "texto": "Mándaselo a quien hoy carga con una preocupación."
+            }
+        }
+    ]
+}
