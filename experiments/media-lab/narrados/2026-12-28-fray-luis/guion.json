@@ -1,0 +1,211 @@
+{
+  "pieza": "2026-12-28-fray-luis",
+  "diseno": "collage",
+  "escenas": [
+    {
+      "tipo": "texto",
+      "voz": "A este profesor lo encarcelaron por traducir un poema de amor.",
+      "pantalla": {
+        "texto": "A este profesor lo encarcelaron por traducir un poema de amor."
+      },
+      "figura": "fl-preso"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Y el poema estaba en la Biblia.",
+      "pantalla": {
+        "texto": "Y el poema estaba en la Biblia.",
+        "rotulos": [
+          "Y el poema estaba",
+          "en la Biblia"
+        ],
+        "destacar": [
+          "en la Biblia"
+        ]
+      },
+      "figura": "fl-biblia"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Fray Luis de León lo pasó al español para una monja que se lo pidió.",
+      "pantalla": {
+        "texto": "Fray Luis de León lo pasó al español para una monja que se lo pidió.",
+        "rotulos": [
+          "Fray Luis de León",
+          "lo pasó al español",
+          "para una monja",
+          "que se lo pidió"
+        ],
+        "destacar": [
+          "para una monja"
+        ]
+      },
+      "figura": "fl-monja"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Era solo para ella. Pero otro fraile encontró el manuscrito y lo copió.",
+      "pantalla": {
+        "texto": "Era solo para ella. Pero otro fraile encontró el manuscrito y lo copió.",
+        "rotulos": [
+          "Era solo para ella.",
+          "Pero otro fraile",
+          "encontró el manuscrito",
+          "y lo copió"
+        ],
+        "destacar": [
+          "y lo copió"
+        ]
+      },
+      "figura": "fl-copista"
+    },
+    {
+      "tipo": "texto",
+      "voz": "En 1572, la Inquisición lo encerró en Valladolid.",
+      "pantalla": {
+        "texto": "En 1572, la Inquisición lo encerró en Valladolid.",
+        "rotulos": [
+          "En 1572,",
+          "la Inquisición",
+          "lo encerró",
+          "en Valladolid"
+        ],
+        "destacar": [
+          "lo encerró"
+        ]
+      },
+      "figura": "fl-arresto"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Pidió un cuchillo para cortar la comida. Se lo dieron sin punta.",
+      "pantalla": {
+        "texto": "Pidió un cuchillo para cortar la comida. Se lo dieron sin punta.",
+        "rotulos": [
+          "Pidió un cuchillo",
+          "para cortar la comida.",
+          "Se lo dieron",
+          "sin punta"
+        ],
+        "destacar": [
+          "sin punta"
+        ]
+      },
+      "figura": "fl-cuchillo"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Cuatro jueces votaron darle tormento.",
+      "pantalla": {
+        "texto": "Cuatro jueces votaron darle tormento.",
+        "rotulos": [
+          "Cuatro jueces",
+          "votaron",
+          "darle tormento"
+        ],
+        "destacar": [
+          "darle tormento"
+        ]
+      },
+      "figura": "fl-jueces",
+      "tono": "sobrio"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Pero el tribunal superior lo absolvió, con una reprimenda.",
+      "pantalla": {
+        "texto": "Pero el tribunal superior lo absolvió, con una reprimenda.",
+        "rotulos": [
+          "Pero el tribunal superior",
+          "lo absolvió,",
+          "con una reprimenda"
+        ],
+        "destacar": [
+          "lo absolvió,"
+        ]
+      },
+      "figura": "fl-absuelto"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Cuando salió, llevaba casi cinco años preso.",
+      "pantalla": {
+        "texto": "Cuando salió, llevaba casi cinco años preso.",
+        "rotulos": [
+          "Cuando salió, llevaba",
+          "casi cinco años",
+          "preso"
+        ],
+        "destacar": [
+          "casi cinco años"
+        ]
+      },
+      "figura": "fl-celda"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Volvió a Salamanca entre tambores y trompetas.",
+      "pantalla": {
+        "texto": "Volvió a Salamanca entre tambores y trompetas.",
+        "rotulos": [
+          "Volvió a Salamanca",
+          "entre tambores",
+          "y trompetas"
+        ],
+        "destacar": [
+          "entre tambores"
+        ]
+      },
+      "figura": "fl-tambores"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Y el día de su primera clase, el aula se llenó.",
+      "pantalla": {
+        "texto": "Y el día de su primera clase, el aula se llenó.",
+        "rotulos": [
+          "Y el día",
+          "de su primera clase,",
+          "el aula se llenó"
+        ],
+        "destacar": [
+          "el aula se llenó"
+        ]
+      },
+      "figura": "fl-aula"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Cuenta la tradición que no mencionó la cárcel. Solo dijo:",
+      "pantalla": {
+        "texto": "Cuenta la tradición que no mencionó la cárcel. Solo dijo:",
+        "rotulos": [
+          "Cuenta la tradición",
+          "que no mencionó la cárcel.",
+          "Solo dijo:"
+        ],
+        "destacar": [
+          "Solo dijo:"
+        ]
+      },
+      "figura": "fl-catedra"
+    },
+    {
+      "tipo": "cita",
+      "voz": "Decíamos ayer…",
+      "pantalla": {
+        "texto": "Decíamos ayer…",
+        "destacar": [
+          "ayer"
+        ]
+      }
+    },
+    {
+      "tipo": "pregunta",
+      "voz": "Mándaselo a quien está volviendo a empezar.",
+      "pantalla": {
+        "texto": "Mándaselo a quien está volviendo a empezar."
+      }
+    }
+  ]
+}

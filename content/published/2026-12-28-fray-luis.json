@@ -1,0 +1,92 @@
+{
+  "id": "2026-12-28-fray-luis",
+  "pillar": "curiosidad",
+  "core": {
+    "subject": "Fray Luis de León: la cárcel por traducir el Cantar de los Cantares y la vuelta a clase",
+    "hook": "A fray Luis de León lo encarceló la Inquisición por traducir al español el Cantar de los Cantares, y por preferir el texto hebreo de la Biblia a la versión latina oficial.\n\nPasó casi cinco años preso. De su vuelta a clase se cuenta una frase de dos palabras. No se conoce ningún testimonio de la época: se publicó en 1623, cuando él llevaba más de treinta años muerto.",
+    "body": [
+      "Fray Luis de León, profesor de Salamanca, pasó al español el Cantar de los Cantares, el poema de amor de la Biblia, para una monja que se lo pidió. Aunque era solo para ella, otro fraile encontró el manuscrito, lo copió y las copias circularon.",
+      "En 1572, la Inquisición lo encerró en Valladolid. También lo acusaban de preferir el texto hebreo de la Biblia a la versión latina. Pidió un cuchillo para cortar la comida y se lo dieron sin punta. En 1576, cuatro jueces votaron darle tormento, pero el tribunal superior lo absolvió, con una reprimenda. Fue cuando salió: llevaba casi cinco años preso.",
+      "Después volvió a Salamanca entre tambores y trompetas. El día de su primera clase, el aula se llenó. Cuenta la tradición que no mencionó la cárcel y solo dijo: «Decíamos ayer…». Aquel «decíamos ayer» se publicó por primera vez en 1623.",
+      "Si conoces a alguien que está volviendo a empezar, mándaselo."
+    ],
+    "question": "Mándaselo a quien está volviendo a empezar.",
+    "quote": {
+      "text": "Decíamos ayer…",
+      "author": "Fray Luis de León, según la tradición",
+      "work": "Recogida por Nicolaus Crusenius en 1623",
+      "attribution_verified": true
+    }
+  },
+  "sources": [
+    {
+      "claim": "El encargo de la monja Isabel Osorio; la copia del fraile Diego de León; el cuchillo sin punta («que el alcaide le dé un cuchillo sin punta»); los cuatro votos a favor del tormento el 28 de septiembre de 1576; la absolución con reprimenda ordenada por la Suprema; la entrada con atabales y trompetas; la primera clase el 29 de enero de 1577 con gran concurso; la primera mención impresa de la frase, en 1623",
+      "source": "James Fitzmaurice-Kelly, «Fray Luis de León: A Biographical Fragment» (1921), que cita los documentos del proceso",
+      "url": "https://www.gutenberg.org/ebooks/16148"
+    },
+    {
+      "claim": "Preso en Valladolid del 27 de marzo de 1572 a diciembre de 1576; acusado por la traducción del Cantar y por preferir el texto hebreo; la frase se supone invención posterior de Nicolaus Crusenius",
+      "source": "Wikipedia, «Luis de León»",
+      "url": "https://es.wikipedia.org/wiki/Luis_de_Le%C3%B3n"
+    },
+    {
+      "claim": "La frase como leyenda; la traducción del Cantar como mayor prueba en su contra; la amonestación al salir",
+      "source": "Wikipedia (inglés), «Luis de León»",
+      "url": "https://en.wikipedia.org/wiki/Luis_de_Le%C3%B3n"
+    }
+  ],
+  "do_not_use": [
+    "Dar «Decíamos ayer» por hecho documentado: decir siempre que lo cuenta la tradición",
+    "Que la traducción fuera la única acusación",
+    "Que le dieron tormento: se votó, pero no se aplicó",
+    "Que volvió a dar la misma clase: le crearon una cátedra nueva",
+    "El día exacto de la liberación: las fuentes difieren"
+  ],
+  "slot": "tarde",
+  "card": {
+    "renderer": "text_card",
+    "variant": "cream"
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": [
+      "#FrayLuisDeLeon",
+      "#Salamanca",
+      "#HistoriaDeEspaña"
+    ],
+    "extended": []
+  },
+  "status": "published",
+  "nota": "Pieza solo de reel narrado (publicada a mano). Sin publish_at a propósito, como la de Navidad: así ritmo.py no la reemite.",
+  "results": {
+    "instagram_reel_movil": {
+      "shared_at": "2026-12-28T20:48:06+00:00",
+      "nota": "Compartido desde el móvil; `verificar` lo dio por verificado (4210 → 4211); con la mención de IA; cruce a Facebook encendido y a Threads apagado; canción «O Children» (Nick Cave & The Bad Seeds) a volumen 1 y voz a 100, elegida excluyendo villancicos con un filtro temporal; la voz se comprobó grabando el reel publicado"
+    },
+    "facebook_cruce": {
+      "shared_at": "2026-12-28T20:48:06+00:00",
+      "url": "https://www.facebook.com/reel/1637405975084494",
+      "nota": "Copia que Instagram compartió sola en la Página; hora la de Instagram; reconocida por la canción; visto con «Contenido de IA»; doble a propósito, para comparar con `facebook_web`; salió unos 16 min después que la directa"
+    },
+    "facebook_web": {
+      "shared_at": "2026-12-28T20:31:50+00:00",
+      "url": "https://www.facebook.com/reel/1836242990767259",
+      "nota": "Publicado desde Chrome (facebook.com/reels/create) como la Página; hora aproximada; «Audio original», sin canción; visto con «Contenido de IA»; sin compartir en los canales"
+    },
+    "threads_web": {
+      "shared_at": "2026-12-28T20:31:58+00:00",
+      "url": "https://www.threads.com/@sabiduriabolsillo/post/DhgXWD0gCe5",
+      "nota": "Publicado desde Chrome con una copia de 7 MB; visto con «AI content»"
+    },
+    "linkedin_web": {
+      "shared_at": "2026-12-28T20:32:15+00:00",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7543413594202234880",
+      "nota": "Publicado desde Chrome como la Página; hora aproximada; visto en la Página; sin subtítulos automáticos; el texto acaba con «Voz e imágenes creadas con IA.»"
+    },
+    "tiktok_movil": {
+      "shared_at": "2026-12-28T20:55:16+00:00",
+      "url": "https://www.tiktok.com/@sabiduriabolsillo/video/7724461373899509025",
+      "nota": "Publicado desde el móvil en @sabiduriabolsillo; visto en el perfil público desde Chrome, con la etiqueta de IA; sonido «Moonlit Cello Drift» (Molly Redmond) a volumen 1 y voz sin tocar; la voz se comprobó grabando el vídeo publicado"
+    }
+  }
+}
