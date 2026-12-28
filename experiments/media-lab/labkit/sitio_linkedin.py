@@ -217,6 +217,33 @@ def _adjuntar(tarjeta: Path, ev: Path) -> None:
     _esperar(lambda x: _editor(x) and _foto_adjunta(x), "el editor con la foto", plazo=30)
 
 
+def _abrir_panel() -> str:
+    """LinkedIn en frío → el panel de la Página, con «Start a post» a la vista. Si no aparece, un solo reinicio más.
+
+    El panel va por enlace directo: el menú lateral no sirve (17 nov, una oferta de Premium tapaba la Página en
+    «Manage» y fallaron 7 ciclos seguidos)."""
+    for intento in (1, 2):
+        telefono.forzar_cierre(LI)
+        telefono.shell(f"am start -a android.intent.action.VIEW -d {PANEL} -p {LI}")
+        try:
+            xml = _esperar(_panel_o_premium, "el panel de la Página", plazo=40)
+            if _boton_escribir(xml) is None:
+                # 18 nov 13:37: en vez del panel salió a pantalla completa la prueba gratuita de «Page LinkedIn
+                # Premium». Se cierra con su X de arriba, nunca con el botón de la oferta, y se vuelve a pedir.
+                telefono.tocar(*_cerrar_arriba(xml)["centro"])
+                time.sleep(3)
+                telefono.shell(f"am start -a android.intent.action.VIEW -d {PANEL} -p {LI}")
+                xml = _esperar(lambda x: _boton_escribir(x) is not None, "el panel de la Página tras cerrar Premium",
+                               plazo=40)
+            return xml
+        except PantallaInesperada:
+            # 28 dic 16:48Z: tras cerrar Premium la app se quedó en una pantalla vacía. Aún no hay nada escrito, así
+            # que reiniciarla no pierde nada.
+            if intento == 2:
+                raise
+    raise AssertionError("inalcanzable")
+
+
 def compartir(url: str, plantilla: str, ev: Path) -> dict:
     """Abre el editor de la Página desde su panel («Manage pages» → la Página → «Start a post») y le adjunta la
     tarjeta cuadrada en `plantilla`. Termina en el editor con la foto, sin texto y con el avatar dorado.
@@ -229,19 +256,7 @@ def compartir(url: str, plantilla: str, ev: Path) -> dict:
     tarjeta = ev / "tarjeta-linkedin.png"
     pie.write_text(pie_linkedin(componer_en_el_sitio(url, plantilla, "cuadrado", guardar=tarjeta), url),
                    encoding="utf-8")
-    telefono.forzar_cierre(LI)
-    # El panel de la Página por enlace directo: el menú lateral no sirve (17 nov, una oferta de Premium tapaba la
-    # Página en «Manage» y fallaron 7 ciclos seguidos).
-    telefono.shell(f"am start -a android.intent.action.VIEW -d {PANEL} -p {LI}")
-    xml = _esperar(_panel_o_premium, "el panel de la Página", plazo=40)
-    if _boton_escribir(xml) is None:
-        # 18 nov 13:37: en vez del panel salió a pantalla completa la prueba gratuita de «Page LinkedIn Premium».
-        # Se cierra con su X de arriba, nunca con el botón de la oferta, y se vuelve a pedir el panel.
-        telefono.tocar(*_cerrar_arriba(xml)["centro"])
-        time.sleep(3)
-        telefono.shell(f"am start -a android.intent.action.VIEW -d {PANEL} -p {LI}")
-        xml = _esperar(lambda x: _boton_escribir(x) is not None, "el panel de la Página tras cerrar Premium",
-                       plazo=40)
+    xml = _abrir_panel()
     telefono.tocar(*_boton_escribir(xml)["centro"])
     _esperar(_editor, "el editor de la Página", plazo=30)
     _adjuntar(tarjeta, ev)

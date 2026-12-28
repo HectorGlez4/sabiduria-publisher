@@ -6448,6 +6448,35 @@ def seccion_cola_instagram() -> None:
     finally:
         tel.volcado, tel.tocar, tel.tecla, tel.captura, tel.teclado_visible, th.time.sleep = antes_th
 
+    # 28 dic 16:48Z: tras cerrar la oferta de Premium, LinkedIn se quedó en una pantalla vacía.
+    panel_li = (f'<hierarchy><node text="" content-desc="{li.ESCRIBIR[0]}" package="{li.LI}" class="x" '
+                'bounds="[40,900][1000,1000]" /></hierarchy>')
+    antes_li = li._esperar, li.telefono.forzar_cierre, li.telefono.shell, li.telefono.tocar, li.time.sleep
+    try:
+        li.telefono.shell, li.time.sleep = (lambda *a, **k: ""), (lambda s: None)
+
+        def abrir(*vistas: str | None) -> tuple[bool, int, int]:
+            """(se abrió, arranques en frío, toques); None es una pantalla que no llega a cumplir."""
+            cola_li, cierres, toques_li = list(vistas), [], []
+
+            def esperar(cumple, que, plazo=0):
+                x = cola_li.pop(0)
+                if x is None or not cumple(x):
+                    raise si.PantallaInesperada(que)
+                return x
+            li._esperar, li.telefono.forzar_cierre = esperar, cierres.append
+            li.telefono.tocar = lambda x, y: toques_li.append(y)
+            try:
+                return li._abrir_panel() == panel_li, len(cierres), len(toques_li)
+            except si.PantallaInesperada:
+                return False, len(cierres), len(toques_li)
+        check(abrir(panel_li) == (True, 1, 0), "LinkedIn: si el panel abre a la primera, no se reinicia")
+        check(abrir(premium, None, panel_li) == (True, 2, 1), "LinkedIn: en blanco tras Premium, se reinicia una vez y sigue")
+        check(abrir(premium, None, premium, panel_li) == (True, 2, 2), "LinkedIn: si Premium vuelve tras reiniciar, se cierra otra vez")
+        check(abrir(None, None) == (False, 2, 0), "LinkedIn: si sigue en blanco tras el reinicio, se para")
+    finally:
+        li._esperar, li.telefono.forzar_cierre, li.telefono.shell, li.telefono.tocar, li.time.sleep = antes_li
+
     # 28 dic: LinkedIn publica la foto. El selector enseña la galería del usuario: solo vale la recién subida.
     def foto(desc: str, x: int) -> str:
         return (f'<node text="" content-desc="{desc}" class="x" package="com.google.android.photopicker" '
