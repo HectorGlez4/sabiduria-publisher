@@ -1,0 +1,69 @@
+{
+  "id": "2026-12-29-doce-uvas",
+  "pillar": "curiosidad",
+  "core": {
+    "subject": "Las doce uvas de Nochevieja: ni una cosecha de 1909 ni un origen probado",
+    "hook": "Se repite que las doce uvas nacieron en 1909, cuando sobró cosecha en Alicante. Aquello pudo darles fama, pero la prensa de Madrid ya hablaba de comer las uvas en Nochevieja en enero de 1894.\n\nQue la costumbre naciera de una tasa de 1882 y de una burla a los ricos es una hipótesis: no hemos encontrado ninguna prueba de la época.",
+    "body": [
+      "Hay quien cuenta que las doce uvas nacieron porque sobró uva en una cosecha de 1909. Pero un periódico de Madrid ya las nombraba en 1894. Aquella historia pudo popularizar la costumbre, no crearla.",
+      "La pista más curiosa es una broma pesada. La víspera de Reyes, a los recién llegados a Madrid les cargaban una escalera; les decían que era para ver venir a los Reyes Magos, y los paseaban por todo Madrid entre cencerros y antorchas. En 1882, el alcalde se hartó: salir así costaría cinco pesetas. Se cuenta que entonces la fiesta se mudó a la Nochevieja y que en la Puerta del Sol se burlaban de los ricos, que brindaban con uvas y champán. Nadie lo ha probado.",
+      "El Correo Militar, el 2 de enero de 1894, ya daba la costumbre por eterna: la llamaba imperecedera. Si conoces a quien siempre se atraganta con las uvas, mándaselo."
+    ],
+    "question": "Mándaselo a quien siempre se atraganta con las uvas.",
+    "quote": {
+      "text": "La imperecedera costumbre de comer las uvas.",
+      "author": "El Correo Militar",
+      "work": "2 de enero de 1894",
+      "attribution_verified": true
+    }
+  },
+  "sources": [
+    {
+      "claim": "El Correo Militar, 2 de enero de 1894: «La imperecedera costumbre de comer las uvas al oír sonar la primera campanada de las doce»; la cosecha de 1909 en Alicante como teoría de su popularización",
+      "source": "Wikipedia, «Doce uvas»",
+      "url": "https://es.wikipedia.org/wiki/Doce_uvas"
+    },
+    {
+      "claim": "La misma cita de El Correo Militar; la cosecha de 1909 popularizó la costumbre pero no la originó",
+      "source": "The Objective, «La verdadera historia de las 12 uvas de Nochevieja»",
+      "url": "https://theobjective.com/cultura/2026-12-27/historia-canalla-verdadera-historia-doce-uvas-nochevieja/"
+    },
+    {
+      "claim": "La broma de esperar a los Reyes con escalera, cencerros y hachones, según el diccionario de Madoz",
+      "source": "Atacama Servicios Culturales, «La Noche de Reyes en Madrid en el siglo XIX»",
+      "url": "http://atacamacultura.blogspot.com/2014/12/la-noche-de-reyes-en-madrid-en-elsiglo.html"
+    },
+    {
+      "claim": "La tasa de cinco pesetas del alcalde Abascal, a finales de 1882, para salir con hachones, según La Ilustración Católica del 5 de enero de 1883",
+      "source": "Historia Urbana de Madrid, «Primera noche de Reyes de Benito Pérez Galdós en Madrid (1863)»",
+      "url": "https://historia-urbana-madrid.blogspot.com/2015/01/noche-de-reyes-de-galdos-en-madrid-1863.html"
+    },
+    {
+      "claim": "El paso de la fiesta de Reyes a la Nochevieja, como interpretación del autor",
+      "source": "elDiario.es, Carlos Osorio",
+      "url": "https://www.eldiario.es/madrid/somos/caminando-por-madrid/madrilenos-dieron-cambiazo-trasladaron-festejos-noche-reyes-nochevieja_132_13758062.html"
+    }
+  ],
+  "do_not_use": [
+    "Que la costumbre naciera de la tasa de 1882: es una hipótesis sin prueba de la época",
+    "Que en 1894 fueran doce: la cita dice «las uvas»",
+    "Que la cita se haya visto en el periódico original: es de segunda mano",
+    "Que la cosecha de 1909 sea el origen"
+  ],
+  "slot": "tarde",
+  "card": {
+    "renderer": "text_card",
+    "variant": "cream"
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": [
+      "#Nochevieja",
+      "#DoceUvas",
+      "#HistoriaDeEspaña"
+    ],
+    "extended": []
+  },
+  "status": "published",
+  "nota": "Pieza solo de reel narrado (publicada a mano). Sin publish_at a propósito, como la de Navidad: así ritmo.py no la reemite."
+}
