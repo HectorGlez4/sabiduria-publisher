@@ -1,0 +1,215 @@
+{
+  "pieza": "2026-12-29-castro-carta",
+  "diseno": "collage",
+  "escenas": [
+    {
+      "tipo": "texto",
+      "voz": "La CIA intentó matar al niño que escribió esta carta.",
+      "pantalla": {
+        "texto": "La CIA intentó matar al niño que escribió esta carta."
+      },
+      "figura": "fc-carta"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Pero eso fue veinte años después.",
+      "pantalla": {
+        "texto": "Pero eso fue veinte años después.",
+        "rotulos": [
+          "Pero eso fue",
+          "veinte años después"
+        ],
+        "destacar": [
+          "veinte años después"
+        ]
+      },
+      "figura": "fc-espia"
+    },
+    {
+      "tipo": "texto",
+      "voz": "En 1940, desde un colegio de Cuba, le escribió al presidente Roosevelt como a un amigo.",
+      "pantalla": {
+        "texto": "En 1940, desde un colegio de Cuba, le escribió al presidente Roosevelt como a un amigo.",
+        "rotulos": [
+          "En 1940,",
+          "desde un colegio de Cuba,",
+          "le escribió",
+          "al presidente Roosevelt",
+          "como a un amigo"
+        ],
+        "destacar": [
+          "como a un amigo"
+        ]
+      },
+      "figura": "fc-nino"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Y le pidió algo que nunca había visto:",
+      "pantalla": {
+        "texto": "Y le pidió algo que nunca había visto:",
+        "rotulos": [
+          "Y le pidió algo",
+          "que nunca",
+          "había visto:"
+        ],
+        "destacar": [
+          "había visto:"
+        ]
+      },
+      "figura": "fc-asombro"
+    },
+    {
+      "tipo": "texto",
+      "voz": "un billete verde de diez dólares.",
+      "pantalla": {
+        "texto": "un billete verde de diez dólares.",
+        "rotulos": [
+          "un billete verde",
+          "de diez dólares"
+        ],
+        "destacar": [
+          "de diez dólares"
+        ]
+      },
+      "figura": "fc-billete"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Al final de la carta le ofrecía algo mucho más grande.",
+      "pantalla": {
+        "texto": "Al final de la carta le ofrecía algo mucho más grande.",
+        "rotulos": [
+          "Al final",
+          "de la carta",
+          "le ofrecía algo",
+          "mucho más grande"
+        ],
+        "destacar": [
+          "mucho más grande"
+        ]
+      },
+      "figura": "fc-posdata"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Enseñarle las mayores minas de hierro del país, para construir sus barcos.",
+      "pantalla": {
+        "texto": "Enseñarle las mayores minas de hierro del país, para construir sus barcos.",
+        "rotulos": [
+          "Enseñarle las mayores",
+          "minas de hierro",
+          "del país,",
+          "para construir",
+          "sus barcos"
+        ],
+        "destacar": [
+          "minas de hierro"
+        ]
+      },
+      "figura": "fc-mina"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Le contestaron con papel de la Casa Blanca. Pero dentro no venía ni un dólar.",
+      "pantalla": {
+        "texto": "Le contestaron con papel de la Casa Blanca. Pero dentro no venía ni un dólar.",
+        "rotulos": [
+          "Le contestaron con papel",
+          "de la Casa Blanca.",
+          "Pero dentro no venía",
+          "ni un dólar"
+        ],
+        "destacar": [
+          "ni un dólar"
+        ]
+      },
+      "figura": "fc-sobre"
+    },
+    {
+      "tipo": "texto",
+      "voz": "En 1960, aquel niño ya mandaba en Cuba. Y les quitó a los estadounidenses sus empresas.",
+      "pantalla": {
+        "texto": "En 1960, aquel niño ya mandaba en Cuba. Y les quitó a los estadounidenses sus empresas.",
+        "rotulos": [
+          "En 1960, aquel niño",
+          "ya mandaba en Cuba.",
+          "Y les quitó",
+          "a los estadounidenses",
+          "sus empresas"
+        ],
+        "destacar": [
+          "ya mandaba en Cuba."
+        ]
+      },
+      "figura": "fc-mando"
+    },
+    {
+      "tipo": "texto",
+      "voz": "La CIA preparó al menos ocho planes para matarlo. Ninguno funcionó.",
+      "pantalla": {
+        "texto": "La CIA preparó al menos ocho planes para matarlo. Ninguno funcionó.",
+        "rotulos": [
+          "La CIA preparó",
+          "al menos ocho planes",
+          "para matarlo.",
+          "Ninguno funcionó"
+        ],
+        "destacar": [
+          "Ninguno funcionó"
+        ]
+      },
+      "figura": "fc-puro"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Gobernó casi medio siglo, con cárcel para quien se le oponía.",
+      "pantalla": {
+        "texto": "Gobernó casi medio siglo, con cárcel para quien se le oponía.",
+        "rotulos": [
+          "Gobernó",
+          "casi medio siglo,",
+          "con cárcel",
+          "para quien se le oponía"
+        ],
+        "destacar": [
+          "con cárcel"
+        ]
+      },
+      "figura": "fc-celda"
+    },
+    {
+      "tipo": "texto",
+      "voz": "¿Y cómo se despedía en aquella carta?",
+      "pantalla": {
+        "texto": "¿Y cómo se despedía en aquella carta?",
+        "rotulos": [
+          "¿Y cómo",
+          "se despedía",
+          "en aquella carta?"
+        ],
+        "destacar": [
+          "se despedía"
+        ]
+      },
+      "figura": "fc-lupa"
+    },
+    {
+      "tipo": "cita",
+      "voz": "Tu amigo, Fidel Castro.",
+      "pantalla": {
+        "texto": "Tu amigo, Fidel Castro.",
+        "destacar": [
+          "amigo"
+        ]
+      }
+    },
+    {
+      "tipo": "pregunta",
+      "voz": "Mándaselo a quien todavía te debe dinero.",
+      "pantalla": {
+        "texto": "Mándaselo a quien todavía te debe dinero."
+      }
+    }
+  ]
+}

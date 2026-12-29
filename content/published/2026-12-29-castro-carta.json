@@ -1,0 +1,73 @@
+{
+  "id": "2026-12-29-castro-carta",
+  "pillar": "curiosidad",
+  "core": {
+    "subject": "La carta que Fidel Castro escribió de niño al presidente Roosevelt",
+    "hook": "El 6 de noviembre de 1940, un alumno del Colegio de Dolores, en Santiago de Cuba, escribió al presidente de Estados Unidos para pedirle un billete de diez dólares, porque nunca había visto uno. La carta se conserva en el Archivo Nacional de Estados Unidos.\n\nLa firma, en inglés, dice «Your friend»; la traducción es nuestra.",
+    "body": [
+      "La carta es de 1940. Aquel alumno de Cuba le escribió al presidente Roosevelt como a un amigo y le pidió un billete de diez dólares. Al final de la carta ofrecía enseñarle las mayores minas de hierro del país, en Mayarí, para construir sus barcos. Le contestaron con papel de la Casa Blanca, pero sin dinero.",
+      "En 1960 ya mandaba en Cuba y expropió las empresas estadounidenses. Una comisión del Senado de Estados Unidos documentó al menos ocho planes con participación de la CIA para matarlo, entre 1960 y 1965; algunos no pasaron del papel y ninguno funcionó. Castro gobernó casi medio siglo, y miles de cubanos pasaron por la cárcel, según Human Rights Watch. Si alguien todavía te debe dinero, mándaselo."
+    ],
+    "question": "Mándaselo a quien todavía te debe dinero.",
+    "quote": {
+      "text": "Tu amigo, Fidel Castro.",
+      "author": "Fidel Castro",
+      "work": "carta a Franklin D. Roosevelt, 6 de noviembre de 1940",
+      "attribution_verified": true
+    }
+  },
+  "sources": [
+    {
+      "claim": "Carta del 6 de noviembre de 1940, petición de diez dólares, minas de hierro de Mayarí y barcos",
+      "source": "National Archives, DocsTeach (NAID 302040)",
+      "url": "https://www.docsteach.org/documents/document/letter-from-fidel-castro-to-president-franklin-d-roosevelt"
+    },
+    {
+      "claim": "Tenía catorce años y dijo doce; recibió respuesta sin el billete (entrevista de 1975)",
+      "source": "National Archives, Pieces of History",
+      "url": "https://prologue.blogs.archives.gov/2014/09/26/fidel-castros-childhood-plea-to-president-roosevelt/"
+    },
+    {
+      "claim": "Respuesta con papel de la Casa Blanca",
+      "source": "TIME / History Today, Luis Martínez-Fernández",
+      "url": "https://time.com/5529038/fidel-castro-fdr/"
+    },
+    {
+      "claim": "Firma «Your friend, Fidel Castro»; expropiaciones de 1960; en el poder de 1959 a 2008",
+      "source": "Wikipedia, «Early life of Fidel Castro» y «Fidel Castro»",
+      "url": "https://en.wikipedia.org/wiki/Early_life_of_Fidel_Castro"
+    },
+    {
+      "claim": "Al menos ocho planes con la CIA para asesinarlo, 1960-1965; varios no pasaron de la preparación",
+      "source": "Comisión Church del Senado de EE. UU., informe provisional, 1975",
+      "url": "https://www.aarclibrary.org/publib/church/reports/ir/pdf/ChurchIR_4_Findings.pdf"
+    },
+    {
+      "claim": "Miles de cubanos encarcelados y opositores reprimidos",
+      "source": "Human Rights Watch, 26 nov 2016",
+      "url": "https://www.hrw.org/news/2016/11/26/cuba-fidel-castros-record-repression"
+    }
+  ],
+  "do_not_use": [
+    "Que Roosevelt leyera la carta: no consta",
+    "Que la CIA lo intentara cuando era niño: los planes son de 1960 a 1965",
+    "Que los ocho planes llegaran a ejecutarse",
+    "Que la negativa de los diez dólares causara la enemistad"
+  ],
+  "slot": "tarde",
+  "card": {
+    "renderer": "text_card",
+    "variant": "cream"
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": [
+      "#FidelCastro",
+      "#Cuba",
+      "#Historia"
+    ],
+    "extended": []
+  },
+  "status": "published",
+  "nota": "Pieza solo de reel narrado (publicada a mano). Sin publish_at a propósito, como la de Navidad: así ritmo.py no la reemite."
+}

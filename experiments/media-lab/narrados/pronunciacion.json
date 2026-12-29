@@ -358,5 +358,40 @@
     "aprobado_por": "Hector Gonzalez",
     "dicho": "Sol",
     "fecha": "2026-12-28"
+  },
+  "CIA": {
+    "aprobado_por": "Hector Gonzalez",
+    "dicho": "Cía",
+    "fecha": "2026-12-29"
+  },
+  "Roosevelt": {
+    "aprobado_por": "Hector Gonzalez",
+    "dicho": "Roosevelt",
+    "fecha": "2026-12-29"
+  },
+  "Cuba": {
+    "aprobado_por": "Hector Gonzalez",
+    "dicho": "Cuba",
+    "fecha": "2026-12-29"
+  },
+  "Casa": {
+    "aprobado_por": "Hector Gonzalez",
+    "dicho": "Casa",
+    "fecha": "2026-12-29"
+  },
+  "Blanca": {
+    "aprobado_por": "Hector Gonzalez",
+    "dicho": "Blanca",
+    "fecha": "2026-12-29"
+  },
+  "Fidel": {
+    "aprobado_por": "Hector Gonzalez",
+    "dicho": "Fidel",
+    "fecha": "2026-12-29"
+  },
+  "Castro": {
+    "aprobado_por": "Hector Gonzalez",
+    "dicho": "Castro",
+    "fecha": "2026-12-29"
   }
 }
