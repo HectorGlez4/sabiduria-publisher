@@ -69,5 +69,37 @@
     "extended": []
   },
   "status": "published",
-  "nota": "Pieza solo de reel narrado (publicada a mano). Sin publish_at a propósito, como la de Navidad: así ritmo.py no la reemite."
+  "nota": "Pieza solo de reel narrado (publicada a mano). Sin publish_at a propósito, como la de Navidad: así ritmo.py no la reemite.",
+  "results": {
+    "instagram_reel_movil": {
+      "shared_at": "2026-12-29T20:33:37+00:00",
+      "url": "https://www.instagram.com/sabiduriabolsillo/reel/Dhi8EyjgyZe/",
+      "nota": "Compartido desde el móvil; `verificar` lo dio por verificado (4229 → 4230); con la mención de IA; cruce a Facebook encendido y a Threads apagado; canción «EL FEO» a volumen 1 y voz a 100, elegida con el filtro contra villancicos; la voz se comprobó grabando el reel publicado"
+    },
+    "facebook_cruce": {
+      "shared_at": "2026-12-29T20:33:37+00:00",
+      "url": "https://www.facebook.com/reel/1286116837679833",
+      "nota": "Copia que Instagram compartió sola en la Página; hora la de Instagram; reconocida por la canción; visto con «Contenido de IA»; doble a propósito, para comparar con `facebook_web`"
+    },
+    "facebook_web": {
+      "shared_at": "2026-12-29T20:30:00+00:00",
+      "url": "https://www.facebook.com/reel/1751409936371607",
+      "nota": "Publicado desde Chrome (facebook.com/reels/create) como la Página, pocos minutos antes que el cruce; hora aproximada; audio original, sin canción; visto con «Contenido de IA»; sin compartir en los canales"
+    },
+    "threads_web": {
+      "shared_at": "2026-12-29T20:24:10+00:00",
+      "url": "https://www.threads.com/@sabiduriabolsillo/post/Dhi7UDBANX4",
+      "nota": "Publicado desde Chrome con una copia de 8 MB; hora aproximada; visto con «AI content»"
+    },
+    "linkedin_web": {
+      "shared_at": "2026-12-29T20:24:25+00:00",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7543774024405766145",
+      "nota": "Publicado desde Chrome como la Página; hora aproximada; visto en la Página; sin subtítulos automáticos; el texto acaba con «Voz e imágenes creadas con IA.»"
+    },
+    "tiktok_movil": {
+      "shared_at": "2026-12-29T20:40:45+00:00",
+      "url": "https://www.tiktok.com/@sabiduriabolsillo/video/7724828732329938215",
+      "nota": "Publicado desde el móvil en @sabiduriabolsillo; visto en el perfil público desde Chrome y con la etiqueta de IA en la app; sonido «The Ancient Chime» (Hollow River) a volumen 1 y voz sin tocar; la voz se comprobó grabando el vídeo publicado"
+    }
+  }
 }
