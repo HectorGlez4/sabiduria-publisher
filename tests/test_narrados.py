@@ -598,6 +598,20 @@ def seccion_chequeos() -> None:
     dicho = "la escribio friedrich niche en mil ochocientos ochenta y ocho"
     check(nc.comparar(nombre, dicho) is not None, "sin nombres, «niche» por «Nietzsche» falla")
     check(nc.comparar(nombre, dicho, ["Nietzsche"]) is None, "con nombres, «niche» por «Nietzsche» pasa")
+    pueblo = ["Hasta que Segeda, un pueblo, amplió su muralla."]
+    check(nc.comparar(pueblo, "Hasta que se jeda un pueblo amplió su muralla.", ["Segeda"]) is None,
+          "un nombre oído en dos palabras que juntas suenan igual («se jeda») pasa")
+    check(nc.comparar(pueblo, "Hasta que se queda un pueblo amplió su muralla.", ["Segeda"]) is not None,
+          "un nombre partido que no suena igual («se queda») falla")
+    check(nc.comparar(pueblo, "Hasta que se un pueblo amplió su muralla.", ["Segeda"]) is not None,
+          "medio nombre («se») falla")
+    miles = ["Llegó con casi treinta mil hombres. Murieron seis mil romanos."]
+    check(nc.comparar(miles, "Llegó con casi 30.000 hombres. Murieron 6.000 romanos.") is None,
+          "los miles con punto se leen («30.000» es «treinta mil»)")
+    check(nc.comparar(miles, "Llegó con casi 30.000 hombres. Murieron 7.000 romanos.") is not None,
+          "otra cifra de miles falla («7.000» por «seis mil»)")
+    check(nc.comparar(["Fueron veintiún mil quinientos."], "Fueron 21.500.") is None, "miles con resto y apócope («21.500»)")
+    check(nc.comparar(["Fueron mil doscientos."], "Fueron 1.200.") is None, "«1.200» es «mil doscientos», sin «uno»")
     check(nc.comparar(nombre, dicho, nombres=None) is not None, "nombres=None es el comportamiento estricto")
     check(nc.comparar(nombre, "la escribio friedrich nietzsche ocho", ["Nietzsche"]) is not None,
           "con nombres, una palabra ordinaria que falta sigue fallando")

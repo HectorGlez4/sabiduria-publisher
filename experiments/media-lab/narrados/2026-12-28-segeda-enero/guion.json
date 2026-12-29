@@ -1,0 +1,210 @@
+{
+  "pieza": "2026-12-28-segeda-enero",
+  "diseno": "collage",
+  "escenas": [
+    {
+      "tipo": "texto",
+      "voz": "El año no empieza en enero por los astros.",
+      "pantalla": {
+        "texto": "El año no empieza en enero por los astros."
+      },
+      "figura": "sg-astros"
+    },
+    {
+      "tipo": "texto",
+      "voz": "En la antigua Roma, los cónsules estrenaban el cargo en marzo.",
+      "pantalla": {
+        "texto": "En la antigua Roma, los cónsules estrenaban el cargo en marzo.",
+        "rotulos": [
+          "En la antigua Roma,",
+          "los cónsules",
+          "estrenaban el cargo",
+          "en marzo"
+        ],
+        "destacar": [
+          "en marzo"
+        ]
+      },
+      "figura": "sg-consules"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Hasta que Segeda, un pueblo cerca de la actual Calatayud, amplió su muralla.",
+      "pantalla": {
+        "texto": "Hasta que Segeda, un pueblo cerca de la actual Calatayud, amplió su muralla.",
+        "rotulos": [
+          "Hasta que Segeda,",
+          "un pueblo cerca de la",
+          "actual Calatayud,",
+          "amplió su muralla"
+        ],
+        "destacar": [
+          "amplió su muralla"
+        ]
+      },
+      "figura": "sg-muralla"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Roma ordenó parar. Y ellos contestaron:",
+      "pantalla": {
+        "texto": "Roma ordenó parar. Y ellos contestaron:",
+        "rotulos": [
+          "Roma ordenó parar.",
+          "Y ellos contestaron:"
+        ],
+        "destacar": [
+          "Roma ordenó parar."
+        ]
+      },
+      "figura": "sg-anciano"
+    },
+    {
+      "tipo": "cita",
+      "voz": "Está prohibido fundar ciudades, no agrandarlas.",
+      "pantalla": {
+        "texto": "Está prohibido fundar ciudades, no agrandarlas.",
+        "destacar": [
+          "agrandarlas"
+        ]
+      }
+    },
+    {
+      "tipo": "texto",
+      "voz": "Roma decidió ir a la guerra. Pero tenía un problema, y no eran los soldados.",
+      "pantalla": {
+        "texto": "Roma decidió ir a la guerra. Pero tenía un problema, y no eran los soldados.",
+        "rotulos": [
+          "Roma decidió",
+          "ir a la guerra.",
+          "Pero tenía un problema,",
+          "y no eran los soldados"
+        ],
+        "destacar": [
+          "ir a la guerra."
+        ]
+      },
+      "figura": "sg-senado"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Era el calendario: esperar a marzo era perder meses.",
+      "pantalla": {
+        "texto": "Era el calendario: esperar a marzo era perder meses.",
+        "rotulos": [
+          "Era el calendario:",
+          "esperar a marzo",
+          "era perder meses"
+        ],
+        "destacar": [
+          "Era el calendario:"
+        ]
+      },
+      "figura": "sg-calendario"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Así que los cónsules empezaron el uno de enero.",
+      "pantalla": {
+        "texto": "Así que los cónsules empezaron el uno de enero.",
+        "rotulos": [
+          "Así que los cónsules",
+          "empezaron",
+          "el uno de enero"
+        ],
+        "destacar": [
+          "el uno de enero"
+        ]
+      },
+      "figura": "sg-toma"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Nobilior llegó con casi treinta mil hombres. La muralla seguía sin terminar.",
+      "pantalla": {
+        "texto": "Nobilior llegó con casi treinta mil hombres. La muralla seguía sin terminar.",
+        "rotulos": [
+          "Nobilior llegó con casi",
+          "treinta mil hombres.",
+          "La muralla seguía",
+          "sin terminar"
+        ],
+        "destacar": [
+          "treinta mil hombres."
+        ]
+      },
+      "figura": "sg-legion"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Los de Segeda huyeron con sus vecinos y le tendieron una emboscada.",
+      "pantalla": {
+        "texto": "Los de Segeda huyeron con sus vecinos y le tendieron una emboscada.",
+        "rotulos": [
+          "Los de Segeda huyeron",
+          "con sus vecinos",
+          "y le tendieron",
+          "una emboscada"
+        ],
+        "destacar": [
+          "una emboscada"
+        ]
+      },
+      "figura": "sg-emboscada"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Murieron seis mil romanos.",
+      "pantalla": {
+        "texto": "Murieron seis mil romanos.",
+        "rotulos": [
+          "Murieron",
+          "seis mil romanos"
+        ],
+        "destacar": [
+          "seis mil romanos"
+        ]
+      },
+      "figura": "sg-caidos",
+      "tono": "sobrio"
+    },
+    {
+      "tipo": "texto",
+      "voz": "La guerra terminó. La fecha se quedó.",
+      "pantalla": {
+        "texto": "La guerra terminó. La fecha se quedó.",
+        "rotulos": [
+          "La guerra terminó.",
+          "La fecha se quedó"
+        ],
+        "destacar": [
+          "La fecha se quedó"
+        ]
+      },
+      "figura": "sg-ruinas"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Y con los siglos, aquel día acabó abriendo el calendario.",
+      "pantalla": {
+        "texto": "Y con los siglos, aquel día acabó abriendo el calendario.",
+        "rotulos": [
+          "Y con los siglos,",
+          "aquel día acabó",
+          "abriendo el calendario"
+        ],
+        "destacar": [
+          "abriendo el calendario"
+        ]
+      },
+      "figura": "sg-jano"
+    },
+    {
+      "tipo": "pregunta",
+      "voz": "Mándaselo a quien quieras a tu lado cuando empiece el año.",
+      "pantalla": {
+        "texto": "Mándaselo a quien quieras a tu lado cuando empiece el año."
+      }
+    }
+  ]
+}

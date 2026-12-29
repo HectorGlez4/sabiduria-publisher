@@ -72,6 +72,7 @@ def _entorno() -> dict:
 
 # ---------------------------------------------------------------- comparar
 
+_MILES = re.compile(r"(?<![\w.,])(\d{1,3})\.(\d{3})(?![\w]|[.,]\d)")
 _NUMERO = re.compile(r"(?<!\w)\d+(?!\w)")
 _PUNTUACION = re.compile(r"[.,;:!?¿¡…]")
 PARECIDO_MIN = 0.6  # SequenceMatcher entre lo oído y el nombre escrito o su dicho
@@ -82,13 +83,22 @@ def _plegar(palabra: str) -> str:
     return "".join(c for c in base if c.isalpha() and not unicodedata.combining(c))
 
 
+def _miles(m: re.Match) -> str:
+    """«30.000» como se dice: «treinta mil»; «1.200», «mil doscientos»; «21.500», «veintiún mil quinientos»."""
+    miles, resto = int(m.group(1)), int(m.group(2))
+    if not miles:
+        return m.group()
+    delante = "" if miles == 1 else re.sub(r"uno$", "un", numero_en_palabras(miles))
+    return f" {delante} mil {numero_en_palabras(resto) if resto else ''} "
+
+
 def _tokens_con_origen(texto: str) -> list[tuple[str, str]]:
-    """`(palabra normalizada, trozo original)`: cifras a palabras (las de más de 2999 quedan en cifras y
+    """`(palabra normalizada, trozo original)`: cifras a palabras (sin punto de miles, las de más de 2999 quedan en cifras y
     no casan con nada), minúsculas, sin tildes y solo letras."""
     def cifra(m: re.Match) -> str:
         n = int(m.group())
         return " " + numero_en_palabras(n) + " " if n <= 2999 else m.group()
-    texto = _PUNTUACION.sub(" ", _NUMERO.sub(cifra, texto))
+    texto = _PUNTUACION.sub(" ", _NUMERO.sub(cifra, _MILES.sub(_miles, texto)))
     salida = []
     for trozo in texto.split():
         limpia = _plegar(trozo) or ("".join(c for c in trozo if c.isdigit()))
@@ -104,8 +114,9 @@ def _tokens(texto: str) -> list[str]:
 
 def _suena(palabra: str) -> str:
     """Letras que suenan igual y el reconocedor confunde: b y v («velicosa»), la h muda, no la de «ch»
-    («oradadas»), y, con seseo, la c ante e o i como s («casique»)."""
-    return re.sub(r"c(?=[ei])", "s", re.sub(r"(?<!c)h", "", palabra.replace("v", "b")))
+    («oradadas»), la g ante e o i como j («jeda») y, con seseo, la c ante e o i como s («casique»)."""
+    palabra = re.sub(r"g(?=[ei])", "j", palabra.replace("v", "b"))
+    return re.sub(r"c(?=[ei])", "s", re.sub(r"(?<!c)h", "", palabra))
 
 
 def _juntar(antes: str, palabra: str) -> str:
@@ -140,7 +151,8 @@ def comparar(guion_voz: list[str], transcrito: str, nombres: list[str] | dict | 
     `nombres` son nombres propios del guion que un reconocedor puede escribir distinto («Nietzsche»
     como «Niche», «Frankl» como «Franco»): una lista, o `{escrito: [formas aceptadas, p. ej. el dicho]}`.
     Solo donde el guion escribe uno de esos nombres con mayúscula, la transcripción puede traer otra
-    palabra, una sola, que se parezca (`PARECIDO_MIN`) al nombre escrito o a una de sus formas. La misma
+    palabra, una sola, que se parezca (`PARECIDO_MIN`) al nombre escrito o a una de sus formas, o el nombre
+    partido en dos palabras que juntas suenen exactamente igual («se jeda» por «Segeda»). La misma
     palabra en minúscula no tiene tolerancia, y una palabra ordinaria que falta o sobra sigue siendo
     divergencia aunque se pasen nombres.
     """
@@ -165,6 +177,11 @@ def comparar(guion_voz: list[str], transcrito: str, nombres: list[str] | dict | 
             if i >= len(dicho):
                 return (f"la voz se quedó sin decir «{palabras[0]}» "
                         f"(guion: «…{_contexto(esperado, pos_guion, pos_guion + 1)}…»)")
+            partido = _suena("".join(dicho[i:i + 2]))
+            if len(dicho) > i + 1 and any(partido == _suena(f) for f in aceptadas):
+                i += 2
+                pos_guion += 1
+                continue
             if max(SequenceMatcher(None, dicho[i], f).ratio() for f in aceptadas) < PARECIDO_MIN:
                 return (f"el guion dice el nombre «{palabras[0]}» y la voz dijo «…{_contexto(dicho, i, i + 1)}…», "
                         f"que no se le parece (guion: «…{_contexto(esperado, pos_guion, pos_guion + 1)}…»)")
