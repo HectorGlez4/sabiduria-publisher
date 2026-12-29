@@ -328,5 +328,35 @@
     "aprobado_por": "Hector Gonzalez",
     "dicho": "Nobilior",
     "fecha": "2026-12-28"
+  },
+  "Madrid": {
+    "aprobado_por": "Hector Gonzalez",
+    "dicho": "Madrid",
+    "fecha": "2026-12-28"
+  },
+  "Reyes": {
+    "aprobado_por": "Hector Gonzalez",
+    "dicho": "Reyes",
+    "fecha": "2026-12-28"
+  },
+  "Magos": {
+    "aprobado_por": "Hector Gonzalez",
+    "dicho": "Magos",
+    "fecha": "2026-12-28"
+  },
+  "Nochevieja": {
+    "aprobado_por": "Hector Gonzalez",
+    "dicho": "Nochevieja",
+    "fecha": "2026-12-28"
+  },
+  "Puerta": {
+    "aprobado_por": "Hector Gonzalez",
+    "dicho": "Puerta",
+    "fecha": "2026-12-28"
+  },
+  "Sol": {
+    "aprobado_por": "Hector Gonzalez",
+    "dicho": "Sol",
+    "fecha": "2026-12-28"
   }
 }

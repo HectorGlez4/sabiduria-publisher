@@ -1,0 +1,198 @@
+{
+  "pieza": "2026-12-29-doce-uvas",
+  "diseno": "collage",
+  "escenas": [
+    {
+      "tipo": "texto",
+      "voz": "Las doce uvas no nacieron porque sobrara uva.",
+      "pantalla": {
+        "texto": "Las doce uvas no nacieron porque sobrara uva."
+      },
+      "figura": "uv-copa"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Esa historia habla de una cosecha de 1909.",
+      "pantalla": {
+        "texto": "Esa historia habla de una cosecha de 1909.",
+        "rotulos": [
+          "Esa historia habla",
+          "de una cosecha",
+          "de 1909"
+        ],
+        "destacar": [
+          "de 1909"
+        ]
+      },
+      "figura": "uv-cosecha"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Pero un periódico de Madrid ya las nombraba en 1894.",
+      "pantalla": {
+        "texto": "Pero un periódico de Madrid ya las nombraba en 1894.",
+        "rotulos": [
+          "Pero un periódico",
+          "de Madrid",
+          "ya las nombraba",
+          "en 1894"
+        ],
+        "destacar": [
+          "en 1894"
+        ]
+      },
+      "figura": "uv-lector"
+    },
+    {
+      "tipo": "texto",
+      "voz": "La pista más curiosa es una broma pesada.",
+      "pantalla": {
+        "texto": "La pista más curiosa es una broma pesada.",
+        "rotulos": [
+          "La pista",
+          "más curiosa es",
+          "una broma pesada"
+        ],
+        "destacar": [
+          "una broma pesada"
+        ]
+      },
+      "figura": "uv-bromistas"
+    },
+    {
+      "tipo": "texto",
+      "voz": "La víspera de Reyes, a los recién llegados les cargaban una escalera.",
+      "pantalla": {
+        "texto": "La víspera de Reyes, a los recién llegados les cargaban una escalera.",
+        "rotulos": [
+          "La víspera de Reyes,",
+          "a los recién llegados",
+          "les cargaban",
+          "una escalera"
+        ],
+        "destacar": [
+          "una escalera"
+        ]
+      },
+      "figura": "uv-escalera"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Era para ver venir a los Reyes Magos. Y los paseaban por todo Madrid, entre cencerros y antorchas.",
+      "pantalla": {
+        "texto": "Era para ver venir a los Reyes Magos. Y los paseaban por todo Madrid, entre cencerros y antorchas.",
+        "rotulos": [
+          "Era para ver venir",
+          "a los Reyes Magos.",
+          "Y los paseaban",
+          "por todo Madrid,",
+          "entre cencerros",
+          "y antorchas"
+        ],
+        "destacar": [
+          "a los Reyes Magos."
+        ]
+      },
+      "figura": "uv-comparsa"
+    },
+    {
+      "tipo": "texto",
+      "voz": "En 1882, el alcalde se hartó: salir así costaría cinco pesetas.",
+      "pantalla": {
+        "texto": "En 1882, el alcalde se hartó: salir así costaría cinco pesetas.",
+        "rotulos": [
+          "En 1882,",
+          "el alcalde se hartó:",
+          "salir así costaría",
+          "cinco pesetas"
+        ],
+        "destacar": [
+          "cinco pesetas"
+        ]
+      },
+      "figura": "uv-alcalde"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Se cuenta que entonces la fiesta se mudó a una noche gratis: la Nochevieja.",
+      "pantalla": {
+        "texto": "Se cuenta que entonces la fiesta se mudó a una noche gratis: la Nochevieja.",
+        "rotulos": [
+          "Se cuenta que entonces",
+          "la fiesta se mudó",
+          "a una noche gratis:",
+          "la Nochevieja"
+        ],
+        "destacar": [
+          "la Nochevieja"
+        ]
+      },
+      "figura": "uv-reloj"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Y que en la Puerta del Sol se burlaban de los ricos, que brindaban con uvas y champán.",
+      "pantalla": {
+        "texto": "Y que en la Puerta del Sol se burlaban de los ricos, que brindaban con uvas y champán.",
+        "rotulos": [
+          "Y que en la Puerta del Sol",
+          "se burlaban de los ricos,",
+          "que brindaban",
+          "con uvas y champán"
+        ],
+        "destacar": [
+          "se burlaban de los ricos,"
+        ]
+      },
+      "figura": "uv-ricos"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Nadie lo ha probado.",
+      "pantalla": {
+        "texto": "Nadie lo ha probado.",
+        "rotulos": [
+          "Nadie",
+          "lo ha probado"
+        ],
+        "destacar": [
+          "Nadie"
+        ]
+      },
+      "figura": "uv-lupa"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Pero aquel periódico ya la daba por eterna:",
+      "pantalla": {
+        "texto": "Pero aquel periódico ya la daba por eterna:",
+        "rotulos": [
+          "Pero aquel periódico",
+          "ya la daba",
+          "por eterna:"
+        ],
+        "destacar": [
+          "por eterna:"
+        ]
+      },
+      "figura": "uv-prensa"
+    },
+    {
+      "tipo": "cita",
+      "voz": "La imperecedera costumbre de comer las uvas.",
+      "pantalla": {
+        "texto": "La imperecedera costumbre de comer las uvas.",
+        "destacar": [
+          "imperecedera"
+        ]
+      }
+    },
+    {
+      "tipo": "pregunta",
+      "voz": "Mándaselo a quien siempre se atraganta con las uvas.",
+      "pantalla": {
+        "texto": "Mándaselo a quien siempre se atraganta con las uvas."
+      }
+    }
+  ]
+}

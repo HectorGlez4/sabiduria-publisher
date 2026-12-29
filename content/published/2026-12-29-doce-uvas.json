@@ -65,5 +65,36 @@
     "extended": []
   },
   "status": "published",
-  "nota": "Pieza solo de reel narrado (publicada a mano). Sin publish_at a propósito, como la de Navidad: así ritmo.py no la reemite."
+  "nota": "Pieza solo de reel narrado (publicada a mano). Sin publish_at a propósito, como la de Navidad: así ritmo.py no la reemite.",
+  "results": {
+    "instagram_reel_movil": {
+      "shared_at": "2026-12-29T14:33:08+00:00",
+      "nota": "Compartido desde el móvil; `verificar` lo dio por verificado (4222 → 4223); con la mención de IA; cruce a Facebook encendido y a Threads apagado; canción «Photograph in Time» (Sandy Knox) a volumen 1 y voz a 100, elegida excluyendo villancicos con un filtro temporal; la voz se comprobó grabando el reel publicado"
+    },
+    "facebook_cruce": {
+      "shared_at": "2026-12-29T14:33:08+00:00",
+      "url": "https://www.facebook.com/reel/1751183063259529",
+      "nota": "Copia que Instagram compartió sola en la Página; hora la de Instagram; reconocida por la canción; visto con «Contenido de IA»; doble a propósito, para comparar con `facebook_web`"
+    },
+    "facebook_web": {
+      "shared_at": "2026-12-29T14:16:00+00:00",
+      "url": "https://www.facebook.com/reel/2385836622168050",
+      "nota": "Publicado desde Chrome (facebook.com/reels/create) como la Página, unos 17 minutos antes que el cruce; hora aproximada; audio original, sin canción; visto con «Contenido de IA»; sin compartir en los canales"
+    },
+    "threads_web": {
+      "shared_at": "2026-12-29T14:15:45+00:00",
+      "url": "https://www.threads.com/@sabiduriabolsillo/post/DhiRGebADoC",
+      "nota": "Publicado desde Chrome con una copia de 7 MB; hora aproximada; visto con «AI content»"
+    },
+    "linkedin_web": {
+      "shared_at": "2026-12-29T14:16:00+00:00",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7543681290399633408",
+      "nota": "Publicado desde Chrome como la Página; hora aproximada; visto en la Página; sin subtítulos automáticos; el texto acaba con «Voz e imágenes creadas con IA.»"
+    },
+    "tiktok_movil": {
+      "shared_at": "2026-12-29T14:39:58+00:00",
+      "url": "https://www.tiktok.com/@sabiduriabolsillo/video/7724735756715019553",
+      "nota": "Publicado desde el móvil en @sabiduriabolsillo; visto en el perfil público desde Chrome y con la etiqueta de IA en la app; sonido «Frayed Linen Collar» (Tammy Broadfoot) a volumen 1 y voz sin tocar; la voz se comprobó grabando el vídeo publicado"
+    }
+  }
 }
