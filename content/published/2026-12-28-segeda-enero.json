@@ -1,0 +1,64 @@
+{
+  "id": "2026-12-28-segeda-enero",
+  "pillar": "curiosidad",
+  "core": {
+    "subject": "Segeda y el 1 de enero: la guerra en Hispania que adelantó el cargo de los cónsules",
+    "hook": "En el año 153 antes de Cristo, los cónsules de Roma empezaron a tomar el cargo el 1 de enero en vez de en marzo. Un resumen antiguo de Tito Livio da la causa: una rebelión en Hispania. Muchos historiadores la relacionan con Segeda, cerca de la actual Calatayud.\n\nEl 1 de enero no abrió el año siempre: en la Edad Media se usaron también otras fechas, como el 25 de marzo.",
+    "body": [
+      "En la antigua Roma, los cónsules estrenaban el cargo en marzo. Segeda, una ciudad celtíbera cerca de la actual Calatayud, empezó a ampliar su muralla. Roma ordenó parar, y los segedenses contestaron que está prohibido fundar ciudades nuevas, no fortificar las que ya existían.",
+      "Roma decidió ir a la guerra. En 153 antes de Cristo, los cónsules tomaron el cargo el 1 de enero; el resumen antiguo de Tito Livio lo atribuye a una rebelión en Hispania. El problema era el calendario: esperar a marzo era perder meses. El cónsul Nobilior llegó con casi treinta mil hombres y la muralla seguía sin terminar.",
+      "Los de Segeda huyeron con sus vecinos, los arévacos, y le tendieron una emboscada en la que, según Apiano, murieron seis mil romanos. La fecha se quedó y, con los siglos, aquel día acabó abriendo el calendario. Si quieres a alguien a tu lado cuando empiece el año, mándaselo."
+    ],
+    "question": "Mándaselo a quien quieras a tu lado cuando empiece el año.",
+    "quote": {
+      "text": "Está prohibido fundar ciudades, no agrandarlas.",
+      "author": "Los segedenses, según Apiano",
+      "work": "Resumen de su respuesta en «Iberia», 44",
+      "attribution_verified": true
+    }
+  },
+  "sources": [
+    {
+      "claim": "La muralla, la orden de Roma, la respuesta de los segedenses, los casi 30.000 hombres, la muralla sin terminar, la huida con los arévacos, la emboscada y los 6.000 muertos romanos",
+      "source": "Apiano, «Iberia», 44-45, en Livius.org",
+      "url": "https://www.livius.org/sources/content/appian/appians-histories?level=7.9"
+    },
+    {
+      "claim": "En el año 598 de la fundación de la ciudad los cónsules empezaron a tomar el cargo el 1 de enero; la causa fue una rebelión en Hispania",
+      "source": "Tito Livio, «Períocas», 47, en Livius.org",
+      "url": "https://www.livius.org/sources/content/livy?level=10.2"
+    },
+    {
+      "claim": "La toma del cargo en los idus de marzo, la relación del cambio con Segeda y su situación entre Mara y Belmonte de Gracián",
+      "source": "Wikipedia, «Segeda»",
+      "url": "https://es.wikipedia.org/wiki/Segeda"
+    },
+    {
+      "claim": "Los distintos comienzos del año en la Edad Media y la falta de consenso sobre cuándo pasó enero a abrir el año",
+      "source": "Wikipedia (inglés), «New Year's Day»",
+      "url": "https://en.wikipedia.org/wiki/New_Year%27s_Day"
+    }
+  ],
+  "do_not_use": [
+    "Que Livio nombre Segeda: solo dice «una rebelión en Hispania»",
+    "Que el 1 de enero abra el año sin interrupción desde 153 a. C.",
+    "Que Segeda quedara destruida: Apiano no lo cuenta",
+    "Que la cita sea literal: resume la respuesta que da Apiano"
+  ],
+  "slot": "tarde",
+  "card": {
+    "renderer": "text_card",
+    "variant": "cream"
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": [
+      "#AñoNuevo",
+      "#Segeda",
+      "#HistoriaDeEspaña"
+    ],
+    "extended": []
+  },
+  "status": "published",
+  "nota": "Pieza solo de reel narrado (publicada a mano). Sin publish_at a propósito, como la de Navidad: así ritmo.py no la reemite."
+}
