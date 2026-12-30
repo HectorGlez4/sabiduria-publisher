@@ -1,0 +1,216 @@
+{
+  "pieza": "2026-12-29-guadalupe-ropero",
+  "diseno": "collage",
+  "escenas": [
+    {
+      "tipo": "texto",
+      "voz": "Le pusieron una bomba a la Virgen de Guadalupe.",
+      "pantalla": {
+        "texto": "Le pusieron una bomba a la Virgen de Guadalupe."
+      },
+      "figura": "gp-flores-bomba"
+    },
+    {
+      "tipo": "texto",
+      "voz": "La bomba iba escondida en un ramo de flores.",
+      "pantalla": {
+        "texto": "La bomba iba escondida en un ramo de flores.",
+        "rotulos": [
+          "La bomba iba escondida",
+          "en un ramo de flores"
+        ],
+        "destacar": [
+          "en un ramo de flores"
+        ]
+      },
+      "figura": "gp-obrero"
+    },
+    {
+      "tipo": "texto",
+      "voz": "En 1921 estalló al pie del altar y dobló un crucifijo de metal.",
+      "pantalla": {
+        "texto": "En 1921 estalló al pie del altar y dobló un crucifijo de metal.",
+        "rotulos": [
+          "En 1921 estalló",
+          "al pie del altar",
+          "y dobló un crucifijo",
+          "de metal"
+        ],
+        "destacar": [
+          "y dobló un crucifijo"
+        ]
+      },
+      "figura": "gp-crucifijo"
+    },
+    {
+      "tipo": "texto",
+      "voz": "A la imagen no le pasó nada. Según la basílica, ni el cristal se rompió.",
+      "pantalla": {
+        "texto": "A la imagen no le pasó nada. Según la basílica, ni el cristal se rompió.",
+        "rotulos": [
+          "A la imagen",
+          "no le pasó nada.",
+          "Según la basílica,",
+          "ni el cristal",
+          "se rompió"
+        ],
+        "destacar": [
+          "no le pasó nada."
+        ]
+      },
+      "figura": "gp-altar"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Pero lo que casi nadie sabe vino después.",
+      "pantalla": {
+        "texto": "Pero lo que casi nadie sabe vino después.",
+        "rotulos": [
+          "Pero lo que",
+          "casi nadie sabe",
+          "vino después"
+        ],
+        "destacar": [
+          "casi nadie sabe"
+        ]
+      },
+      "figura": "gp-candado"
+    },
+    {
+      "tipo": "texto",
+      "voz": "En 1926 se cerraron los templos. Y una noche, la imagen desapareció del altar.",
+      "pantalla": {
+        "texto": "En 1926 se cerraron los templos. Y una noche, la imagen desapareció del altar.",
+        "rotulos": [
+          "En 1926",
+          "se cerraron los templos.",
+          "Y una noche, la imagen",
+          "desapareció del altar"
+        ],
+        "destacar": [
+          "desapareció del altar"
+        ]
+      },
+      "figura": "gp-noche"
+    },
+    {
+      "tipo": "texto",
+      "voz": "La habían escondido en un ropero, con doble fondo.",
+      "pantalla": {
+        "texto": "La habían escondido en un ropero, con doble fondo.",
+        "rotulos": [
+          "La habían escondido",
+          "en un ropero,",
+          "con doble fondo"
+        ],
+        "destacar": [
+          "en un ropero,"
+        ]
+      },
+      "figura": "gp-ropero"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Salió en un camión de mudanzas, entre camas y colchones viejos.",
+      "pantalla": {
+        "texto": "Salió en un camión de mudanzas, entre camas y colchones viejos.",
+        "rotulos": [
+          "Salió en un camión",
+          "de mudanzas,",
+          "entre camas",
+          "y colchones viejos"
+        ],
+        "destacar": [
+          "de mudanzas,"
+        ]
+      },
+      "figura": "gp-camion"
+    },
+    {
+      "tipo": "texto",
+      "voz": "En su lugar pusieron una copia, y ahumaron el cristal para disimular.",
+      "pantalla": {
+        "texto": "En su lugar pusieron una copia, y ahumaron el cristal para disimular.",
+        "rotulos": [
+          "En su lugar pusieron",
+          "una copia,",
+          "y ahumaron el cristal",
+          "para disimular"
+        ],
+        "destacar": [
+          "una copia,"
+        ]
+      },
+      "figura": "gp-pintor"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Pasaron casi tres años. Según la familia que la guardó, nadie lo notó.",
+      "pantalla": {
+        "texto": "Pasaron casi tres años. Según la familia que la guardó, nadie lo notó.",
+        "rotulos": [
+          "Pasaron",
+          "casi tres años.",
+          "Según la familia",
+          "que la guardó,",
+          "nadie lo notó"
+        ],
+        "destacar": [
+          "nadie lo notó"
+        ]
+      },
+      "figura": "gp-fieles"
+    },
+    {
+      "tipo": "texto",
+      "voz": "En 1929 volvió a su altar, de noche y a escondidas.",
+      "pantalla": {
+        "texto": "En 1929 volvió a su altar, de noche y a escondidas.",
+        "rotulos": [
+          "En 1929",
+          "volvió a su altar,",
+          "de noche",
+          "y a escondidas"
+        ],
+        "destacar": [
+          "y a escondidas"
+        ]
+      },
+      "figura": "gp-regreso"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Tuvieron que resguardar a quien, según el relato, dijo esto:",
+      "pantalla": {
+        "texto": "Tuvieron que resguardar a quien, según el relato, dijo esto:",
+        "rotulos": [
+          "Tuvieron que",
+          "resguardar",
+          "a quien, según el relato,",
+          "dijo esto:"
+        ],
+        "destacar": [
+          "resguardar"
+        ]
+      },
+      "figura": "gp-manto"
+    },
+    {
+      "tipo": "cita",
+      "voz": "¿No estás bajo mi sombra y resguardo?",
+      "pantalla": {
+        "texto": "¿No estás bajo mi sombra y resguardo?",
+        "destacar": [
+          "resguardo"
+        ]
+      }
+    },
+    {
+      "tipo": "pregunta",
+      "voz": "Mándaselo a quien le reza a la Virgen de Guadalupe.",
+      "pantalla": {
+        "texto": "Mándaselo a quien le reza a la Virgen de Guadalupe."
+      }
+    }
+  ]
+}

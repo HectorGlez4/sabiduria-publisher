@@ -1,0 +1,62 @@
+{
+  "id": "2026-12-29-guadalupe-ropero",
+  "pillar": "curiosidad",
+  "core": {
+    "subject": "El atentado de 1921 contra la Virgen de Guadalupe y los años en que la imagen estuvo escondida en un ropero",
+    "hook": "El 14 de noviembre de 1921 estalló dinamita escondida entre flores ante la Virgen de Guadalupe. El altar quedó dañado y la imagen no.\n\nEn julio de 1926, al empezar la guerra cristera, la sacaron de noche en un ropero de doble fondo. En su lugar quedó una copia del pintor Rafael Aguirre. La original volvió el 28 de junio de 1929.\n\nLa cita es del Nican Mopohua, traducción de Mario Rojas.",
+    "body": [
+      "En 1921 le pusieron una bomba escondida en un ramo de flores a la Virgen de Guadalupe. Estalló al pie del altar, rompió el mármol y dobló un crucifijo de metal. A la imagen no le pasó nada y, según la basílica, ni el cristal se rompió.",
+      "En 1926 se cerraron los templos y la imagen salió de noche, escondida en un ropero con doble fondo, en un camión de mudanzas entre camas y colchones viejos. En su lugar pusieron una copia y ahumaron el cristal para disimular. Así pasaron casi tres años y, según la familia que la guardó, nadie lo notó. En 1929 volvió a su altar, también de noche y a escondidas. En el Nican Mopohua, la Virgen ofrece resguardo a Juan Diego; cuatro siglos después, otros tuvieron que resguardar su imagen. Si conoces a alguien que le reza a la Virgen de Guadalupe, mándaselo."
+    ],
+    "question": "Mándaselo a quien le reza a la Virgen de Guadalupe.",
+    "quote": {
+      "text": "¿No estás bajo mi sombra y resguardo?",
+      "author": "La Virgen a Juan Diego",
+      "work": "Nican Mopohua, traducción de Mario Rojas",
+      "attribution_verified": true
+    }
+  },
+  "sources": [
+    {
+      "claim": "Dinamita entre flores a las 10:30 del 14 de noviembre de 1921, mármol roto, crucifijo doblado e imagen ilesa; salida la noche del 29 de julio de 1926 en un ropero de doble fondo y un camión de mudanzas; copia de Rafael Aguirre y cristal ahumado; acta del regreso, 28 de junio de 1929",
+      "source": "González Martín del Campo, «Las salidas del Sagrado Original de la Virgen de Guadalupe», Metafísica y persona 33 (2025)",
+      "url": "https://revistas.uma.es/index.php/myp/article/view/21017"
+    },
+    {
+      "claim": "Relato expuesto en la basílica: bomba entre las flores y cristal que «ni siquiera se estrelló»",
+      "source": "ACI Prensa, 14 de noviembre de 2021",
+      "url": "https://www.aciprensa.com/noticias/90890/hace-100-anos-cristo-protegio-a-la-virgen-de-guadalupe-en-atentado-con-bomba"
+    },
+    {
+      "claim": "Portada del 15 de noviembre de 1921, daños, cruz doblada y autoría nunca confirmada",
+      "source": "El Universal, 2021",
+      "url": "https://www.eluniversal.com.mx/nacion/cien-anos-celebran-al-cristo-del-atentado/"
+    },
+    {
+      "claim": "«¿No estás bajo mi sombra y resguardo?»",
+      "source": "Nican Mopohua, traducción de Mario Rojas",
+      "url": "https://genealogia.org.mx/texto-castellano-del-nican-mopohua-mario-rojas/"
+    }
+  ],
+  "do_not_use": [
+    "Dar por probado quién puso la bomba: a Luciano Pérez Carpio se le señaló, pero nunca se confirmó",
+    "Presentar como hecho que fue un milagro: es la lectura de los creyentes",
+    "Afirmar sin atribuir que nadie notó la copia: lo cuenta la familia Murguía",
+    "Que la imagen volviera en 1927: el acta del regreso es del 28 de junio de 1929"
+  ],
+  "slot": "tarde",
+  "card": {
+    "renderer": "text_card",
+    "variant": "cream"
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": [
+      "#VirgenDeGuadalupe",
+      "#HistoriaDeMexico"
+    ],
+    "extended": []
+  },
+  "status": "published",
+  "nota": "Pieza solo de reel narrado (publicada a mano). Sin publish_at a propósito, como la de Navidad: así ritmo.py no la reemite."
+}
