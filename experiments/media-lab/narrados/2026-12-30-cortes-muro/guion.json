@@ -1,0 +1,210 @@
+{
+  "pieza": "2026-12-30-cortes-muro",
+  "diseno": "collage",
+  "escenas": [
+    {
+      "tipo": "texto",
+      "voz": "Detrás de esta pared escondieron a Hernán Cortés.",
+      "pantalla": {
+        "texto": "Detrás de esta pared escondieron a Hernán Cortés."
+      },
+      "figura": "hc-pared"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Estuvo ahí ciento diez años, y casi nadie lo sabía.",
+      "pantalla": {
+        "texto": "Estuvo ahí ciento diez años, y casi nadie lo sabía.",
+        "rotulos": [
+          "Estuvo ahí",
+          "ciento diez años,",
+          "y casi nadie lo sabía"
+        ],
+        "destacar": [
+          "y casi nadie lo sabía"
+        ]
+      },
+      "figura": "hc-nicho"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Murió en España, pero pidió que llevaran sus huesos a México.",
+      "pantalla": {
+        "texto": "Murió en España, pero pidió que llevaran sus huesos a México.",
+        "rotulos": [
+          "Murió en España,",
+          "pero pidió que llevaran",
+          "sus huesos a México"
+        ],
+        "destacar": [
+          "sus huesos a México"
+        ]
+      },
+      "figura": "hc-cortes"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Lo enterraron una vez. Y otra. Y otra. Al menos nueve veces.",
+      "pantalla": {
+        "texto": "Lo enterraron una vez. Y otra. Y otra. Al menos nueve veces.",
+        "rotulos": [
+          "Lo enterraron una vez.",
+          "Y otra. Y otra.",
+          "Al menos nueve veces"
+        ],
+        "destacar": [
+          "Al menos nueve veces"
+        ]
+      },
+      "figura": "hc-cajas"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Pero lo peor llegó en 1823.",
+      "pantalla": {
+        "texto": "Pero lo peor llegó en 1823.",
+        "rotulos": [
+          "Pero lo peor",
+          "llegó en 1823"
+        ],
+        "destacar": [
+          "llegó en 1823"
+        ]
+      },
+      "figura": "hc-antorcha"
+    },
+    {
+      "tipo": "texto",
+      "voz": "México ya era independiente, y se temió que la gente destruyera sus huesos.",
+      "pantalla": {
+        "texto": "México ya era independiente, y se temió que la gente destruyera sus huesos.",
+        "rotulos": [
+          "México ya era",
+          "independiente,",
+          "y se temió que la gente",
+          "destruyera sus huesos"
+        ],
+        "destacar": [
+          "destruyera sus huesos"
+        ]
+      },
+      "figura": "hc-multitud"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Así que los escondieron bajo el altar de una iglesia.",
+      "pantalla": {
+        "texto": "Así que los escondieron bajo el altar de una iglesia.",
+        "rotulos": [
+          "Así que los escondieron",
+          "bajo el altar",
+          "de una iglesia"
+        ],
+        "destacar": [
+          "bajo el altar"
+        ]
+      },
+      "figura": "hc-altar"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Corrió el rumor de que estaban en Italia. Lucas Alamán sabía la verdad, y guardó silencio.",
+      "pantalla": {
+        "texto": "Corrió el rumor de que estaban en Italia. Lucas Alamán sabía la verdad, y guardó silencio.",
+        "rotulos": [
+          "Corrió el rumor",
+          "de que estaban en Italia.",
+          "Lucas Alamán",
+          "sabía la verdad,",
+          "y guardó silencio"
+        ],
+        "destacar": [
+          "y guardó silencio"
+        ]
+      },
+      "figura": "hc-alaman"
+    },
+    {
+      "tipo": "texto",
+      "voz": "En 1836 los pasaron a la pared, en secreto.",
+      "pantalla": {
+        "texto": "En 1836 los pasaron a la pared, en secreto.",
+        "rotulos": [
+          "En 1836",
+          "los pasaron a la pared,",
+          "en secreto"
+        ],
+        "destacar": [
+          "en secreto"
+        ]
+      },
+      "figura": "hc-traslado"
+    },
+    {
+      "tipo": "texto",
+      "voz": "En 1946 apareció una copia del acta. Picaron el muro, y ahí estaba la urna.",
+      "pantalla": {
+        "texto": "En 1946 apareció una copia del acta. Picaron el muro, y ahí estaba la urna.",
+        "rotulos": [
+          "En 1946 apareció",
+          "una copia del acta.",
+          "Picaron el muro,",
+          "y ahí estaba la urna"
+        ],
+        "destacar": [
+          "y ahí estaba la urna"
+        ]
+      },
+      "figura": "hc-urna"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Hoy sigue en esa iglesia, junto al hospital que él mismo fundó.",
+      "pantalla": {
+        "texto": "Hoy sigue en esa iglesia, junto al hospital que él mismo fundó.",
+        "rotulos": [
+          "Hoy sigue",
+          "en esa iglesia,",
+          "junto al hospital",
+          "que él mismo fundó"
+        ],
+        "destacar": [
+          "en esa iglesia,"
+        ]
+      },
+      "figura": "hc-iglesia"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Antes de morir, lo había dejado escrito:",
+      "pantalla": {
+        "texto": "Antes de morir, lo había dejado escrito:",
+        "rotulos": [
+          "Antes de morir,",
+          "lo había dejado escrito:"
+        ],
+        "destacar": [
+          "lo había dejado escrito:"
+        ]
+      },
+      "figura": "hc-testamento"
+    },
+    {
+      "tipo": "cita",
+      "voz": "Llevar mis huesos a la Nueva España.",
+      "pantalla": {
+        "texto": "Llevar mis huesos a la Nueva España.",
+        "destacar": [
+          "huesos"
+        ]
+      }
+    },
+    {
+      "tipo": "pregunta",
+      "voz": "Mándaselo a quien cree que Cortés está enterrado en España.",
+      "pantalla": {
+        "texto": "Mándaselo a quien cree que Cortés está enterrado en España."
+      }
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "id": "2026-12-30-cortes-muro",
+  "pillar": "curiosidad",
+  "core": {
+    "subject": "Los restos de Hernán Cortés, enterrados al menos nueve veces y escondidos en el muro de una iglesia de México",
+    "hook": "Hernán Cortés murió en España en 1547, pero sus huesos están en la Ciudad de México, en la iglesia del Hospital de Jesús, que él fundó.\n\nEn 1823 los escondieron por miedo a que los destruyeran. En 1836, por gestión de Lucas Alamán, los guardaron en el muro. Aparecieron el 24 de noviembre de 1946.\n\nLa cita es de su testamento, del 11 de octubre de 1547. Voz: ElevenLabs.io",
+    "body": [
+      "Hernán Cortés estuvo escondido ciento diez años detrás de una pared, en una iglesia de México. Murió en España, pero mandó llevar sus huesos a México, y lo enterraron al menos nueve veces.",
+      "En 1823, con México ya independiente, se temió que la gente destruyera sus huesos y los escondieron bajo el altar de una iglesia. Entonces corrió el rumor de que estaban en Italia, y Lucas Alamán, que sabía la verdad, guardó silencio. En 1836 los pasaron a la pared, en secreto. En 1946 apareció una copia del acta, picaron el muro y ahí estaba la urna. Hoy sigue en esa iglesia, junto al hospital que él mismo fundó. Si conoces a alguien que cree que Cortés está enterrado en España, mándaselo."
+    ],
+    "question": "Mándaselo a quien cree que Cortés está enterrado en España.",
+    "quote": {
+      "text": "Llevar mis huesos a la Nueva España.",
+      "author": "Hernán Cortés",
+      "work": "Testamento, Sevilla, 11 de octubre de 1547",
+      "attribution_verified": true
+    }
+  },
+  "sources": [
+    {
+      "claim": "Testamento del 11 de octubre de 1547: «llevar mis huesos a la nueva españa»; entierros sucesivos; ocultación del 15 de septiembre de 1823 por temor a que el pueblo destruyera los restos; versión de Italia que Alamán dejó correr; muro en diciembre de 1836; copia del expediente y hallazgo del 24 de noviembre de 1946",
+      "source": "Jorge Gurría Lacroix, «Hernán Cortés y Diego Rivera», cap. III, UNAM (1971)",
+      "url": "https://historicas.unam.mx/publicaciones/publicadigital/libros/cortes/07_enterramientos.pdf"
+    },
+    {
+      "claim": "Nueve entierros, ocultación de 1823, traslado al muro en 1836 y restos en la iglesia del Hospital de Jesús, fundado por Cortés",
+      "source": "El Financiero, Juan Antonio García Villa, 6 de diciembre de 2024",
+      "url": "https://www.elfinanciero.com.mx/opinion/juan-antonio-garcia-villa/2024/12/06/los-nueve-entierros-de-hernan-cortes/"
+    },
+    {
+      "claim": "Muerte el 2 de diciembre de 1547 en Castilleja de la Cuesta, nueve entierros y engaño sobre la salida del país",
+      "source": "El Debate, 8 de enero de 2025",
+      "url": "https://www.eldebate.com/historia/20250108/nueve-veces-hernan-cortes-enterrado-restos-trasladaron-escondieron-perdieron_258463.html"
+    },
+    {
+      "claim": "Crónica de la excavación y de la urna hallada en el muro en noviembre de 1946",
+      "source": "El Universal",
+      "url": "https://www.eluniversal.com.mx/cultura/el-dia-que-exhumaron-los-restos-de-hernan-cortes/"
+    }
+  ],
+  "do_not_use": [
+    "Dar un número cerrado de entierros: las fuentes no cuentan igual, por eso «al menos nueve»",
+    "Decir que Alamán inventó lo de Italia: lo publicó José María Luis Mora y Alamán dejó que se creyera",
+    "Decir que la multitud llegó a atacar la tumba: fue un temor",
+    "Que el hallazgo de 1946 salió de la embajada: las fuentes no coinciden"
+  ],
+  "slot": "tarde",
+  "card": {
+    "renderer": "text_card",
+    "variant": "cream"
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": [
+      "#HernanCortes",
+      "#HistoriaDeMexico"
+    ],
+    "extended": []
+  },
+  "status": "published",
+  "nota": "Pieza solo de reel narrado (publicada a mano). Sin publish_at a propósito, como la de Navidad: así ritmo.py no la reemite."
+}
