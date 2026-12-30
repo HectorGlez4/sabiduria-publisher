@@ -53,5 +53,37 @@
     "extended": []
   },
   "status": "published",
-  "nota": "Pieza solo de reel narrado (publicada a mano). Sin publish_at a propósito, como la de Navidad: así ritmo.py no la reemite."
+  "nota": "Pieza solo de reel narrado (publicada a mano). Sin publish_at a propósito, como la de Navidad: así ritmo.py no la reemite.",
+  "results": {
+    "instagram_reel_movil": {
+      "shared_at": "2026-12-30T04:19:35+00:00",
+      "url": "https://www.instagram.com/sabiduriabolsillo/reel/Dhjxa-jAtaC/",
+      "nota": "Compartido desde el móvil; `verificar` lo dio por verificado (4237 → 4238); con la mención de IA; cruce a Facebook encendido y a Threads apagado; canción «El Fin del Mundo (feat. Axolotes Mexicanos)» a volumen 1 y voz a 100, elegida con el filtro contra villancicos; la voz se comprobó grabando el reel publicado"
+    },
+    "facebook_cruce": {
+      "shared_at": "2026-12-30T04:19:35+00:00",
+      "url": "https://www.facebook.com/reel/1492446492390145",
+      "nota": "Copia que Instagram compartió sola en la Página; hora la de Instagram; reconocida por la canción; visto con «Contenido de IA»; doble a propósito, para comparar con `facebook_web`"
+    },
+    "facebook_web": {
+      "shared_at": "2026-12-30T04:22:15+00:00",
+      "url": "https://www.facebook.com/reel/1331435999157801",
+      "nota": "Publicado desde Chrome (facebook.com/reels/create) como la Página, pocos minutos después del cruce; hora aproximada; audio original, sin canción; visto con «Contenido de IA»; sin compartir en los canales"
+    },
+    "threads_web": {
+      "shared_at": "2026-12-30T04:21:50+00:00",
+      "url": "https://www.threads.com/@sabiduriabolsillo/post/Dhjx9XjgBvf",
+      "nota": "Publicado desde Chrome con una copia de 8 MB; hora aproximada; visto con «AI content»"
+    },
+    "linkedin_web": {
+      "shared_at": "2026-12-30T04:22:15+00:00",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7543894266184396800",
+      "nota": "Publicado desde Chrome como la Página; hora aproximada; visto en la Página; sin subtítulos automáticos; el texto acaba con «Voz e imágenes creadas con IA.»"
+    },
+    "tiktok_movil": {
+      "shared_at": "2026-12-30T04:27:04+00:00",
+      "url": "https://www.tiktok.com/@sabiduriabolsillo/video/7724948874334391585",
+      "nota": "Publicado desde el móvil en @sabiduriabolsillo; visto en el perfil público desde Chrome y con la etiqueta de IA en la app; sonido «Slow Atmosphere» (Slow Waters) a volumen 1 y voz sin tocar; la voz se comprobó grabando el vídeo publicado"
+    }
+  }
 }
