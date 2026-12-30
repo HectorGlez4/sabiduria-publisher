@@ -393,5 +393,15 @@
     "aprobado_por": "Hector Gonzalez",
     "dicho": "Castro",
     "fecha": "2026-12-29"
+  },
+  "Zaragoza": {
+    "aprobado_por": "Hector Gonzalez",
+    "dicho": "Zaragoza",
+    "fecha": "2026-12-29"
+  },
+  "Barcelona": {
+    "aprobado_por": "Hector Gonzalez",
+    "dicho": "Barcelona",
+    "fecha": "2026-12-29"
   }
 }

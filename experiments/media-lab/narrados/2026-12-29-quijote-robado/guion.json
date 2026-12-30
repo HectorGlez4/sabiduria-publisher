@@ -1,0 +1,217 @@
+{
+  "pieza": "2026-12-29-quijote-robado",
+  "diseno": "collage",
+  "escenas": [
+    {
+      "tipo": "texto",
+      "voz": "Don Quijote murió por un robo.",
+      "pantalla": {
+        "texto": "Don Quijote murió por un robo."
+      },
+      "figura": "qj-lanza"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Y el ladrón firmó con un nombre falso.",
+      "pantalla": {
+        "texto": "Y el ladrón firmó con un nombre falso.",
+        "rotulos": [
+          "Y el ladrón firmó",
+          "con un nombre falso"
+        ],
+        "destacar": [
+          "con un nombre falso"
+        ]
+      },
+      "figura": "qj-ladron"
+    },
+    {
+      "tipo": "texto",
+      "voz": "En 1614, Cervantes escribía la segunda parte. Y otro publicó la suya antes.",
+      "pantalla": {
+        "texto": "En 1614, Cervantes escribía la segunda parte. Y otro publicó la suya antes.",
+        "rotulos": [
+          "En 1614,",
+          "Cervantes escribía",
+          "la segunda parte.",
+          "Y otro publicó",
+          "la suya antes"
+        ],
+        "destacar": [
+          "la suya antes"
+        ]
+      },
+      "figura": "qj-cervantes"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Y se burlaba de él por viejo y por manco.",
+      "pantalla": {
+        "texto": "Y se burlaba de él por viejo y por manco.",
+        "rotulos": [
+          "Y se burlaba de él",
+          "por viejo",
+          "y por manco"
+        ],
+        "destacar": [
+          "por viejo",
+          "y por manco"
+        ]
+      },
+      "figura": "qj-burla"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Cervantes se vengó dentro de su propio libro.",
+      "pantalla": {
+        "texto": "Cervantes se vengó dentro de su propio libro.",
+        "rotulos": [
+          "Cervantes se vengó",
+          "dentro de su propio libro"
+        ],
+        "destacar": [
+          "dentro de su propio libro"
+        ]
+      },
+      "figura": "qj-pluma"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Su don Quijote iba a Zaragoza, y se enteró de que el falso ya estuvo allí.",
+      "pantalla": {
+        "texto": "Su don Quijote iba a Zaragoza, y se enteró de que el falso ya estuvo allí.",
+        "rotulos": [
+          "Su don Quijote",
+          "iba a Zaragoza,",
+          "y se enteró de que",
+          "el falso",
+          "ya estuvo allí"
+        ],
+        "destacar": [
+          "el falso"
+        ]
+      },
+      "figura": "qj-venta"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Así que se fue a Barcelona, solo para dejarlo por mentiroso.",
+      "pantalla": {
+        "texto": "Así que se fue a Barcelona, solo para dejarlo por mentiroso.",
+        "rotulos": [
+          "Así que se fue",
+          "a Barcelona,",
+          "solo para dejarlo",
+          "por mentiroso"
+        ],
+        "destacar": [
+          "por mentiroso"
+        ]
+      },
+      "figura": "qj-barcelona"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Luego le quitó un personaje al libro falso, para que declarara quién era el verdadero.",
+      "pantalla": {
+        "texto": "Luego le quitó un personaje al libro falso, para que declarara quién era el verdadero.",
+        "rotulos": [
+          "Luego le quitó",
+          "un personaje",
+          "al libro falso,",
+          "para que declarara",
+          "quién era el verdadero"
+        ],
+        "destacar": [
+          "un personaje",
+          "quién era el verdadero"
+        ]
+      },
+      "figura": "qj-tarfe"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Pero podían volver a robárselo. Entonces lo mató.",
+      "pantalla": {
+        "texto": "Pero podían volver a robárselo. Entonces lo mató.",
+        "rotulos": [
+          "Pero podían",
+          "volver a robárselo.",
+          "Entonces lo mató"
+        ],
+        "destacar": [
+          "Entonces lo mató"
+        ]
+      },
+      "figura": "qj-cama"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Y en la novela, el cura pidió un certificado, para que nadie lo resucitara.",
+      "pantalla": {
+        "texto": "Y en la novela, el cura pidió un certificado, para que nadie lo resucitara.",
+        "rotulos": [
+          "Y en la novela,",
+          "el cura pidió",
+          "un certificado,",
+          "para que nadie",
+          "lo resucitara"
+        ],
+        "destacar": [
+          "un certificado,"
+        ]
+      },
+      "figura": "qj-certificado"
+    },
+    {
+      "tipo": "texto",
+      "voz": "¿Y el ladrón? Nadie sabe quién fue, ni cuatro siglos después.",
+      "pantalla": {
+        "texto": "¿Y el ladrón? Nadie sabe quién fue, ni cuatro siglos después.",
+        "rotulos": [
+          "¿Y el ladrón?",
+          "Nadie sabe quién fue,",
+          "ni cuatro siglos después"
+        ],
+        "destacar": [
+          "Nadie sabe quién fue,"
+        ]
+      },
+      "figura": "qj-mascara"
+    },
+    {
+      "tipo": "texto",
+      "voz": "La última palabra la tuvo la pluma de Cervantes:",
+      "pantalla": {
+        "texto": "La última palabra la tuvo la pluma de Cervantes:",
+        "rotulos": [
+          "La última palabra",
+          "la tuvo",
+          "la pluma",
+          "de Cervantes:"
+        ],
+        "destacar": [
+          "la pluma"
+        ]
+      },
+      "figura": "qj-tintero"
+    },
+    {
+      "tipo": "cita",
+      "voz": "Para mí sola nació don Quijote, y yo para él.",
+      "pantalla": {
+        "texto": "Para mí sola nació don Quijote, y yo para él.",
+        "destacar": [
+          "nació"
+        ]
+      }
+    },
+    {
+      "tipo": "pregunta",
+      "voz": "Mándaselo a quien siempre te copia.",
+      "pantalla": {
+        "texto": "Mándaselo a quien siempre te copia."
+      }
+    }
+  ]
+}

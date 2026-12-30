@@ -1,0 +1,57 @@
+{
+  "id": "2026-12-29-quijote-robado",
+  "pillar": "curiosidad",
+  "core": {
+    "subject": "El Quijote falso de Avellaneda y la venganza de Cervantes",
+    "hook": "En 1614 apareció en Tarragona una segunda parte del Quijote que no era de Cervantes. La firmaba un tal Alonso Fernández de Avellaneda, un nombre falso. Un año después, Cervantes publicó la suya y explicó en el prólogo por qué don Quijote acababa «muerto y sepultado»: para que nadie más se atreviera con él.\n\nEn la cita habla la pluma de Cervantes, en la última página del libro.",
+    "body": [
+      "En 1614 Cervantes escribía la segunda parte de su novela y otro publicó la suya antes. En el prólogo se burlaba de él por viejo y por manco. Cervantes se vengó dentro de su propio libro: su don Quijote iba a Zaragoza, se enteró de que el falso ya estuvo allí y se fue a Barcelona para dejarlo por mentiroso. Luego le quitó un personaje al libro falso, don Álvaro Tarfe, para que declarara ante un alcalde quién era el verdadero.",
+      "Pero podían volver a robárselo, y entonces lo mató. En la novela, el cura pidió un certificado de su muerte para que ningún otro autor lo resucitara. Del ladrón nadie sabe quién fue, ni cuatro siglos después. La última palabra la tuvo la pluma de Cervantes. Si alguien siempre te copia, mándaselo."
+    ],
+    "question": "Mándaselo a quien siempre te copia.",
+    "quote": {
+      "text": "Para mí sola nació don Quijote, y yo para él.",
+      "author": "Miguel de Cervantes",
+      "work": "Don Quijote de la Mancha, segunda parte, capítulo LXXIV (1615)",
+      "attribution_verified": true
+    }
+  },
+  "sources": [
+    {
+      "claim": "Prólogo («viejo y manco», «muerto y sepultado»), capítulos LIX, LXXII y LXXIV y cita final",
+      "source": "Cervantes, Don Quijote, segunda parte (1615), Project Gutenberg",
+      "url": "https://www.gutenberg.org/ebooks/2000"
+    },
+    {
+      "claim": "El libro de Avellaneda y su personaje Álvaro Tarfe",
+      "source": "Avellaneda, El Quijote apócrifo, Project Gutenberg",
+      "url": "https://www.gutenberg.org/ebooks/60884"
+    },
+    {
+      "claim": "Seudónimo sin identificar; Tarragona, 1614",
+      "source": "Biografías y Vidas",
+      "url": "https://www.biografiasyvidas.com/biografia/a/avellaneda_alonso.htm"
+    }
+  ],
+  "do_not_use": [
+    "Que se conozca la identidad de Avellaneda: hay muchos candidatos y ninguna prueba",
+    "Que Cervantes acudiera a los tribunales: no consta",
+    "Que el certificado sea un documento real: ocurre en la novela"
+  ],
+  "slot": "tarde",
+  "card": {
+    "renderer": "text_card",
+    "variant": "cream"
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": [
+      "#DonQuijote",
+      "#Cervantes",
+      "#Literatura"
+    ],
+    "extended": []
+  },
+  "status": "published",
+  "nota": "Pieza solo de reel narrado (publicada a mano). Sin publish_at a propósito, como la de Navidad: así ritmo.py no la reemite."
+}
