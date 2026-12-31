@@ -53,5 +53,37 @@
     "extended": []
   },
   "status": "published",
-  "nota": "Pieza solo de reel narrado (publicada a mano). Sin publish_at a propósito, como la de Navidad: así ritmo.py no la reemite."
+  "nota": "Pieza solo de reel narrado (publicada a mano). Sin publish_at a propósito, como la de Navidad: así ritmo.py no la reemite.",
+  "results": {
+    "instagram_reel_movil": {
+      "shared_at": "2026-12-31T17:08:18+00:00",
+      "url": "https://www.instagram.com/sabiduriabolsillo/reel/DhnuKSgg_Xe/",
+      "nota": "Compartido desde el móvil; `verificar` lo dio por verificado (4261 → 4262); con la mención de IA; cruce a Facebook encendido y a Threads apagado; canción «Lunes 28 (Album Version)» (José Madero) a volumen 1; voz de ElevenLabs (plan gratuito, citada en el texto), comprobada grabando el reel publicado"
+    },
+    "facebook_cruce": {
+      "shared_at": "2026-12-31T17:08:18+00:00",
+      "url": "https://www.facebook.com/reel/1172518695521909",
+      "nota": "Copia que Instagram compartió sola en la Página; hora la de Instagram; reconocida por la canción; vista con «Contenido de IA»; doble a propósito, para comparar con `facebook_web`"
+    },
+    "facebook_web": {
+      "shared_at": "2026-12-31T17:09:10+00:00",
+      "url": "https://www.facebook.com/reel/2740547739708894",
+      "nota": "Publicado desde Chrome como la Página poco después del cruce; hora aproximada; audio original, sin canción; visto con «Contenido de IA»; sin compartir en los canales"
+    },
+    "threads_web": {
+      "shared_at": "2026-12-31T17:01:55+00:00",
+      "url": "https://www.threads.com/@sabiduriabolsillo/post/Dhntv8UAAgS",
+      "nota": "Publicado desde Chrome; hora aproximada; visto con «AI content»"
+    },
+    "linkedin_web": {
+      "shared_at": "2026-12-31T17:02:05+00:00",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7544447914786430976",
+      "nota": "Publicado desde Chrome como la Página; hora aproximada; acaba con «Voz e imágenes creadas con IA.»; subtítulos automáticos apagados"
+    },
+    "tiktok_movil": {
+      "shared_at": "2026-12-31T17:14:35+00:00",
+      "url": "https://www.tiktok.com/@sabiduriabolsillo/video/7725517786973359399",
+      "nota": "Compartido desde el móvil; canción «Moonlit Cello Drift» (Molly Redmond) a volumen 1 y voz sin tocar; visto en el perfil público y, en el móvil, con la etiqueta de IA; voz comprobada grabando el vídeo publicado"
+    }
+  }
 }
