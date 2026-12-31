@@ -62,5 +62,37 @@
     "extended": []
   },
   "status": "published",
-  "nota": "Pieza solo de reel narrado (publicada a mano). Sin publish_at a propósito, como la de Navidad: así ritmo.py no la reemite."
+  "nota": "Pieza solo de reel narrado (publicada a mano). Sin publish_at a propósito, como la de Navidad: así ritmo.py no la reemite.",
+  "results": {
+    "instagram_reel_movil": {
+      "shared_at": "2026-12-31T21:42:39+00:00",
+      "url": "https://www.instagram.com/sabiduriabolsillo/reel/DhoNl5nSRXh/",
+      "nota": "Compartido desde el móvil; `verificar` lo dio por verificado (4265 → 4266); con la mención de IA; cruce a Facebook encendido y a Threads apagado; canción «Velvet Sunrise Letter» (Xuan Hoang Le) a volumen 1; voz de ElevenLabs (plan gratuito, citada en el texto), comprobada grabando el reel publicado"
+    },
+    "facebook_cruce": {
+      "shared_at": "2026-12-31T21:42:39+00:00",
+      "url": "https://www.facebook.com/reel/2116073095981090",
+      "nota": "Copia que Instagram compartió sola en la Página; hora la de Instagram; reconocida por la canción; vista con «Contenido de IA»; doble a propósito, para comparar con `facebook_web`"
+    },
+    "facebook_web": {
+      "shared_at": "2026-12-31T21:43:20+00:00",
+      "url": "https://www.facebook.com/reel/1891855615278484",
+      "nota": "Publicado desde Chrome como la Página poco después del cruce; hora aproximada; audio original, sin canción; visto con «Contenido de IA»; sin compartir en los canales"
+    },
+    "threads_web": {
+      "shared_at": "2026-12-31T21:36:35+00:00",
+      "url": "https://www.threads.com/@sabiduriabolsillo/post/DhoNMPxgOZs",
+      "nota": "Publicado desde Chrome; hora aproximada; visto con «AI content»"
+    },
+    "linkedin_web": {
+      "shared_at": "2026-12-31T21:36:50+00:00",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7544517023842623488",
+      "nota": "Publicado desde Chrome como la Página; hora aproximada; acaba con «Voz e imágenes creadas con IA.»; subtítulos automáticos apagados"
+    },
+    "tiktok_movil": {
+      "shared_at": "2026-12-31T21:49:57+00:00",
+      "url": "https://www.tiktok.com/@sabiduriabolsillo/video/7725588733470215457",
+      "nota": "Compartido desde el móvil; canción «Rain on the Fretboard» (Corinne Radovich) a volumen 1 y voz sin tocar; visto en el perfil público y, en el móvil, con la etiqueta de IA; voz comprobada grabando el vídeo publicado"
+    }
+  }
 }
