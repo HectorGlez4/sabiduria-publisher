@@ -1,0 +1,214 @@
+{
+  "pieza": "2026-12-31-peso-dolar",
+  "diseno": "collage",
+  "escenas": [
+    {
+      "tipo": "texto",
+      "voz": "El signo del dólar no nació para el dólar.",
+      "pantalla": {
+        "texto": "El signo del dólar no nació para el dólar."
+      },
+      "figura": "pe-signo"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Y uno de los primeros que lo escribió acabó en la cárcel.",
+      "pantalla": {
+        "texto": "Y uno de los primeros que lo escribió acabó en la cárcel.",
+        "rotulos": [
+          "Y uno de los primeros",
+          "que lo escribió",
+          "acabó en la cárcel."
+        ],
+        "destacar": [
+          "acabó en la cárcel."
+        ]
+      },
+      "figura": "pe-carcel"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Búscalo en tu teléfono. Una ese con una raya.",
+      "pantalla": {
+        "texto": "Búscalo en tu teléfono. Una ese con una raya.",
+        "rotulos": [
+          "Búscalo",
+          "en tu teléfono.",
+          "Una ese",
+          "con una raya."
+        ],
+        "destacar": [
+          "con una raya."
+        ]
+      },
+      "figura": "pe-telefono"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Muchos creen que es una u sobre una ese.",
+      "pantalla": {
+        "texto": "Muchos creen que es una u sobre una ese.",
+        "rotulos": [
+          "Muchos creen",
+          "que es una u",
+          "sobre una ese."
+        ],
+        "destacar": [
+          "sobre una ese."
+        ]
+      },
+      "figura": "pe-us"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Pero ya se usaba antes de que existiera el dólar de Estados Unidos.",
+      "pantalla": {
+        "texto": "Pero ya se usaba antes de que existiera el dólar de Estados Unidos.",
+        "rotulos": [
+          "Pero ya se usaba",
+          "antes de que existiera",
+          "el dólar",
+          "de Estados Unidos."
+        ],
+        "destacar": [
+          "Pero ya se usaba"
+        ]
+      },
+      "figura": "pe-libro"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Marcaba otra moneda: el peso de plata español.",
+      "pantalla": {
+        "texto": "Marcaba otra moneda: el peso de plata español.",
+        "rotulos": [
+          "Marcaba otra moneda:",
+          "el peso de plata",
+          "español."
+        ],
+        "destacar": [
+          "el peso de plata"
+        ]
+      },
+      "figura": "pe-moneda"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Se acuñaba en México, en Lima y en Potosí.",
+      "pantalla": {
+        "texto": "Se acuñaba en México, en Lima y en Potosí.",
+        "rotulos": [
+          "Se acuñaba",
+          "en México, en Lima",
+          "y en Potosí."
+        ],
+        "destacar": [
+          "en México, en Lima"
+        ]
+      },
+      "figura": "pe-prensa"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Los comerciantes lo abreviaban: una pe y una ese.",
+      "pantalla": {
+        "texto": "Los comerciantes lo abreviaban: una pe y una ese.",
+        "rotulos": [
+          "Los comerciantes",
+          "lo abreviaban:",
+          "una pe y una ese."
+        ],
+        "destacar": [
+          "una pe y una ese."
+        ]
+      },
+      "figura": "pe-pluma"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Y lo más aceptado es que, con las prisas, una letra se montó sobre la otra.",
+      "pantalla": {
+        "texto": "Y lo más aceptado es que, con las prisas, una letra se montó sobre la otra.",
+        "rotulos": [
+          "Y lo más aceptado",
+          "es que, con las prisas,",
+          "una letra se montó",
+          "sobre la otra."
+        ],
+        "destacar": [
+          "una letra se montó"
+        ]
+      },
+      "figura": "pe-fusion"
+    },
+    {
+      "tipo": "texto",
+      "voz": "En mil setecientos setenta y ocho, Oliver Pollock lo escribió así en una carta.",
+      "pantalla": {
+        "texto": "En mil setecientos setenta y ocho, Oliver Pollock lo escribió así en una carta.",
+        "rotulos": [
+          "En mil setecientos",
+          "setenta y ocho,",
+          "Oliver Pollock",
+          "lo escribió así",
+          "en una carta."
+        ],
+        "destacar": [
+          "Oliver Pollock"
+        ]
+      },
+      "figura": "pe-pollock"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Perdió su fortuna y acabó preso por deudas.",
+      "pantalla": {
+        "texto": "Perdió su fortuna y acabó preso por deudas.",
+        "rotulos": [
+          "Perdió su fortuna",
+          "y acabó preso",
+          "por deudas."
+        ],
+        "destacar": [
+          "por deudas."
+        ]
+      },
+      "figura": "pe-bolsa"
+    },
+    {
+      "tipo": "texto",
+      "voz": "¿Y el dólar? En mil setecientos noventa y dos, una ley lo definió así:",
+      "pantalla": {
+        "texto": "¿Y el dólar? En mil setecientos noventa y dos, una ley lo definió así:",
+        "rotulos": [
+          "¿Y el dólar?",
+          "En mil setecientos",
+          "noventa y dos,",
+          "una ley",
+          "lo definió así:"
+        ],
+        "destacar": [
+          "¿Y el dólar?"
+        ]
+      },
+      "figura": "pe-ley"
+    },
+    {
+      "tipo": "cita",
+      "voz": "Cada dólar tendrá el valor de un dólar español, tal como circula hoy.",
+      "pantalla": {
+        "texto": "Cada dólar tendrá el valor de un dólar español, tal como circula hoy.",
+        "destacar": [
+          "español,"
+        ]
+      }
+    },
+    {
+      "tipo": "pregunta",
+      "voz": "Mándaselo a quien cobra en pesos y piensa en dólares.",
+      "pantalla": {
+        "texto": "Mándaselo a quien cobra en pesos y piensa en dólares."
+      }
+    }
+  ]
+}

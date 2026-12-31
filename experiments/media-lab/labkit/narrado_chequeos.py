@@ -75,6 +75,10 @@ def _entorno() -> dict:
 _MILES = re.compile(r"(?<![\w.,])(\d{1,3})\.(\d{3})(?![\w]|[.,]\d)")
 _NUMERO = re.compile(r"(?<!\w)\d+(?!\w)")
 _PUNTUACION = re.compile(r"[.,;:!?¿¡…]")
+# «una ese» es la letra: Whisper escribe «una S», y a veces la pega a la palabra siguiente («una Scon una raya»).
+_LETRAS = {"be": "b", "ce": "c", "de": "d", "efe": "f", "ge": "g", "hache": "h", "jota": "j", "ka": "k", "ele": "l",
+           "eme": "m", "ene": "n", "pe": "p", "cu": "q", "erre": "r", "ese": "s", "te": "t", "uve": "v",
+           "equis": "x", "zeta": "z"}
 PARECIDO_MIN = 0.6  # SequenceMatcher entre lo oído y el nombre escrito o su dicho
 
 
@@ -94,7 +98,7 @@ def _miles(m: re.Match) -> str:
 
 def _tokens_con_origen(texto: str) -> list[tuple[str, str]]:
     """`(palabra normalizada, trozo original)`: cifras a palabras (sin punto de miles, las de más de 2999 quedan en cifras y
-    no casan con nada), minúsculas, sin tildes y solo letras."""
+    no casan con nada), el nombre de una letra tras «una» a la letra, minúsculas, sin tildes y solo letras."""
     def cifra(m: re.Match) -> str:
         n = int(m.group())
         return " " + numero_en_palabras(n) + " " if n <= 2999 else m.group()
@@ -103,6 +107,8 @@ def _tokens_con_origen(texto: str) -> list[tuple[str, str]]:
     for trozo in texto.split():
         limpia = _plegar(trozo) or ("".join(c for c in trozo if c.isdigit()))
         if limpia:
+            if salida and salida[-1][0] == "una":
+                limpia = _LETRAS.get(limpia, limpia)
             salida.append((limpia, trozo))
     return salida
 

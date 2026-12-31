@@ -1,0 +1,61 @@
+{
+  "id": "2026-12-31-peso-dolar",
+  "pillar": "curiosidad",
+  "core": {
+    "subject": "El signo $: de abreviatura del peso de plata español a símbolo del dólar, y la carta de Oliver Pollock de 1778",
+    "hook": "El signo $ no nació para el dólar. En las cartas de los comerciantes marcaba otra moneda: el peso de plata español.\n\nEl origen no está cerrado: lo más aceptado es que venga de «ps», aunque hay quien ve en él las columnas de Hércules.\n\nLa frase final resume la ley de moneda de Estados Unidos del 2 de abril de 1792; la traducción es nuestra y el rostro de Oliver Pollock es imaginado. Voz: ElevenLabs.io",
+    "body": [
+      "El signo del dólar no nació para el dólar, y uno de los primeros que lo escribió acabó en la cárcel. Si lo dudas, búscalo en tu teléfono: es una ese con una raya. Aunque muchos creen que es una u sobre una ese, ya se usaba antes de que existiera el dólar de Estados Unidos. Entonces marcaba otra moneda, el peso de plata español, que se acuñaba en México, en Lima y en Potosí. Para no escribir la palabra entera, los comerciantes lo abreviaban: una pe y una ese. Y lo más aceptado es que, con las prisas, una letra se montó sobre la otra.",
+      "En 1778, o sea, en mil setecientos setenta y ocho, el comerciante irlandés Oliver Pollock lo escribió así en una carta. Después perdió su fortuna y acabó preso por deudas. En 1792, o sea, en mil setecientos noventa y dos, una ley definió el dólar: cada uno tendría el valor de un dólar español, que era como llamaban al peso. Y si conoces a alguien que cobra en pesos y piensa en dólares, mándaselo."
+    ],
+    "question": "Mándaselo a quien cobra en pesos y piensa en dólares.",
+    "quote": {
+      "text": "Cada dólar tendrá el valor de un dólar español, tal como circula hoy.",
+      "author": "Ley de moneda de Estados Unidos",
+      "work": "Coinage Act, 2 de abril de 1792, sección 9 (resumida)",
+      "attribution_verified": true
+    }
+  },
+  "sources": [
+    {
+      "claim": "Sección 9: «DOLLARS OR UNITS--each to be of the value of a Spanish milled dollar as the same is now current»",
+      "source": "Coinage Act de 1792, transcripción",
+      "url": "https://constitution.org/1-Law/uslaw/coinage1792.txt"
+    },
+    {
+      "claim": "El signo aparece en la correspondencia de los años 1770 para el peso; carta de Oliver Pollock a George Rogers Clark del 12 de septiembre de 1778; origen incierto, con la abreviatura ps como teoría más aceptada",
+      "source": "Wikipedia, «Dollar sign»",
+      "url": "https://en.wikipedia.org/wiki/Dollar_sign"
+    },
+    {
+      "claim": "El peso de plata se acuñó en Potosí, Lima y México y fue la moneda en la que se basó el dólar",
+      "source": "Wikipedia, «Spanish dollar»",
+      "url": "https://en.wikipedia.org/wiki/Spanish_dollar"
+    },
+    {
+      "claim": "Oliver Pollock perdió su fortuna y acabó en prisión por deudas",
+      "source": "The Irish Times, «Top dollar», An Irishman's Diary",
+      "url": "https://www.irishtimes.com/opinion/top-dollar-an-irishman-s-diary-on-oliver-pollock-and-the-creation-of-the-dollar-sign-1.3852214"
+    }
+  ],
+  "do_not_use": [
+    "Afirmar que el origen del signo es seguro",
+    "Decir que Pollock inventó el signo",
+    "Decir que casi todas las monedas eran de México"
+  ],
+  "slot": "tarde",
+  "card": {
+    "renderer": "text_card",
+    "variant": "cream"
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": [
+      "#Dolar",
+      "#Historia"
+    ],
+    "extended": []
+  },
+  "status": "published",
+  "nota": "Pieza solo de reel narrado (publicada a mano). Sin publish_at a propósito, como la de Navidad: así ritmo.py no la reemite."
+}

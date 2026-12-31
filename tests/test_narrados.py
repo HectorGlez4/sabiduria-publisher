@@ -590,6 +590,15 @@ def seccion_chequeos() -> None:
     check("cartas cartas" in (nc.comparar(["nos dejaron sus cartas.", "¿Quién?"], "nos dejaron sus cartas cartas quién") or ""),
           "una palabra repetida sigue contando")
     tazas = ["Quisieron quitarles las tazas."]
+    letras = ["Una ese con una raya.", "Muchos creen que es una u sobre una ese.", "Una pe y una ese."]
+    check(nc.comparar(letras, 'Una "S" con una raya. Muchos creen que es una "U" sobre una "S". Una P y una S.') is None,
+          "una letra suelta en mayúscula es su nombre: «S» es «ese»")
+    check(nc.comparar(letras[:2], 'Una "s" con una raya. Muchos creen que es una "u" sobre una "s".') is None,
+          "y también si el reconocedor la escribe en minúscula")
+    check(nc.comparar(letras, "Una Scon una raya. Muchos creen que es una Usobre una S. Una Py una S.") is None,
+          "y si pega la letra a la palabra siguiente («una Scon una raya»)")
+    check(nc.comparar(["Una ese con una raya."], "Una F con una raya") is not None, "otra letra sigue sin coincidir")
+    check(nc.comparar(["Una ese con una raya."], "Una con una raya") is not None, "falta la letra y se nota")
     check(nc.comparar(tazas, "Quisieron quitarles las tasas") is None, "con seseo, la z de «tazas» suena como s")
     check(nc.comparar(tazas, "Quisieron quitarles las tapas") is not None, "«tapas» por «tazas» sigue fallando")
     check(nc.comparar(labrada, "las orejas oradadas de un casique de noce") is not None, "la h de «ch» sí cuenta")
