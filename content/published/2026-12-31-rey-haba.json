@@ -1,0 +1,57 @@
+{
+  "id": "2026-12-31-rey-haba",
+  "pillar": "curiosidad",
+  "core": {
+    "subject": "El rey de la faba: el niño que encontraba el haba en el pastel de Reyes y era rey por un día en la corte medieval de Navarra",
+    "hook": "Hace más de seis siglos, en la corte de Navarra, el niño que encontraba el haba en el pastel de Reyes era rey por un día.\n\nLa lista de su ropa es de 1391. No digo que tu rosca venga de allí: la costumbre existió en varios países de Europa.\n\nLa cita es de la reina Leonor, en 1410. «Faba» es haba, y «chico», pequeño. Voz: ElevenLabs.io",
+    "body": [
+      "Un niño mordió un pastel, y ese día fue rey. Y el rey de verdad le pagó hasta los calzones. Ahora mira tu rosca de Reyes: ¿por qué esconde un muñeco? Aquello fue en la corte de Navarra, hace más de seis siglos. El pastel de Reyes llevaba dentro un haba, y el niño que la encontraba solía ser pobre, hijo de criados de palacio.",
+      "En las cuentas de 1391 está su ropa: manto, camisa, zapatos y también los calzones. Aquel niño pasaba el día con los reyes de verdad y, al terminar, dejaba la corona, pero se iba con regalos y dinero. Un año, con su marido en Francia, la reina Leonor hizo la fiesta para sus hijos. Tu muñeco ocupa el lugar de aquella haba. Así que, si te sale, antes de pagar los tamales, ponte la corona. Y si conoces a alguien a quien siempre le sale el muñeco, mándaselo."
+    ],
+    "question": "Mándaselo a quien siempre le sale el muñeco.",
+    "quote": {
+      "text": "Nos habemos tenido un chico rey de la faba en nuestra casa.",
+      "author": "Leonor de Navarra",
+      "work": "Declaración sobre la fiesta de Reyes de 1410, transcrita por Ignacio Baleztena",
+      "attribution_verified": true
+    }
+  },
+  "sources": [
+    {
+      "claim": "Niño pobre, generalmente hijo de servidores de palacio; el que hallaba el haba en su porción de pastel era coronado, vestido ricamente, pasaba el día con los reyes y recibía regalos y dinero",
+      "source": "Auñamendi Eusko Entziklopedia, «Rey de la Faba»",
+      "url": "https://aunamendi.eusko-ikaskuntza.eus/es/rey-de-la-faba/ar-101912/"
+    },
+    {
+      "claim": "Ropa del rey de la faba en Olite en 1391: cote, sobrecote, manto, barret, calzas, camisa, bragas, ceñidor, bolsa, ganibet y zapatos; en 1410, con el rey en Francia, la reina Leonor hizo la fiesta para sus hijos, con sus palabras",
+      "source": "Ignacio Baleztena, «El chico rey de la faba», Diario de Navarra, 1949",
+      "url": "https://premindeiruna.blogspot.com/2015/02/el-chico-rey-de-la-faba-por-ignacio.html"
+    },
+    {
+      "claim": "Los reyes vestían al niño elegido y pagaban la fiesta; primeras noticias documentales en el reinado de Carlos II (1349-1387); consultada solo en extracto, la página no cargó",
+      "source": "Gran Enciclopedia de Navarra, «Rey de la Faba»",
+      "url": "http://www.enciclopedianavarra.com/?page_id=17589"
+    }
+  ],
+  "do_not_use": [
+    "Dar la fecha de 1283: contradice a la Gran Enciclopedia de Navarra",
+    "Decir que la rosca mexicana viene de Navarra: es una costumbre extendida por Europa",
+    "Decir que todos los niños eran pobres: en 1361 fue el hijo del barbero del rey",
+    "Atribuir la ropa de 1391 a un niño con nombre: no se conoce"
+  ],
+  "slot": "tarde",
+  "card": {
+    "renderer": "text_card",
+    "variant": "cream"
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": [
+      "#RoscaDeReyes",
+      "#DiaDeReyes"
+    ],
+    "extended": []
+  },
+  "status": "published",
+  "nota": "Pieza solo de reel narrado (publicada a mano). Sin publish_at a propósito, como la de Navidad: así ritmo.py no la reemite."
+}

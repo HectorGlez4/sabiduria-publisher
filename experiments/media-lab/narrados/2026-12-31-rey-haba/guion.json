@@ -1,0 +1,214 @@
+{
+  "pieza": "2026-12-31-rey-haba",
+  "diseno": "collage",
+  "escenas": [
+    {
+      "tipo": "texto",
+      "voz": "Un niño mordió un pastel, y ese día fue rey.",
+      "pantalla": {
+        "texto": "Un niño mordió un pastel, y ese día fue rey."
+      },
+      "figura": "fa-nino"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Y el rey de verdad le pagó hasta los calzones.",
+      "pantalla": {
+        "texto": "Y el rey de verdad le pagó hasta los calzones.",
+        "rotulos": [
+          "Y el rey de verdad",
+          "le pagó",
+          "hasta los calzones"
+        ],
+        "destacar": [
+          "hasta los calzones"
+        ]
+      },
+      "figura": "fa-calzones"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Mira tu rosca de Reyes. ¿Por qué esconde un muñeco?",
+      "pantalla": {
+        "texto": "Mira tu rosca de Reyes. ¿Por qué esconde un muñeco?",
+        "rotulos": [
+          "Mira tu rosca de Reyes.",
+          "¿Por qué esconde",
+          "un muñeco?"
+        ],
+        "destacar": [
+          "un muñeco?"
+        ]
+      },
+      "figura": "fa-rosca"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Fue en la corte de Navarra, hace más de seis siglos. El pastel de Reyes escondía un haba.",
+      "pantalla": {
+        "texto": "Fue en la corte de Navarra, hace más de seis siglos. El pastel de Reyes escondía un haba.",
+        "rotulos": [
+          "Fue en la corte de Navarra,",
+          "hace más de seis siglos.",
+          "El pastel de Reyes",
+          "escondía un haba"
+        ],
+        "destacar": [
+          "escondía un haba"
+        ]
+      },
+      "figura": "fa-pastel"
+    },
+    {
+      "tipo": "texto",
+      "voz": "El niño que la encontraba solía ser pobre, hijo de criados de palacio.",
+      "pantalla": {
+        "texto": "El niño que la encontraba solía ser pobre, hijo de criados de palacio.",
+        "rotulos": [
+          "El niño que la encontraba",
+          "solía ser pobre,",
+          "hijo de criados de palacio"
+        ],
+        "destacar": [
+          "solía ser pobre,"
+        ]
+      },
+      "figura": "fa-criado"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Y ese día lo coronaban como a un rey.",
+      "pantalla": {
+        "texto": "Y ese día lo coronaban como a un rey.",
+        "rotulos": [
+          "Y ese día",
+          "lo coronaban",
+          "como a un rey"
+        ],
+        "destacar": [
+          "lo coronaban"
+        ]
+      },
+      "figura": "fa-corona"
+    },
+    {
+      "tipo": "texto",
+      "voz": "En las cuentas de mil trescientos noventa y uno está su ropa: manto, camisa, zapatos. Y sí: también los calzones.",
+      "pantalla": {
+        "texto": "En las cuentas de mil trescientos noventa y uno está su ropa: manto, camisa, zapatos. Y sí: también los calzones.",
+        "rotulos": [
+          "En las cuentas de",
+          "mil trescientos",
+          "noventa y uno",
+          "está su ropa: manto,",
+          "camisa, zapatos.",
+          "Y sí:",
+          "también los calzones"
+        ],
+        "destacar": [
+          "también los calzones"
+        ]
+      },
+      "figura": "fa-cuentas"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Pasaba el día con los reyes de verdad. Al terminar, dejaba la corona.",
+      "pantalla": {
+        "texto": "Pasaba el día con los reyes de verdad. Al terminar, dejaba la corona.",
+        "rotulos": [
+          "Pasaba el día",
+          "con los reyes de verdad.",
+          "Al terminar,",
+          "dejaba la corona"
+        ],
+        "destacar": [
+          "dejaba la corona"
+        ]
+      },
+      "figura": "fa-mesa"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Pero se iba con regalos y dinero.",
+      "pantalla": {
+        "texto": "Pero se iba con regalos y dinero.",
+        "rotulos": [
+          "Pero se iba",
+          "con regalos y dinero"
+        ],
+        "destacar": [
+          "con regalos y dinero"
+        ]
+      },
+      "figura": "fa-bolsa"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Tu muñeco ocupa el lugar de aquella haba.",
+      "pantalla": {
+        "texto": "Tu muñeco ocupa el lugar de aquella haba.",
+        "rotulos": [
+          "Tu muñeco",
+          "ocupa el lugar",
+          "de aquella haba"
+        ],
+        "destacar": [
+          "de aquella haba"
+        ]
+      },
+      "figura": "fa-haba"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Así que, si te sale, antes de pagar los tamales, ponte la corona.",
+      "pantalla": {
+        "texto": "Así que, si te sale, antes de pagar los tamales, ponte la corona.",
+        "rotulos": [
+          "Así que, si te sale,",
+          "antes de pagar los tamales,",
+          "ponte la corona"
+        ],
+        "destacar": [
+          "ponte la corona"
+        ]
+      },
+      "figura": "fa-tamales"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Un año, la reina Leonor hizo la fiesta sola, para sus hijos. Y lo contó así:",
+      "pantalla": {
+        "texto": "Un año, la reina Leonor hizo la fiesta sola, para sus hijos. Y lo contó así:",
+        "rotulos": [
+          "Un año,",
+          "la reina Leonor",
+          "hizo la fiesta sola,",
+          "para sus hijos.",
+          "Y lo contó así:"
+        ],
+        "destacar": [
+          "hizo la fiesta sola,"
+        ]
+      },
+      "figura": "fa-leonor"
+    },
+    {
+      "tipo": "cita",
+      "voz": "Nos habemos tenido un chico rey de la faba en nuestra casa.",
+      "pantalla": {
+        "texto": "Nos habemos tenido un chico rey de la faba en nuestra casa.",
+        "destacar": [
+          "rey"
+        ]
+      }
+    },
+    {
+      "tipo": "pregunta",
+      "voz": "Mándaselo a quien siempre le sale el muñeco.",
+      "pantalla": {
+        "texto": "Mándaselo a quien siempre le sale el muñeco."
+      }
+    }
+  ]
+}
