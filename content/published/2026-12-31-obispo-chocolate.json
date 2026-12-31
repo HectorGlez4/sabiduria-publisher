@@ -1,0 +1,62 @@
+{
+  "id": "2026-12-31-obispo-chocolate",
+  "pillar": "curiosidad",
+  "core": {
+    "subject": "El obispo de Chiapas que prohibió tomar chocolate en misa y que, según Thomas Gage, murió envenenado con una taza",
+    "hook": "Hace cuatro siglos, un obispo de Chiapas prohibió tomar chocolate en misa. Murió poco después, y la ciudad sospechó de una taza envenenada.\n\nLo contó en 1648 el inglés Thomas Gage, que había sido fraile allí. No he encontrado otra prueba, y él escribía contra la Iglesia católica: tómalo como rumor.\n\nEl refrán también lo recogió él. Voz: ElevenLabs.io",
+    "body": [
+      "Dicen que a un obispo lo mataron con chocolate, y que antes lo había prohibido. Ahora piensa en tu taza: ¿quién mataría por ella? Aquello fue en Chiapas, hace cuatro siglos. En plena misa, las criadas servían chocolate caliente a sus señoras. Ellas decían que, sin él, su estómago no aguantaba el sermón.",
+      "El obispo avisó, y nadie hizo caso. Entonces puso la excomunión en la puerta. Un día quisieron quitarles las tazas, y en la catedral salieron las espadas. Ellas no cedieron: dejaron la catedral casi vacía. Poco después, el obispo enfermó, y los médicos dijeron una palabra: veneno. La ciudad señaló a una dama, y a un paje con una taza. Lo contó Thomas Gage, un fraile que vivía allí. De pruebas, no dejó ninguna. Pero ya no bebía chocolate en cualquier casa, y recogió un refrán que pedía cuidado. Si conoces a alguien que no perdona su chocolate, mándaselo."
+    ],
+    "question": "Mándaselo a quien no perdona su chocolate.",
+    "quote": {
+      "text": "Cuidado con el chocolate de Chiapa.",
+      "author": "Thomas Gage",
+      "work": "The English-American his Travail by Sea and Land, 1648 (refrán que recogió en Chiapa)",
+      "attribution_verified": true
+    }
+  },
+  "sources": [
+    {
+      "claim": "Las criadas llevaban chocolate a las señoras en misa; excomunión escrita en las puertas; espadas desenvainadas en la catedral; las señoras se fueron a las iglesias de los conventos; los médicos coincidieron en el veneno; una dama y un paje sospechosos; el dicho «Beware of the Chocolatte of Chiapa» (traducción propia)",
+      "source": "Thomas Gage, The English-American his Travail by Sea and Land, 1648, Project Gutenberg",
+      "url": "https://www.gutenberg.org/ebooks/54425"
+    },
+    {
+      "claim": "Bernardino de Salazar y Frías, obispo de Chiapas nombrado en 1621; muerte en 1626, año marcado como incierto",
+      "source": "Catholic-Hierarchy",
+      "url": "https://www.catholic-hierarchy.org/bishop/bsalf.html"
+    },
+    {
+      "claim": "Cabe dudar de la anécdota por el anticatolicismo de Gage",
+      "source": "Hektoen International, 2024",
+      "url": "https://hekint.org/2024/07/11/chocolate-created-a-commotion-in-chiapa-cathedral/"
+    },
+    {
+      "claim": "La misma historia contada como rumor; excomunión fijada en la puerta; médicos que hablaron de veneno; Gage llegó a Nueva España en 1625",
+      "source": "Relatos e Historias en México",
+      "url": "https://relatosehistorias.mx/nuestras-historias/la-misteriosa-muerte-de-un-obispo-en-1625"
+    }
+  ],
+  "do_not_use": [
+    "Dar el envenenamiento por probado: solo lo cuenta Gage",
+    "Dar el año exacto de la muerte: unas fuentes dicen 1625 y otras 1626",
+    "Decir que prohibió el chocolate en general: solo comer y beber en la iglesia durante el culto",
+    "Decir que la dama fue condenada: Gage solo dice que sospecharon de ella y la interrogaron"
+  ],
+  "slot": "tarde",
+  "card": {
+    "renderer": "text_card",
+    "variant": "cream"
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": [
+      "#Chiapas",
+      "#Chocolate"
+    ],
+    "extended": []
+  },
+  "status": "published",
+  "nota": "Pieza solo de reel narrado (publicada a mano). Sin publish_at a propósito, como la de Navidad: así ritmo.py no la reemite."
+}

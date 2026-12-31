@@ -589,6 +589,9 @@ def seccion_chequeos() -> None:
           "una s que sí se oye sigue contando")
     check("cartas cartas" in (nc.comparar(["nos dejaron sus cartas.", "¿Quién?"], "nos dejaron sus cartas cartas quién") or ""),
           "una palabra repetida sigue contando")
+    tazas = ["Quisieron quitarles las tazas."]
+    check(nc.comparar(tazas, "Quisieron quitarles las tasas") is None, "con seseo, la z de «tazas» suena como s")
+    check(nc.comparar(tazas, "Quisieron quitarles las tapas") is not None, "«tapas» por «tazas» sigue fallando")
     check(nc.comparar(labrada, "las orejas oradadas de un casique de noce") is not None, "la h de «ch» sí cuenta")
     check(nc.comparar(labrada, "las orejas horadadas de un casisue de noche") is not None, "la c ante u no es una s")
     m = nc.comparar(labrada, "las orejas oradadas de un cacique de coche") or ""

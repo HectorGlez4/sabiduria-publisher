@@ -114,8 +114,8 @@ def _tokens(texto: str) -> list[str]:
 
 def _suena(palabra: str) -> str:
     """Letras que suenan igual y el reconocedor confunde: b y v («velicosa»), la h muda, no la de «ch»
-    («oradadas»), la g ante e o i como j («jeda») y, con seseo, la c ante e o i como s («casique»)."""
-    palabra = re.sub(r"g(?=[ei])", "j", palabra.replace("v", "b"))
+    («oradadas»), la g ante e o i como j («jeda») y, con seseo, la z y la c ante e o i como s («tasas», «casique»)."""
+    palabra = re.sub(r"g(?=[ei])", "j", palabra.replace("v", "b").replace("z", "s"))
     return re.sub(r"c(?=[ei])", "s", re.sub(r"(?<!c)h", "", palabra))
 
 

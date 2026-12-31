@@ -1,0 +1,214 @@
+{
+  "pieza": "2026-12-31-obispo-chocolate",
+  "diseno": "collage",
+  "escenas": [
+    {
+      "tipo": "texto",
+      "voz": "Dicen que a un obispo lo mataron con chocolate.",
+      "pantalla": {
+        "texto": "Dicen que a un obispo lo mataron con chocolate."
+      },
+      "figura": "ch-obispo"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Y que antes lo había prohibido.",
+      "pantalla": {
+        "texto": "Y que antes lo había prohibido.",
+        "rotulos": [
+          "Y que antes",
+          "lo había prohibido"
+        ],
+        "destacar": [
+          "lo había prohibido"
+        ]
+      },
+      "figura": "ch-prohibido"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Piensa en tu taza. ¿Quién mataría por ella?",
+      "pantalla": {
+        "texto": "Piensa en tu taza. ¿Quién mataría por ella?",
+        "rotulos": [
+          "Piensa en tu taza.",
+          "¿Quién mataría por ella?"
+        ],
+        "destacar": [
+          "¿Quién mataría por ella?"
+        ]
+      },
+      "figura": "ch-taza"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Fue en Chiapas, hace cuatro siglos. En plena misa, las criadas servían chocolate caliente a sus señoras.",
+      "pantalla": {
+        "texto": "Fue en Chiapas, hace cuatro siglos. En plena misa, las criadas servían chocolate caliente a sus señoras.",
+        "rotulos": [
+          "Fue en Chiapas,",
+          "hace cuatro siglos.",
+          "En plena misa,",
+          "las criadas servían",
+          "chocolate caliente",
+          "a sus señoras."
+        ],
+        "destacar": [
+          "chocolate caliente"
+        ]
+      },
+      "figura": "ch-criada"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Ellas decían que, sin él, su estómago no aguantaba el sermón.",
+      "pantalla": {
+        "texto": "Ellas decían que, sin él, su estómago no aguantaba el sermón.",
+        "rotulos": [
+          "Ellas decían que, sin él,",
+          "su estómago",
+          "no aguantaba el sermón"
+        ],
+        "destacar": [
+          "no aguantaba el sermón"
+        ]
+      },
+      "figura": "ch-senora"
+    },
+    {
+      "tipo": "texto",
+      "voz": "El obispo avisó, y nadie hizo caso. Entonces puso la excomunión en la puerta.",
+      "pantalla": {
+        "texto": "El obispo avisó, y nadie hizo caso. Entonces puso la excomunión en la puerta.",
+        "rotulos": [
+          "El obispo avisó,",
+          "y nadie hizo caso.",
+          "Entonces puso",
+          "la excomunión en la puerta"
+        ],
+        "destacar": [
+          "la excomunión en la puerta"
+        ]
+      },
+      "figura": "ch-puerta"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Un día quisieron quitarles las tazas, y en la catedral salieron las espadas.",
+      "pantalla": {
+        "texto": "Un día quisieron quitarles las tazas, y en la catedral salieron las espadas.",
+        "rotulos": [
+          "Un día quisieron",
+          "quitarles las tazas,",
+          "y en la catedral",
+          "salieron las espadas"
+        ],
+        "destacar": [
+          "salieron las espadas"
+        ]
+      },
+      "figura": "ch-espadas"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Ellas no cedieron: dejaron la catedral casi vacía.",
+      "pantalla": {
+        "texto": "Ellas no cedieron: dejaron la catedral casi vacía.",
+        "rotulos": [
+          "Ellas no cedieron:",
+          "dejaron la catedral",
+          "casi vacía"
+        ],
+        "destacar": [
+          "casi vacía"
+        ]
+      },
+      "figura": "ch-catedral"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Poco después, el obispo enfermó. Los médicos dijeron una palabra: veneno.",
+      "pantalla": {
+        "texto": "Poco después, el obispo enfermó. Los médicos dijeron una palabra: veneno.",
+        "rotulos": [
+          "Poco después,",
+          "el obispo enfermó.",
+          "Los médicos dijeron",
+          "una palabra:",
+          "veneno"
+        ],
+        "destacar": [
+          "veneno"
+        ]
+      },
+      "figura": "ch-medicos"
+    },
+    {
+      "tipo": "texto",
+      "voz": "La ciudad señaló a una dama, y a un paje con una taza.",
+      "pantalla": {
+        "texto": "La ciudad señaló a una dama, y a un paje con una taza.",
+        "rotulos": [
+          "La ciudad señaló",
+          "a una dama,",
+          "y a un paje",
+          "con una taza"
+        ],
+        "destacar": [
+          "con una taza"
+        ]
+      },
+      "figura": "ch-paje"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Lo contó Thomas Gage, un fraile que vivía allí. Pruebas, no dejó.",
+      "pantalla": {
+        "texto": "Lo contó Thomas Gage, un fraile que vivía allí. Pruebas, no dejó.",
+        "rotulos": [
+          "Lo contó Thomas Gage,",
+          "un fraile que vivía allí.",
+          "Pruebas, no dejó"
+        ],
+        "destacar": [
+          "Pruebas, no dejó"
+        ]
+      },
+      "figura": "ch-gage"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Pero ya no bebía chocolate en cualquier casa. Y recogió este refrán:",
+      "pantalla": {
+        "texto": "Pero ya no bebía chocolate en cualquier casa. Y recogió este refrán:",
+        "rotulos": [
+          "Pero ya no bebía",
+          "chocolate",
+          "en cualquier casa.",
+          "Y recogió este refrán:"
+        ],
+        "destacar": [
+          "en cualquier casa."
+        ]
+      },
+      "figura": "ch-rechazo"
+    },
+    {
+      "tipo": "cita",
+      "voz": "Cuidado con el chocolate de Chiapa.",
+      "pantalla": {
+        "texto": "Cuidado con el chocolate de Chiapa.",
+        "destacar": [
+          "chocolate"
+        ]
+      }
+    },
+    {
+      "tipo": "pregunta",
+      "voz": "Mándaselo a quien no perdona su chocolate.",
+      "pantalla": {
+        "texto": "Mándaselo a quien no perdona su chocolate."
+      }
+    }
+  ]
+}
