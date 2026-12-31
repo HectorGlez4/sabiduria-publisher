@@ -1,0 +1,61 @@
+{
+  "id": "2026-12-31-colon-luna",
+  "pillar": "curiosidad",
+  "core": {
+    "subject": "El eclipse de luna con el que Colón asustó a los indígenas de Jamaica en 1504",
+    "hook": "El 29 de febrero de 1504, varado en Jamaica, Cristóbal Colón usó un eclipse de luna para que los indígenas volvieran a llevarle comida.\n\nLo contó su hijo Hernando, que viajaba con él. El propio Colón anotó cuándo se aclaró la luna: a las «cinco ampolletas», es decir, cinco relojes de arena.\n\nEl rescate llegó en junio. La cita es de la «Historia del Almirante». Voz: ElevenLabs.io",
+    "body": [
+      "Cristóbal Colón amenazó a una isla con la luna, y la luna le hizo caso. Aquello era en 1504, en Jamaica. Los gusanos habían agujereado sus barcos: los españoles llevaban ocho meses varados, y los indígenas les daban de comer, pero muchos de sus hombres se rebelaron, y la comida dejó de llegar.",
+      "Colón tenía un secreto: un almanaque que anunciaba los eclipses. Entonces reunió a los caciques: les dijo que Dios estaba enojado y que esa noche lo verían en la luna. Unos no le creyeron, hasta que empezó a oscurecer. Al verlo, llegaron corriendo a los barcos, cargados de comida y llorando. Colón se metió en su cámara y midió el eclipse con un reloj de arena. Después salió justo cuando la luna iba a volver, y anunció el perdón. No les faltó comida hasta el rescate. Su hijo Hernando, que iba con él, escribió la excusa: quería hablar un poco con su Dios. Si conoces a alguien que te promete la luna, mándaselo."
+    ],
+    "question": "Mándaselo a quien te promete la luna.",
+    "quote": {
+      "text": "Quería hablar un poco con su Dios, y se encerró.",
+      "author": "Hernando Colón",
+      "work": "Historia del Almirante, capítulo CIII",
+      "attribution_verified": true
+    }
+  },
+  "sources": [
+    {
+      "claim": "Capítulo CIII: falta de víveres, eclipse, caciques reunidos el día antes, Dios irritado, luna «airada, é inflamada», unos con miedo y otros incrédulos, llegan corriendo cargados de vituallas con llantos, «quería hablar un poco con su Dios, y se encerró», sale al acabar la creciente del eclipse, desde entonces les proveen. Relato en primera persona de Hernando, que iba a bordo",
+      "source": "Hernando Colón, Historia del Almirante don Cristóbal Colón, tomo II",
+      "url": "https://archive.org/details/historiadelalmir02col"
+    },
+    {
+      "claim": "Navíos agujereados por las «culebras» (broma), encallados en Santa Gloria pasado San Juan de 1503; salida de Jamaica el 28 de junio de 1504",
+      "source": "Hernando Colón, Historia del Almirante, tomo II, capítulos XCIX a CVIII",
+      "url": "https://archive.org/details/historiadelalmir02col"
+    },
+    {
+      "claim": "Nota de Colón: jueves 29 de febrero de 1504, puerto de Santa Gloria, eclipse de luna, «cinco ampolletas», «Vide almanack»",
+      "source": "Relaciones y cartas de Cristóbal Colón",
+      "url": "https://archive.org/details/BRes140146"
+    },
+    {
+      "claim": "Eclipse total visible en América la noche del 29 de febrero de 1504",
+      "source": "Wikipedia, March 1504 lunar eclipse",
+      "url": "https://en.wikipedia.org/wiki/March_1504_lunar_eclipse"
+    }
+  ],
+  "do_not_use": [
+    "Nombrar al autor del almanaque: unas fuentes dicen Zacuto y otras Regiomontano",
+    "Decir que le salvó la vida: el texto habla de hambre, no de una muerte segura",
+    "Decir que los indígenas nunca habían visto un eclipse: Hernando dice que sí"
+  ],
+  "slot": "tarde",
+  "card": {
+    "renderer": "text_card",
+    "variant": "cream"
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": [
+      "#CristobalColon",
+      "#Historia"
+    ],
+    "extended": []
+  },
+  "status": "published",
+  "nota": "Pieza solo de reel narrado (publicada a mano). Sin publish_at a propósito, como la de Navidad: así ritmo.py no la reemite."
+}

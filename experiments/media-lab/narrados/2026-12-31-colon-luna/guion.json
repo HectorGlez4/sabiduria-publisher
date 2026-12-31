@@ -1,0 +1,219 @@
+{
+  "pieza": "2026-12-31-colon-luna",
+  "diseno": "collage",
+  "escenas": [
+    {
+      "tipo": "texto",
+      "voz": "Cristóbal Colón amenazó a una isla con la luna.",
+      "pantalla": {
+        "texto": "Cristóbal Colón amenazó a una isla con la luna."
+      },
+      "figura": "co-luna"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Y la luna le hizo caso.",
+      "pantalla": {
+        "texto": "Y la luna le hizo caso.",
+        "rotulos": [
+          "Y la luna",
+          "le hizo caso"
+        ],
+        "destacar": [
+          "le hizo caso"
+        ]
+      },
+      "figura": "co-oscura"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Era 1504, en Jamaica. Los gusanos habían agujereado sus barcos.",
+      "pantalla": {
+        "texto": "Era 1504, en Jamaica. Los gusanos habían agujereado sus barcos.",
+        "rotulos": [
+          "Era 1504, en Jamaica.",
+          "Los gusanos",
+          "habían agujereado",
+          "sus barcos"
+        ],
+        "destacar": [
+          "habían agujereado",
+          "sus barcos"
+        ]
+      },
+      "figura": "co-barcos"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Llevaban ocho meses varados, y los indígenas les daban de comer.",
+      "pantalla": {
+        "texto": "Llevaban ocho meses varados, y los indígenas les daban de comer.",
+        "rotulos": [
+          "Llevaban ocho meses",
+          "varados,",
+          "y los indígenas",
+          "les daban de comer"
+        ],
+        "destacar": [
+          "les daban de comer"
+        ]
+      },
+      "figura": "co-comida"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Pero muchos de sus hombres se rebelaron, y la comida dejó de llegar.",
+      "pantalla": {
+        "texto": "Pero muchos de sus hombres se rebelaron, y la comida dejó de llegar.",
+        "rotulos": [
+          "Pero muchos",
+          "de sus hombres",
+          "se rebelaron,",
+          "y la comida",
+          "dejó de llegar"
+        ],
+        "destacar": [
+          "y la comida",
+          "dejó de llegar"
+        ]
+      },
+      "figura": "co-motin"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Colón tenía un secreto: un almanaque que anunciaba los eclipses.",
+      "pantalla": {
+        "texto": "Colón tenía un secreto: un almanaque que anunciaba los eclipses.",
+        "rotulos": [
+          "Colón tenía un secreto:",
+          "un almanaque",
+          "que anunciaba los eclipses"
+        ],
+        "destacar": [
+          "que anunciaba los eclipses"
+        ]
+      },
+      "figura": "co-almanaque"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Reunió a los caciques. Les dijo que Dios estaba enojado, y que esa noche lo verían en la luna.",
+      "pantalla": {
+        "texto": "Reunió a los caciques. Les dijo que Dios estaba enojado, y que esa noche lo verían en la luna.",
+        "rotulos": [
+          "Reunió a los caciques.",
+          "Les dijo que Dios",
+          "estaba enojado,",
+          "y que esa noche",
+          "lo verían en la luna"
+        ],
+        "destacar": [
+          "lo verían en la luna"
+        ]
+      },
+      "figura": "co-caciques"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Unos no le creyeron. Hasta que empezó a oscurecer.",
+      "pantalla": {
+        "texto": "Unos no le creyeron. Hasta que empezó a oscurecer.",
+        "rotulos": [
+          "Unos no le creyeron.",
+          "Hasta que empezó",
+          "a oscurecer"
+        ],
+        "destacar": [
+          "Hasta que empezó",
+          "a oscurecer"
+        ]
+      },
+      "figura": "co-cielo"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Llegaron corriendo a los barcos, cargados de comida y llorando.",
+      "pantalla": {
+        "texto": "Llegaron corriendo a los barcos, cargados de comida y llorando.",
+        "rotulos": [
+          "Llegaron corriendo",
+          "a los barcos,",
+          "cargados de comida",
+          "y llorando"
+        ],
+        "destacar": [
+          "y llorando"
+        ]
+      },
+      "figura": "co-corren"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Colón se metió en su cámara, y midió el eclipse con un reloj de arena.",
+      "pantalla": {
+        "texto": "Colón se metió en su cámara, y midió el eclipse con un reloj de arena.",
+        "rotulos": [
+          "Colón se metió",
+          "en su cámara,",
+          "y midió el eclipse",
+          "con un reloj de arena"
+        ],
+        "destacar": [
+          "con un reloj de arena"
+        ]
+      },
+      "figura": "co-reloj"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Salió justo cuando la luna iba a volver, y anunció el perdón. No les faltó comida hasta el rescate.",
+      "pantalla": {
+        "texto": "Salió justo cuando la luna iba a volver, y anunció el perdón. No les faltó comida hasta el rescate.",
+        "rotulos": [
+          "Salió justo cuando",
+          "la luna iba a volver,",
+          "y anunció el perdón.",
+          "No les faltó comida",
+          "hasta el rescate"
+        ],
+        "destacar": [
+          "y anunció el perdón."
+        ]
+      },
+      "figura": "co-perdon"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Su hijo Hernando, que iba con él, escribió la excusa:",
+      "pantalla": {
+        "texto": "Su hijo Hernando, que iba con él, escribió la excusa:",
+        "rotulos": [
+          "Su hijo Hernando,",
+          "que iba con él,",
+          "escribió la excusa:"
+        ],
+        "destacar": [
+          "escribió la excusa:"
+        ]
+      },
+      "figura": "co-hijo"
+    },
+    {
+      "tipo": "cita",
+      "voz": "Quería hablar un poco con su Dios, y se encerró.",
+      "pantalla": {
+        "texto": "Quería hablar un poco con su Dios, y se encerró.",
+        "destacar": [
+          "encerró"
+        ]
+      }
+    },
+    {
+      "tipo": "pregunta",
+      "voz": "Mándaselo a quien te promete la luna.",
+      "pantalla": {
+        "texto": "Mándaselo a quien te promete la luna."
+      }
+    }
+  ]
+}
