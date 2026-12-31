@@ -1,0 +1,196 @@
+{
+  "pieza": "2026-12-31-reloj-diez-horas",
+  "diseno": "collage",
+  "escenas": [
+    {
+      "tipo": "texto",
+      "voz": "Hubo un país donde el mediodía era a las cinco.",
+      "pantalla": {
+        "texto": "Hubo un país donde el mediodía era a las cinco."
+      },
+      "figura": "rj-mediodia"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Y no era un error. Era la ley.",
+      "pantalla": {
+        "texto": "Y no era un error. Era la ley.",
+        "rotulos": [
+          "Y no era un error.",
+          "Era la ley"
+        ],
+        "destacar": [
+          "Era la ley"
+        ]
+      },
+      "figura": "rj-ley"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Mira tu reloj. ¿Por qué la hora tiene sesenta minutos, y no cien?",
+      "pantalla": {
+        "texto": "Mira tu reloj. ¿Por qué la hora tiene sesenta minutos, y no cien?",
+        "rotulos": [
+          "Mira tu reloj.",
+          "¿Por qué la hora tiene",
+          "sesenta minutos,",
+          "y no cien?"
+        ],
+        "destacar": [
+          "y no cien?"
+        ]
+      },
+      "figura": "rj-pregunta"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Es una herencia de Babilonia: allí hacían las cuentas de sesenta en sesenta.",
+      "pantalla": {
+        "texto": "Es una herencia de Babilonia: allí hacían las cuentas de sesenta en sesenta.",
+        "rotulos": [
+          "Es una herencia",
+          "de Babilonia:",
+          "allí hacían las cuentas",
+          "de sesenta en sesenta"
+        ],
+        "destacar": [
+          "de sesenta en sesenta"
+        ]
+      },
+      "figura": "rj-babilonia"
+    },
+    {
+      "tipo": "texto",
+      "voz": "En 1793, la Revolución francesa quiso acabar con eso.",
+      "pantalla": {
+        "texto": "En 1793, la Revolución francesa quiso acabar con eso.",
+        "rotulos": [
+          "En 1793,",
+          "la Revolución francesa",
+          "quiso acabar con eso"
+        ],
+        "destacar": [
+          "quiso acabar con eso"
+        ]
+      },
+      "figura": "rj-martillo"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Días de diez horas. Horas de cien minutos. Minutos de cien segundos.",
+      "pantalla": {
+        "texto": "Días de diez horas. Horas de cien minutos. Minutos de cien segundos.",
+        "rotulos": [
+          "Días de diez horas.",
+          "Horas de cien minutos.",
+          "Minutos de cien segundos."
+        ],
+        "destacar": [
+          "Días de diez horas."
+        ]
+      },
+      "figura": "rj-esfera"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Cada hora nueva duraba más de dos horas de las tuyas.",
+      "pantalla": {
+        "texto": "Cada hora nueva duraba más de dos horas de las tuyas.",
+        "rotulos": [
+          "Cada hora nueva",
+          "duraba más de",
+          "dos horas de las tuyas"
+        ],
+        "destacar": [
+          "dos horas de las tuyas"
+        ]
+      },
+      "figura": "rj-vela"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Hubo relojes con las dos horas a la vez, la vieja y la nueva, para no perderse.",
+      "pantalla": {
+        "texto": "Hubo relojes con las dos horas a la vez, la vieja y la nueva, para no perderse.",
+        "rotulos": [
+          "Hubo relojes",
+          "con las dos horas a la vez,",
+          "la vieja y la nueva,",
+          "para no perderse"
+        ],
+        "destacar": [
+          "para no perderse"
+        ]
+      },
+      "figura": "rj-doble"
+    },
+    {
+      "tipo": "texto",
+      "voz": "En los documentos públicos fue obligatoria. Duró poco más de seis meses.",
+      "pantalla": {
+        "texto": "En los documentos públicos fue obligatoria. Duró poco más de seis meses.",
+        "rotulos": [
+          "En los documentos públicos",
+          "fue obligatoria.",
+          "Duró poco más",
+          "de seis meses"
+        ],
+        "destacar": [
+          "de seis meses"
+        ]
+      },
+      "figura": "rj-papeles"
+    },
+    {
+      "tipo": "texto",
+      "voz": "No la tumbó un rey, ni una guerra.",
+      "pantalla": {
+        "texto": "No la tumbó un rey, ni una guerra.",
+        "rotulos": [
+          "No la tumbó un rey,",
+          "ni una guerra"
+        ],
+        "destacar": [
+          "ni una guerra"
+        ]
+      },
+      "figura": "rj-corona"
+    },
+    {
+      "tipo": "texto",
+      "voz": "El diputado Prieur dio cinco razones para dejarla. La cuarta la entiende cualquiera:",
+      "pantalla": {
+        "texto": "El diputado Prieur dio cinco razones para dejarla. La cuarta la entiende cualquiera:",
+        "rotulos": [
+          "El diputado Prieur",
+          "dio cinco razones",
+          "para dejarla.",
+          "La cuarta la entiende",
+          "cualquiera:"
+        ],
+        "destacar": [
+          "La cuarta la entiende",
+          "cualquiera:"
+        ]
+      },
+      "figura": "rj-prieur"
+    },
+    {
+      "tipo": "cita",
+      "voz": "El gasto de cambiar los relojes sería enorme.",
+      "pantalla": {
+        "texto": "El gasto de cambiar los relojes sería enorme.",
+        "destacar": [
+          "enorme"
+        ]
+      }
+    },
+    {
+      "tipo": "pregunta",
+      "voz": "Mándaselo a quien siempre llega tarde.",
+      "pantalla": {
+        "texto": "Mándaselo a quien siempre llega tarde."
+      }
+    }
+  ]
+}

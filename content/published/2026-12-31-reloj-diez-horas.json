@@ -1,0 +1,67 @@
+{
+  "id": "2026-12-31-reloj-diez-horas",
+  "pillar": "curiosidad",
+  "core": {
+    "subject": "El día de diez horas que la Revolución francesa hizo ley en 1793, y por qué la hora conserva sus sesenta minutos",
+    "hook": "En 1793, Francia aprobó por ley un día de diez horas: cada hora tenía cien minutos y el mediodía caía a las cinco.\n\nFue obligatorio en los actos públicos desde septiembre de 1794, y se suspendió en abril de 1795.\n\nLa cita es de Claude-Antoine Prieur, diputado de la Convención, en 1795. Voz: ElevenLabs.io",
+    "body": [
+      "Hace tiempo hubo un país donde el mediodía era a las cinco. Aquello no era un error: era la ley. Ahora mira tu reloj: la pregunta es por qué la hora tiene sesenta minutos, y no cien. Es una herencia de Babilonia: allí hacían las cuentas de sesenta en sesenta.",
+      "En 1793, la Revolución francesa quiso acabar con eso: días de diez horas, horas de cien minutos y minutos de cien segundos. Cada hora nueva duraba más de dos horas de las tuyas. Hubo relojes con las dos horas a la vez, la vieja y la nueva, para no perderse. En los documentos públicos fue obligatoria, pero duró poco más de seis meses. No la tumbó un rey, ni una guerra. El diputado Prieur dio cinco razones para dejarla, y la cuarta la entiende cualquiera: el gasto de cambiar los relojes. Si conoces a alguien que siempre llega tarde, mándaselo."
+    ],
+    "question": "Mándaselo a quien siempre llega tarde.",
+    "quote": {
+      "text": "El gasto de cambiar los relojes sería enorme.",
+      "author": "Claude-Antoine Prieur",
+      "work": "Nota leída ante la Convención el 1 de marzo de 1795",
+      "attribution_verified": true
+    }
+  },
+  "sources": [
+    {
+      "claim": "Artículo XI del decreto del 4 de frimario del año II (24 nov 1793): día de medianoche a medianoche en diez partes u horas; hora de cien minutos decimales; minuto de cien segundos decimales; de rigor en los actos públicos desde el 1 de vendimiario del año III (22 sep 1794)",
+      "source": "Digithèque MJP, Université de Perpignan, texto del decreto",
+      "url": "https://mjp.univ-perp.fr/france/1793ererep.htm"
+    },
+    {
+      "claim": "Artículo XXII de la ley del 18 de germinal del año III (7 abr 1795): la obligación de la división decimal del día «est suspendue indéfiniment»",
+      "source": "Carle Busch, L'heure décimale au point de vue pratique, Journal de la société statistique de Paris, 1885",
+      "url": "https://www.numdam.org/item/JSFS_1885__26__387_0.pdf"
+    },
+    {
+      "claim": "Las cinco razones de Prieur; la cuarta: «La dépense du changement des horloges serait énorme.» (traducción propia)",
+      "source": "La France pittoresque, 7 avril 1795: suspension du système de temps décimal",
+      "url": "https://france-pittoresque.com/spip.php?article14416"
+    },
+    {
+      "claim": "La división en 60 viene del sistema sexagesimal babilonio, heredado de los sumerios, a través de los astrónomos griegos; no se sabe por qué eligieron el 60",
+      "source": "Michael Lombardi (NIST), Scientific American, 2007",
+      "url": "https://tf.nist.gov/general/pdf/2209.pdf"
+    },
+    {
+      "claim": "Relojes con doble esfera, de 12 horas y decimal, 1793–94",
+      "source": "Wikipedia, Decimal time",
+      "url": "https://en.wikipedia.org/wiki/Decimal_time"
+    }
+  ],
+  "do_not_use": [
+    "Decir que toda Francia vivió con esa hora: solo obligó en los actos públicos y casi nadie la usó",
+    "Decir que los relojes fueron la única causa: Prieur dio cinco razones",
+    "Explicar por qué Babilonia eligió el 60: no se sabe",
+    "Decir que Babilonia dividió la hora en 60 minutos: aportó el sistema de cuentas; los minutos de reloj son muy posteriores"
+  ],
+  "slot": "tarde",
+  "card": {
+    "renderer": "text_card",
+    "variant": "cream"
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": [
+      "#RevolucionFrancesa",
+      "#Historia"
+    ],
+    "extended": []
+  },
+  "status": "published",
+  "nota": "Pieza solo de reel narrado (publicada a mano). Sin publish_at a propósito, como la de Navidad: así ritmo.py no la reemite."
+}

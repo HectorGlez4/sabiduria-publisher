@@ -503,5 +503,20 @@
     "aprobado_por": "Hector Gonzalez",
     "dicho": "Jamaica",
     "fecha": "2026-12-30"
+  },
+  "Babilonia": {
+    "aprobado_por": "Hector Gonzalez",
+    "dicho": "Babilonia",
+    "fecha": "2026-12-30"
+  },
+  "Revolución": {
+    "aprobado_por": "Hector Gonzalez",
+    "dicho": "Revolución",
+    "fecha": "2026-12-30"
+  },
+  "Prieur": {
+    "aprobado_por": "Hector Gonzalez",
+    "dicho": "Priér",
+    "fecha": "2026-12-30"
   }
 }
