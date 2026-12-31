@@ -57,5 +57,37 @@
     "extended": []
   },
   "status": "published",
-  "nota": "Pieza solo de reel narrado (publicada a mano). Sin publish_at a propósito, como la de Navidad: así ritmo.py no la reemite."
+  "nota": "Pieza solo de reel narrado (publicada a mano). Sin publish_at a propósito, como la de Navidad: así ritmo.py no la reemite.",
+  "results": {
+    "instagram_reel_movil": {
+      "shared_at": "2026-12-31T23:14:32+00:00",
+      "url": "https://www.instagram.com/sabiduriabolsillo/reel/DhoYHejgfZA/",
+      "nota": "Compartido desde el móvil; `verificar` lo dio por verificado (4267 → 4268); con la mención de IA; cruce a Facebook encendido y a Threads apagado; canción «Lunes 28 (Album Version)» (José Madero) a volumen 1; voz de ElevenLabs (plan gratuito, citada en el texto), comprobada grabando el reel publicado"
+    },
+    "facebook_cruce": {
+      "shared_at": "2026-12-31T23:14:32+00:00",
+      "url": "https://www.facebook.com/reel/1743772387352238",
+      "nota": "Copia que Instagram compartió sola en la Página; hora la de Instagram; reconocida por la canción; vista con «Contenido de IA»; doble a propósito, para comparar con `facebook_web`"
+    },
+    "facebook_web": {
+      "shared_at": "2026-12-31T23:15:50+00:00",
+      "url": "https://www.facebook.com/reel/1160689030294058",
+      "nota": "Publicado desde Chrome como la Página poco después del cruce; hora aproximada; audio original, sin canción; visto con «Contenido de IA»; sin compartir en los canales"
+    },
+    "threads_web": {
+      "shared_at": "2026-12-31T23:03:30+00:00",
+      "url": "https://www.threads.com/@sabiduriabolsillo/post/DhoXIfzAJmF",
+      "nota": "Publicado desde Chrome; hora aproximada; visto con «AI content»"
+    },
+    "linkedin_web": {
+      "shared_at": "2026-12-31T23:03:40+00:00",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7544538860786024448",
+      "nota": "Publicado desde Chrome como la Página; hora aproximada; acaba con «Voz e imágenes creadas con IA.»; subtítulos automáticos apagados"
+    },
+    "tiktok_movil": {
+      "shared_at": "2026-12-31T23:20:26+00:00",
+      "url": "https://www.tiktok.com/@sabiduriabolsillo",
+      "nota": "Enlace del perfil: el del vídeo aún no salía en la web al anotarlo. Compartido desde el móvil; canción «Empty Room Drift» (Marcus Kohl) a volumen 1 y voz sin tocar; visto en el perfil del móvil con la etiqueta de IA; voz comprobada grabando el vídeo publicado"
+    }
+  }
 }
