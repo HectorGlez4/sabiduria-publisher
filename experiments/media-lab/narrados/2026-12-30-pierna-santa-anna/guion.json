@@ -1,0 +1,208 @@
+{
+  "pieza": "2026-12-30-pierna-santa-anna",
+  "diseno": "collage",
+  "escenas": [
+    {
+      "tipo": "texto",
+      "voz": "A esta pierna le hicieron un funeral con honores.",
+      "pantalla": {
+        "texto": "A esta pierna le hicieron un funeral con honores."
+      },
+      "figura": "sa-bota"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Y su dueño seguía vivo.",
+      "pantalla": {
+        "texto": "Y su dueño seguía vivo.",
+        "rotulos": [
+          "Y su dueño",
+          "seguía vivo"
+        ],
+        "destacar": [
+          "seguía vivo"
+        ]
+      },
+      "figura": "sa-vivo"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Era de Antonio López de Santa Anna, presidente de México.",
+      "pantalla": {
+        "texto": "Era de Antonio López de Santa Anna, presidente de México.",
+        "rotulos": [
+          "Era de Antonio López",
+          "de Santa Anna,",
+          "presidente de México"
+        ],
+        "destacar": [
+          "presidente de México"
+        ]
+      },
+      "figura": "sa-general"
+    },
+    {
+      "tipo": "texto",
+      "voz": "La perdió en 1838, en Veracruz, por un cañonazo francés. La enterraron en su hacienda.",
+      "pantalla": {
+        "texto": "La perdió en 1838, en Veracruz, por un cañonazo francés. La enterraron en su hacienda.",
+        "rotulos": [
+          "La perdió en 1838,",
+          "en Veracruz,",
+          "por un cañonazo francés.",
+          "La enterraron",
+          "en su hacienda"
+        ],
+        "destacar": [
+          "por un cañonazo francés."
+        ]
+      },
+      "figura": "sa-canon"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Pero en 1842 la mandó traer a la capital.",
+      "pantalla": {
+        "texto": "Pero en 1842 la mandó traer a la capital.",
+        "rotulos": [
+          "Pero en 1842",
+          "la mandó traer",
+          "a la capital"
+        ],
+        "destacar": [
+          "a la capital"
+        ]
+      },
+      "figura": "sa-carruaje"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Hubo tropas y discursos. Un ministro subió la urna a lo alto de una columna.",
+      "pantalla": {
+        "texto": "Hubo tropas y discursos. Un ministro subió la urna a lo alto de una columna.",
+        "rotulos": [
+          "Hubo tropas",
+          "y discursos.",
+          "Un ministro subió la urna",
+          "a lo alto de una columna"
+        ],
+        "destacar": [
+          "a lo alto de una columna"
+        ]
+      },
+      "figura": "sa-columna"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Dos años después, el pueblo se hartó de él.",
+      "pantalla": {
+        "texto": "Dos años después, el pueblo se hartó de él.",
+        "rotulos": [
+          "Dos años después,",
+          "el pueblo se hartó de él"
+        ],
+        "destacar": [
+          "el pueblo se hartó de él"
+        ]
+      },
+      "figura": "sa-multitud"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Sacaron la pierna y la arrastraron por las calles. Hoy nadie sabe dónde está.",
+      "pantalla": {
+        "texto": "Sacaron la pierna y la arrastraron por las calles. Hoy nadie sabe dónde está.",
+        "rotulos": [
+          "Sacaron la pierna",
+          "y la arrastraron",
+          "por las calles.",
+          "Hoy nadie sabe",
+          "dónde está"
+        ],
+        "destacar": [
+          "y la arrastraron"
+        ]
+      },
+      "figura": "sa-arrastre"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Pero le quedaba otra: la de corcho.",
+      "pantalla": {
+        "texto": "Pero le quedaba otra: la de corcho.",
+        "rotulos": [
+          "Pero le quedaba otra:",
+          "la de corcho"
+        ],
+        "destacar": [
+          "la de corcho"
+        ]
+      },
+      "figura": "sa-corcho"
+    },
+    {
+      "tipo": "texto",
+      "voz": "En 1847, soldados de Estados Unidos lo atacaron por sorpresa, y huyó sin ella.",
+      "pantalla": {
+        "texto": "En 1847, soldados de Estados Unidos lo atacaron por sorpresa, y huyó sin ella.",
+        "rotulos": [
+          "En 1847, soldados",
+          "de Estados Unidos",
+          "lo atacaron por sorpresa,",
+          "y huyó sin ella"
+        ],
+        "destacar": [
+          "y huyó sin ella"
+        ]
+      },
+      "figura": "sa-huida"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Hoy es de un museo de Illinois.",
+      "pantalla": {
+        "texto": "Hoy es de un museo de Illinois.",
+        "rotulos": [
+          "Hoy es de un museo",
+          "de Illinois"
+        ],
+        "destacar": [
+          "de Illinois"
+        ]
+      },
+      "figura": "sa-vitrina"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Un testigo del funeral lo dejó escrito:",
+      "pantalla": {
+        "texto": "Un testigo del funeral lo dejó escrito:",
+        "rotulos": [
+          "Un testigo del funeral",
+          "lo dejó escrito:"
+        ],
+        "destacar": [
+          "lo dejó escrito:"
+        ]
+      },
+      "figura": "sa-cuaderno"
+    },
+    {
+      "tipo": "cita",
+      "voz": "Un brillante entierro del miembro de un hombre vivo aún.",
+      "pantalla": {
+        "texto": "Un brillante entierro del miembro de un hombre vivo aún.",
+        "destacar": [
+          "vivo"
+        ]
+      }
+    },
+    {
+      "tipo": "pregunta",
+      "voz": "Mándaselo a quien cree que ya lo ha visto todo en política.",
+      "pantalla": {
+        "texto": "Mándaselo a quien cree que ya lo ha visto todo en política."
+      }
+    }
+  ]
+}

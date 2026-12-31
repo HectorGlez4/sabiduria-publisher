@@ -1,0 +1,62 @@
+{
+  "id": "2026-12-30-pierna-santa-anna",
+  "pillar": "curiosidad",
+  "core": {
+    "subject": "El funeral con honores que Santa Anna permitió para su propia pierna en 1842",
+    "hook": "La pierna que Antonio López de Santa Anna perdió en 1838 tuvo su funeral en la Ciudad de México el 27 de septiembre de 1842.\n\nEn diciembre de 1844 una multitud la sacó y la arrastró por las calles. La de corcho se la llevaron soldados de Illinois en 1847.\n\nLa cita es de Carlos María de Bustamante, que estuvo allí. Voz: ElevenLabs.io",
+    "body": [
+      "A la pierna de Antonio López de Santa Anna, presidente de México, le hicieron un funeral con honores, y su dueño seguía vivo, porque era solo la pierna. La perdió en 1838, en Veracruz, por un cañonazo francés, y la enterraron en su hacienda.",
+      "En 1842 la mandó traer a la capital, y hubo tropas y discursos. Un ministro subió la urna a lo alto de una columna. Pero dos años después el pueblo se hartó de él: sacaron la pierna y la arrastraron por las calles. Hoy nadie sabe dónde está. Le quedaba otra, la de corcho: en 1847, soldados de Estados Unidos lo atacaron por sorpresa y huyó sin ella. Hoy es de un museo de Illinois. Un testigo del funeral, Carlos María de Bustamante, lo dejó escrito. Si conoces a alguien que cree que ya lo ha visto todo en política, mándaselo."
+    ],
+    "question": "Mándaselo a quien cree que ya lo ha visto todo en política.",
+    "quote": {
+      "text": "Un brillante entierro del miembro de un hombre vivo aún.",
+      "author": "Carlos María de Bustamante",
+      "work": "Crónica del funeral del 27 de septiembre de 1842",
+      "attribution_verified": true
+    }
+  },
+  "sources": [
+    {
+      "claim": "Funeral del 27 de septiembre de 1842 en Santa Paula, columna, urna colocada por el ministro de Guerra, tropas, discurso de Sierra y Rosso; cita de Bustamante, testigo; diciembre de 1844: la muchedumbre saca la pierna y la arrastra por la ciudad",
+      "source": "Luis Alberto de la Garza Becerra, «El entierro de una pata y otras historias santannistas», Estudios Políticos 21, UNAM (2010)",
+      "url": "https://www.redalyc.org/pdf/4264/426439542002.pdf"
+    },
+    {
+      "claim": "Cañonazo francés en Veracruz en 1838, primer entierro en su hacienda, exhumación y traslado a la capital, paradero desconocido",
+      "source": "México Desconocido",
+      "url": "https://www.mexicodesconocido.com.mx/el-ostentoso-funeral-de-la-pierna-de-antonio-lopez-de-santa-anna.html"
+    },
+    {
+      "claim": "Pierna de corcho tomada en 1847 por el Cuarto Regimiento de Illinois; en el museo desde 1922",
+      "source": "NPR Illinois, 31 de agosto de 2026",
+      "url": "https://www.nprillinois.org/lincoln-history/2026-08-31/santa-annas-prosthetic-leg-going-back-on-display-at-springfield-museum"
+    },
+    {
+      "claim": "Captura en Cerro Gordo el 18 de abril de 1847; abandonó el carruaje y la pierna",
+      "source": "Sangamon County Historical Society",
+      "url": "https://sangamoncountyhistory.org/santa-annas-artificial-leg/"
+    }
+  ],
+  "do_not_use": [
+    "El día exacto de la herida: las fuentes dan 4 o 5 de diciembre",
+    "Decir que la pierna de corcho está expuesta ahora: la exposición anunciada era de octubre a diciembre de 2026",
+    "Decir que México pidió oficialmente su devolución: las fuentes se contradicen",
+    "Decir que Santa Anna estaba comiendo pollo cuando lo atacaron: solo consta que dejó la comida"
+  ],
+  "slot": "tarde",
+  "card": {
+    "renderer": "text_card",
+    "variant": "cream"
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": [
+      "#SantaAnna",
+      "#HistoriaDeMexico"
+    ],
+    "extended": []
+  },
+  "status": "published",
+  "nota": "Pieza solo de reel narrado (publicada a mano). Sin publish_at a propósito, como la de Navidad: así ritmo.py no la reemite."
+}
