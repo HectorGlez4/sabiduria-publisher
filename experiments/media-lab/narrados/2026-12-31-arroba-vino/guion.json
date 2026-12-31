@@ -1,0 +1,217 @@
+{
+  "pieza": "2026-12-31-arroba-vino",
+  "diseno": "collage",
+  "escenas": [
+    {
+      "tipo": "texto",
+      "voz": "Tu correo lleva dentro una medida de vino.",
+      "pantalla": {
+        "texto": "Tu correo lleva dentro una medida de vino."
+      },
+      "figura": "ar-sobre"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Y quien lo inventó pidió guardar el secreto.",
+      "pantalla": {
+        "texto": "Y quien lo inventó pidió guardar el secreto.",
+        "rotulos": [
+          "Y quien lo inventó",
+          "pidió guardar",
+          "el secreto"
+        ],
+        "destacar": [
+          "el secreto"
+        ]
+      },
+      "figura": "ar-secreto"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Mira el teclado de tu teléfono. ¿Ves la arroba? No nació con internet.",
+      "pantalla": {
+        "texto": "Mira el teclado de tu teléfono. ¿Ves la arroba? No nació con internet.",
+        "rotulos": [
+          "Mira el teclado",
+          "de tu teléfono.",
+          "¿Ves la arroba?",
+          "No nació",
+          "con internet"
+        ],
+        "destacar": [
+          "¿Ves la arroba?"
+        ]
+      },
+      "figura": "ar-telefono"
+    },
+    {
+      "tipo": "texto",
+      "voz": "En mil quinientos treinta y seis, un mercader escribió de Sevilla a Roma.",
+      "pantalla": {
+        "texto": "En mil quinientos treinta y seis, un mercader escribió de Sevilla a Roma.",
+        "rotulos": [
+          "En mil quinientos",
+          "treinta y seis,",
+          "un mercader escribió",
+          "de Sevilla a Roma"
+        ],
+        "destacar": [
+          "un mercader escribió"
+        ]
+      },
+      "figura": "ar-mercader"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Hablaba de barcos con tesoros de América.",
+      "pantalla": {
+        "texto": "Hablaba de barcos con tesoros de América.",
+        "rotulos": [
+          "Hablaba de barcos",
+          "con tesoros",
+          "de América"
+        ],
+        "destacar": [
+          "con tesoros"
+        ]
+      },
+      "figura": "ar-barcos"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Y para anotar una medida de vino, dibujó esto.",
+      "pantalla": {
+        "texto": "Y para anotar una medida de vino, dibujó esto.",
+        "rotulos": [
+          "Y para anotar",
+          "una medida de vino,",
+          "dibujó esto"
+        ],
+        "destacar": [
+          "dibujó esto"
+        ]
+      },
+      "figura": "ar-signo"
+    },
+    {
+      "tipo": "texto",
+      "voz": "En español tomó el nombre de otra medida: arroba. En árabe, «la cuarta parte».",
+      "pantalla": {
+        "texto": "En español tomó el nombre de otra medida: arroba. En árabe, «la cuarta parte».",
+        "rotulos": [
+          "En español",
+          "tomó el nombre",
+          "de otra medida: arroba.",
+          "En árabe,",
+          "«la cuarta parte»"
+        ],
+        "destacar": [
+          "«la cuarta parte»"
+        ]
+      },
+      "figura": "ar-cuarta"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Siglos después seguía en los teclados, casi sin uso.",
+      "pantalla": {
+        "texto": "Siglos después seguía en los teclados, casi sin uso.",
+        "rotulos": [
+          "Siglos después",
+          "seguía en los teclados,",
+          "casi sin uso"
+        ],
+        "destacar": [
+          "casi sin uso"
+        ]
+      },
+      "figura": "ar-teclado"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Mil novecientos setenta y uno. Ray Tomlinson manda un mensaje entre dos computadoras.",
+      "pantalla": {
+        "texto": "Mil novecientos setenta y uno. Ray Tomlinson manda un mensaje entre dos computadoras.",
+        "rotulos": [
+          "Mil novecientos",
+          "setenta y uno.",
+          "Ray Tomlinson",
+          "manda un mensaje",
+          "entre dos computadoras"
+        ],
+        "destacar": [
+          "Ray Tomlinson"
+        ]
+      },
+      "figura": "ar-tomlinson"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Estaban una al lado de la otra.",
+      "pantalla": {
+        "texto": "Estaban una al lado de la otra.",
+        "rotulos": [
+          "Estaban",
+          "una al lado de la otra"
+        ],
+        "destacar": [
+          "una al lado de la otra"
+        ]
+      },
+      "figura": "ar-maquinas"
+    },
+    {
+      "tipo": "texto",
+      "voz": "Necesitaba un signo que no saliera en ningún nombre. Y ahí estaba.",
+      "pantalla": {
+        "texto": "Necesitaba un signo que no saliera en ningún nombre. Y ahí estaba.",
+        "rotulos": [
+          "Necesitaba un signo",
+          "que no saliera",
+          "en ningún nombre.",
+          "Y ahí estaba"
+        ],
+        "destacar": [
+          "Y ahí estaba"
+        ]
+      },
+      "figura": "ar-nombres"
+    },
+    {
+      "tipo": "texto",
+      "voz": "¿Y qué decía aquel primer correo? Ni él se acordaba. Se lo enseñó a su compañero. Y le dijo:",
+      "pantalla": {
+        "texto": "¿Y qué decía aquel primer correo? Ni él se acordaba. Se lo enseñó a su compañero. Y le dijo:",
+        "rotulos": [
+          "¿Y qué decía",
+          "aquel primer correo?",
+          "Ni él se acordaba.",
+          "Se lo enseñó",
+          "a su compañero.",
+          "Y le dijo:"
+        ],
+        "destacar": [
+          "Ni él se acordaba."
+        ]
+      },
+      "figura": "ar-companero"
+    },
+    {
+      "tipo": "cita",
+      "voz": "¡No se lo digas a nadie! No deberíamos estar trabajando en esto.",
+      "pantalla": {
+        "texto": "¡No se lo digas a nadie! No deberíamos estar trabajando en esto.",
+        "destacar": [
+          "nadie!"
+        ]
+      }
+    },
+    {
+      "tipo": "pregunta",
+      "voz": "Mándaselo a quien tarda días en contestar un correo.",
+      "pantalla": {
+        "texto": "Mándaselo a quien tarda días en contestar un correo."
+      }
+    }
+  ]
+}

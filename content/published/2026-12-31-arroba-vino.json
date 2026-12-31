@@ -1,0 +1,66 @@
+{
+  "id": "2026-12-31-arroba-vino",
+  "pillar": "curiosidad",
+  "core": {
+    "subject": "La arroba: de medida de vino en una carta de 1536 a signo del correo electrónico de Ray Tomlinson en 1971",
+    "hook": "La arroba de tu correo no nació con internet. En 1536 el mercader florentino Francesco Lapi ya la usaba en una carta para anotar una medida de vino.\n\nNo digo que fuera la primera: se cita otra de 1448 en Aragón.\n\nLa frase final la contó Jerry Burchfiel, compañero de Ray Tomlinson; la traducción es nuestra y los rostros son imaginados. Voz: ElevenLabs.io",
+    "body": [
+      "Tu correo lleva dentro una medida de vino, y quien lo inventó pidió guardar el secreto. Ahora mira el teclado de tu teléfono: ¿ves la arroba? No nació con internet. En 1536, o sea, en mil quinientos treinta y seis, un mercader escribió una carta de Sevilla a Roma. En ella hablaba de barcos con tesoros de América y, para anotar una medida de vino, dibujó ese signo. En español tomó el nombre de otra medida, la arroba, que en árabe significa «la cuarta parte».",
+      "Unos siglos después seguía en los teclados, casi sin uso. En 1971, o sea, en mil novecientos setenta y uno, Ray Tomlinson mandó un mensaje entre dos computadoras que estaban una al lado de la otra. Para eso necesitaba un signo que no saliera en ningún nombre, y ahí estaba. ¿Y qué decía aquel primer correo? Ni él se acordaba. Cuando se lo enseñó a un compañero, le pidió que no se lo dijera a nadie. Y si conoces a alguien que tarda días en contestar un correo, mándaselo."
+    ],
+    "question": "Mándaselo a quien tarda días en contestar un correo.",
+    "quote": {
+      "text": "¡No se lo digas a nadie! No deberíamos estar trabajando en esto.",
+      "author": "Ray Tomlinson",
+      "work": "Contado por Jerry Burchfiel en Forbes ASAP, 1998",
+      "attribution_verified": true
+    }
+  },
+  "sources": [
+    {
+      "claim": "«Don't tell anyone! This isn't what we're supposed to be working on», recuerdo de su compañero Jerry Burchfiel; el signo @ no aparecía en ningún nombre; el contenido del primer mensaje está olvidado",
+      "source": "Sasha Cavender, «Legends», Forbes ASAP, 5 de octubre de 1998",
+      "url": "https://www.forbes.com/asap/1998/1005/126.html"
+    },
+    {
+      "claim": "Francesco Lapi, mercader italiano, usó la @ el 4 de mayo de 1536 para el ánfora, una unidad de medida",
+      "source": "Guinness World Records, «First instance of @ (at sign)»",
+      "url": "https://www.guinnessworldrecords.com/world-records/104059-first-instance-of-at-sign"
+    },
+    {
+      "claim": "Mercader florentino; la @ indicaba una unidad de vino llamada ánfora",
+      "source": "Il Post, «La storia di @», 2012",
+      "url": "https://www.ilpost.it/2012/09/01/la-storia-di/"
+    },
+    {
+      "claim": "Carta de Sevilla a Roma; uso anterior en Aragón en 1448",
+      "source": "Wikipedia, «At sign»",
+      "url": "https://en.wikipedia.org/wiki/At_sign"
+    },
+    {
+      "claim": "Primer correo en red en 1971, entre dos computadoras contiguas; Tomlinson dijo haber olvidado los mensajes de prueba",
+      "source": "Wikipedia, «Ray Tomlinson»",
+      "url": "https://en.wikipedia.org/wiki/Ray_Tomlinson"
+    }
+  ],
+  "do_not_use": [
+    "Decir que la carta de 1536 es la primera arroba de la historia",
+    "Decir que el primer correo decía QWERTYUIOP: él dijo que lo había olvidado",
+    "Presentar la cita como un documento: es un recuerdo de Burchfiel"
+  ],
+  "slot": "tarde",
+  "card": {
+    "renderer": "text_card",
+    "variant": "cream"
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": [
+      "#Arroba",
+      "#Historia"
+    ],
+    "extended": []
+  },
+  "status": "published",
+  "nota": "Pieza solo de reel narrado (publicada a mano). Sin publish_at a propósito, como la de Navidad: así ritmo.py no la reemite."
+}
