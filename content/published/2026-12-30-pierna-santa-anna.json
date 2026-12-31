@@ -58,5 +58,37 @@
     "extended": []
   },
   "status": "published",
-  "nota": "Pieza solo de reel narrado (publicada a mano). Sin publish_at a propósito, como la de Navidad: así ritmo.py no la reemite."
+  "nota": "Pieza solo de reel narrado (publicada a mano). Sin publish_at a propósito, como la de Navidad: así ritmo.py no la reemite.",
+  "results": {
+    "instagram_reel_movil": {
+      "shared_at": "2026-12-31T01:38:17+00:00",
+      "url": "https://www.instagram.com/sabiduriabolsillo/reel/DhmDwX2gLQg/",
+      "nota": "Compartido desde el móvil; `verificar` lo dio por verificado (4252 → 4253); con la mención de IA; cruce a Facebook encendido y a Threads apagado; canción «Velvet Sunrise Letter» a volumen 1; voz Manolo de ElevenLabs (plan gratuito, citada en el texto), comprobada grabando el reel publicado"
+    },
+    "facebook_cruce": {
+      "shared_at": "2026-12-31T01:38:17+00:00",
+      "url": "https://www.facebook.com/reel/1471167248563762",
+      "nota": "Copia que Instagram compartió sola en la Página; hora la de Instagram; reconocida por la canción; vista con «Contenido de IA»; doble a propósito, para comparar con `facebook_web`"
+    },
+    "facebook_web": {
+      "shared_at": "2026-12-31T01:39:10+00:00",
+      "url": "https://www.facebook.com/reel/4689088228077166",
+      "nota": "Publicado desde Chrome como la Página poco después del cruce; hora aproximada; audio original, sin canción; visto con «Contenido de IA»; sin compartir en los canales"
+    },
+    "threads_web": {
+      "shared_at": "2026-12-31T01:32:10+00:00",
+      "url": "https://www.threads.com/@sabiduriabolsillo/post/DhmDVwGAIYC",
+      "nota": "Publicado desde Chrome; hora aproximada; visto con «AI content»"
+    },
+    "linkedin_web": {
+      "shared_at": "2026-12-31T01:32:20+00:00",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7544213890813956096",
+      "nota": "Publicado desde Chrome como la Página; hora aproximada; acaba con «Voz e imágenes creadas con IA.»; subtítulos automáticos apagados"
+    },
+    "tiktok_movil": {
+      "shared_at": "2026-12-31T01:44:30+00:00",
+      "url": "https://www.tiktok.com/@sabiduriabolsillo/video/7725278037205372193",
+      "nota": "Compartido desde el móvil; canción «The Ancient Chime» a volumen 1 y voz a 100; visto en el perfil público con la etiqueta de IA; voz comprobada grabando el vídeo publicado"
+    }
+  }
 }
