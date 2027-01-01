@@ -65,5 +65,36 @@
   },
   "status": "published",
   "nota": "Pieza solo de reel narrado (publicada a mano). Sin publish_at a propósito, como la de Navidad: así ritmo.py no la reemite.",
-  "results": {}
+  "results": {
+    "instagram_reel_movil": {
+      "shared_at": "2027-01-01T20:51:08+00:00",
+      "url": "https://www.instagram.com/sabiduriabolsillo/reel/DhqsR0WguYq/",
+      "nota": "Compartido desde el móvil; `verificar` dio «incierto» (4284 → 4285, no pudo leer la leyenda) y se confirmó en la web con su texto; portada propia; ubicación Lima, Perú; mención de IA; cruce a Facebook encendido y a Threads apagado; canción «Bitter Sweet Symphony» (The Verve) a volumen 1; voz comprobada grabando el reel publicado"
+    },
+    "facebook_cruce": {
+      "shared_at": "2027-01-01T20:51:08+00:00",
+      "url": "https://www.facebook.com/reel/1852260186053919",
+      "nota": "Copia que Instagram compartió sola en la Página; hora la de Instagram; reconocida por la canción; con «Contenido de IA»; doble a propósito, para comparar con `facebook_web`"
+    },
+    "facebook_web": {
+      "shared_at": "2027-01-01T20:52:15+00:00",
+      "url": "https://www.facebook.com/reel/4517696891778463",
+      "nota": "Publicado desde Chrome como la Página; hora aproximada; audio original, sin canción; portada propia, ubicación Lima, Perú y etiqueta de IA"
+    },
+    "threads_web": {
+      "shared_at": "2027-01-01T20:47:45+00:00",
+      "url": "https://www.threads.com/@sabiduriabolsillo/post/Dhqr7wMgFLN",
+      "nota": "Publicado desde Chrome en dos mensajes; hora aproximada; ubicación Lima, Perú y etiqueta de IA; Threads no ofrece portada propia en la web"
+    },
+    "linkedin_web": {
+      "shared_at": "2027-01-01T20:46:35+00:00",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7544866775042031616",
+      "nota": "Publicado desde Chrome como la Página; hora aproximada; portada propia; subtítulos automáticos apagados; el editor no ofrece ubicación"
+    },
+    "tiktok_movil": {
+      "shared_at": "2027-01-01T21:00:09+00:00",
+      "url": "https://www.tiktok.com/@sabiduriabolsillo/video/7725947082858614055",
+      "nota": "Publicado desde el móvil; canción «one day, day one» (dunsky) a volumen 1 y voz comprobada grabando el vídeo publicado; portada propia; etiqueta de IA; ubicación «Santiago de Surco», el distrito, porque TikTok no ofrece la ciudad"
+    }
+  }
 }
