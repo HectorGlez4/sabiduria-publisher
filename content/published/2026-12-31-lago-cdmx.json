@@ -1,0 +1,63 @@
+{
+  "id": "2026-12-31-lago-cdmx",
+  "pillar": "curiosidad",
+  "core": {
+    "subject": "La línea 2 del Metro de la Ciudad de México sobre las calzadas mexicas que cruzaban el lago de Texcoco",
+    "hook": "Este metro cruza un lago. El agua ya no está, pero el camino sí.\n\nLa línea 2 del Metro sigue, a grandes rasgos, dos de las tres calzadas con las que los mexicas unieron Tenochtitlan con la orilla: México-Tacuba y Tlalpan. La tercera es hoy la Calzada de los Misterios.\n\nLa ciudad se hunde sobre el barro del antiguo lago, y sacar agua del subsuelo lo acelera.\n\nLa frase final es de Bernal Díaz del Castillo, en su «Historia verdadera de la conquista de la Nueva España», con la ortografía actual.",
+    "body": [
+      "Este metro cruza un lago. El agua ya no está. El camino sí. Es la línea 2 de la Ciudad de México. Ahora, quita los edificios. Hace 500 años aquí había agua. Y en medio, una isla: Tenochtitlan. Para llegar a pie, los mexicas levantaron calzadas sobre el lago. La del norte es hoy la Calzada de los Misterios. La del poniente, México-Tacuba. Y por la del sur, hoy Tlalpan, entró Hernán Cortés. La línea 2 recorre dos de las tres.",
+      "¿Y el lago? En 1629 inundó la ciudad. Y el agua tardó años en irse. Así que lo fueron vaciando durante siglos. Pero dejó algo debajo: barro blando. Y la ciudad se hunde en él. Al Ángel de la Independencia tuvieron que añadirle escalones. En 1519, un soldado de Cortés vio esa calzada sobre el agua. Lo contó así:"
+    ],
+    "question": "Mándaselo a quien toma la línea 2 todos los días.\n\nLa orilla del lago y su retroceso son aproximados; la isla y las escenas son dibujos.\nMapa: EOxCloudless (cloudless.eox.at) by EOX IT Services GmbH, contiene datos Copernicus Sentinel modificados 2016, CC BY 4.0. Lago: a partir de Sémhur, Yavidaxiu y Madman2001, Wikimedia Commons, CC BY-SA 4.0. Metro: © colaboradores de OpenStreetMap. Voz: ElevenLabs.io",
+    "quote": {
+      "text": "Nos quedamos admirados, y decíamos que parecía a las casas de encantamiento que cuentan en el libro de Amadís.",
+      "author": "Bernal Díaz del Castillo",
+      "work": "Historia verdadera de la conquista de la Nueva España (ortografía actual)",
+      "attribution_verified": true
+    }
+  },
+  "sources": [
+    {
+      "claim": "La frase sobre las casas de encantamiento y el libro de Amadís",
+      "source": "Bernal Díaz del Castillo, Historia verdadera, Project Gutenberg",
+      "url": "https://www.gutenberg.org/ebooks/64945"
+    },
+    {
+      "claim": "La línea 2 sigue a grandes rasgos las calzadas México-Tacuba y Tlalpan",
+      "source": "Wikipedia, «Mexico City Metro Line 2»",
+      "url": "https://en.wikipedia.org/wiki/Mexico_City_Metro_Line_2"
+    },
+    {
+      "claim": "La Calzada de Tlalpan sigue la calzada mexica del sur, por la que entró Cortés",
+      "source": "Wikipedia, «Calzada de Tlalpan»",
+      "url": "https://es.wikipedia.org/wiki/Calzada_de_Tlalpan"
+    },
+    {
+      "claim": "Al monumento se le añadieron escalones por el hundimiento de la ciudad",
+      "source": "Wikipedia, «Angel of Independence»",
+      "url": "https://en.wikipedia.org/wiki/Angel_of_Independence"
+    }
+  ],
+  "do_not_use": [
+    "Dar un número de escalones del Ángel: las fuentes no coinciden",
+    "Decir que la línea 2 recorre las tres calzadas",
+    "Presentar la orilla del lago como exacta"
+  ],
+  "slot": "tarde",
+  "card": {
+    "renderer": "text_card",
+    "variant": "cream"
+  },
+  "tags": {
+    "primary": "#SabiduriaDeBolsillo",
+    "topic": [
+      "#CDMX",
+      "#Tenochtitlan",
+      "#Historia",
+      "#Metro"
+    ],
+    "extended": []
+  },
+  "status": "published",
+  "nota": "Pieza solo de reel narrado (publicada a mano). Sin publish_at a propósito, como la de Navidad: así ritmo.py no la reemite."
+}

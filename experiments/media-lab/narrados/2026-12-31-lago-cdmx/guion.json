@@ -1,0 +1,61 @@
+{
+  "pieza": "2026-12-31-lago-cdmx",
+  "diseno": "mapa",
+  "nota": "Montado con HyperFrames fuera de `narrado construir` (fuentes en build/fuentes); solo guarda la voz.",
+  "escenas": [
+    {
+      "voz": "Este metro cruza un lago."
+    },
+    {
+      "voz": "El agua ya no está. El camino sí."
+    },
+    {
+      "voz": "Es la línea 2 de la Ciudad de México."
+    },
+    {
+      "voz": "Ahora, quita los edificios."
+    },
+    {
+      "voz": "Hace 500 años aquí había agua."
+    },
+    {
+      "voz": "Y en medio, una isla: Tenochtitlan."
+    },
+    {
+      "voz": "Para llegar a pie, los mexicas levantaron calzadas sobre el lago."
+    },
+    {
+      "voz": "La del norte es hoy la Calzada de los Misterios."
+    },
+    {
+      "voz": "La del poniente, México-Tacuba."
+    },
+    {
+      "voz": "Y por la del sur, hoy Tlalpan, entró Hernán Cortés."
+    },
+    {
+      "voz": "La línea 2 recorre dos de las tres."
+    },
+    {
+      "voz": "¿Y el lago?"
+    },
+    {
+      "voz": "En 1629 inundó la ciudad. Y el agua tardó años en irse."
+    },
+    {
+      "voz": "Así que lo fueron vaciando durante siglos."
+    },
+    {
+      "voz": "Pero dejó algo debajo: barro blando. Y la ciudad se hunde en él."
+    },
+    {
+      "voz": "Al Ángel de la Independencia tuvieron que añadirle escalones."
+    },
+    {
+      "voz": "En 1519, un soldado de Cortés vio esa calzada sobre el agua. Lo contó así:"
+    },
+    {
+      "voz": "Nos quedamos admirados, y decíamos que parecía a las casas de encantamiento que cuentan en el libro de Amadís."
+    }
+  ]
+}
