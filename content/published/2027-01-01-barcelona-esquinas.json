@@ -1,0 +1,58 @@
+{
+  "id": "2027-01-01-barcelona-esquinas",
+  "pillar": "curiosidad",
+  "core": {
+    "subject": "Los chaflanes del Ensanche de Barcelona y el plan de Ildefonso Cerdà",
+    "hook": "A Barcelona le cortaron las esquinas\n\nIldefonso Cerdà cortó las esquinas del Ensanche para que se viera bien en los cruces y para que pararan allí unas «locomotoras particulares». Hoy las llamamos coches.\n\nHasta 1854 la ciudad seguía encerrada entre murallas: 187.000 personas en poco más de dos kilómetros cuadrados. Barcelona eligió en 1859 el plan de Antoni Rovira i Trias; Madrid impuso el de Cerdà.",
+    "body": [
+      "A Barcelona le cortaron las esquinas. Y fue pensando en unas máquinas que aún no existían. Ahora, borra la cuadrícula. Hace doscientos años, aquí había campos. Y la ciudad vivía encerrada entre murallas. Fuera no se podía construir: era zona militar, hasta donde llegaba un cañón. Dentro se apretaban ciento ochenta y siete mil personas. Un jornalero vivía, de media, veintitrés años. En mil ochocientos cincuenta y cuatro llegó la orden de derribar las murallas. Y el ingeniero Ildefonso Cerdà dibujó esto. Barcelona eligió otro plan. Madrid impuso el suyo.",
+      "¿Y las esquinas? Las cortó para que se viera bien en los cruces, y para que pararan allí unas locomotoras particulares. Hoy las llamamos coches. También quería jardines dentro de las manzanas. Casi todos se llenaron de talleres. Cerdà murió casi arruinado. Le debían dinero Madrid y Barcelona. Quería meter el campo en la ciudad. Lo escribió así:"
+    ],
+    "question": "Mándaselo a quien lleva media hora buscando aparcamiento en Barcelona.\n\nLa muralla, la zona militar, la costa antigua y los dos planes son aproximados. Los campos, la calle, las máquinas y Cerdà son dibujos. La ciudad vieja es la foto actual teñida.\n\nOrtofoto: Institut Cartogràfic i Geològic de Catalunya (ICGC), CC BY 4.0, modificada. Calles: © colaboradores de OpenStreetMap. Voz: ElevenLabs.",
+    "quote": {
+      "text": "Rurizad lo urbano: urbanizad lo rural.",
+      "author": "Ildefonso Cerdà",
+      "work": "Teoría general de la urbanización (1867)",
+      "attribution_verified": true
+    }
+  },
+  "sources": [
+    {
+      "claim": "Chaflanes para la visibilidad y las «locomotoras particulares», zona militar, 187.000 habitantes en 1850, esperanza de vida de 23 años de los jornaleros, derribo de 1854, plan de Rovira i Trias e imposición del de Cerdà, interiores ocupados por talleres",
+      "source": "Wikipedia, «Plan Cerdá»",
+      "url": "https://es.wikipedia.org/wiki/Plan_Cerd%C3%A1"
+    },
+    {
+      "claim": "Cerdà murió casi arruinado porque el Gobierno central y el Ayuntamiento no le pagaban",
+      "source": "Wikipedia, «Ildefonso Cerdá»",
+      "url": "https://es.wikipedia.org/wiki/Ildefonso_Cerd%C3%A1"
+    },
+    {
+      "claim": "La frase «rurizad lo urbano, urbanizad lo rural», de la Teoría general de la urbanización (1867)",
+      "source": "Universitat de Barcelona, Scripta Nova 61",
+      "url": "https://www.ub.edu/geocrit/sn-61.htm"
+    }
+  ],
+  "do_not_use": [
+    "Presentar la muralla, la zona militar o la costa antigua como exactas",
+    "Decir que el plan de Cerdà ganó el concurso de Barcelona"
+  ],
+  "slot": "tarde",
+  "card": {
+    "renderer": "text_card",
+    "variant": "cream"
+  },
+  "tags": {
+    "primary": "#Barcelona",
+    "topic": [
+      "#Historia",
+      "#Eixample",
+      "#Cerdà",
+      "#Urbanismo"
+    ],
+    "extended": []
+  },
+  "status": "published",
+  "nota": "Pieza solo de reel narrado (publicada a mano). Sin publish_at a propósito, como la de Navidad: así ritmo.py no la reemite.",
+  "results": {}
+}

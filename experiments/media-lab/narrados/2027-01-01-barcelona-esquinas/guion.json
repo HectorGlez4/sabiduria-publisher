@@ -1,0 +1,61 @@
+{
+  "pieza": "2027-01-01-barcelona-esquinas",
+  "diseno": "mapa",
+  "nota": "Montado con HyperFrames fuera de `narrado construir` (fuentes en build/fuentes); solo guarda la voz.",
+  "escenas": [
+    {
+      "voz": "A Barcelona le cortaron las esquinas."
+    },
+    {
+      "voz": "Y fue pensando en unas máquinas que aún no existían."
+    },
+    {
+      "voz": "Ahora, borra la cuadrícula."
+    },
+    {
+      "voz": "Hace doscientos años, aquí había campos."
+    },
+    {
+      "voz": "Y la ciudad vivía encerrada entre murallas."
+    },
+    {
+      "voz": "Fuera no se podía construir: era zona militar, hasta donde llegaba un cañón."
+    },
+    {
+      "voz": "Dentro se apretaban ciento ochenta y siete mil personas."
+    },
+    {
+      "voz": "Un jornalero vivía, de media, veintitrés años."
+    },
+    {
+      "voz": "En mil ochocientos cincuenta y cuatro llegó la orden de derribar las murallas."
+    },
+    {
+      "voz": "Y el ingeniero Ildefonso Cerdà dibujó esto."
+    },
+    {
+      "voz": "Barcelona eligió otro plan. Madrid impuso el suyo."
+    },
+    {
+      "voz": "¿Y las esquinas?"
+    },
+    {
+      "voz": "Las cortó para que se viera bien en los cruces, y para que pararan allí unas locomotoras particulares."
+    },
+    {
+      "voz": "Hoy las llamamos coches."
+    },
+    {
+      "voz": "También quería jardines dentro de las manzanas. Casi todos se llenaron de talleres."
+    },
+    {
+      "voz": "Cerdà murió casi arruinado. Le debían dinero Madrid y Barcelona."
+    },
+    {
+      "voz": "Quería meter el campo en la ciudad. Lo escribió así:"
+    },
+    {
+      "voz": "Rurizad lo urbano: urbanizad lo rural."
+    }
+  ]
+}
