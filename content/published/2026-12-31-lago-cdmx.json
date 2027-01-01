@@ -59,5 +59,37 @@
     "extended": []
   },
   "status": "published",
-  "nota": "Pieza solo de reel narrado (publicada a mano). Sin publish_at a propósito, como la de Navidad: así ritmo.py no la reemite."
+  "nota": "Pieza solo de reel narrado (publicada a mano). Sin publish_at a propósito, como la de Navidad: así ritmo.py no la reemite.",
+  "results": {
+    "instagram_reel_movil": {
+      "shared_at": "2027-01-01T17:52:34+00:00",
+      "url": "https://www.instagram.com/sabiduriabolsillo/reel/DhqYAQDgUCp/",
+      "nota": "Compartido desde el móvil; `verificar` lo dio por verificado (4278 → 4279); con la mención de IA; cruce a Facebook encendido y a Threads apagado; canción «Photograph in Time» (Sandy Knox) a volumen 1; voz de ElevenLabs (plan gratuito, citada en el texto), comprobada grabando el reel publicado"
+    },
+    "facebook_cruce": {
+      "shared_at": "2027-01-01T17:52:34+00:00",
+      "url": "https://www.facebook.com/reel/1507469491326631",
+      "nota": "Copia que Instagram compartió sola en la Página; hora la de Instagram; reconocida por la canción; vista con «Contenido de IA»; doble a propósito, para comparar con `facebook_web`"
+    },
+    "facebook_web": {
+      "shared_at": "2027-01-01T17:53:30+00:00",
+      "url": "https://www.facebook.com/reel/4720402651616845",
+      "nota": "Publicado desde Chrome como la Página poco después del cruce; hora aproximada; audio original, sin canción; visto con «Contenido de IA»; sin compartir en los canales"
+    },
+    "threads_web": {
+      "shared_at": "2027-01-01T17:43:00+00:00",
+      "url": "https://www.threads.com/@sabiduriabolsillo/post/DhqXPjrgFYr",
+      "nota": "Publicado desde Chrome con un texto más corto (límite de 500); hora aproximada; visto con «AI content»"
+    },
+    "linkedin_web": {
+      "shared_at": "2027-01-01T17:43:20+00:00",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7544820628231458816",
+      "nota": "Publicado desde Chrome como la Página; hora aproximada; acaba con «Voz e imágenes creadas con IA.»; subtítulos automáticos apagados"
+    },
+    "tiktok_movil": {
+      "shared_at": "2027-01-01T17:59:45+00:00",
+      "url": "https://www.tiktok.com/@sabiduriabolsillo/video/7725900607831264551",
+      "nota": "Compartido desde el móvil; canción «Slow Atmosphere» (Slow Waters) a volumen 1 y voz sin tocar; visto en el perfil público y, en el móvil, con la etiqueta de IA; voz comprobada grabando el vídeo publicado"
+    }
+  }
 }
