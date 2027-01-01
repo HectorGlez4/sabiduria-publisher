@@ -61,5 +61,36 @@
   },
   "status": "published",
   "nota": "Pieza solo de reel narrado (publicada a mano). Sin publish_at a propósito, como la de Navidad: así ritmo.py no la reemite.",
-  "results": {}
+  "results": {
+    "instagram_reel_movil": {
+      "shared_at": "2027-01-01T23:18:37+00:00",
+      "url": "https://www.instagram.com/sabiduriabolsillo/reel/Dhq9NH5AE9R/",
+      "nota": "Compartido desde el móvil; `verificar` dio «incierto» (4287 → 4288, no pudo leer la leyenda) y se confirmó en la web con su texto; portada propia; ubicación Panama City, Panama; mención de IA; cruce a Facebook encendido y a Threads apagado; canción «Photograph in Time» (Sandy Knox) a volumen 1; voz comprobada grabando el reel publicado"
+    },
+    "facebook_cruce": {
+      "shared_at": "2027-01-01T23:18:37+00:00",
+      "url": "https://www.facebook.com/reel/1511994051136018",
+      "nota": "Copia que Instagram compartió sola en la Página; hora la de Instagram; reconocida por la canción; con «Contenido de IA»; doble a propósito, para comparar con `facebook_web`"
+    },
+    "facebook_web": {
+      "shared_at": "2027-01-01T23:19:30+00:00",
+      "url": "https://www.facebook.com/reel/1094125163715123",
+      "nota": "Publicado desde Chrome como la Página; hora aproximada; audio original, sin canción; portada propia, ubicación Ciudad de Panamá y etiqueta de IA"
+    },
+    "threads_web": {
+      "shared_at": "2027-01-01T23:17:30+00:00",
+      "url": "https://www.threads.com/@sabiduriabolsillo/post/Dhq9CkcgA9b",
+      "nota": "Publicado desde Chrome en dos mensajes; hora aproximada; ubicación Panama City, Panama y etiqueta de IA; Threads no ofrece portada propia en la web"
+    },
+    "linkedin_web": {
+      "shared_at": "2027-01-01T23:16:30+00:00",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7544904283947700224",
+      "nota": "Publicado desde Chrome como la Página; hora aproximada; portada propia; subtítulos automáticos apagados; el editor no ofrece ubicación"
+    },
+    "tiktok_movil": {
+      "shared_at": "2027-01-01T23:27:28+00:00",
+      "url": "https://www.tiktok.com/@sabiduriabolsillo/video/7725984989086600481",
+      "nota": "Publicado desde el móvil; canción «Extraordinary Moment» (Chilløut & D'Michel Leb) a volumen 1 y voz comprobada grabando el vídeo publicado; portada propia; etiqueta de IA; ubicación «Panama City Metropolitan Area»"
+    }
+  }
 }
