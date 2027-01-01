@@ -1,0 +1,69 @@
+{
+  "id": "2027-01-01-habana-florida",
+  "pillar": "curiosidad",
+  "core": {
+    "subject": "La toma de La Habana por los ingleses en 1762 y el canje por la Florida",
+    "hook": "España entregó la Florida para recuperar una ciudad que ya había sido suya: La Habana.\n\nEn 1762, los ingleses no forzaron la entrada del puerto. Subieron a la colina de La Cabaña, que el rey había mandado fortificar y seguía sin cañones. Un año después, el Tratado de París devolvió La Habana a España, y la Florida pasó a Gran Bretaña.\n\nLas fuentes no coinciden en las cifras: entre 202 y 213 barcos, y de unos 1.000 a más de 4.700 ingleses muertos por enfermedad.",
+    "body": [
+      "España entregó la Florida a cambio de esta ciudad. Y la ciudad ya era suya. Es La Habana. Mira la bahía: una sola entrada, muy estrecha. Un castillo a cada lado. Y entre los dos, una cadena. Pero encima del castillo del Morro había una colina: La Cabaña. El rey había mandado fortificarla. Seguía sin cañones. En mil setecientos sesenta y dos llegaron los ingleses, con unos doscientos barcos. España cerró el puerto con la cadena y hundió tres de sus propios navíos. Nadie podía entrar. Y su escuadra ya no podía salir.",
+      "Los ingleses no entraron por el puerto. Desembarcaron al lado, subieron a la colina y apuntaron hacia abajo. Dos meses después, La Habana era inglesa. Al año siguiente, España la recuperó. El precio: la Florida. Y esta vez sí fortificó la colina. ¿Y los ingleses? La fiebre les mató a miles de hombres. El escritor inglés Samuel Johnson lo dejó claro:"
+    ],
+    "question": "Mándaselo a quien haya subido a ver el cañonazo de las nueve: se dispara desde esa colina.\n\nLa ciudad, los campos y los barcos de 1762 son una recreación. Cita de Samuel Johnson (1771), traducción propia.\nVoz: ElevenLabs (IA).\nImagen: EOxCloudless (cloudless.eox.at) by EOX IT Services GmbH, contiene datos Copernicus Sentinel modificados 2016, CC BY 4.0. Mapa: © colaboradores de OpenStreetMap.",
+    "quote": {
+      "text": "Que mi país no sufra nunca la maldición de una conquista así.",
+      "author": "Samuel Johnson",
+      "work": "Thoughts on the Late Transactions Respecting Falkland's Islands (1771)",
+      "attribution_verified": true
+    }
+  },
+  "sources": [
+    {
+      "claim": "Flota, desembarco, toma de La Cabaña, cadena y navíos hundidos, capitulación de agosto de 1762 y bajas por enfermedad",
+      "source": "Wikipedia, «Siege of Havana»",
+      "url": "https://en.wikipedia.org/wiki/Siege_of_Havana"
+    },
+    {
+      "claim": "Otras cifras de la flota y de las bajas",
+      "source": "Wikipedia, «Toma de La Habana»",
+      "url": "https://es.wikipedia.org/wiki/Toma_de_La_Habana"
+    },
+    {
+      "claim": "La Florida pasa a Gran Bretaña y La Habana vuelve a España",
+      "source": "Wikipedia, «Treaty of Paris (1763)»",
+      "url": "https://en.wikipedia.org/wiki/Treaty_of_Paris_(1763)"
+    },
+    {
+      "claim": "La fortaleza de La Cabaña se construye entre 1763 y 1774; el cañonazo de las nueve",
+      "source": "Wikipedia, «Fortaleza de San Carlos de La Cabaña»",
+      "url": "https://es.wikipedia.org/wiki/Fortaleza_de_San_Carlos_de_La_Caba%C3%B1a"
+    },
+    {
+      "claim": "La cita de Johnson: «May my country be never cursed with such a conquest!»",
+      "source": "Samuel Johnson, «Falkland's Islands»",
+      "url": "https://www.samueljohnson.com/falklands.html"
+    }
+  ],
+  "do_not_use": [
+    "La anécdota del catalejo de Carlos III",
+    "Unir el cañonazo de las nueve con la cadena del puerto",
+    "Nombrar la playa del desembarco: las fuentes leídas no la dan"
+  ],
+  "slot": "tarde",
+  "card": {
+    "renderer": "text_card",
+    "variant": "cream"
+  },
+  "tags": {
+    "primary": "#LaHabana",
+    "topic": [
+      "#Cuba",
+      "#Historia",
+      "#Florida",
+      "#HistoriaDeCuba"
+    ],
+    "extended": []
+  },
+  "status": "published",
+  "nota": "Pieza solo de reel narrado (publicada a mano). Sin publish_at a propósito, como la de Navidad: así ritmo.py no la reemite.",
+  "results": {}
+}

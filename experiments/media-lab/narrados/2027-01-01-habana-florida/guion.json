@@ -1,0 +1,61 @@
+{
+  "pieza": "2027-01-01-habana-florida",
+  "diseno": "mapa",
+  "nota": "Montado con HyperFrames fuera de `narrado construir` (fuentes en build/fuentes); solo guarda la voz.",
+  "escenas": [
+    {
+      "voz": "España entregó la Florida a cambio de esta ciudad."
+    },
+    {
+      "voz": "Y la ciudad ya era suya."
+    },
+    {
+      "voz": "Es La Habana."
+    },
+    {
+      "voz": "Mira la bahía: una sola entrada, muy estrecha."
+    },
+    {
+      "voz": "Un castillo a cada lado. Y entre los dos, una cadena."
+    },
+    {
+      "voz": "Pero encima del castillo del Morro había una colina: La Cabaña."
+    },
+    {
+      "voz": "El rey había mandado fortificarla. Seguía sin cañones."
+    },
+    {
+      "voz": "En mil setecientos sesenta y dos llegaron los ingleses, con unos doscientos barcos."
+    },
+    {
+      "voz": "España cerró el puerto con la cadena y hundió tres de sus propios navíos."
+    },
+    {
+      "voz": "Nadie podía entrar. Y su escuadra ya no podía salir."
+    },
+    {
+      "voz": "Los ingleses no entraron por el puerto."
+    },
+    {
+      "voz": "Desembarcaron al lado, subieron a la colina y apuntaron hacia abajo."
+    },
+    {
+      "voz": "Dos meses después, La Habana era inglesa."
+    },
+    {
+      "voz": "Al año siguiente, España la recuperó. El precio: la Florida."
+    },
+    {
+      "voz": "Y esta vez sí fortificó la colina."
+    },
+    {
+      "voz": "¿Y los ingleses? La fiebre les mató a miles de hombres."
+    },
+    {
+      "voz": "El escritor inglés Samuel Johnson lo dejó claro:"
+    },
+    {
+      "voz": "Que mi país no sufra nunca la maldición de una conquista así."
+    }
+  ]
+}
