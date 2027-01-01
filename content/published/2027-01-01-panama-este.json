@@ -1,0 +1,65 @@
+{
+  "id": "2027-01-01-panama-este",
+  "pillar": "curiosidad",
+  "core": {
+    "subject": "Panamá va de oeste a este: el sol sale por el Pacífico",
+    "hook": "En Panamá puedes ver salir el sol por el Pacífico. No es un truco: es el mapa.\n\nEl país no va de norte a sur, va de oeste a este. Por eso un barco que viene del Atlántico cruza el canal hacia el sureste y sale al Pacífico casi 40 kilómetros más al este que al entrar.\n\nEn 1552, Francisco López de Gómara ya proponía abrir un paso entre los dos mares. No hablaba solo de Panamá: daba cuatro rutas posibles. A la objeción de las montañas contestaba: «sierras son, pero manos hay». El canal se abrió en 1914.",
+    "body": [
+      "En Panamá puedes ver salir el sol por el Pacífico. Sí, por el Pacífico. Mira el mapa. Este barco viene del Atlántico y va a cruzar el canal. ¿Hacia dónde navega? Hacia el oeste, ¿no? Pues no. Sigue la línea. Baja hacia el sur y se va hacia el este. Cuando sale al Pacífico, está casi cuarenta kilómetros más al este que al entrar. ¿Cómo puede ser? Porque aquí América se tumba. Panamá no va de norte a sur. Va de oeste a este. Arriba queda un mar. Abajo, el otro.",
+      "En 1513, Balboa cruzó estas sierras, y al nuevo mar lo llamaron mar del Sur. Pero lo más raro viene ahora. En 1552, un cronista ya proponía abrir un paso entre los dos mares. El canal se abrió en 1914. Trescientos sesenta y dos años después. Y en diciembre, desde la capital, el sol sigue saliendo por el Pacífico."
+    ],
+    "question": "Mándaselo a quien jure que el sol nunca sale por el Pacífico.\n\nEl amanecer es una recreación, orientada a la salida del sol del 21 de diciembre desde la ciudad de Panamá; en otros meses puede asomar sobre tierra. La ruta de Balboa es aproximada. Cita: Francisco López de Gómara, Historia general de las Indias (1552), cap. CIV.\nImagen: EOxCloudless (cloudless.eox.at) by EOX IT Services GmbH, contiene datos Copernicus Sentinel modificados 2016, CC BY 4.0. Mapa: © colaboradores de OpenStreetMap.",
+    "quote": {
+      "text": "Sierras son, pero manos hay.",
+      "author": "Francisco López de Gómara",
+      "work": "Historia general de las Indias (1552), cap. CIV",
+      "attribution_verified": true
+    }
+  },
+  "sources": [
+    {
+      "claim": "El canal va de noroeste a sureste y se inauguró el 15 de agosto de 1914",
+      "source": "Wikipedia, «Canal de Panamá»",
+      "url": "https://es.wikipedia.org/wiki/Canal_de_Panam%C3%A1"
+    },
+    {
+      "claim": "La salida al Pacífico queda unos 39 km más al este que la entrada: medición propia",
+      "source": "OpenStreetMap, relación 2389520",
+      "url": "https://www.openstreetmap.org/relation/2389520"
+    },
+    {
+      "claim": "Balboa ve la mar del Sur el 25 de septiembre de 1513 (cap. LXII); cita y cuatro rutas para abrir un paso (cap. CIV)",
+      "source": "López de Gómara, Historia general de las Indias",
+      "url": "https://www.biblioteca-antologica.org/es/wp-content/uploads/2018/03/LOPEZ-DE-GOMARA-Historia-General-de-las-Indias.pdf"
+    },
+    {
+      "claim": "«Mar del Sur» por quedar al sur del istmo",
+      "source": "Wikipedia, «Isthmus of Panama»",
+      "url": "https://en.wikipedia.org/wiki/Isthmus_of_Panama"
+    }
+  ],
+  "do_not_use": [
+    "Que Gómara fuera el primero en proponerlo o que hablara solo de Panamá",
+    "Que Balboa fuera el primer europeo en ver el Pacífico",
+    "Que el sol salga por el Pacífico todo el año",
+    "Duración del cruce o altura del lago: las fuentes no coinciden"
+  ],
+  "slot": "tarde",
+  "card": {
+    "renderer": "text_card",
+    "variant": "cream"
+  },
+  "tags": {
+    "primary": "#Panamá",
+    "topic": [
+      "#CanalDePanamá",
+      "#Historia",
+      "#Geografía",
+      "#Mapas"
+    ],
+    "extended": []
+  },
+  "status": "published",
+  "nota": "Pieza solo de reel narrado (publicada a mano). Sin publish_at a propósito, como la de Navidad: así ritmo.py no la reemite.",
+  "results": {}
+}

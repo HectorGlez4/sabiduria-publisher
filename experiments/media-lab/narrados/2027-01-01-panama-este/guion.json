@@ -1,0 +1,58 @@
+{
+  "pieza": "2027-01-01-panama-este",
+  "diseno": "mapa",
+  "nota": "Montado con HyperFrames fuera de `narrado construir` (fuentes en build/fuentes); solo guarda la voz.",
+  "escenas": [
+    {
+      "voz": "En Panamá puedes ver salir el sol por el Pacífico."
+    },
+    {
+      "voz": "Sí, por el Pacífico. Mira el mapa."
+    },
+    {
+      "voz": "Este barco viene del Atlántico y va a cruzar el canal."
+    },
+    {
+      "voz": "¿Hacia dónde navega? Hacia el oeste, ¿no?"
+    },
+    {
+      "voz": "Pues no. Sigue la línea."
+    },
+    {
+      "voz": "Baja hacia el sur y se va hacia el este."
+    },
+    {
+      "voz": "Cuando sale al Pacífico, está casi cuarenta kilómetros más al este que al entrar."
+    },
+    {
+      "voz": "¿Cómo puede ser?"
+    },
+    {
+      "voz": "Porque aquí América se tumba."
+    },
+    {
+      "voz": "Panamá no va de norte a sur. Va de oeste a este."
+    },
+    {
+      "voz": "Arriba queda un mar. Abajo, el otro."
+    },
+    {
+      "voz": "En 1513, Balboa cruzó estas sierras, y al nuevo mar lo llamaron mar del Sur."
+    },
+    {
+      "voz": "Pero lo más raro viene ahora."
+    },
+    {
+      "voz": "En 1552, un cronista ya proponía abrir un paso entre los dos mares."
+    },
+    {
+      "voz": "¿Y las montañas? Gómara escribió: «Sierras son, pero manos hay»."
+    },
+    {
+      "voz": "El canal se abrió en 1914. Trescientos sesenta y dos años después."
+    },
+    {
+      "voz": "Y en diciembre, desde la capital, el sol sigue saliendo por el Pacífico."
+    }
+  ]
+}
