@@ -65,5 +65,36 @@
   },
   "status": "published",
   "nota": "Pieza solo de reel narrado (publicada a mano). Sin publish_at a propósito, como la de Navidad: así ritmo.py no la reemite.",
-  "results": {}
+  "results": {
+    "instagram_reel_movil": {
+      "shared_at": "2027-01-01T19:50:46+00:00",
+      "url": "https://www.instagram.com/sabiduriabolsillo/reel/Dhqla8-AI7A/",
+      "nota": "Compartido desde el móvil; `verificar` dio «incierto» (4282 → 4283, no pudo leer la leyenda) y se confirmó en la web con su texto; portada propia; ubicación La Habana, Cuba; mención de IA; cruce a Facebook encendido y a Threads apagado; canción «Photograph in Time» (Sandy Knox) a volumen 1; voz comprobada grabando el reel publicado"
+    },
+    "facebook_cruce": {
+      "shared_at": "2027-01-01T19:50:46+00:00",
+      "url": "https://www.facebook.com/reel/1209743884923571",
+      "nota": "Copia que Instagram compartió sola en la Página; hora la de Instagram; reconocida por la canción; con «Contenido de IA»; doble a propósito, para comparar con `facebook_web`"
+    },
+    "facebook_web": {
+      "shared_at": "2027-01-01T19:52:15+00:00",
+      "url": "https://www.facebook.com/reel/1498468149139875",
+      "nota": "Publicado desde Chrome como la Página; hora aproximada; audio original, sin canción; portada propia, ubicación La Habana, Cuba y etiqueta de IA; sin la línea «Voz: ElevenLabs», por petición del usuario"
+    },
+    "threads_web": {
+      "shared_at": "2027-01-01T19:42:20+00:00",
+      "url": "https://www.threads.com/@sabiduriabolsillo/post/DhqkWKLAMsB",
+      "nota": "Publicado desde Chrome en dos mensajes; hora aproximada; ubicación La Habana, Cuba y etiqueta de IA; Threads no ofrece portada propia en la web"
+    },
+    "linkedin_web": {
+      "shared_at": "2027-01-01T19:41:05+00:00",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7544850281797296129",
+      "nota": "Publicado desde Chrome como la Página; hora aproximada; portada propia; subtítulos automáticos apagados; el editor no ofrece ubicación"
+    },
+    "tiktok_movil": {
+      "shared_at": "2027-01-01T20:00:39+00:00",
+      "url": "https://www.tiktok.com/@sabiduriabolsillo/video/7725931709190901031",
+      "nota": "Publicado desde el móvil; canción «Mystery in the Dark» (Ash Holt) a volumen 1 y voz comprobada grabando el vídeo publicado; portada propia; etiqueta de IA; ubicación «Maximo Gomez Monument, La Habana» porque TikTok no ofrece la ciudad; sin la línea «Voz: ElevenLabs»"
+    }
+  }
 }
