@@ -1,0 +1,69 @@
+{
+  "id": "2027-01-01-lima-surco",
+  "pillar": "curiosidad",
+  "core": {
+    "subject": "El río Surco de Lima, un canal de riego prehispánico",
+    "hook": "El río Surco cruza Lima, pero no es un río: es un canal de riego abierto a mano antes de los incas.\n\nSale del Rímac, recorre casi 30 kilómetros y llega al mar en Chorrillos. En una ciudad donde casi nunca llueve, sigue regando cientos de parques.\n\nLas fuentes no coinciden en todo: se calcula que los canales empezaron hace unos 2.000 años, con la cultura Lima, y hablan de entre 500 y 723 parques regados.",
+    "body": [
+      "Este río cruza Lima, pero no es un río. Y donde está, casi nunca llueve. Mira el mapa: Lima está en un desierto. En Miraflores caen menos de quince milímetros de lluvia al año. Entonces, ¿quién riega sus parques? Sigue esta línea azul. Sale del Rímac, al este de la ciudad. Cruza San Borja y Surco, y llega al mar en Chorrillos. Casi treinta kilómetros. En los mapas se llama río Surco. Pero un río baja por donde quiere. Este baja por donde lo llevaron. Es un canal.",
+      "Y no lo abrieron los españoles. Tampoco los incas. Se calcula que empezó hace unos dos mil años, con la cultura Lima. Cuando llegaron los incas, llevaba más de mil años regando. Cuando Pizarro fundó Lima, el valle ya tenía agua. Y hoy ese canal sigue regando cientos de parques. Si pisas césped en Lima, piensa de dónde viene el agua."
+    ],
+    "question": "Mándaselo a quien viva en Lima y crea que el Surco es un río.\n\nEl valle antiguo es una recreación. Los puntos verdes son parques cercanos al canal, no una lista oficial de los que riega. Cita: Pedro Cieza de León, Crónica del Perú (1553), cap. LXXI.\nImagen: EOxCloudless (cloudless.eox.at) by EOX IT Services GmbH, contiene datos Copernicus Sentinel modificados 2016, CC BY 4.0. Mapa: © colaboradores de OpenStreetMap.",
+    "quote": {
+      "text": "Ni llueve, ni caen rayos ni relámpagos, ni se oyen truenos.",
+      "author": "Pedro Cieza de León",
+      "work": "Crónica del Perú, primera parte (1553), cap. LXXI",
+      "attribution_verified": true
+    }
+  },
+  "sources": [
+    {
+      "claim": "Canal artificial que nace del Rímac y desemboca en La Chira, Chorrillos; 29,5 km",
+      "source": "Wikipedia, «Canal Surco»",
+      "url": "https://es.wikipedia.org/wiki/Canal_Surco"
+    },
+    {
+      "claim": "29,5 km; 723 parques en 12 distritos; canales de la cultura Lima extendidos por wari, ichma e inca",
+      "source": "Correo / EFE (2016)",
+      "url": "https://diariocorreo.pe/peru/los-canales-prehispanicos-aun-irrigan-lima-una-ciudad-en-medio-del-desierto-646680/"
+    },
+    {
+      "claim": "Se calcula que empezó hace unos 2000 años con la cultura Lima; unos 500 parques en cinco distritos",
+      "source": "El Peruano, Variedades (2018)",
+      "url": "https://elperuano.pe/suplementosflipping/variedades/560/web/pagina05.html"
+    },
+    {
+      "claim": "Lluvia en Miraflores (13,9 mm al año, 1961-1990) y fundación en 1535",
+      "source": "Wikipedia, «Lima»",
+      "url": "https://es.wikipedia.org/wiki/Lima"
+    },
+    {
+      "claim": "La cita de Cieza, sobre la ciudad de los Reyes",
+      "source": "Crónica del Perú, primera parte, cap. LXXI, ed. Calpe (1922)",
+      "url": "https://archive.org/stream/15181554CiezaDeLeonPedroLaCronicaDelPeruPrimeraParte/"
+    }
+  ],
+  "do_not_use": [
+    "Lima como segunda ciudad en un desierto: las fuentes no coinciden",
+    "«Río hablador» como etimología segura",
+    "Un número exacto de parques regados"
+  ],
+  "slot": "tarde",
+  "card": {
+    "renderer": "text_card",
+    "variant": "cream"
+  },
+  "tags": {
+    "primary": "#Lima",
+    "topic": [
+      "#Perú",
+      "#Historia",
+      "#CulturaLima",
+      "#HistoriaDelPerú"
+    ],
+    "extended": []
+  },
+  "status": "published",
+  "nota": "Pieza solo de reel narrado (publicada a mano). Sin publish_at a propósito, como la de Navidad: así ritmo.py no la reemite.",
+  "results": {}
+}

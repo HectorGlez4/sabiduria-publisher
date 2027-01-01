@@ -1,0 +1,61 @@
+{
+  "pieza": "2027-01-01-lima-surco",
+  "diseno": "mapa",
+  "nota": "Montado con HyperFrames fuera de `narrado construir` (fuentes en build/fuentes); solo guarda la voz.",
+  "escenas": [
+    {
+      "voz": "Este río cruza Lima, pero no es un río."
+    },
+    {
+      "voz": "Y donde está, casi nunca llueve."
+    },
+    {
+      "voz": "Mira el mapa: Lima está en un desierto."
+    },
+    {
+      "voz": "En Miraflores caen menos de quince milímetros de lluvia al año."
+    },
+    {
+      "voz": "Entonces, ¿quién riega sus parques?"
+    },
+    {
+      "voz": "Sigue esta línea azul."
+    },
+    {
+      "voz": "Sale del Rímac, al este de la ciudad."
+    },
+    {
+      "voz": "Cruza San Borja y Surco, y llega al mar en Chorrillos."
+    },
+    {
+      "voz": "Casi treinta kilómetros. En los mapas se llama río Surco."
+    },
+    {
+      "voz": "Pero un río baja por donde quiere. Este baja por donde lo llevaron."
+    },
+    {
+      "voz": "Es un canal."
+    },
+    {
+      "voz": "Y no lo abrieron los españoles. Tampoco los incas."
+    },
+    {
+      "voz": "Se calcula que empezó hace unos dos mil años, con la cultura Lima."
+    },
+    {
+      "voz": "Cuando llegaron los incas, llevaba más de mil años regando."
+    },
+    {
+      "voz": "Cuando Pizarro fundó Lima, el valle ya tenía agua."
+    },
+    {
+      "voz": "Y hoy ese canal sigue regando cientos de parques."
+    },
+    {
+      "voz": "De esta tierra escribió Cieza de León: «Ni llueve, ni caen rayos ni relámpagos, ni se oyen truenos»."
+    },
+    {
+      "voz": "Si pisas césped en Lima, piensa de dónde viene el agua."
+    }
+  ]
+}
