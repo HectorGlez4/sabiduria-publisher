@@ -1,0 +1,70 @@
+{
+  "id": "2027-01-02-romanos-1912",
+  "pillar": "curiosidad",
+  "core": {
+    "subject": "en 1912 unos niños de Lemnos dijeron que eran romanos: la mitad oriental del Imperio romano duró hasta 1453 y el nombre siguió vivo",
+    "hook": "En 1912, en la isla de Lemnos, unos niños dijeron que eran romanos. Habían pasado más de catorce siglos desde el año 476.\n\nY no era tan raro. En 476 cayó la mitad occidental del Imperio romano. La oriental siguió en Constantinopla, hoy Estambul, hasta 1453. Hablaban griego, pero se llamaban romanos. «Imperio bizantino» es un nombre que se popularizó después de su caída.\n\nEn 1912 llegaron soldados griegos a la isla, que hasta entonces era otomana. Los niños salieron a verlos. «¿Ustedes no son griegos?», les preguntaron. «No, somos romanos».\n\nLo contó Peter Charanis, historiador de Bizancio nacido en la isla.",
+    "body": [
+      "En 1912, en esta isla, unos niños dijeron que eran romanos. Y Roma queda a más de mil kilómetros. ¿No había caído el imperio catorce siglos antes? Este es el Imperio romano en el año 117. Era tan grande que acabó con dos emperadores: uno aquí y otro aquí. En 476 cae este. Y ahí suele acabar la historia. Pero falta medio mapa. El otro seguía en Constantinopla, hoy Estambul.",
+      "Allí hablaban griego, pero se llamaban romanos. Y duraron casi mil años más. ¿Por qué no te suena? Porque después le cambiaron el nombre: Imperio bizantino. Ellos nunca lo llamaron así. Cayó el imperio, pero quedó el nombre. Y en 1912 llegaron soldados griegos a esta isla. Los niños salieron a verlos. «¿Ustedes no son griegos?». «No. Somos romanos». Lo contó un historiador que nació aquí, en Lemnos."
+    ],
+    "question": "Mándaselo a quien crea que Roma cayó en 476.\n\nLa anécdota tiene una sola fuente: el relato de Charanis, que recoge Anthony Kaldellis en Hellenism in Byzantium. Entre 1204 y 1261 Constantinopla estuvo en manos de los cruzados; el mapa no lo muestra. Fronteras aproximadas.\nFronteras: Cliopatria (Seshat Global History Databank), CC BY 4.0, adaptadas.\nImagen: EOxCloudless (cloudless.eox.at) by EOX IT Services GmbH, contiene datos Copernicus Sentinel modificados 2016, CC BY 4.0.",
+    "quote": {
+      "text": "No, somos romanos.",
+      "author": "Niños de Lemnos, según Peter Charanis",
+      "work": "Relato recogido por Anthony Kaldellis, Hellenism in Byzantium, pp. 42-43; traducción propia, leído a través de Wikipedia",
+      "attribution_verified": true
+    }
+  },
+  "sources": [
+    {
+      "claim": "En 1912 unos niños de Lemnos dijeron a los soldados griegos que eran romanos; lo contó Peter Charanis, nacido en la isla",
+      "source": "https://en.wikipedia.org/wiki/ikipedia, «Peter Charanis», que cita a Kaldellis",
+      "url": "https://en.wikipedia.org/wiki/Peter_Charanis"
+    },
+    {
+      "claim": "Lemnos pasa del Imperio otomano a Grecia en octubre de 1912",
+      "source": "https://en.wikipedia.org/wiki/ikipedia, «Lemnos»",
+      "url": "https://en.wikipedia.org/wiki/Lemnos"
+    },
+    {
+      "claim": "En 476 cae el emperador de occidente, con la corte en Rávena",
+      "source": "https://en.wikipedia.org/wiki/ikipedia, «Romulus Augustulus»",
+      "url": "https://en.wikipedia.org/wiki/Romulus_Augustulus"
+    },
+    {
+      "claim": "El imperio oriental duró hasta 1453, se llamaba a sí mismo romano y el nombre «bizantino» es posterior",
+      "source": "https://en.wikipedia.org/wiki/ikipedia, «Byzantine Empire»",
+      "url": "https://en.wikipedia.org/wiki/Byzantine_Empire"
+    },
+    {
+      "claim": "Fronteras del mapa, adaptadas",
+      "source": "Cliopatria, Seshat Global History Databank, CC BY 4.0",
+      "url": "https://github.com/Seshat-Global-History-Databank/cliopatria"
+    }
+  ],
+  "do_not_use": [
+    "Que todos los griegos de 1912 se creyeran romanos o que estos fueran los últimos",
+    "Que Charanis lo presenciara: no consta",
+    "Que Roma no cayera en 476: cayó la mitad occidental",
+    "Que Constantinopla fuera romana sin interrupción: entre 1204 y 1261 la tuvieron los cruzados"
+  ],
+  "slot": "tarde",
+  "card": {
+    "renderer": "text_card",
+    "variant": "cream"
+  },
+  "tags": {
+    "primary": "#ImperioRomano",
+    "topic": [
+      "#Historia",
+      "#Mapas",
+      "#Bizancio",
+      "#Lemnos"
+    ],
+    "extended": []
+  },
+  "status": "published",
+  "nota": "Pieza solo de reel narrado (publicada a mano). Sin publish_at a propósito, como la de Navidad: así ritmo.py no la reemite.",
+  "results": {}
+}
