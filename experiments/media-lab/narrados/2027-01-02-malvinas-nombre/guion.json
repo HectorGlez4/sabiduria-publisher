@@ -1,0 +1,55 @@
+{
+  "pieza": "2027-01-02-malvinas-nombre",
+  "diseno": "mapa",
+  "nota": "Montado con HyperFrames fuera de `narrado construir` (fuentes en build/fuentes); solo guarda la voz.",
+  "escenas": [
+    {
+      "voz": "El nombre de las Malvinas no viene del español. Tampoco del inglés."
+    },
+    {
+      "voz": "Viene de aquí: Saint-Malo, un puerto de Francia."
+    },
+    {
+      "voz": "¿Y qué hace un nombre francés al otro lado del mundo?"
+    },
+    {
+      "voz": "En 1763, dos barcos salieron de este puerto hacia el sur."
+    },
+    {
+      "voz": "Meses después, creyeron ver unas islas cubiertas de bosques."
+    },
+    {
+      "voz": "Pero al bajar, no había ni un árbol. Era hierba altísima."
+    },
+    {
+      "voz": "Y los pájaros se dejaban agarrar con la mano."
+    },
+    {
+      "voz": "Allí fundaron la primera colonia de las islas."
+    },
+    {
+      "voz": "A la gente de Saint-Malo la llaman «malouin». Por eso, islas Malouines. En español, Malvinas."
+    },
+    {
+      "voz": "Pero falta el otro nombre."
+    },
+    {
+      "voz": "Un año después, los ingleses las reclamaron y las llamaron Falkland."
+    },
+    {
+      "voz": "Ese nombre tampoco nació allí."
+    },
+    {
+      "voz": "Viene de un noble, y su título, de este pueblo de Escocia."
+    },
+    {
+      "voz": "Ahora mira el mapa."
+    },
+    {
+      "voz": "Dos nombres para las mismas islas, y los dos salieron de aquí arriba, a más de doce mil kilómetros."
+    },
+    {
+      "voz": "Mándaselo a quien crea que sabe de dónde viene el nombre."
+    }
+  ]
+}

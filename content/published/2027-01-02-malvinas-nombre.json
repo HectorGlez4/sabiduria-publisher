@@ -1,0 +1,86 @@
+{
+  "id": "2027-01-02-malvinas-nombre",
+  "pillar": "curiosidad",
+  "core": {
+    "subject": "de dónde vienen los nombres Malvinas (Saint-Malo, en Francia) y Falkland (un pueblo de Escocia), contado con un mapa",
+    "hook": "El nombre de las Malvinas no viene del español. Tampoco del inglés: viene de Saint-Malo, un puerto de Francia.\n\nDe allí salió en 1763 la expedición de Bougainville, que fundó la primera colonia de las islas. Desde el barco creyeron ver bosques; al bajar, era hierba altísima. A la gente de Saint-Malo la llaman «malouin»: de ahí «Malouines» y, en español, «Malvinas».\n\nEl otro nombre tampoco nació allí. Falkland es un pueblo de Escocia que dio título a un noble, el vizconde de Falkland. En 1690 se lo pusieron al estrecho que separa las dos islas mayores, y en 1765 pasó a todo el archipiélago.",
+    "body": [
+      "El nombre de las Malvinas no viene del español. Tampoco del inglés. Viene de aquí: Saint-Malo, un puerto de Francia. ¿Y qué hace un nombre francés al otro lado del mundo? En 1763, dos barcos salieron de este puerto hacia el sur. Meses después, creyeron ver unas islas cubiertas de bosques. Pero al bajar, no había ni un árbol. Era hierba altísima. Y los pájaros se dejaban agarrar con la mano.",
+      "Allí fundaron la primera colonia de las islas. A la gente de Saint-Malo la llaman «malouin». Por eso, islas Malouines. En español, Malvinas. Pero falta el otro nombre. Un año después, los ingleses las reclamaron y las llamaron Falkland. Ese nombre tampoco nació allí. Viene de un noble, y su título, de este pueblo de Escocia. Ahora mira el mapa. Dos nombres para las mismas islas, y los dos salieron de aquí arriba, a más de doce mil kilómetros."
+    ],
+    "question": "Mándaselo a quien crea que sabe de dónde viene el nombre.\n\nAquí solo contamos el origen de los dos nombres. Rutas aproximadas; distancias en línea recta, cálculo propio. Fuente: Bougainville, Voyage autour du monde.\nImagen: EOxCloudless (cloudless.eox.at) by EOX IT Services GmbH, contiene datos Copernicus Sentinel modificados 2016, CC BY 4.0.",
+    "quote": {
+      "text": "Los pájaros se dejaban agarrar con la mano; algunos venían por sí mismos a posarse sobre la gente que estaba quieta.",
+      "author": "Louis-Antoine de Bougainville",
+      "work": "Voyage autour du monde, primera parte, cap. III; traducción propia del francés",
+      "attribution_verified": true
+    }
+  },
+  "sources": [
+    {
+      "claim": "Bougainville zarpa de Saint-Malo en septiembre de 1763, toma por bosques unas matas de junco muy altas, los animales no huyen y funda la colonia en 1764",
+      "source": "Bougainville, Voyage autour du monde, primera parte, cap. III",
+      "url": "https://fr.wikisource.org/wiki/Voyage_de_Bougainville_autour_du_monde/I/III"
+    },
+    {
+      "claim": "Malvinas viene del francés Malouines, por Saint-Malo; Port Louis fue el primer asentamiento",
+      "source": "Wikipedia, «History of the Falkland Islands»",
+      "url": "https://en.wikipedia.org/wiki/History_of_the_Falkland_Islands"
+    },
+    {
+      "claim": "Strong llama Falkland al estrecho en 1690 por el vizconde de Falkland, título que viene del pueblo escocés; en 1765 el nombre pasa a las islas",
+      "source": "Wikipedia, «Falkland Islands»",
+      "url": "https://en.wikipedia.org/wiki/Falkland_Islands"
+    }
+  ],
+  "do_not_use": [
+    "De quién son las islas o quién tiene razón",
+    "Que Bougainville las descubriera: ya se conocían",
+    "Que franceses e ingleses no supieran unos de otros: está discutido",
+    "Que en 1690 Falkland fuera el nombre de las islas: solo era el estrecho"
+  ],
+  "slot": "tarde",
+  "card": {
+    "renderer": "text_card",
+    "variant": "cream"
+  },
+  "tags": {
+    "primary": "#Malvinas",
+    "topic": [
+      "#Historia",
+      "#Mapas",
+      "#Geografía",
+      "#SaintMalo"
+    ],
+    "extended": []
+  },
+  "status": "published",
+  "nota": "Pieza solo de reel narrado (publicada a mano). Sin publish_at a propósito, como la de Navidad: así ritmo.py no la reemite.",
+  "results": {
+    "instagram_reel_movil": {
+      "shared_at": "2027-01-02T00:47:07+00:00",
+      "url": "https://www.instagram.com/sabiduriabolsillo/reel/DhrHVaLAXKE/",
+      "nota": "Compartido desde el móvil; confirmado en la web con su texto; portada propia; ubicación Saint-Malo, Bretagne, France; mención de IA; cruce a Facebook encendido y a Threads apagado; canción «Close Up (Sollos Relax Mix)» (Olivia Dean) a volumen 1"
+    },
+    "facebook_cruce": {
+      "shared_at": "2027-01-02T00:47:07+00:00",
+      "url": "https://www.facebook.com/reel/1726877375633158",
+      "nota": "Copia que Instagram compartió sola en la Página; hora la de Instagram; reconocida por la canción; con «Contenido de IA»; doble a propósito, para comparar con `facebook_web`"
+    },
+    "facebook_web": {
+      "shared_at": "2027-01-02T00:43:50+00:00",
+      "url": "https://www.facebook.com/reel/1238590392183009",
+      "nota": "Publicado desde Chrome como la Página; hora aproximada; audio original, sin canción; portada propia, ubicación Saint-Malo y etiqueta de IA"
+    },
+    "threads_web": {
+      "shared_at": "2027-01-02T00:43:20+00:00",
+      "url": "https://www.threads.com/@sabiduriabolsillo/post/DhrHGUQgMKz",
+      "nota": "Publicado desde Chrome en dos mensajes; hora aproximada; ubicación Saint-Malo, Bretagne, France y etiqueta de IA; Threads no ofrece portada propia en la web"
+    },
+    "linkedin_web": {
+      "shared_at": "2027-01-02T00:45:30+00:00",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7544926915560775680",
+      "nota": "Publicado desde Chrome como la Página; hora aproximada; portada propia; subtítulos automáticos apagados; el editor no ofrece ubicación"
+    }
+  }
+}
