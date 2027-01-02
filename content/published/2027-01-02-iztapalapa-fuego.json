@@ -1,0 +1,71 @@
+{
+  "id": "2027-01-02-iztapalapa-fuego",
+  "pillar": "curiosidad",
+  "core": {
+    "subject": "el Fuego Nuevo en el Cerro de la Estrella de Iztapalapa: cada 52 años, de 1507 a 2027",
+    "hook": "En 2027 toca evitar el fin del mundo. Y toca en Iztapalapa.\n\nCada 52 años, los mexicas apagaban todos los fuegos y subían al Cerro de la Estrella, entonces la punta de una península entre lagos. Si no lograban encender uno nuevo, creían que el sol no volvería a salir.\n\nLa gente esperaba en las azoteas. A los niños no los dejaban dormir, por miedo a que se volvieran ratones. A medianoche, con las Pléyades en lo más alto, encendían el fuego sobre el pecho de un cautivo sacrificado y los corredores lo llevaban de pueblo en pueblo.\n\nLa última vez antes de la conquista fue en 1507. Suma de 52 en 52 y llegas a 2027.",
+    "body": [
+      "En 2027 toca evitar el fin del mundo. Y toca en Iztapalapa. No es una profecía: es una cuenta de cincuenta y dos años. Quita la ciudad: casi todo era un lago. Iztapalapa era una península. Y en la punta, este cerro. Una noche de 1507, los mexicas apagaron todos los fuegos. Si no encendían uno nuevo aquí arriba, creían que el sol no volvería a salir. La gente esperaba en las azoteas, mirando al cerro. A los niños no los dejaban dormir: podían volverse ratones.",
+      "Arriba, los sacerdotes esperaban una señal. Las Pléyades, en lo más alto del cielo. Sacrificaron a un cautivo, y sobre su pecho encendieron el fuego. Los corredores lo llevaron de pueblo en pueblo. Había mundo para otros cincuenta y dos años. Antes de la siguiente, llegaron los españoles. Mándaselo a alguien de Iztapalapa. Suma desde 1507, de cincuenta y dos en cincuenta y dos. ¿Dónde caes?"
+    ],
+    "question": "Mándaselo a alguien de Iztapalapa.\n\nUn matiz: casi todo lo que sabemos viene de crónicas escritas después de la conquista, como la de fray Juan de Torquemada. La ceremonia se recuperó en 1975 y cada noviembre se enciende un fuego conmemorativo en el cerro. El mapa exagera el relieve, la orilla del lago es aproximada y los dibujos no son una reconstrucción.\nFuentes: Torquemada, Monarquía indiana, libro X; Museo Fuego Nuevo; INPI; México Desconocido.\nImagen: EOxCloudless (cloudless.eox.at) by EOX IT Services GmbH, contiene datos Copernicus Sentinel modificados 2016, CC BY 4.0. Lago: a partir de Sémhur, Yavidaxiu y Madman2001, Wikimedia Commons, CC BY-SA 4.0. Relieve: Terrain Tiles (Mapzen, SRTM). Límites: © colaboradores de OpenStreetMap (ODbL).",
+    "quote": {
+      "text": "Decían todos con grande placer y regocijo, cincuenta y dos años seguros tenemos.",
+      "author": "fray Juan de Torquemada",
+      "work": "Monarquía indiana, libro X, capítulo XXXIII",
+      "attribution_verified": true
+    }
+  },
+  "sources": [
+    {
+      "claim": "Ritual del Fuego Nuevo de 1507 en el cerro Huixachtécatl: azoteas, niños y ratones, Pléyades, cautivo y corredores",
+      "source": "Juan de Torquemada, Monarquía indiana, libro X, cap. XXXIII (UNAM)",
+      "url": "https://historicas.unam.mx/publicaciones/publicadigital/monarquia/volumen/03/06Libro_Decimo/miv3173.pdf"
+    },
+    {
+      "claim": "Apagaban todos los fuegos",
+      "source": "Museo Fuego Nuevo",
+      "url": "https://mexicocity.cdmx.gob.mx/venues/museo-fuego-nuevo/?lang=es"
+    },
+    {
+      "claim": "La ceremonia se recuperó en 1975 y volverá a realizarse en 2027",
+      "source": "INPI, «Un fuego nuevo, un ciclo nuevo»",
+      "url": "https://www.gob.mx/inpi/articulos/un-fuego-nuevo-un-ciclo-nuevo"
+    },
+    {
+      "claim": "Fuego conmemorativo cada 19 de noviembre",
+      "source": "México Desconocido",
+      "url": "https://www.mexicodesconocido.com.mx/ceremonia-del-fuego-nuevo-iztapalapa.html"
+    },
+    {
+      "claim": "El cerro estaba en el extremo de una península entre lagos",
+      "source": "Wikipedia, «Cerro de la Estrella»",
+      "url": "https://es.wikipedia.org/wiki/Cerro_de_la_Estrella"
+    }
+  ],
+  "do_not_use": [
+    "Fecha o programa de 2027 como seguros: no hay programa oficial confirmado",
+    "Cuántas veces se hizo en ese cerro: las fuentes no coinciden",
+    "El día exacto de 1507",
+    "Que fuera una profecía",
+    "Que el lago o las luces del mapa sean exactos"
+  ],
+  "slot": "tarde",
+  "card": {
+    "renderer": "text_card",
+    "variant": "cream"
+  },
+  "tags": {
+    "primary": "#Iztapalapa",
+    "topic": [
+      "#FuegoNuevo",
+      "#CDMX",
+      "#Historia",
+      "#Mexicas"
+    ],
+    "extended": []
+  },
+  "status": "published",
+  "nota": "Pieza solo de reel narrado (publicada a mano). Sin publish_at a propósito, como la de Navidad: así ritmo.py no la reemite.",
+  "results": {}
+}
