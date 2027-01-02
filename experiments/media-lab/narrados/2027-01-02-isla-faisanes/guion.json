@@ -1,0 +1,58 @@
+{
+  "pieza": "2027-01-02-isla-faisanes",
+  "diseno": "mapa",
+  "nota": "Montado con HyperFrames fuera de `narrado construir` (fuentes en build/fuentes); solo guarda la voz.",
+  "escenas": [
+    {
+      "voz": "En enero, en esta isla manda Francia. En febrero, manda España."
+    },
+    {
+      "voz": "Y nadie la ha conquistado."
+    },
+    {
+      "voz": "Cambia de manos cada seis meses."
+    },
+    {
+      "voz": "Está en el río Bidasoa, en la frontera: aquí Irún, aquí Hendaya."
+    },
+    {
+      "voz": "Mide unos doscientos metros. No vive nadie."
+    },
+    {
+      "voz": "¿Para qué quieren dos países una isla vacía?"
+    },
+    {
+      "voz": "Por lo que pasó aquí."
+    },
+    {
+      "voz": "En 1659, España y Francia llevaban veinticuatro años en guerra."
+    },
+    {
+      "voz": "Tocaba hacer las paces, pero ninguno quería negociar en la tierra del otro."
+    },
+    {
+      "voz": "La solución estaba en medio del río."
+    },
+    {
+      "voz": "Levantaron un pabellón partido en dos: un lado francés y otro español."
+    },
+    {
+      "voz": "Se reunieron veinticuatro veces. Y firmaron la paz."
+    },
+    {
+      "voz": "La isla quedó para los dos. ¿Y quién la vigila?"
+    },
+    {
+      "voz": "En 1901 acordaron turnarse. El orden lo dejaron a la suerte."
+    },
+    {
+      "voz": "Se llama Isla de los Faisanes. Y faisanes tampoco hay."
+    },
+    {
+      "voz": "Mándaselo a quien comparta casa contigo."
+    },
+    {
+      "voz": "En agosto, vuelve a mandar Francia."
+    }
+  ]
+}

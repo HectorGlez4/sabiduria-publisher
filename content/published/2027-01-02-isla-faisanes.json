@@ -1,0 +1,76 @@
+{
+  "id": "2027-01-02-isla-faisanes",
+  "pillar": "curiosidad",
+  "core": {
+    "subject": "la Isla de los Faisanes, entre Irún y Hendaya, cambia de vigilancia entre España y Francia cada seis meses por un convenio de 1901",
+    "hook": "En enero manda Francia. En febrero, España. Y nadie ha conquistado la Isla de los Faisanes.\n\nEstá en el río Bidasoa, entre Irún y Hendaya. Mide unos doscientos metros y no vive nadie.\n\nEn 1659, España y Francia llevaban veinticuatro años en guerra y ninguna quería negociar la paz en la tierra de la otra. La isla quedaba en medio del río, así que levantaron allí un pabellón partido en dos. Se reunieron veinticuatro veces y firmaron la Paz de los Pirineos.\n\nDesde 1901 se turnan para vigilarla: España, del 1 de febrero al 31 de julio; Francia, el resto del año.",
+    "body": [
+      "En enero, en esta isla manda Francia. En febrero, manda España. Y nadie la ha conquistado. Cambia de manos cada seis meses. Está en el río Bidasoa, en la frontera: aquí Irún, aquí Hendaya. Mide unos doscientos metros. No vive nadie. ¿Para qué quieren dos países una isla vacía? Por lo que pasó aquí. En 1659, España y Francia llevaban veinticuatro años en guerra.",
+      "Tocaba hacer las paces, pero ninguno quería negociar en la tierra del otro. La solución estaba en medio del río. Levantaron un pabellón partido en dos: un lado francés y otro español. Se reunieron veinticuatro veces. Y firmaron la paz. La isla quedó para los dos. ¿Y quién la vigila? En 1901 acordaron turnarse. El orden lo dejaron a la suerte. Se llama Isla de los Faisanes. Y faisanes tampoco hay. Mándaselo a quien comparta casa contigo."
+    ],
+    "question": "Mándaselo a quien comparta casa contigo.\n\nUn matiz: la isla es siempre de los dos países. Lo que cambia cada seis meses es quién la vigila. El mapa usa las fronteras de hoy y los dibujos no son una reconstrucción.\nFuentes: convenio de Bayona de 1901, Public Sénat y Wikipedia.\nImagen: PNOA, CC BY 4.0 scne.es; BD ORTHO, IGN Francia (Licence Ouverte 2.0); EOxCloudless (cloudless.eox.at) by EOX IT Services GmbH, contiene datos Copernicus Sentinel modificados 2016, CC BY 4.0. Contornos: © colaboradores de OpenStreetMap (ODbL) y Natural Earth.",
+    "quote": {
+      "text": "El derecho de vigilancia en la isla de los Faisanes corresponderá por turno a España y Francia, durante seis meses, en el orden que determine la suerte.",
+      "author": "Convenio entre España y Francia",
+      "work": "Bayona, 27 de marzo de 1901, artículo I",
+      "attribution_verified": true
+    }
+  },
+  "sources": [
+    {
+      "claim": "La vigilancia se turna cada seis meses, en el orden que determine la suerte; la isla es pro indiviso",
+      "source": "Convenio de Bayona de 27 de marzo de 1901, art. I (transcrito en dipublico.org)",
+      "url": "https://www.dipublico.org/109690/convenio-entre-espana-y-francia-reglamentando-la-jurisdiccion-en-la-isla-de-los-faisanes-firmado-en-bayona-el-27-de-marzo-de-1901/"
+    },
+    {
+      "claim": "España, del 1 de febrero al 31 de julio; Francia, del 1 de agosto al 31 de enero",
+      "source": "Vozpópuli, que cita a la Armada",
+      "url": "https://www.vozpopuli.com/defensa/la-armada-se-prepara-para-tomar-la-isla-de-los-faisanes-en-el-rio-bidasoa-tras-6-meses-bajo-jurisdiccion-francesa.html"
+    },
+    {
+      "claim": "Pabellón partido en dos y turnos de vigilancia",
+      "source": "Public Sénat, entrevista a Boris Solin",
+      "url": "https://www.publicsenat.fr/actualites/politique/l-ile-des-faisans-a-la-frontiere-franco-espagnole-le-plus-petit-condominium-au"
+    },
+    {
+      "claim": "24 conferencias y Paz de los Pirineos, 7 de noviembre de 1659",
+      "source": "Wikipedia, «Isla de los Faisanes»",
+      "url": "https://es.wikipedia.org/wiki/Isla_de_los_Faisanes"
+    },
+    {
+      "claim": "Guerra franco-española, 1635-1659",
+      "source": "Wikipedia, «Franco-Spanish War (1635–1659)»",
+      "url": "https://en.wikipedia.org/wiki/Franco-Spanish_War_(1635–1659)"
+    },
+    {
+      "claim": "No hay faisanes en la isla",
+      "source": "Wikipedia, «Pheasant Island»",
+      "url": "https://en.wikipedia.org/wiki/Pheasant_Island"
+    }
+  ],
+  "do_not_use": [
+    "Que la isla cambie de propiedad o de país: se turna la vigilancia",
+    "Quién ganó el sorteo: no consta",
+    "El origen del nombre: dudoso",
+    "Los intercambios de 1526 y 1615: fueron en el río, no en la isla",
+    "Que los jefes de la isla sean virreyes: título popular"
+  ],
+  "slot": "tarde",
+  "card": {
+    "renderer": "text_card",
+    "variant": "cream"
+  },
+  "tags": {
+    "primary": "#IslaDeLosFaisanes",
+    "topic": [
+      "#Historia",
+      "#Mapas",
+      "#Irun",
+      "#Hendaya"
+    ],
+    "extended": []
+  },
+  "status": "published",
+  "nota": "Pieza solo de reel narrado (publicada a mano). Sin publish_at a propósito, como la de Navidad: así ritmo.py no la reemite.",
+  "results": {}
+}
