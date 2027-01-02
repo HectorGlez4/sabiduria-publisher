@@ -67,5 +67,36 @@
   },
   "status": "published",
   "nota": "Pieza solo de reel narrado (publicada a mano). Sin publish_at a propósito, como la de Navidad: así ritmo.py no la reemite.",
-  "results": {}
+  "results": {
+    "instagram_reel_movil": {
+      "shared_at": "2027-01-02T04:54:12+00:00",
+      "url": "https://www.instagram.com/sabiduriabolsillo/reel/DhrjnLLgHfd/",
+      "nota": "Compartido desde el móvil; `verificar` dio «incierto» (4296 → 4297) y se confirmó en la web con su texto; portada propia; ubicación Cerro de la Estrella; mención de IA; cruce a Facebook encendido y a Threads apagado; canción «Bitter Sweet Symphony» (The Verve) a volumen 1; voz comprobada grabando el reel publicado"
+    },
+    "facebook_cruce": {
+      "shared_at": "2027-01-02T04:54:12+00:00",
+      "url": "https://www.facebook.com/reel/1878241917366760",
+      "nota": "Copia que Instagram compartió sola en la Página; hora la de Instagram; reconocida por la canción; con «Contenido de IA»; doble a propósito, para comparar con `facebook_web`"
+    },
+    "facebook_web": {
+      "shared_at": "2027-01-02T04:51:00+00:00",
+      "url": "https://www.facebook.com/reel/1853656479182495",
+      "nota": "Publicado desde Chrome como la Página; hora aproximada; audio original, sin canción; portada propia, ubicación Iztapalapa Ciudad De Mexico y etiqueta de IA"
+    },
+    "threads_web": {
+      "shared_at": "2027-01-02T04:51:25+00:00",
+      "url": "https://www.threads.com/@sabiduriabolsillo/post/DhrjZE5AL69",
+      "nota": "Publicado desde Chrome en dos mensajes; hora aproximada; ubicación Cerro de la Estrella y etiqueta de IA; sin tarjeta de enlace; Threads no ofrece portada propia en la web"
+    },
+    "linkedin_web": {
+      "shared_at": "2027-01-02T04:48:40+00:00",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7544988103975972864",
+      "nota": "Publicado desde Chrome como la Página; hora aproximada; portada propia; sin subtítulos automáticos; LinkedIn no ofrece ubicación ni etiqueta de IA"
+    },
+    "tiktok_movil": {
+      "shared_at": "2027-01-02T05:02:56+00:00",
+      "url": "https://www.tiktok.com/@sabiduriabolsillo/video/7726071320403807527",
+      "nota": "Publicado desde el móvil; portada propia; ubicación Cerro de la Estrella; etiqueta de IA; canción «Motivational Story» (Carla bxd) a volumen 1 y voz al 100; voz comprobada grabando el vídeo publicado"
+    }
+  }
 }
