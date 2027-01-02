@@ -66,5 +66,36 @@
   },
   "status": "published",
   "nota": "Pieza solo de reel narrado (publicada a mano). Sin publish_at a propósito, como la de Navidad: así ritmo.py no la reemite.",
-  "results": {}
+  "results": {
+    "instagram_reel_movil": {
+      "shared_at": "2027-01-02T01:38:01+00:00",
+      "url": "https://www.instagram.com/sabiduriabolsillo/reel/DhrNKjqAYUw/",
+      "nota": "Compartido desde el móvil; `verificar` dio «incierto» (4291 → 4292) y se confirmó en la web con su texto; portada propia; ubicación Lemnos Island; mención de IA; cruce a Facebook encendido y a Threads apagado; canción «Photograph in Time» (Sandy Knox) a volumen 1; voz comprobada grabando el reel publicado"
+    },
+    "facebook_cruce": {
+      "shared_at": "2027-01-02T01:38:01+00:00",
+      "url": "https://www.facebook.com/reel/1772722554412890",
+      "nota": "Copia que Instagram compartió sola en la Página; hora la de Instagram; reconocida por la canción; con «Contenido de IA»; doble a propósito, para comparar con `facebook_web`"
+    },
+    "facebook_web": {
+      "shared_at": "2027-01-02T01:34:20+00:00",
+      "url": "https://www.facebook.com/reel/3690953081073568",
+      "nota": "Publicado desde Chrome como la Página; hora aproximada; audio original, sin canción; portada propia, ubicación Límnos, Egeo Septentrional y etiqueta de IA"
+    },
+    "threads_web": {
+      "shared_at": "2027-01-02T01:35:10+00:00",
+      "url": "https://www.threads.com/@sabiduriabolsillo/post/DhrM52ggBqk",
+      "nota": "Publicado desde Chrome en dos mensajes; hora aproximada; ubicación Myrina, LEMNOS Island y etiqueta de IA; tarjeta de enlace quitada"
+    },
+    "linkedin_web": {
+      "shared_at": "2027-01-02T01:31:50+00:00",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7544938543928877057",
+      "nota": "Publicado desde Chrome como la Página; hora aproximada; portada propia, sin subtítulos automáticos"
+    },
+    "tiktok_movil": {
+      "shared_at": "2027-01-02T01:46:20+00:00",
+      "url": "https://www.tiktok.com/@sabiduriabolsillo/video/7726020691220352295",
+      "nota": "Publicado desde el móvil; portada propia; ubicación Limnos; etiqueta de IA; canción «Vast Solitude» (Ruthie Balto) a volumen 1; voz comprobada grabando el vídeo publicado"
+    }
+  }
 }
