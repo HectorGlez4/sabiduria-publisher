@@ -61,5 +61,36 @@
   },
   "status": "published",
   "nota": "Pieza solo de reel narrado (publicada a mano). Sin publish_at a propósito, como la de Navidad: así ritmo.py no la reemite.",
-  "results": {}
+  "results": {
+    "instagram_reel_movil": {
+      "shared_at": "2027-01-02T00:03:10+00:00",
+      "url": "https://www.instagram.com/sabiduriabolsillo/reel/DhrCRcVgtmt/",
+      "nota": "Compartido desde el móvil; `verificar` dio «incierto» (4288 → 4289, no pudo leer la leyenda) y se confirmó en la web con su texto; portada propia; ubicación Acapulco, Guerrero; mención de IA; cruce a Facebook encendido y a Threads apagado; canción «Bitter Sweet Symphony» (The Verve) a volumen 1; voz comprobada grabando el reel publicado"
+    },
+    "facebook_cruce": {
+      "shared_at": "2027-01-02T00:03:10+00:00",
+      "url": "https://www.facebook.com/reel/1081393681646944",
+      "nota": "Copia que Instagram compartió sola en la Página; hora la de Instagram; reconocida por la canción; con «Contenido de IA»; doble a propósito, para comparar con `facebook_web`"
+    },
+    "facebook_web": {
+      "shared_at": "2027-01-02T00:03:50+00:00",
+      "url": "https://www.facebook.com/reel/3211400685892151",
+      "nota": "Publicado desde Chrome como la Página; hora aproximada; audio original, sin canción; portada propia, ubicación Acapulco de Juárez y etiqueta de IA"
+    },
+    "threads_web": {
+      "shared_at": "2027-01-01T23:59:40+00:00",
+      "url": "https://www.threads.com/@sabiduriabolsillo/post/DhrB8fPgGqB",
+      "nota": "Publicado desde Chrome en dos mensajes; hora aproximada; ubicación Acapulco, Guerrero y etiqueta de IA; Threads no ofrece portada propia en la web"
+    },
+    "linkedin_web": {
+      "shared_at": "2027-01-01T23:58:15+00:00",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7544915065494245376",
+      "nota": "Publicado desde Chrome como la Página; hora aproximada; portada propia; subtítulos automáticos apagados; el editor no ofrece ubicación"
+    },
+    "tiktok_movil": {
+      "shared_at": "2027-01-02T00:11:42+00:00",
+      "url": "https://www.tiktok.com/@sabiduriabolsillo/video/7725996431240170791",
+      "nota": "Publicado desde el móvil; canción «Cathedral of Mist» (Marla Wade) a volumen 1 y voz comprobada grabando el vídeo publicado; portada propia; etiqueta de IA; ubicación Acapulco (Guerrero, Mexico)"
+    }
+  }
 }
