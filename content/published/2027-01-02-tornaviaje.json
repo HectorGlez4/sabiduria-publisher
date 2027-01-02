@@ -1,0 +1,65 @@
+{
+  "id": "2027-01-02-tornaviaje",
+  "pillar": "curiosidad",
+  "core": {
+    "subject": "para volver de Filipinas a México había que subir hasta la altura de Japón: el tornaviaje en el mapa y en el globo",
+    "hook": "Para volver de Filipinas a México, este barco subió hasta la altura de Japón. Lo hizo a propósito.\n\nEn 1565, por el camino recto el viento soplaba en contra. Durante más de cuarenta años, todos los que intentaron volver fracasaron. El San Pedro, guiado por el fraile Andrés de Urdaneta, buscó en el norte los vientos que soplan hacia América y llegó a Acapulco en 129 días.\n\nNo fue el primero: el San Lucas, de Alonso de Arellano, había llegado dos meses antes.\n\nY en un globo se ve que la línea más corta entre Filipinas y México también se curva hacia el norte. El que engaña es el mapa plano.",
+    "body": [
+      "Para volver a México, este barco subió hasta la altura de Japón. No se perdió. Lo hizo a propósito. Estamos en Filipinas, en 1565. México queda al otro lado, hacia el este. Lo lógico sería ir recto, ¿no? Pues no. Por ahí, el viento sopla en contra. Te trae desde América, pero no te deja volver. Durante más de cuarenta años, todos los que lo intentaron fracasaron. Entonces un fraile, Andrés de Urdaneta, guio este barco hacia el norte.",
+      "Allí el viento sopla al revés: hacia América. Cuatro meses después, llegaron a Acapulco. Y se llevaron una sorpresa: otro barco ya había vuelto, dos meses antes. Pero falta lo mejor. Mira esta línea recta en el mapa. Parece el camino más corto. Ahora ponla en el globo. El camino más corto también se curva hacia el norte. Ellos subieron aún más, buscando el viento. Pero el que engaña es el mapa."
+    ],
+    "question": "Mándaselo a quien siempre dice que conoce un atajo.\n\nLas rutas son aproximadas; «la altura de Japón» es su latitud, no que pasara por allí. Distancias: cálculo propio entre Cebú y Acapulco. Fuente: O. H. K. Spate, The Spanish Lake.\nImagen: EOxCloudless (cloudless.eox.at) by EOX IT Services GmbH, contiene datos Copernicus Sentinel modificados 2016, CC BY 4.0.",
+    "quote": {
+      "text": "Los de México están muy orgullosos de su descubrimiento, que les hace creer que serán el corazón del mundo.",
+      "author": "Carta anónima de Sevilla",
+      "work": "Impresa en 1566; traducida de la versión inglesa de O. H. K. Spate, The Spanish Lake",
+      "attribution_verified": true
+    }
+  },
+  "sources": [
+    {
+      "claim": "El San Pedro sale el 1 de junio de 1565 y llega a Acapulco el 8 de octubre, tras subir a 39-40° N; el San Lucas llega a Navidad el 9 de agosto",
+      "source": "O. H. K. Spate, The Spanish Lake, «The return achieved: Arellano and Urdaneta»",
+      "url": "https://press-files.anu.edu.au/downloads/press/p66561/mobile/ch04s07.html"
+    },
+    {
+      "claim": "Saavedra intenta volver en 1529 y es rechazado a 31° N",
+      "source": "O. H. K. Spate, The Spanish Lake, «America to the rescue: Saavedra»",
+      "url": "https://press-files.anu.edu.au/downloads/press/p66561/html/ch04s03.html"
+    },
+    {
+      "claim": "De la Torre (1543) y Retes (1545) tampoco logran volver",
+      "source": "O. H. K. Spate, The Spanish Lake, «Two failures: Grijalva and Villalobos»",
+      "url": "https://press-files.anu.edu.au/downloads/press/p66561/html/ch04s05.html"
+    },
+    {
+      "claim": "La Trinidad intenta volver en 1522 y da la vuelta tras llegar a 42 o 43° N",
+      "source": "Wikipedia, «Trinidad (ship)»",
+      "url": "https://en.wikipedia.org/wiki/Trinidad_(ship)"
+    }
+  ],
+  "do_not_use": [
+    "Que Urdaneta fuera el primero en volver o el único en idear la ruta del norte",
+    "Que el San Pedro subiera más que todos los anteriores: la Trinidad llegó a 42-43° N",
+    "Que pasara junto a Japón: solo alcanzó su latitud",
+    "Número de muertos o de hombres útiles: las fuentes no coinciden"
+  ],
+  "slot": "tarde",
+  "card": {
+    "renderer": "text_card",
+    "variant": "cream"
+  },
+  "tags": {
+    "primary": "#Tornaviaje",
+    "topic": [
+      "#Filipinas",
+      "#México",
+      "#Historia",
+      "#Mapas"
+    ],
+    "extended": []
+  },
+  "status": "published",
+  "nota": "Pieza solo de reel narrado (publicada a mano). Sin publish_at a propósito, como la de Navidad: así ritmo.py no la reemite.",
+  "results": {}
+}

@@ -1,0 +1,58 @@
+{
+  "pieza": "2027-01-02-tornaviaje",
+  "diseno": "mapa",
+  "nota": "Montado con HyperFrames fuera de `narrado construir` (fuentes en build/fuentes); solo guarda la voz.",
+  "escenas": [
+    {
+      "voz": "Para volver a México, este barco subió hasta la altura de Japón."
+    },
+    {
+      "voz": "No se perdió. Lo hizo a propósito."
+    },
+    {
+      "voz": "Estamos en Filipinas, en 1565. México queda al otro lado, hacia el este."
+    },
+    {
+      "voz": "Lo lógico sería ir recto, ¿no?"
+    },
+    {
+      "voz": "Pues no. Por ahí, el viento sopla en contra."
+    },
+    {
+      "voz": "Te trae desde América, pero no te deja volver."
+    },
+    {
+      "voz": "Durante más de cuarenta años, todos los que lo intentaron fracasaron."
+    },
+    {
+      "voz": "Entonces un fraile, Andrés de Urdaneta, guio este barco hacia el norte."
+    },
+    {
+      "voz": "Allí el viento sopla al revés: hacia América."
+    },
+    {
+      "voz": "Cuatro meses después, llegaron a Acapulco."
+    },
+    {
+      "voz": "Y se llevaron una sorpresa: otro barco ya había vuelto, dos meses antes."
+    },
+    {
+      "voz": "Pero falta lo mejor."
+    },
+    {
+      "voz": "Mira esta línea recta en el mapa. Parece el camino más corto."
+    },
+    {
+      "voz": "Ahora ponla en el globo."
+    },
+    {
+      "voz": "El camino más corto también se curva hacia el norte."
+    },
+    {
+      "voz": "Ellos subieron aún más, buscando el viento. Pero el que engaña es el mapa."
+    },
+    {
+      "voz": "Mándaselo a quien siempre dice que conoce un atajo."
+    }
+  ]
+}
