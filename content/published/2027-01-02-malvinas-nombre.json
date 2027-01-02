@@ -60,7 +60,7 @@
     "instagram_reel_movil": {
       "shared_at": "2027-01-02T00:47:07+00:00",
       "url": "https://www.instagram.com/sabiduriabolsillo/reel/DhrHVaLAXKE/",
-      "nota": "Compartido desde el móvil; confirmado en la web con su texto; portada propia; ubicación Saint-Malo, Bretagne, France; mención de IA; cruce a Facebook encendido y a Threads apagado; canción «Close Up (Sollos Relax Mix)» (Olivia Dean) a volumen 1"
+      "nota": "Compartido desde el móvil; `verificar` dio «incierto» (4289 → 4290, no pudo leer la leyenda) y se confirmó en la web con su texto; portada propia; ubicación Saint-Malo, Bretagne, France; mención de IA; cruce a Facebook encendido y a Threads apagado; canción «Close Up (Sollos Relax Mix)» (Olivia Dean) a volumen 1; voz comprobada grabando el reel publicado"
     },
     "facebook_cruce": {
       "shared_at": "2027-01-02T00:47:07+00:00",
@@ -81,6 +81,11 @@
       "shared_at": "2027-01-02T00:45:30+00:00",
       "url": "https://www.linkedin.com/feed/update/urn:li:activity:7544926915560775680",
       "nota": "Publicado desde Chrome como la Página; hora aproximada; portada propia; subtítulos automáticos apagados; el editor no ofrece ubicación"
+    },
+    "tiktok_movil": {
+      "shared_at": "2027-01-02T00:55:16+00:00",
+      "url": "https://www.tiktok.com/@sabiduriabolsillo/video/7726007538835098919",
+      "nota": "Publicado desde el móvil; canción «Hollow Willow Trunk» (Wendell Njuguna) a volumen 1 y voz comprobada grabando el vídeo publicado; portada propia; etiqueta de IA; ubicación Saint-Malo (Bretagne, France)"
     }
   }
 }
