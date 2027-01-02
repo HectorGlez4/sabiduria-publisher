@@ -72,5 +72,36 @@
   },
   "status": "published",
   "nota": "Pieza solo de reel narrado (publicada a mano). Sin publish_at a propósito, como la de Navidad: así ritmo.py no la reemite.",
-  "results": {}
+  "results": {
+    "instagram_reel_movil": {
+      "shared_at": "2027-01-02T03:44:22+00:00",
+      "url": "https://www.instagram.com/sabiduriabolsillo/reel/Dhrbrg7g5A5/",
+      "nota": "Compartido desde el móvil; `verificar` dio «incierto» (4294 → 4295) y se confirmó en la web con su texto; portada propia; ubicación Isla de los Faisanes; mención de IA; cruce a Facebook encendido y a Threads apagado; canción «Close Up (Sollos Relax Mix)» (Olivia Dean) a volumen 1; voz comprobada grabando el reel publicado"
+    },
+    "facebook_cruce": {
+      "shared_at": "2027-01-02T03:44:22+00:00",
+      "url": "https://www.facebook.com/reel/1752549373277641",
+      "nota": "Copia que Instagram compartió sola en la Página; hora la de Instagram; reconocida por la canción; con «Contenido de IA»; doble a propósito, para comparar con `facebook_web`"
+    },
+    "facebook_web": {
+      "shared_at": "2027-01-02T03:40:45+00:00",
+      "url": "https://www.facebook.com/reel/2740202509768105",
+      "nota": "Publicado desde Chrome como la Página; hora aproximada; audio original, sin canción; portada propia, ubicación Isla de los Faisanes y etiqueta de IA"
+    },
+    "threads_web": {
+      "shared_at": "2027-01-02T03:42:35+00:00",
+      "url": "https://www.threads.com/@sabiduriabolsillo/post/DhrbcLWANeW",
+      "nota": "Publicado desde Chrome en dos mensajes; hora aproximada; ubicación Irún, Spain y etiqueta de IA; sin tarjetas de enlace; Threads no ofrece portada propia en la web"
+    },
+    "linkedin_web": {
+      "shared_at": "2027-01-02T03:38:50+00:00",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7544970507603824640",
+      "nota": "Publicado desde Chrome como la Página; hora aproximada; portada propia; sin subtítulos automáticos; LinkedIn no ofrece ubicación ni etiqueta de IA"
+    },
+    "tiktok_movil": {
+      "shared_at": "2027-01-02T03:53:17+00:00",
+      "url": "https://www.tiktok.com/@sabiduriabolsillo/video/7726053308791622945",
+      "nota": "Publicado desde el móvil; canción «Spectacular Moment» (life motivation) a volumen 1 y voz al 100, comprobado grabando el vídeo publicado; portada propia; ubicación Île des Faisans; etiqueta de contenido generado por IA"
+    }
+  }
 }
